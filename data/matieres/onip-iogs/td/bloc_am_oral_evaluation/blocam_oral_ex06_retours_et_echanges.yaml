@@ -1,0 +1,134 @@
+id: blocam_oral_ex06
+intitule: 'Retours et échanges (5 minutes) : déroulé, phrases prêtes, cas particuliers'
+td: blocam_oral
+facultatif: false
+seance: 4
+cours_rattache:
+- onip.modulation_am
+- onip.fft
+metadonnees:
+  duree_estimee: 5
+  difficulte: 2
+  type_exercice: évaluation orale de projet
+  indispensable: true
+enonce_intro: 'Troisième temps de l''évaluation : 10 min de préparation, puis 15 min réparties à titre indicatif en 5 min de présentation, 5 min de questions et {\bf 5 min de retours et d''échanges}. Ce temps sert à faire progresser les élèves.'
+accroche_point_cours_essentiel:
+- duree_introduction: 30 s
+  titre: Ouvrir l'échange
+  question_d_accroche: De quoi êtes-vous le plus satisfaits, et que referiez-vous autrement ?
+  texte: '{\bf Laisser les élèves parler d''abord :} leur auto-évaluation montre leur recul et oriente le retour.'
+prerequis:
+- titre: Grille remplie
+  texte: Noter les points pendant la présentation et les questions, avant d'ouvrir l'échange.
+objectifs_pedagogiques_etudiants:
+- titre: Repartir avec des actions
+  texte: Connaître deux points forts et deux progrès concrets.
+objectifs_pedagogiques_enseignants:
+- titre: Retour utile
+  texte: Partir d'un fait observé, dire sa conséquence, proposer une action.
+point_cours: []
+liens_autres_disciplines:
+- discipline: Pédagogie
+  texte: 'Évaluation formative : le retour sert au projet suivant.'
+remarques_pedagogiques_ecueils_classiques:
+- titre: Annoncer la note à chaud
+  texte: 'Proposition : ne pas la donner pendant l''échange, sauf si la règle du module le prévoit.'
+- titre: Refaire un interrogatoire
+  texte: Les questions notées sont finies ; ici on explique et on répond.
+- titre: Faire une liste de défauts
+  texte: Deux progrès choisis sont retenus, dix ne le sont pas.
+- titre: Parler à un seul élève
+  texte: Donner un mot à chacun du binôme.
+bilan:
+- titre: À retenir
+  texte: Deux points forts, deux progrès, une ouverture.
+questions:
+- id: R1
+  enonce: 'Minute 1 : auto-évaluation des élèves.'
+  coup_de_pouce: Qu'est-ce qui vous a résisté le plus longtemps ?
+  correction: Chaque élève cite une réussite ou une difficulté.
+  solution:
+  - titre: Phrases prêtes
+    texte: « De quoi êtes-vous le plus satisfaits ? » ; « Avec une séance de plus, que feriez-vous ? »
+- id: R2
+  enonce: 'Minute 2 : deux points forts.'
+  coup_de_pouce: Citer une ligne, une figure ou une réponse précise.
+  correction: Deux réussites observées pendant l'évaluation.
+  solution:
+  - titre: Phrases prêtes
+    texte: '« Vous avez vérifié votre résultat sur un cas connu : c''est le bon réflexe. » ; « Votre figure se lit sans explication. » ; « Vous avez dit clairement ce que vous ne saviez pas. »'
+- id: R3
+  enonce: 'Minutes 3 et 4 : deux progrès concrets.'
+  coup_de_pouce: Choisir les deux qui changent le plus le résultat ou la compréhension.
+  correction: 'Pour chacun : le constat, la conséquence, l''action.'
+  solution:
+  - titre: Si la porteuse locale est supposée en phase
+    texte: '« Votre volume dépend d''une phase que vous ne connaissez pas : essayez les deux voies, sin et cos. »'
+  - titre: Si le spectre n'est pas calibré
+    texte: '« Normalisez par $2/N$ : on doit retrouver les volts du signal. »'
+  - titre: Si l'axe des fréquences est approximatif
+    texte: « Utilisez \texttt{fftfreq} avec \texttt{d=Te} et vérifiez la valeur de $f_e$. »
+  - titre: Si les figures sont illisibles
+    texte: « Zoomez dans le temps, limitez l'axe des fréquences à la zone utile, annotez les raies. »
+- id: R4
+  enonce: 'Minute 5 : ouverture et questions des élèves.'
+  coup_de_pouce: Qu'aimeriez-vous comprendre que nous n'avons pas abordé ?
+  correction: Répondre à leurs questions et ouvrir sur une application.
+  solution:
+  - titre: Ouvertures
+    texte: Radio AM et multiplexage, modulation en quadrature (Wi-Fi, fibre optique), détection synchrone en instrumentation optique.
+- id: R5
+  enonce: Groupes ayant manqué une séance à cause de la grève.
+  coup_de_pouce: Vérifier avant l'évaluation quels groupes et quelle séance sont concernés.
+  correction: 'Le message annonce que ce sera pris en compte, sans dire comment : la règle est à fixer avec Xavier Délen.'
+  solution:
+  - titre: Proposition à valider
+    texte: 'Ne pas pénaliser le travail prévu à la séance manquée : retirer les questions concernées, puis calculer la note sur les points restants, $\mathrm{note}=20\times\mathrm{obtenus}/\mathrm{posables}$. Appliquer la même règle à tous les groupes concernés.'
+  - titre: Reprise de la séance manquée
+    texte: 'Indiquer par où reprendre : lire \texttt{data\_01}, tracer son spectre, puis démoduler par la porteuse avec un passe-bas.'
+  - titre: Phrase prête
+    texte: « Nous savons qu'il vous a manqué une séance ; dites-nous où vous vous êtes arrêtés. »
+- id: NA
+  enonce: 'Groupe A. Moins de 10 : bases à consolider.'
+  coup_de_pouce: Niveau choisi d'après la grille ; ne pas l'annoncer aux élèves.
+  correction: Un point fort, un progrès prioritaire, une ouverture.
+  solution:
+  - titre: Point fort
+    texte: Nommer une chose qui fonctionne (lecture des données, une figure).
+  - titre: Progrès prioritaire
+    texte: Refaire la chaîne pas à pas sur un seul fichier ; savoir dire ce que contient chaque variable.
+  - titre: Ouverture
+    texte: Une ouverture simple et concrète ; proposer un créneau d'aide.
+- id: NB
+  enonce: 'Groupe B. De 10 à moins de 14 : le programme marche, la compréhension est partielle.'
+  coup_de_pouce: Niveau choisi d'après la grille ; ne pas l'annoncer aux élèves.
+  correction: Un point fort, un progrès prioritaire, une ouverture.
+  solution:
+  - titre: Point fort
+    texte: Valoriser la chaîne complète qui s'exécute.
+  - titre: Progrès prioritaire
+    texte: Relier chaque résultat à la physique (unité, ordre de grandeur) ; compléter les figures.
+  - titre: Ouverture
+    texte: 'Demander : comment sauriez-vous que le résultat est faux ?'
+- id: NC
+  enonce: 'Groupe C. De 14 à moins de 17 : bonne maîtrise.'
+  coup_de_pouce: Niveau choisi d'après la grille ; ne pas l'annoncer aux élèves.
+  correction: Un point fort, un progrès prioritaire, une ouverture.
+  solution:
+  - titre: Point fort
+    texte: Citer une explication juste et une vérification faite par le groupe.
+  - titre: Progrès prioritaire
+    texte: 'Chiffrer les limites : incertitude, hypothèse la plus fragile ; proposer une amélioration testable.'
+  - titre: Ouverture
+    texte: Présenter une méthode plus générale et la comparer à la leur.
+- id: ND
+  enonce: 'Groupe D. De 17 à 20 : très bon travail.'
+  coup_de_pouce: Niveau choisi d'après la grille ; ne pas l'annoncer aux élèves.
+  correction: Un point fort, un progrès prioritaire, une ouverture.
+  solution:
+  - titre: Point fort
+    texte: Reconnaître le recul critique et l'autonomie.
+  - titre: Progrès prioritaire
+    texte: Valider sur données synthétiques ; justifier mathématiquement la méthode.
+  - titre: Ouverture
+    texte: Poser une question de la fiche ENS / X, sans enjeu de note.

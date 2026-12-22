@@ -1,0 +1,99 @@
+id: blocam_oral_ex01
+intitule: Physique et mathématiques de la modulation d'amplitude (5 points)
+td: blocam_oral
+facultatif: false
+seance: 4
+cours_rattache:
+- onip.modulation_am
+- onip.fft
+metadonnees:
+  duree_estimee: 6
+  difficulte: 3
+  type_exercice: évaluation orale de projet
+  indispensable: true
+enonce_intro: 'Cinq questions notées (total 5 points) : spectre, indice de modulation, démodulation, porteuse supprimée, échantillonnage.'
+accroche_point_cours_essentiel:
+- duree_introduction: 1 min
+  titre: Pourquoi moduler ?
+  question_d_accroche: Comment faire passer plusieurs conversations sur un même canal ?
+  texte: '{\bf En plaçant chacune autour d''une porteuse différente :} c''est le multiplexage en fréquence.'
+prerequis:
+- titre: Trigonométrie
+  texte: Produit de sinus.
+objectifs_pedagogiques_etudiants:
+- titre: Prévoir un spectre
+  texte: Dessiner les raies avant de calculer la FFT.
+objectifs_pedagogiques_enseignants:
+- titre: Faire dessiner
+  texte: Un spectre au brouillon vaut mieux qu'une formule récitée.
+point_cours: []
+liens_autres_disciplines:
+- discipline: Télécommunications
+  texte: Radio AM, multiplexage en fréquence.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Modulante et porteuse
+  texte: La porteuse est la fréquence élevée ($f_p$) ; l'information est dans la modulante.
+- titre: Fréquence négative
+  texte: 'Le spectre d''un signal réel est symétrique : $|S(-f)|=|S(f)|$.'
+bilan:
+- titre: À retenir
+  texte: Multiplier par une porteuse translate le spectre de $\pm f_p$.
+questions:
+- id: PH1
+  enonce: '[N1, 1 pt] Établir le spectre de $s(t)=A_p(1+m\cos2\pi f_mt)\sin2\pi f_pt$.'
+  coup_de_pouce: Développer le produit $\cos\times\sin$.
+  correction: Raies à $f_p$ (amplitude $A_p$) et $f_p\pm f_m$ (amplitude $mA_p/2$) ; bande $2f_m$.
+  solution:
+  - titre: Démonstration
+    texte: $s=A_p\sin\omega_pt+\frac{mA_p}{2}[\sin(\omega_p+\omega_m)t+\sin(\omega_p-\omega_m)t]$.
+  - titre: Piège de l'énoncé
+    texte: 'Il écrit $s=m(t)\,p(t)$ (porteuse supprimée) puis $(Km+1)p$ (porteuse conservée) : deux modulations différentes. Demander laquelle correspond à chaque fichier.'
+  - titre: Notation
+    texte: '0,5 : trois fréquences ; 0,5 : amplitudes.'
+- id: PH2
+  enonce: '[N1, 1 pt] Qu''est-ce que l''indice de modulation ? Deux façons de le mesurer. Que se passe-t-il s''il dépasse 1 ?'
+  coup_de_pouce: Regarder les raies, puis l'enveloppe.
+  correction: $m=2A_{\rm lat}/A_p=(V_{\max}-V_{\min})/(V_{\max}+V_{\min})$ ; au-delà de 1, surmodulation.
+  solution:
+  - titre: Réponse détaillée
+    texte: 'Sur \texttt{data\_01} : $m=2\times0{,}125/0{,}50=0{,}50$. Si $m>1$, $1+m\cos$ change de signe : la porteuse s''inverse et un détecteur d''enveloppe déforme le message.'
+  - titre: Piège
+    texte: 'Lire les extrema sur des valeurs bruyantes et quantifiées (pas de $0{,}04$ V) : selon la méthode on trouve de $0{,}43$ à $0{,}55$ au lieu de $0{,}50$.'
+  - titre: Notation
+    texte: '0,5 : une mesure correcte ; 0,5 : surmodulation.'
+- id: PH3
+  enonce: '[N2, 1,5 pt] Expliquer la démodulation synchrone. Pourquoi filtrer ? Que se passe-t-il si la porteuse locale est déphasée ?'
+  coup_de_pouce: Calculer $\sin(\omega t)\sin(\omega t+\varphi)$.
+  correction: $s\cdot\sin(\omega_pt+\varphi)=\frac{m(t)}{2}[\cos\varphi-\cos(2\omega_pt+\varphi)]$ ; le passe-bas garde $\frac m2\cos\varphi$.
+  solution:
+  - titre: Réponse détaillée
+    texte: Il faut couper entre la fréquence maximale du message et $2f_p$ moins cette fréquence. Facteur 2 à compenser. Pour $\varphi=\pi/2$, le message disparaît.
+  - titre: Piège
+    texte: 'Croire que la multiplication seule suffit : il reste les composantes autour de $2f_p$.'
+  - titre: Notation
+    texte: '0,5 : translation de spectre ; 0,5 : filtre ; 0,5 : rôle de la phase.'
+- id: PH4
+  enonce: '[N2, 1 pt] Dans \texttt{data\_02}, où est la porteuse ? Comment la trouver ?'
+  coup_de_pouce: Y a-t-il une raie au centre de la bande ?
+  correction: 'Pas de raie : porteuse supprimée, à $6000$ Hz, centre de symétrie des deux bandes latérales.'
+  solution:
+  - titre: Réponse détaillée
+    texte: L'énergie est entre environ 4,8 et 7,2 kHz. Les deux bandes sont images l'une de l'autre autour de $f_p$. Sans porteuse, on ne peut pas utiliser un simple détecteur d'enveloppe.
+  - titre: Piège
+    texte: 'Prendre le plus grand pic du spectre comme porteuse. L''énoncé annonce une modulante sinusoïdale alors que le signal occupe une large bande : le faire remarquer par les élèves.'
+  - titre: Notation
+    texte: '0,5 : absence de raie ; 0,5 : méthode pour trouver la porteuse.'
+- id: PH5
+  enonce: '[N2, 0,5 pt] Quelle condition sur $f_e$ ? Que voit-on si elle n''est pas respectée ?'
+  coup_de_pouce: Porteuse à 20 kHz échantillonnée à 30 kHz.
+  correction: '$f_e>2f_{\max}$ ; sinon repliement : ici une raie apparaît à 10 kHz.'
+  solution:
+  - titre: Notation
+    texte: '0,25 : critère de Shannon ; 0,25 : exemple de repliement.'
+- id: PH6
+  enonce: '[Bonus] Quelle part de la puissance porte l''information quand m = 0,5 ?'
+  coup_de_pouce: Comparer les carrés des amplitudes.
+  correction: $m^2/(2+m^2)\approx11\,\%$.
+  solution:
+  - titre: Conséquence
+    texte: C'est la raison de supprimer la porteuse, au prix d'une démodulation plus délicate.

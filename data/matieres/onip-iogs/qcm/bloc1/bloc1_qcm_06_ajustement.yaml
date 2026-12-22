@@ -1,0 +1,288 @@
+id: bloc1_qcm_06_ajustement
+intitule: Moindres carrés et ajustement de modèles
+bloc: bloc1
+theme: ajustement
+questions:
+- id: b1q501
+  niveau: 4
+  niveau_libelle: Raisonnement mathématique
+  type: unique
+  difficulte: 4
+  notion_evaluee: Régression linéaire exacte
+  prerequis:
+  - b1q201
+  source: Nouvelle question
+  enonce: Pour les points $(0,1),(1,3),(2,5),(3,7)$, que renvoie \texttt{np.polyfit(x, y, 1)} ?
+  propositions:
+  - id: a
+    texte: '[2. 1.]'
+    correcte: true
+    explication: 'Les points sont exactement sur $y=2x+1$ : pente 2, ordonnée 1 (la pente est renvoyée en premier).'
+    verification: |-
+      import numpy as np
+      p=np.polyfit([0,1,2,3],[1,3,5,7],1)
+      RESULT = bool(np.allclose(p,[2,1]))
+  - id: b
+    texte: '[1. 2.]'
+    correcte: false
+    explication: 'Ordre inversé : \texttt{polyfit} renvoie les coefficients par degré décroissant.'
+    verification: |-
+      import numpy as np
+      p=np.polyfit([0,1,2,3],[1,3,5,7],1)
+      RESULT = bool(np.allclose(p,[1,2]))
+  - id: c
+    texte: '[3. 0.]'
+    correcte: false
+    explication: Aucun calcul n'y conduit.
+  - id: d
+    texte: '[2. 0.]'
+    correcte: false
+    explication: Oublie l'ordonnée à l'origine.
+    verification: |-
+      import numpy as np
+      p=np.polyfit([0,1,2,3],[1,3,5,7],1)
+      RESULT = bool(np.allclose(p,[2,0]))
+  corrige: 'Moindres carrés : $a=S_{xy}/S_{xx}=10/5=2$, $b=\bar y-a\bar x=4-3=1$.'
+- id: b1q502
+  niveau: 7
+  niveau_libelle: Question difficile ou transversale
+  type: unique
+  difficulte: 5
+  notion_evaluee: Incertitude sur la pente
+  prerequis:
+  - b1q501
+  source: Nouvelle question (Bloc 1 régression)
+  enonce: 20 points $x_k=\texttt{linspace}(0,10,20)$, bruit gaussien d'écart-type $\sigma=1$ sur $y$. Quel est l'écart-type de la pente ajustée ? ($S_{xx}=\sum(x_k-\bar x)^2$)
+  propositions:
+  - id: a
+    texte: $\approx0{,}074$
+    correcte: true
+    explication: '$\sigma/\sqrt{S_{xx}}=1/\sqrt{184{,}2}=0{,}0737$ (vérifié par simulation : $0{,}0735$).'
+    verification: |-
+      import numpy as np
+      x=np.linspace(0,10,20);r=1/np.sqrt(((x-x.mean())**2).sum())
+      rng=np.random.default_rng(1);s=[np.polyfit(x,2.5*x-4.2+rng.normal(0,1,20),1)[0] for _ in range(20000)]
+      RESULT = bool(abs(np.std(s)-r)/r<0.03 and abs(r-0.0737)<1e-3)
+  - id: b
+    texte: $\approx0{,}22$
+    correcte: false
+    explication: '$\sigma/\sqrt n=0{,}22$ : oublie que la dispersion des $x$ ($S_{xx}$) intervient, pas le nombre de points seul.'
+    verification: |-
+      import numpy as np
+      x=np.linspace(0,10,20);r=1/np.sqrt(((x-x.mean())**2).sum())
+      RESULT = bool(abs(1/np.sqrt(20)-r)<1e-3)   # sigma/sqrt(n) n'est PAS l'écart-type de la pente
+  - id: c
+    texte: $\approx1$
+    correcte: false
+    explication: C'est l'écart-type du bruit sur chaque point, pas sur la pente.
+  - id: d
+    texte: $\approx0{,}0037$
+    correcte: false
+    explication: 'Divise par $S_{xx}$ au lieu de $\sqrt{S_{xx}}$ : $1/184\times$ ... trop petit.'
+  corrige: '$\mathrm{Var}(a)=\sigma^2/S_{xx}$ : plus les $x$ sont dispersés, mieux la pente est connue ; doubler la plage des $x$ divise $\sigma_a$ par 2 (à nombre de points fixé).'
+- id: b1q503
+  niveau: 6
+  niveau_libelle: Débogage et identification d'erreurs
+  type: unique
+  difficulte: 5
+  notion_evaluee: Nombre de paramètres vu par curve_fit
+  prerequis:
+  - b1q015
+  source: Nouvelle question (Bloc Laser)
+  enonce: '\texttt{def f(x, a, b, c=2): return a*x + b}. On appelle \texttt{popt, pcov = curve\_fit(f, x, y)} sans \texttt{p0}. Combien de paramètres sont ajustés ?'
+  propositions:
+  - id: a
+    texte: '2'
+    correcte: false
+    explication: Suppose que \texttt{c}, ayant une valeur par défaut, est fixé.
+    verification: |-
+      import numpy as np
+      from scipy.optimize import curve_fit
+      def f(x,a,b,c=2): return a*x+b
+      po,_=curve_fit(f,np.arange(5.),2*np.arange(5.)+1)
+      RESULT = (len(po)==2)
+  - id: b
+    texte: '3'
+    correcte: true
+    explication: '\texttt{curve\_fit} déduit le nombre de paramètres de la {\bf signature} : \texttt{a}, \texttt{b}, \texttt{c}. Ici \texttt{c} n''agit pas sur le résultat : la matrice de covariance est dégénérée.'
+    verification: |-
+      import numpy as np
+      from scipy.optimize import curve_fit
+      def f(x,a,b,c=2): return a*x+b
+      po,_=curve_fit(f,np.arange(5.),2*np.arange(5.)+1)
+      RESULT = (len(po)==3)
+  - id: c
+    texte: '1'
+    correcte: false
+    explication: Aucune règle n'y conduit.
+  - id: d
+    texte: '4'
+    correcte: false
+    explication: \texttt{x} est la variable, pas un paramètre.
+    verification: |-
+      import numpy as np
+      from scipy.optimize import curve_fit
+      def f(x,a,b,c=2): return a*x+b
+      po,_=curve_fit(f,np.arange(5.),2*np.arange(5.)+1)
+      RESULT = (len(po)==4)
+  corrige: 'Même piège que \texttt{rayon(z, w0, M2, lam=1.3e-6)} : $\lambda$ serait ajusté en plus de $M^2$ (redondants). Solution : garder la constante hors de la signature ou fournir \texttt{p0} de la bonne longueur.'
+- id: b1q504
+  niveau: 4
+  niveau_libelle: Raisonnement mathématique
+  type: unique
+  difficulte: 4
+  notion_evaluee: 'Fonction gaussienne : rayon à $1/e^2$'
+  prerequis:
+  - b1q201
+  source: Nouvelle question (Bloc Laser)
+  enonce: Pour $I(x)=\exp(-2x^2/w^2)$, que vaut $I(w)/I(0)$ ?
+  propositions:
+  - id: a
+    texte: $e^{-2}\approx0{,}135$
+    correcte: true
+    explication: '$-2w^2/w^2=-2$ : c''est la définition du rayon à $1/e^2$.'
+    verification: |-
+      import numpy as np
+      RESULT = bool(abs(np.exp(-2)-0.1353)<1e-3)
+  - id: b
+    texte: $e^{-1}\approx0{,}368$
+    correcte: false
+    explication: 'Valeur pour $\exp(-x^2/w^2)$ (amplitude du champ) : confusion champ/intensité.'
+    verification: |-
+      import numpy as np
+      RESULT = bool(abs(np.exp(-1)-0.1353)<1e-3)
+  - id: c
+    texte: $0{,}5$
+    correcte: false
+    explication: C'est la hauteur à mi-largeur, atteinte en $x=w\sqrt{\ln2/2}\approx0{,}59w$.
+  - id: d
+    texte: $e^{-4}\approx0{,}018$
+    correcte: false
+    explication: Valeur en $x=\sqrt2\,w$.
+    verification: |-
+      import numpy as np
+      RESULT = bool(abs(np.exp(-4)-0.1353)<1e-3)
+  corrige: Le facteur 2 de l'exposant vient du carré de l'amplitude $\exp(-x^2/w^2)$.
+- id: b1q505
+  niveau: 7
+  niveau_libelle: Question difficile ou transversale
+  type: unique
+  difficulte: 5
+  notion_evaluee: Largeur à mi-hauteur d'une gaussienne d'intensité
+  prerequis:
+  - b1q504
+  source: Nouvelle question (Bloc Laser)
+  enonce: Pour $I(x)=\exp(-2x^2/w^2)$, quelle est la largeur à mi-hauteur (FWHM) ?
+  propositions:
+  - id: a
+    texte: $w\sqrt{2\ln2}\approx1{,}177\,w$
+    correcte: true
+    explication: $I=1/2\iff2x^2/w^2=\ln2\iff x=w\sqrt{\ln2/2}$ ; la largeur totale est $2x=w\sqrt{2\ln2}$.
+    verification: |-
+      import numpy as np
+      w=1.0;x=np.linspace(0,2,200001);y=np.exp(-2*x**2/w**2)
+      RESULT = bool(abs(2*x[np.argmin(abs(y-0.5))]-np.sqrt(2*np.log(2)))<1e-4)
+  - id: b
+    texte: $2w$
+    correcte: false
+    explication: C'est le diamètre à $1/e^2$, pas à mi-hauteur.
+    verification: |-
+      import numpy as np
+      RESULT = bool(abs(2-np.sqrt(2*np.log(2)))<1e-4)
+  - id: c
+    texte: $2w\sqrt{\ln2}\approx1{,}665\,w$
+    correcte: false
+    explication: 'FWHM de $\exp(-x^2/w^2)$ (profil d''amplitude) : confusion champ/intensité.'
+    verification: |-
+      import numpy as np
+      RESULT = bool(abs(2*np.sqrt(np.log(2))-np.sqrt(2*np.log(2)))<1e-4)
+  - id: d
+    texte: $w/2$
+    correcte: false
+    explication: Aucun raisonnement n'y conduit.
+  corrige: 'Utile pour initialiser $p_0$ : $w_0=\mathrm{FWHM}/\sqrt{2\ln2}$.'
+- id: b1q716
+  niveau: 2
+  niveau_libelle: Compréhension conceptuelle
+  type: unique
+  difficulte: 2
+  notion_evaluee: Moyenne de mesures indépendantes
+  prerequis: []
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: On moyenne $N=100$ mesures indépendantes, chacune affectée d'un bruit d'écart-type $\sigma$. Quel est l'écart-type de la moyenne ?
+  propositions:
+  - id: a
+    texte: $\sigma/10$
+    correcte: true
+    explication: '$\sigma/\sqrt N=\sigma/10$ (vérifié par simulation : $0{,}1\sigma$).'
+    verification: |-
+      import numpy as np
+      rng=np.random.default_rng(0)
+      m=rng.normal(0,1,(20000,100)).mean(axis=1)
+      RESULT = bool(abs(m.std()-0.1) < 0.005)
+  - id: b
+    texte: $\sigma/100$
+    correcte: false
+    explication: Diviser par $N$ vaudrait pour un bruit totalement corrélé inversé ; pour un bruit indépendant, la réduction n'est que $\sqrt N$.
+    verification: |-
+      import numpy as np
+      rng=np.random.default_rng(0)
+      m=rng.normal(0,1,(20000,100)).mean(axis=1)
+      RESULT = bool(abs(m.std()-0.01) < 0.002)
+  - id: c
+    texte: $\sigma$
+    correcte: false
+    explication: 'La moyenne réduit le bruit : conserver $\sigma$ serait vrai pour une erreur systématique commune à toutes les mesures.'
+    verification: |-
+      import numpy as np
+      rng=np.random.default_rng(0)
+      m=rng.normal(0,1,(20000,100)).mean(axis=1)
+      RESULT = bool(abs(m.std()-1.0) < 0.05)
+  - id: d
+    texte: $10\sigma$
+    correcte: false
+    explication: La moyenne ne peut pas augmenter le bruit.
+  corrige: 'Bruit aléatoire : $\sigma/\sqrt N$. Un {\bf biais} (décalage de zéro, fond) n''est pas réduit par la moyenne.'
+- id: b1q717
+  niveau: 2
+  niveau_libelle: Compréhension conceptuelle
+  type: unique
+  difficulte: 3
+  notion_evaluee: Critère des moindres carrés
+  prerequis: []
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Que minimise la droite des moindres carrés ordinaires ?
+  propositions:
+  - id: a
+    texte: La somme des carrés des écarts verticaux $y_k-(ax_k+b)$
+    correcte: true
+    explication: 'C''est la définition : $\chi^2=\sum_k(y_k-ax_k-b)^2$.'
+    verification: |-
+      import numpy as np
+      from scipy.optimize import minimize
+      x=np.array([0,1,2,3,4,5.]);y=np.array([0.1,0.9,2.2,2.9,4.1,9.0])
+      o=np.polyfit(x,y,1)
+      l1=minimize(lambda p:np.abs(y-(p[0]*x+p[1])).sum(),o,method='Nelder-Mead').x
+      ssr=lambda p:((y-(p[0]*x+p[1]))**2).sum()
+      RESULT = bool(ssr(o)<=ssr(l1))
+  - id: b
+    texte: La somme des valeurs absolues des écarts
+    correcte: false
+    explication: 'C''est la régression $L^1$ (médiane), plus robuste aux points aberrants : sur un jeu avec un point aberrant, elle donne une autre droite, de somme d''écarts absolus {\bf strictement plus faible}.'
+    verification: |-
+      import numpy as np
+      from scipy.optimize import minimize
+      x=np.array([0,1,2,3,4,5.]);y=np.array([0.1,0.9,2.2,2.9,4.1,9.0])
+      o=np.polyfit(x,y,1)
+      l1=minimize(lambda p:np.abs(y-(p[0]*x+p[1])).sum(),o,method='Nelder-Mead').x
+      sa=lambda p:np.abs(y-(p[0]*x+p[1])).sum()
+      RESULT = bool(sa(o)<=sa(l1)+1e-9)
+  - id: c
+    texte: La plus grande distance entre un point et la droite
+    correcte: false
+    explication: C'est la régression minimax (Tchebychev).
+  - id: d
+    texte: La somme des distances perpendiculaires à la droite
+    correcte: false
+    explication: C'est la régression orthogonale (totale), qui suppose du bruit sur $x$ aussi.
+  corrige: 'Les écarts sont mesurés {\bf verticalement} (bruit sur $y$ seulement, $x$ exact) et {\bf élevés au carré} : ce choix donne des équations normales linéaires et le meilleur estimateur linéaire sans biais (théorème de Gauss--Markov).'

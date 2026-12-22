@@ -1,0 +1,258 @@
+id: blocmbed_td05_ex01
+intitule: |
+  Premier système : piloter le moteur à courant continu à partir d'une grandeur physique mesurée par le capteur analogique
+td: blocmbed_td05
+facultatif: false
+seance: 4
+cours_rattache:
+  - mbed.integration_systeme
+  - mbed.capteur_analogique
+  - mbed.pwm
+  - mbed.documentation_systeme
+
+metadonnees:
+  duree_estimee: "150 min"
+  difficulte: 4
+  type_exercice: "Intégration, documentation et validation d'un système complet"
+  indispensable: true
+
+enonce_intro: |
+  À partir du capteur analogique tiré au hasard, on doit piloter le moteur
+  à courant continu des exercices précédents en fonction d'une grandeur
+  physique issue de ce capteur (position angulaire, température,
+  distance...). Il faut décrire le fonctionnement du système par une
+  description fonctionnelle et un cas d'utilisation, documenter le code,
+  rédiger le protocole de test validant le système et analyser
+  brièvement les résultats.
+
+accroche_point_cours_essentiel:
+- duree_introduction: 3 min
+  titre: Du capteur à l'actionneur
+  question_d_accroche: "Un ventilateur qui s'accélère quand la température monte, un volet qui suit la luminosité : quelles briques communes retrouve-t-on dans tous ces systèmes ?"
+  texte: '{\bf Un système embarqué est une chaîne} : acquisition (capteur + conversion) $\to$ traitement (loi de commande) $\to$ restitution (actionneur). Chaque brique a été testée seule ; le travail est de les assembler, de définir la loi qui les relie et de {\bf spécifier le comportement attendu avant de coder}.'
+
+prerequis:
+  - titre: "Acquisition moyennée du capteur"
+    texte: |
+      Exercice « capteur analogique, moyenne sur $N$ points » : loi
+      $V=f(G)$ et choix de $N$.
+  - titre: "Pilotage du moteur"
+    texte: |
+      Exercice « moteur à courant continu » (ou, si le bandeau a été
+      attribué, adaptation de la loi à un autre actionneur) : vitesse par
+      PWM, sens par bouton.
+
+objectifs_pedagogiques_etudiants:
+  - titre: "Spécifier avant de coder"
+    texte: |
+      Écrire la description fonctionnelle (entrées, sorties, fonctions)
+      et un cas d'utilisation (acteur, scénario, résultat attendu).
+  - titre: "Définir une loi de commande"
+    texte: |
+      Relier la grandeur physique à la consigne du moteur par une loi
+      explicite (linéaire, par seuils, saturée).
+  - titre: "Valider un système complet"
+    texte: |
+      Écrire et exécuter un protocole de test couvrant les cas nominaux
+      et les cas limites.
+
+objectifs_pedagogiques_enseignants:
+  - titre: "Évaluer la démarche autant que le résultat"
+    texte: |
+      Les capteurs étant différents d'un binôme à l'autre, comparer les
+      livrables à leur propre spécification et non à un résultat unique ;
+      l'exercice est le premier livrable évalué de la phase.
+  - titre: "Cohérence des alimentations et des niveaux"
+    texte: |
+      Vérifier, avant la mise sous tension, que le capteur ne délivre pas
+      plus de $3{,}3$ V sur l'entrée de la Nucléo et que le moteur est
+      alimenté par une source limitée en courant.
+
+point_cours:
+  - titre: "Exemples de lois de commande"
+    texte: |
+      \begin{center}
+      \begin{tabular}{lll}
+      \hline
+      Capteur & Grandeur $G$ & Loi proposée \\
+      \hline
+      Potentiomètre & angle $\theta$ & vitesse $\propto\theta$ \\
+      Température & $T$ & vitesse croissante au-dessus d'un seuil $T_0$ \\
+      Distance & $d$ & vitesse décroissante quand l'objet s'approche, arrêt sous $d_{\min}$ \\
+      Luminosité & $E$ & sens selon que $E$ est au-dessus ou en dessous d'un seuil \\
+      \hline
+      \end{tabular}
+      \end{center}
+      Dans tous les cas, définir : domaine d'entrée valide
+      $[G_{\min};G_{\max}]$, rapport cyclique $\alpha\in[0;1]$ et
+      comportement hors domaine.
+  - titre: "Description fonctionnelle"
+    texte: |
+      \begin{verbatim}
+      Fonction principale : faire varier la vitesse du moteur selon G.
+        FP1  Mesurer G         (capteur + ADC + moyenne sur N points)
+        FP2  Calculer alpha    (loi de commande, saturation)
+        FP3  Commander moteur  (PWM1/PWM2 + pont en H)
+        FS1  Choisir le sens   (bouton de la Nucleo)
+        FS2  Afficher G et alpha (console serie)
+      Contraintes : Te = ..., N = ..., alimentation moteur <= 12 V,
+                    entree analogique 0 - 3,3 V.
+      \end{verbatim}
+  - titre: "Cas d'utilisation (modèle à compléter)"
+    texte: |
+      \begin{verbatim}
+      Acteur        : utilisateur (modifie la grandeur physique, appuie sur le bouton)
+      Prerequis     : systeme alimente, moteur branche, capteur dans sa plage
+      Scenario nominal :
+        1. L'utilisateur fait varier G de G_min a G_max.
+        2. Le systeme mesure G toutes les ... ms (moyenne sur N points).
+        3. Le systeme calcule alpha = f(G) et met a jour la PWM.
+        4. Le moteur accelere / ralentit en consequence.
+        5. L'utilisateur appuie sur le bouton : le sens s'inverse.
+      Scenarios alternatifs : G hors plage (capteur debranche), appui
+        pendant la rotation rapide, G qui varie plus vite que la mesure.
+      Resultat attendu : vitesse proportionnelle a ...
+      \end{verbatim}
+  - titre: "Structure de code conseillée"
+    texte: |
+      \begin{verbatim}
+      Ticker (Te)    : lecture ADC + somme sur N points (ISR courte)
+      main (boucle)  : si mesure prete -> calcule G, alpha ; met a jour PWM ;
+                       affiche
+      InterruptIn BP : inverse le sens (ISR courte, anti-rebond si besoin)
+      Fonctions      : lire_capteur(), loi_commande(G), appliquer_pwm(alpha, sens)
+      \end{verbatim}
+      Séparer le calcul (\texttt{loi\_commande}, fonction pure, testable
+      sans matériel) de l'écriture sur les broches.
+
+outils_informatiques:
+  - titre: "Trace de mise au point"
+    texte: |
+      Afficher à intervalle modéré (par exemple $5$ Hz) $G$, $\alpha$ et le
+      sens : permet de distinguer un défaut de mesure, de loi ou de
+      puissance. Désactiver l'affichage pour les mesures de temps.
+
+validation_resultats:
+  - titre: "Critères de validation"
+    texte: |
+      Cas nominal : $\alpha$ varie conformément à la loi (écart inférieur
+      à quelques pourcents) sur toute la plage. Cas limites : $G$ aux
+      bornes (moteur à l'arrêt ou à pleine vitesse), $G$ hors plage
+      (saturation de $\alpha$, pas de comportement aberrant), changement de
+      sens (pas de défaut du pont). Temps de réaction mesuré
+      (échelon sur $G$ $\to$ vitesse du moteur).
+
+interpretation_physique:
+  - titre: "Boucle ouverte"
+    texte: |
+      Le système ne mesure pas la vitesse réellement obtenue : la charge,
+      les frottements et la tension d'alimentation modifient la
+      correspondance $\alpha\to$ vitesse. L'encodeur permet de mesurer cet
+      écart et d'introduire une régulation (perspective de la phase
+      suivante du projet).
+
+liens_autres_disciplines:
+  - discipline: "Ingénierie système"
+    texte: |
+      Cahier des charges $\to$ description fonctionnelle $\to$ conception
+      $\to$ tests de validation : le protocole de test est écrit à partir
+      du cahier des charges, pas à partir du code.
+  - discipline: "Automatique"
+    texte: |
+      Distinction entre commande en boucle ouverte (ici) et en boucle
+      fermée (avec l'encodeur) ; notions de précision, rapidité, stabilité.
+
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Coder avant d'avoir spécifié"
+    texte: |
+      Absence de loi explicite, comportement hors plage non prévu,
+      fonctions mélangeant mesure, calcul et commande : le code devient
+      intestable.
+  - titre: "Test uniquement du cas nominal"
+    texte: |
+      Les défauts apparaissent aux bornes : capteur débranché, valeur
+      saturée, changement de sens à pleine vitesse.
+  - titre: "Documentation du code oubliée"
+    texte: |
+      En-tête incomplet (brochage, rôle, carte testée) ou fichier sans
+      commentaires : à refuser dès cette séance.
+  - titre: "Boucle principale bloquée"
+    texte: |
+      \texttt{wait} de longue durée dans \texttt{main} qui retarde la mise
+      à jour de la PWM ; privilégier les interruptions et les drapeaux.
+
+remarques_pedagogiques_conseils_animation:
+  - titre: "Faire présenter la loi avant le code"
+    texte: |
+      Demander à chaque binôme de dessiner la courbe $\alpha=f(G)$ au
+      tableau avant de les laisser coder.
+
+bilan:
+  - titre: "À retenir"
+    texte: |
+      Un système se spécifie (description fonctionnelle, cas
+      d'utilisation), se code en séparant acquisition, loi et commande,
+      et se valide par un protocole couvrant cas nominaux et cas limites.
+
+exercices_approfondissement:
+  - niveau: licence
+    titre: "Loi linéaire saturée"
+    enonce: "Un capteur de température délivre $V=0{,}01\\,T\\ [\\text{V}]$ avec $T$ en °C. Le moteur doit être à l'arrêt en dessous de $20$ °C et à pleine vitesse au-dessus de $40$ °C, avec une loi linéaire entre les deux. Donner $\\alpha(V)$."
+    correction: "$\\alpha=0$ pour $V\\leq0{,}20$ V ; $\\alpha=1$ pour $V\\geq0{,}40$ V ; entre les deux $\\alpha=(V-0{,}20)/0{,}20$, soit $(T-20)/20$. Dans le code : $\\alpha=\\min(1,\\max(0,(V-0{,}20)/0{,}20))$."
+  - niveau: licence
+    titre: "Hystérésis"
+    enonce: "Pour un changement de sens commandé par un seuil sur $G$, pourquoi ajouter une hystérésis ? Comment l'implémenter ?"
+    correction: "Sans hystérésis, une grandeur bruitée autour du seuil provoque des inversions rapides de sens (usure, défauts). On utilise deux seuils $G_h>G_b$ : passage au sens 1 quand $G>G_h$, au sens 2 quand $G<G_b$, et conservation de l'état entre les deux."
+
+questions:
+  - id: q1
+    enonce: |
+      Décrire le fonctionnement du système par une description
+      fonctionnelle et un cas d'utilisation.
+    coup_de_pouce: |
+      Entrées, sorties, fonctions, contraintes ; puis le scénario
+      nominal pas à pas, et au moins deux scénarios alternatifs.
+    correction: "Description fonctionnelle (FP/FS) et cas d'utilisation renseignés pour le capteur attribué."
+    solution:
+      - titre: "Éléments attendus"
+        texte: |
+          Compléter les modèles du cours avec les valeurs propres au
+          capteur : plage de $G$, fréquence d'échantillonnage, $N$, loi
+          $\alpha=f(G)$, comportement hors plage.
+  - id: q2
+    enonce: |
+      Écrire le programme, le documenter (en-tête, commentaires) et
+      mesurer à l'oscilloscope la durée de la routine d'acquisition.
+    coup_de_pouce: |
+      Reprendre le marqueur \texttt{S2} des exercices précédents.
+    correction: "Programme structuré en Ticker, boucle, ISR bouton ; durée de routine ≪ T_e."
+    solution:
+      - titre: "Critère"
+        texte: |
+          La durée mesurée de la routine d'échantillonnage doit rester très
+          inférieure à $T_e$ (par exemple moins de $10\,\%$) : sinon, déplacer
+          des calculs ou l'affichage dans la boucle principale.
+  - id: q3
+    enonce: |
+      Rédiger le protocole de test validant le système et une analyse
+      succincte des résultats.
+    coup_de_pouce: |
+      Pour chaque test : condition initiale, action, résultat attendu,
+      résultat observé, verdict.
+    correction: "Tableau de tests : nominal, bornes, hors plage, changement de sens."
+    solution:
+      - titre: "Modèle de tableau de tests"
+        texte: |
+          \begin{center}
+          \begin{tabular}{llll}
+          \hline
+          Test & Action & Attendu & Observé \\
+          \hline
+          T1 nominal & $G$ de $G_{\min}$ à $G_{\max}$ & $\alpha$ suit la loi & \\
+          T2 bornes & $G=G_{\min}$, $G=G_{\max}$ & arrêt / pleine vitesse & \\
+          T3 hors plage & capteur débranché & $\alpha$ saturé, pas d'emballement & \\
+          T4 sens & appui bouton en rotation & sens inversé sans défaut & \\
+          T5 temps & échelon sur $G$ & temps de réaction $<\dots$ ms & \\
+          \hline
+          \end{tabular}
+          \end{center}

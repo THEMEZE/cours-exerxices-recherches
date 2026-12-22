@@ -1,0 +1,120 @@
+id: "blocmbed_td01_ex10"
+intitule: |
+  Que faire lorsqu'un programme ne fonctionne pas ? Méthode de débogage et règles expérimentales
+td: "blocmbed_td01"
+facultatif: true
+seance: 1
+cours_rattache:
+  - "mbed.debogage"
+  - "protis.bonnes_pratiques"
+metadonnees:
+  duree_estimee: "30 min"
+  difficulte: 2
+  type_exercice: "Méthode"
+  indispensable: true
+enonce_intro: |
+  Un programme embarqué peut être faux à plusieurs niveaux : compilation,
+  transfert, câblage, configuration des broches, logique. Cet exercice donne
+  une méthode de diagnostic et des règles expérimentales à appliquer à chaque
+  séance, et sert de base aux entrées du « tableau des astuces ».
+accroche_point_cours_essentiel:
+  - duree_introduction: "3 min"
+    titre: "Chercher au bon endroit"
+    question_d_accroche: |
+      La LED ne s'allume pas. Le bug est-il dans le code, dans le câblage ou dans la carte ? Par où commencez-vous ?
+    texte: |
+      {\bf On localise un défaut en testant une couche à la fois} : alimentation et USB, compilation, transfert, configuration des broches, câblage, logique du programme.
+prerequis:
+  - titre: "Exercices de prise en main"
+    texte: "Ils fournissent les cas de défaut classiques."
+objectifs_pedagogiques_etudiants:
+  - titre: "Diagnostiquer méthodiquement"
+    texte: "Symptôme, hypothèse, test."
+  - titre: "Appliquer des règles de sécurité expérimentale"
+    texte: "Tension, masse commune, câblage."
+objectifs_pedagogiques_enseignants:
+  - titre: "Transformer en astuces"
+    texte: |
+      Chaque ligne du tableau de diagnostic peut devenir une entrée du « tableau des astuces et bonnes pratiques ».
+point_cours:
+  - titre: "Tableau de diagnostic"
+    texte: |
+      \begin{center}
+      \begin{tabular}{p{4.2cm}p{9cm}}
+      \hline
+      Problème & Vérifications \\
+      \hline
+      Erreur de compilation & syntaxe, accolades, \texttt{\#include}, bibliothèque Mbed \\
+      Carte non détectée & câble USB (données et pas seulement charge), ST-LINK, pilotes \\
+      LED toujours éteinte & broche, déclaration, câblage, résistance, sens de la LED \\
+      Valeur analogique incorrecte & masse commune, tension d'entrée dans $[0\,;3{,}3]$ V, broche \\
+      PWM absent & broche compatible PWM, période configurée \\
+      Console série vide & port COM, débit (bauds), Reset \\
+      Programme bloqué & boucle infinie, attente dans une interruption \\
+      \hline
+      \end{tabular}
+      \end{center}
+  - titre: "Règles expérimentales"
+    texte: |
+      \begin{enumerate}
+        \item Ne jamais connecter directement une entrée STM32 à une tension de $5$ V.
+        \item Toujours vérifier la masse commune entre les équipements.
+        \item Vérifier le câblage avant d'alimenter le montage.
+        \item Utiliser l'oscilloscope pour vérifier les signaux PWM et les périodes d'échantillonnage.
+        \item Séparer acquisition, traitement et commande dans le programme.
+      \end{enumerate}
+  - titre: "Anti-rebond et routines courtes"
+    texte: |
+      Une routine d'interruption doit être très courte : pas de \texttt{printf}, pas d'attente. Pour un bouton, on lève un drapeau \texttt{volatile} dans la routine et on traite dans la boucle principale ; gérer les rebonds pour une application réelle.
+outils_informatiques:
+  - titre: "Démarche en cinq temps"
+    texte: |
+      Reproduire le défaut ; formuler une hypothèse ; la tester par une mesure (oscilloscope, \texttt{printf}, débogueur) ; corriger ; noter dans le journal.
+validation_resultats:
+  - titre: "Contrôles"
+    texte: |
+      Après correction, refaire le test qui échouait et un test de non-régression.
+interpretation_physique:
+  - titre: "Méthode scientifique"
+    texte: |
+      Hypothèse, expérience, conclusion : le débogage est une démarche expérimentale.
+liens_autres_disciplines:
+  - discipline: "Informatique"
+    texte: "Reproduire, isoler, corriger, tester."
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Modifier plusieurs choses à la fois"
+    texte: "On ne sait plus ce qui a corrigé le défaut."
+  - titre: "Incriminer le matériel trop vite"
+    texte: "Vérifier d'abord le code et le câblage."
+remarques_pedagogiques_conseils_animation:
+  - titre: "Fournir des défauts volontaires"
+    texte: |
+      Préparer quelques programmes ou câblages défectueux et faire diagnostiquer par les binômes.
+bilan:
+  - titre: "À retenir"
+    texte: |
+      Une couche à la fois, une modification à la fois, et on note le résultat.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Diagnostic"
+    enonce: "La console reste vide : donner trois vérifications dans l'ordre."
+    correction: |
+      Port COM correct, vitesse (bauds) identique à celle du projet, appui sur Reset après le téléversement.
+questions:
+  - id: "q1"
+    enonce: |
+      Pour chaque ligne du tableau de diagnostic, proposer le test qui confirmerait la cause.
+    coup_de_pouce: "Un test par hypothèse."
+    correction: "Test simple et rapide."
+    solution:
+      - titre: "Exemples"
+        texte: |
+          LED éteinte : tester la LED seule sur 3,3 V avec la résistance ; PWM absent : observer la broche à l'oscilloscope ; analogique faux : mesurer la tension avec un multimètre.
+  - id: "q2"
+    enonce: "Transformer deux de ces lignes en entrées du tableau des astuces."
+    coup_de_pouce: "Reprendre la structure de l'exercice sur les astuces."
+    correction: "Deux entrées complètes."
+    solution:
+      - titre: "Exemple"
+        texte: |
+          Titre, symptôme, cause vérifiée, astuce, preuve : par exemple « entrée analogique stable à 0 : masse non commune ».

@@ -1,0 +1,13 @@
+id: bloclaser_td01
+titre: III - 1 - Image seule — lecture, barycentre (Profil1.tif)
+chapitre_cours: Bloc Laser — Faisceaux laser et facteur M² / ONIP, Semestre 5
+seance: 1
+niveau_public:
+- ecole_ingenieur
+- S5
+exercices_ordre:
+- bloclaser_td01_ex01_lecture_donnees_et_image
+- bloclaser_td01_ex02_barycentre
+bloc: bloclaser
+titre_bloc: Bloc Laser — Caractérisation de faisceaux laser
+numero_td_dans_bloc: 1

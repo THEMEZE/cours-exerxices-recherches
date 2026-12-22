@@ -1,0 +1,87 @@
+id: "blocmbed_td02"
+titre: |
+  Phase 1-A — Systèmes embarqués et interruptions (mesures de temps à l'oscilloscope)
+chapitre_cours: "Bloc MBED — Systèmes embarqués / ProTIS, Semestre 8"
+seance: 2
+niveau_public:
+  - "ecole_ingenieur"
+  - "S8"
+exercices_ordre:
+  - "blocmbed_td02_ex01_interruption_externe_template"
+  - "blocmbed_td02_ex02_ticker_echantillonnage_template"
+bloc: "blocmbed"
+titre_bloc: "Bloc MBED — Systèmes embarqués sur Nucléo / STM32"
+numero_td_dans_bloc: 2
+accroche_point_cours_essentiel:
+  - duree_introduction: "5 min"
+    titre: "Mesurer ce qu'on ne voit pas"
+    question_d_accroche: |
+      Le microcontrôleur exécute des millions d'instructions par seconde sans rien montrer. Comment savoir combien de temps prend l'une d'elles ?
+    texte: |
+      {\bf Une sortie numérique est un chronomètre} : on l'encadre autour de l'instruction et l'on lit la largeur d'impulsion à l'oscilloscope. C'est la méthode commune aux deux exercices.
+prerequis:
+  - titre: "Remise à niveau MBED"
+    texte: "Sorties, interruptions, Ticker, ADC."
+  - titre: "Oscilloscope"
+    texte: "Déclenchement, mesures automatiques, curseurs."
+objectifs_pedagogiques_etudiants:
+  - titre: "Mesurer des temps d'exécution et des périodes"
+    texte: "Largeur d'impulsion, période, gigue."
+  - titre: "Comprendre l'échantillonnage à fréquence fixe"
+    texte: "$f_e=1/T_e$, limite $T_e>t_{\\rm routine}$."
+  - titre: "Documenter un code"
+    texte: "En-tête ProTIS complété, commentaires."
+point_cours:
+  - titre: "Protocole de mesure d'un temps"
+    texte: |
+      Sortie à $1$ avant, à $0$ après ; largeur de l'impulsion ; 10 mesures ; retrancher le coût de l'écriture de la broche mesuré à vide.
+  - titre: "Échantillonnage"
+    texte: |
+      $f_{e,\max}\lesssim1/t_{\rm routine}$ ; le \texttt{printf} domine souvent la durée ; ADC : $V=a\times3{,}3$ V.
+  - titre: "Entrées de la carte TUNIS"
+    texte: |
+      D'après le schéma : couplage capacitif $1\,\mu$F, repos à $1{,}65$ V (à vérifier sur la carte).
+outils_informatiques:
+  - titre: "Équipement"
+    texte: |
+      Carte TUNIS, oscilloscope deux voies, TeraTerm réglé à la vitesse du projet.
+validation_resultats:
+  - titre: "Critères"
+    texte: |
+      Chronogrammes tracés et vérifiés ; $T_{S1}=2T_e$ ; durée du \texttt{printf} mesurée ; $f_{e,\max}$ déterminée avec et sans affichage.
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Facteur $2$ sur $f_e$"
+    texte: "S1 bascule à chaque appel."
+  - titre: "Valeur brute prise pour des volts"
+    texte: "Multiplier par $3{,}3$."
+  - titre: "Tension hors $[0\\,;3{,}3]$ V"
+    texte: "Décaler et atténuer le signal avant de le brancher."
+bilan:
+  - titre: "À retenir du TP"
+    texte: |
+      Un marqueur numérique transforme un temps d'exécution en largeur d'impulsion ; l'affichage série limite $f_e$ ; une ISR reste courte.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Latence d'interruption"
+    enonce: |
+      Proposer un montage pour mesurer le retard entre le front du bouton et le début de la routine.
+    correction: |
+      Bouton sur une voie, marqueur mis à $1$ en première instruction de l'ISR sur l'autre ; retard entre les deux fronts.
+questions:
+  - id: "q1"
+    enonce: "Pourquoi la période de S1 vaut-elle $2T_e$ ?"
+    coup_de_pouce: "S1 est inversée à chaque appel."
+    correction: "Un cycle complet demande deux appels."
+    solution:
+      - titre: "Explication"
+        texte: |
+          Un état haut puis un état bas = deux basculements = deux périodes d'échantillonnage.
+  - id: "q2"
+    enonce: |
+      Comment déterminer expérimentalement la fréquence d'échantillonnage maximale ?
+    coup_de_pouce: "Diminuer la période jusqu'à ce que S1 ne suive plus."
+    correction: "Jusqu'au décrochage de S1, comparée à $1/t_{\\rm routine}$."
+    solution:
+      - titre: "Méthode"
+        texte: |
+          On mesure la durée de la routine avec S2, puis on vérifie en réduisant $T_e$ jusqu'à ce que la période de S1 cesse de suivre la consigne.

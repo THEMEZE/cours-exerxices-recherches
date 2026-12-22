@@ -1,0 +1,14 @@
+id: protis-iogs
+nom: "Projet Technique et Interfaçage Systèmes (ProTIS) — Systèmes embarqués MBED / STM32"
+niveau: [licence]
+description: >
+  TP/Projet de systèmes embarqués (ProTIS) : prise en main de Keil uVision,
+  MBED-OS 6 et des cartes Nucléo L476RG / TUNIS, interruptions, traitement
+  du signal embarqué et pilotage de composants de puissance.
+quartz_namespace: physique/IOGS/iogs-protis
+sujets: [protis]
+
+theme:
+  titre_app: "Réveil de ProTIS"
+  sous_titre_app: "Systèmes embarqués · IOGS"
+  logo: onde

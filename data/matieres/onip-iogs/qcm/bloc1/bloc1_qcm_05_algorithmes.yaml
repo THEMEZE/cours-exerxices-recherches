@@ -1,0 +1,226 @@
+id: bloc1_qcm_05_algorithmes
+intitule: Algorithmes, complexité et débogage
+bloc: bloc1
+theme: algorithmes
+questions:
+- id: b1q401
+  niveau: 5
+  niveau_libelle: Analyse de code Python
+  type: unique
+  difficulte: 4
+  notion_evaluee: 'Recherche dichotomique : exécution à la main'
+  prerequis:
+  - b1q013
+  source: Dérivée du bug de binary_search (Bloc 1)
+  enonce: Voici une recherche dichotomique {\bf bugguée}. Que renvoie \texttt{binary\_search([2, 3, 4, 10, 40], 0, 4, 10)} ?
+  code: |-
+    def binary_search(arr, low, high, x):
+        if high >= low:
+            mid = (high + low) // 2
+            if arr[mid] == x:
+                return mid
+            elif arr[mid] > x:
+                return binary_search(arr, low, mid - 1, x)
+            else:
+                return binary_search(arr, 0, mid - 1, x)   # <-- ?
+        return -1
+  propositions:
+  - id: a
+    texte: '3'
+    correcte: false
+    explication: C'est la réponse attendue d'une version correcte ; la version bugguée ne l'atteint jamais.
+    verification: |-
+      def bs(a,lo,hi,x):
+          if hi>=lo:
+              m=(hi+lo)//2
+              if a[m]==x: return m
+              elif a[m]>x: return bs(a,lo,m-1,x)
+              else: return bs(a,0,m-1,x)
+          return -1
+      RESULT = (bs([2,3,4,10,40],0,4,10)==3)
+  - id: b
+    texte: '-1'
+    correcte: true
+    explication: '$m=2$, $a[2]=4<10$ : on devrait chercher à droite, mais l''appel \texttt{bs(a, 0, m-1, x)} cherche à gauche ; la zone $[0,1]$ ne contient pas 10 : $-1$.'
+    verification: |-
+      def bs(a,lo,hi,x):
+          if hi>=lo:
+              m=(hi+lo)//2
+              if a[m]==x: return m
+              elif a[m]>x: return bs(a,lo,m-1,x)
+              else: return bs(a,0,m-1,x)
+          return -1
+      RESULT = (bs([2,3,4,10,40],0,4,10)==-1)
+  - id: c
+    texte: Une erreur de récursion infinie
+    correcte: false
+    explication: 'La zone diminue toujours : la récursion s''arrête.'
+  - id: d
+    texte: '4'
+    correcte: false
+    explication: Indice de 40, pas de 10.
+  corrige: 'Bug silencieux : le programme répond $-1$ (valeur absente) pour une valeur présente. Si $a[m]<x$, la cible est dans $[m+1,\text{hi}]$.'
+- id: b1q402
+  niveau: 4
+  niveau_libelle: Raisonnement mathématique
+  type: unique
+  difficulte: 4
+  notion_evaluee: Complexité du tri à bulles
+  prerequis:
+  - b1q013
+  source: Nouvelle question
+  enonce: Combien de comparaisons le tri à bulles (sans arrêt anticipé) effectue-t-il pour une liste de $n=100$ éléments ?
+  propositions:
+  - id: a
+    texte: '100'
+    correcte: false
+    explication: 'Complexité linéaire : fausse pour deux boucles imbriquées.'
+  - id: b
+    texte: '4950'
+    correcte: true
+    explication: $\sum_{i=0}^{98}(99-i)=n(n-1)/2=4950$, quelle que soit la liste.
+    verification: |-
+      n=100;c=0
+      v=list(range(n,0,-1))
+      for i in range(n-1):
+          for j in range(n-1-i):
+              c+=1
+              if v[j]>v[j+1]: v[j],v[j+1]=v[j+1],v[j]
+      RESULT = (c==4950)
+  - id: c
+    texte: '10000'
+    correcte: false
+    explication: '$n^2$ : oublie que la borne de la boucle interne diminue.'
+  - id: d
+    texte: '9900'
+    correcte: false
+    explication: '$n(n-1)$ : oublie le facteur $1/2$.'
+  corrige: $\sum_{i=0}^{n-2}(n-1-i)=n(n-1)/2=\Theta(n^2)$ comparaisons.
+- id: b1q403
+  niveau: 4
+  niveau_libelle: Raisonnement mathématique
+  type: unique
+  difficulte: 4
+  notion_evaluee: Pire cas de la dichotomie
+  prerequis:
+  - b1q401
+  source: Nouvelle question
+  enonce: Au pire, combien de comparaisons \texttt{arr[mid] == x} pour chercher dans une liste triée de 1000 éléments par dichotomie ?
+  propositions:
+  - id: a
+    texte: '10'
+    correcte: true
+    explication: $\lfloor\log_2 1000\rfloor+1=9+1=10$ (la taille est au plus divisée par 2 à chaque étape).
+    verification: |-
+      n=1000;lo,hi,c=0,n-1,0
+      while lo<=hi:
+          mid=(lo+hi)//2;c+=1;lo=mid+1
+      RESULT = (c==10)
+  - id: b
+    texte: '9'
+    correcte: false
+    explication: 'Oublie le $+1$ : $\lfloor\log_2n\rfloor$ est le nombre de divisions, pas de comparaisons.'
+  - id: c
+    texte: '500'
+    correcte: false
+    explication: Un parcours qui divise par 2 une seule fois.
+  - id: d
+    texte: '1000'
+    correcte: false
+    explication: Recherche linéaire.
+  corrige: 'Dichotomie : $O(\log n)$. Pour $n=10^6$ : 20 comparaisons.'
+- id: b1q404
+  niveau: 6
+  niveau_libelle: Débogage et identification d'erreurs
+  type: unique
+  difficulte: 4
+  notion_evaluee: Détecter l'erreur d'un tri
+  prerequis:
+  - b1q402
+  source: Dérivée du bug de bubble_sort (Bloc 1)
+  enonce: Ce tri à bulles produit une liste triée {\bf dans le mauvais ordre}. Que renvoie-t-il pour \texttt{[64, 34, 25, 12]} ?
+  code: |-
+    def bubble_sort(v):
+        n = len(v)
+        for i in range(n):
+            for j in range(n - i - 1):
+                if v[j] < v[j + 1]:
+                    v[j], v[j + 1] = v[j + 1], v[j]
+        return v
+  propositions:
+  - id: a
+    texte: '[12, 25, 34, 64]'
+    correcte: false
+    explication: 'C''est l''ordre croissant attendu : le code ne le produit pas.'
+    verification: |-
+      def bs(v):
+          n=len(v)
+          for i in range(n):
+              for j in range(n-i-1):
+                  if v[j]<v[j+1]:
+                      v[j],v[j+1]=v[j+1],v[j]
+          return v
+      RESULT = (bs([64,34,25,12])==[12,25,34,64])
+  - id: b
+    texte: '[64, 34, 25, 12]'
+    correcte: true
+    explication: 'La comparaison \texttt{<} échange les couples {\bf croissants} : la liste, déjà décroissante, ne change pas ; sur une autre liste elle serait triée par ordre décroissant.'
+    verification: |-
+      def bs(v):
+          n=len(v)
+          for i in range(n):
+              for j in range(n-i-1):
+                  if v[j]<v[j+1]:
+                      v[j],v[j+1]=v[j+1],v[j]
+          return v
+      RESULT = (bs([64,34,25,12])==[64,34,25,12])
+  - id: c
+    texte: Une erreur d'indice
+    correcte: false
+    explication: Les indices restent dans la plage \texttt{[0, n-1]}.
+  - id: d
+    texte: '[]'
+    correcte: false
+    explication: Le tri ne vide pas la liste.
+  corrige: 'Pour trier par ordre croissant on échange quand \texttt{v[j] > v[j+1]}. Test à écrire : comparer à \texttt{sorted}.'
+- id: b1q715
+  niveau: 2
+  niveau_libelle: Compréhension conceptuelle
+  type: unique
+  difficulte: 2
+  notion_evaluee: Effet d'un doublement de la taille sur un algorithme quadratique
+  prerequis:
+  - b1q402
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Un algorithme en $O(n^2)$ met 2 s pour $n=1000$. Quel temps attendre pour $n=2000$ ?
+  propositions:
+  - id: a
+    texte: 4 s
+    correcte: true
+    explication: '$(2n)^2=4n^2$ : le temps est multiplié par $\approx4$ (mesuré sur le tri à bulles : $4950\to19\,900$ comparaisons pour $n$ de 100 à 200).'
+    verification: |-
+      def c(n):
+          return n*(n-1)//2
+      RESULT = bool(abs(c(200)/c(100)-4) < 0.05)
+  - id: b
+    texte: 2 s
+    correcte: false
+    explication: Ce serait le cas d'un algorithme en $O(1)$.
+  - id: c
+    texte: 4,4 s
+    correcte: false
+    explication: 'Correspond à une croissance en $O(n\log n)$ : $\frac{2000\log2000}{1000\log1000}\approx2{,}2$ donc $2\times2{,}2$. Valeur proche de 4 mais d''un autre régime asymptotique.'
+    verification: |-
+      import math
+      q=(2000**2)/(1000**2)
+      nl=(2000*math.log(2000))/(1000*math.log(1000))
+      RESULT = bool(abs(2*q-2*nl) < 0.05)
+  - id: d
+    texte: 8 s
+    correcte: false
+    explication: Correspond à $O(n^3)$.
+    verification: |-
+      def c(n):
+          return n*(n-1)//2
+      RESULT = bool(abs(c(200)/c(100)-8) < 0.05)
+  corrige: '$O(n)$ : $\times2$ ; $O(n\log n)$ : $\times2{,}1$ ; $O(n^2)$ : $\times4$ ; $O(n^3)$ : $\times8$. On compare des {\bf rapports}, pas des durées absolues.'

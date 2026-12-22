@@ -1,0 +1,643 @@
+id: bloc1_qcm_01_syntaxe_typage
+intitule: Syntaxe, types et conditions
+bloc: bloc1
+theme: syntaxe_typage
+questions:
+- id: b1q001
+  niveau: 1
+  niveau_libelle: Connaissances fondamentales
+  type: unique
+  difficulte: 1
+  notion_evaluee: Affectation et multiplication
+  prerequis: []
+  source: QCM officiel IOGS (PDF), QCM 01
+  enonce: Que vaut \texttt{p} à la fin de l'exécution de ce code ?
+  code: |-
+    a = 2
+    b = 7
+    p = a * b
+  propositions:
+  - id: a
+    texte: '27'
+    correcte: false
+    explication: 'Juxtapose les chiffres de a et de b : confusion avec l''écriture décimale ; Python n''a pas de concaténation numérique.'
+    verification: |-
+      a=2;b=7;p=a*b
+      RESULT = (p == 27)
+  - id: b
+    texte: '14'
+    correcte: true
+    explication: 'L''opérateur \texttt{*} multiplie : $2\times7=14$.'
+    verification: |-
+      a=2;b=7;p=a*b
+      RESULT = (p == 14)
+  - id: c
+    texte: '9'
+    correcte: false
+    explication: 'C''est la somme a + b : confusion d''opérateur.'
+    verification: |-
+      a=2;b=7;p=a*b
+      RESULT = (p == 9)
+  corrige: '\texttt{p = a * b} calcule le produit des deux entiers : \texttt{p} vaut 14.'
+- id: b1q002
+  niveau: 2
+  niveau_libelle: Compréhension conceptuelle
+  type: multiple
+  difficulte: 2
+  notion_evaluee: Affichage d'une variable
+  prerequis:
+  - b1q001
+  source: QCM officiel IOGS (PDF), QCM 02 (guillemets typographiques remplacés par des guillemets droits)
+  enonce: Avec \texttt{p = 14}, quelle(s) syntaxe(s) permettent d'afficher la {\bf valeur} de la variable \texttt{p} ?
+  code: p = 14
+  propositions:
+  - id: a
+    texte: print('p')
+    correcte: false
+    explication: 'Affiche le caractère p : un texte entre guillemets est une chaîne littérale, pas la variable.'
+    verification: RESULT = (out("p=14\nprint('p')") == '14')
+  - id: b
+    texte: print(f'p = {p}')
+    correcte: true
+    explication: 'Chaîne formatée : ce qui est entre accolades est remplacé par la valeur de la variable ; affiche p = 14.'
+    verification: RESULT = (out("p=14\nprint(f'p = {p}')") == 'p = 14')
+  - id: c
+    texte: print(p)
+    correcte: true
+    explication: 'Affichage standard de la valeur : 14.'
+    verification: RESULT = (out('p=14\nprint(p)') == '14')
+  corrige: 'Seul le nom de variable, sans guillemets (\texttt{print(p)}) ou dans une chaîne formatée avec \texttt{f''...\{p\}''}, donne accès à la valeur. Remarque : le PDF d''origine utilisait des guillemets typographiques, qui provoqueraient une \texttt{SyntaxError}.'
+- id: b1q004
+  niveau: 2
+  niveau_libelle: Compréhension conceptuelle
+  type: unique
+  difficulte: 2
+  notion_evaluee: Types et promotion
+  prerequis: []
+  source: QCM officiel IOGS (PDF), QCM 11
+  enonce: Quel est le type de la variable \texttt{z} ?
+  code: |-
+    a = "6"
+    n = 4
+    c = 1.6
+    z = c * n
+  propositions:
+  - id: a
+    texte: Entier
+    correcte: false
+    explication: Le résultat d'un produit d'un entier et d'un flottant est un flottant.
+    verification: |-
+      a='6';n=4;c=1.6;z=c*n
+      RESULT = isinstance(z, int)
+  - id: b
+    texte: Réel (flottant)
+    correcte: true
+    explication: '$1{,}6\times4=6{,}4$ : un flottant (\texttt{float}). La chaîne \texttt{a} n''intervient pas.'
+    verification: |-
+      a='6';n=4;c=1.6;z=c*n
+      RESULT = isinstance(z, float)
+  - id: c
+    texte: Caractère
+    correcte: false
+    explication: z n'est pas calculé à partir de la chaîne a.
+    verification: |-
+      a='6';n=4;c=1.6;z=c*n
+      RESULT = isinstance(z, str)
+  corrige: '\texttt{z = c * n} avec \texttt{c = 1.6} (\texttt{float}) et \texttt{n = 4} (\texttt{int}) donne un \texttt{float} : \texttt{6.4}.'
+- id: b1q005
+  niveau: 3
+  niveau_libelle: Application directe
+  type: unique
+  difficulte: 3
+  notion_evaluee: Répétition d'une chaîne
+  prerequis:
+  - b1q004
+  source: QCM officiel IOGS (PDF), QCM 12 (propositions reformulées)
+  enonce: Que donne l'affichage de \texttt{res} ?
+  code: |-
+    a = "6"
+    n = 4
+    res = n * a
+  propositions:
+  - id: a
+    texte: '6666'
+    correcte: true
+    explication: '\texttt{n * a} avec une chaîne répète la chaîne 4 fois : ''6666''.'
+    verification: |-
+      a='6';n=4;res=n*a
+      RESULT = (res == '6666')
+  - id: b
+    texte: '24'
+    correcte: false
+    explication: 'Calcul numérique $6\times4$ : faux, \texttt{a} est une chaîne, pas un nombre.'
+    verification: |-
+      a='6';n=4;res=n*a
+      RESULT = (res == 24)
+  - id: c
+    texte: Une erreur de type (TypeError)
+    correcte: false
+    explication: Multiplier une chaîne par un entier est légal en Python (répétition).
+    verification: |-
+      a='6';n=4
+      try:
+          res=n*a
+          RESULT = False
+      except TypeError:
+          RESULT = True
+  corrige: 'L''opérateur \texttt{*} entre un entier et une chaîne est la répétition : \texttt{4 * ''6''} vaut \texttt{''6666''}, de type \texttt{str}.'
+- id: b1q006
+  niveau: 3
+  niveau_libelle: Application directe
+  type: unique
+  difficulte: 3
+  notion_evaluee: Division entière et division réelle
+  prerequis: []
+  source: QCM officiel IOGS (PDF), QCM 21
+  enonce: Quelle est la réponse correcte ?
+  code: |-
+    a = 4
+    c = a // 5
+    d = a / 5
+  propositions:
+  - id: a
+    texte: c = 0 / d = 0
+    correcte: false
+    explication: 'd = a / 5 est une division réelle : 0.8, pas 0.'
+    verification: |-
+      a=4;c=a//5;d=a/5
+      RESULT = (c==0 and d==0)
+  - id: b
+    texte: c = 0.8 / d = 0.8
+    correcte: false
+    explication: 'c = a // 5 est la division entière (quotient) : 0.'
+    verification: |-
+      a=4;c=a//5;d=a/5
+      RESULT = (c==0.8 and d==0.8)
+  - id: c
+    texte: c = 0 / d = 0.8
+    correcte: true
+    explication: '\texttt{//} : quotient entier, \texttt{/} : division réelle.'
+    verification: |-
+      a=4;c=a//5;d=a/5
+      RESULT = (c==0 and d==0.8)
+  corrige: \texttt{4 // 5 = 0} (quotient de la division euclidienne) et \texttt{4 / 5 = 0.8}.
+- id: b1q007
+  niveau: 3
+  niveau_libelle: Application directe
+  type: unique
+  difficulte: 3
+  notion_evaluee: Structure conditionnelle et indentation
+  prerequis: []
+  source: QCM officiel IOGS (PDF), QCM 22
+  enonce: Quelle affirmation est correcte ?
+  code: |-
+    a = 7
+    if a <= 3:
+        print(2 * a)
+    elif a <= 10:
+        print(3 * a)
+    else:
+        print(4 * a)
+  propositions:
+  - id: a
+    texte: Les indentations sont inutiles
+    correcte: false
+    explication: 'En Python l''indentation {\bf délimite} les blocs : sans elle, erreur de syntaxe ou logique différente.'
+  - id: b
+    texte: 'Ce code affiche : 21'
+    correcte: true
+    explication: '$a=7$ : \texttt{a <= 3} faux, \texttt{a <= 10} vrai : \texttt{print(3*a)} affiche 21.'
+    verification: |-
+      a=7
+      if a<=3:
+          r=2*a
+      elif a<=10:
+          r=3*a
+      else:
+          r=4*a
+      RESULT = (r == 21)
+  - id: c
+    texte: Les nombres négatifs ne sont pas traités
+    correcte: false
+    explication: 'Un nombre négatif est $\le3$ : il est traité par la première branche (\texttt{2*a}).'
+    verification: |-
+      a=-5
+      if a<=3:
+          r=2*a
+      elif a<=10:
+          r=3*a
+      else:
+          r=4*a
+      RESULT = not (r == -10)   # 'les négatifs ne sont pas traités' est vrai ssi ce n'est PAS la branche 2*a
+  corrige: 'Les conditions sont évaluées dans l''ordre : 7 est $>3$ et $\le10$, donc 21.'
+- id: b1q008
+  niveau: 3
+  niveau_libelle: Application directe
+  type: multiple
+  difficulte: 3
+  notion_evaluee: Booléens
+  prerequis:
+  - b1q006
+  source: QCM officiel IOGS (PDF), QCM 23
+  enonce: Quelles affirmations sont correctes ?
+  code: |-
+    a = 49
+    b = 49
+    c = (a != b)
+  propositions:
+  - id: a
+    texte: c = False
+    correcte: true
+    explication: '49 != 49 est faux : \texttt{c} vaut \texttt{False}.'
+    verification: |-
+      a=49;b=49;c=(a!=b)
+      RESULT = (c is False)
+  - id: b
+    texte: c est une variable entière
+    correcte: false
+    explication: 'C''est un booléen (\texttt{bool}). Piège : \texttt{bool} est une sous-classe de \texttt{int} en Python, mais son type est bien \texttt{bool}.'
+    verification: |-
+      a=49;b=49;c=(a!=b)
+      RESULT = (type(c) is int)
+  - id: c
+    texte: c = not True
+    correcte: true
+    explication: '\texttt{not True} vaut \texttt{False} : même valeur que \texttt{c}.'
+    verification: |-
+      a=49;b=49;c=(a!=b)
+      RESULT = (c == (not True))
+  corrige: \texttt{(a != b)} est un booléen valant \texttt{False} ; \texttt{False} et \texttt{not True} sont égaux.
+- id: b1q101
+  niveau: 2
+  niveau_libelle: Compréhension conceptuelle
+  type: multiple
+  difficulte: 3
+  notion_evaluee: 'Flottants : égalité et tolérance'
+  prerequis:
+  - b1q006
+  source: Nouvelle question
+  enonce: Quelles expressions valent \texttt{True} en Python ?
+  propositions:
+  - id: a
+    texte: 0.1 + 0.2 == 0.3
+    correcte: false
+    explication: '$0{,}1$ et $0{,}2$ ne sont pas représentables exactement en binaire : la somme vaut $0{,}30000000000000004$.'
+    verification: RESULT = (0.1+0.2==0.3)
+  - id: b
+    texte: abs(0.1 + 0.2 - 0.3) < 1e-12
+    correcte: true
+    explication: 'Comparaison avec une tolérance : la bonne pratique.'
+    verification: RESULT = (abs(0.1+0.2-0.3)<1e-12)
+  - id: c
+    texte: 0.5 + 0.25 == 0.75
+    correcte: true
+    explication: '$0{,}5=2^{-1}$, $0{,}25=2^{-2}$, $0{,}75$ sont des puissances de 2 sommées : exacts en binaire, aucune erreur d''arrondi.'
+    verification: RESULT = (0.5+0.25==0.75)
+  - id: d
+    texte: np.isclose(0.1 + 0.2, 0.3)
+    correcte: true
+    explication: \texttt{isclose} teste l'égalité à des tolérances relative et absolue.
+    verification: |-
+      import numpy as np
+      RESULT = bool(np.isclose(0.1+0.2,0.3))
+  corrige: On ne teste pas l'égalité de flottants avec \texttt{==} sauf si les valeurs sont exactement représentables. On utilise une tolérance (\texttt{abs(a-b) < eps}, \texttt{np.isclose}).
+- id: b1q102
+  niveau: 3
+  niveau_libelle: Application directe
+  type: unique
+  difficulte: 3
+  notion_evaluee: Division entière et modulo avec négatifs
+  prerequis:
+  - b1q006
+  source: Nouvelle question
+  enonce: Que vaut \texttt{-7 // 2} en Python ?
+  propositions:
+  - id: a
+    texte: '-4'
+    correcte: true
+    explication: 'Python utilise la division {\bf par défaut} (floor) : $\lfloor-3{,}5\rfloor=-4$, de sorte que $a=(a//b)b+a\%b$ avec $a\%b\ge0$ pour $b>0$.'
+    verification: RESULT = (-7//2 == -4)
+  - id: b
+    texte: '-3'
+    correcte: false
+    explication: Résultat d'une troncature vers zéro (comportement de C) ; ce n'est pas celui de Python.
+    verification: RESULT = (-7//2 == -3)
+  - id: c
+    texte: '-3.5'
+    correcte: false
+    explication: \texttt{//} renvoie toujours la partie entière ; $-3{,}5$ serait \texttt{/}.
+    verification: RESULT = (-7//2 == -3.5)
+  - id: d
+    texte: Une erreur
+    correcte: false
+    explication: L'opération est définie pour tous les entiers.
+  corrige: $\lfloor-3{,}5\rfloor=-4$. Cela explique pourquoi $-3\%2=1$ en Python.
+- id: b1q701
+  niveau: 1
+  niveau_libelle: Connaissances fondamentales
+  type: unique
+  difficulte: 1
+  notion_evaluee: Type d'un littéral flottant
+  prerequis: []
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Quel est le type de la valeur \texttt{3.0} ?
+  propositions:
+  - id: a
+    texte: int
+    correcte: false
+    explication: Le point décimal suffit à faire un flottant, même si la partie fractionnaire est nulle.
+    verification: RESULT = (type(3.0) is int)
+  - id: b
+    texte: float
+    correcte: true
+    explication: Tout littéral contenant un point décimal est un \texttt{float}.
+    verification: RESULT = (type(3.0) is float)
+  - id: c
+    texte: str
+    correcte: false
+    explication: Une chaîne s'écrit entre guillemets.
+    verification: RESULT = (type(3.0) is str)
+  - id: d
+    texte: bool
+    correcte: false
+    explication: Seuls \texttt{True} et \texttt{False} sont des booléens.
+    verification: RESULT = (type(3.0) is bool)
+  corrige: '\texttt{3} est un \texttt{int}, \texttt{3.0} un \texttt{float} : ils sont égaux (\texttt{3 == 3.0}) mais de types différents.'
+- id: b1q703
+  niveau: 1
+  niveau_libelle: Connaissances fondamentales
+  type: unique
+  difficulte: 1
+  notion_evaluee: Syntaxe d'un commentaire
+  prerequis: []
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Quel caractère introduit un commentaire en Python ?
+  propositions:
+  - id: a
+    texte: //
+    correcte: false
+    explication: Syntaxe de C, C++ ou Java ; en Python, \texttt{//} est la division entière.
+    verification: |-
+      try:
+          exec('x = 1 // texte_inconnu')
+          RESULT = True
+      except Exception:
+          RESULT = False
+  - id: b
+    texte: \#
+    correcte: true
+    explication: Tout ce qui suit \texttt{\#} sur la ligne est ignoré.
+    verification: |-
+      try:
+          exec('x = 1  # texte_inconnu')
+          RESULT = True
+      except Exception:
+          RESULT = False
+  - id: c
+    texte: /* ... */
+    correcte: false
+    explication: 'Commentaire de C : n''existe pas en Python.'
+    verification: |-
+      try:
+          exec('x = 1 /* texte_inconnu */')
+          RESULT = True
+      except Exception:
+          RESULT = False
+  - id: d
+    texte: --
+    correcte: false
+    explication: Syntaxe de SQL ou de Lua ; en Python, \texttt{--} est une double négation.
+    verification: |-
+      try:
+          exec('x = 1 -- texte_inconnu')
+          RESULT = True
+      except Exception:
+          RESULT = False
+  corrige: Seul \texttt{\#} est valide ; les docstrings (\texttt{\"\"\"...\"\"\"}) documentent fonctions et modules mais ne sont pas des commentaires.
+- id: b1q704
+  niveau: 1
+  niveau_libelle: Connaissances fondamentales
+  type: unique
+  difficulte: 1
+  notion_evaluee: Longueur d'une chaîne
+  prerequis: []
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Que vaut \texttt{len('Python')} ?
+  propositions:
+  - id: a
+    texte: '5'
+    correcte: false
+    explication: 'Oublie une lettre : \texttt{P, y, t, h, o, n} fait 6 caractères.'
+    verification: RESULT = (len('Python')==5)
+  - id: b
+    texte: '6'
+    correcte: true
+    explication: \texttt{len} compte les éléments d'une chaîne comme ceux d'une liste.
+    verification: RESULT = (len('Python')==6)
+  - id: c
+    texte: '7'
+    correcte: false
+    explication: Confond avec l'indice maximal $+2$.
+    verification: RESULT = (len('Python')==7)
+  - id: d
+    texte: '''Python'''
+    correcte: false
+    explication: \texttt{len} renvoie un entier, pas la chaîne.
+    verification: RESULT = (len('Python')=='Python')
+  corrige: 'Une chaîne est une séquence de caractères : \texttt{len}, l''indexation et le découpage fonctionnent comme pour une liste.'
+- id: b1q706
+  niveau: 2
+  niveau_libelle: Compréhension conceptuelle
+  type: unique
+  difficulte: 2
+  notion_evaluee: Opérateur ^ en Python
+  prerequis: []
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Que vaut \texttt{2 \^{} 3} en Python ?
+  propositions:
+  - id: a
+    texte: '8'
+    correcte: false
+    explication: C'est \texttt{2 ** 3}. Le symbole \texttt{\^{}} n'est pas la puissance en Python.
+    verification: RESULT = ((2 ^ 3) == 8)
+  - id: b
+    texte: '1'
+    correcte: true
+    explication: '\texttt{\^{}} est le OU exclusif bit à bit : $010\ \oplus\ 011=001$.'
+    verification: RESULT = ((2 ^ 3) == 1)
+  - id: c
+    texte: '6'
+    correcte: false
+    explication: C'est $2\times3$.
+    verification: RESULT = ((2 ^ 3) == 6)
+  - id: d
+    texte: Une erreur de syntaxe
+    correcte: false
+    explication: L'expression est valide.
+    verification: |-
+      try:
+          compile('2 ^ 3', 's', 'eval')
+          RESULT = False
+      except SyntaxError:
+          RESULT = True
+  corrige: 'Puissance : \texttt{**}. Écrire \texttt{x\^{}2} au lieu de \texttt{x**2} ne produit {\bf aucune erreur} sur des entiers : c''est un résultat faux silencieux (et une \texttt{TypeError} sur des flottants).'
+- id: b1q708
+  niveau: 1
+  niveau_libelle: Connaissances fondamentales
+  type: unique
+  difficulte: 1
+  notion_evaluee: Sensibilité à la casse
+  prerequis: []
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Que se passe-t-il à l'exécution de \texttt{Print('a')} ?
+  propositions:
+  - id: a
+    texte: Affiche a
+    correcte: false
+    explication: 'Python distingue majuscules et minuscules : \texttt{Print} n''est pas \texttt{print}.'
+    verification: RESULT = (out("print('a')") == 'a' and False)
+  - id: b
+    texte: 'Une \texttt{NameError} : le nom n''est pas défini'
+    correcte: true
+    explication: \texttt{Print} n'existe pas ; seule \texttt{print} est une fonction native.
+    verification: |-
+      try:
+          Print('a')
+          RESULT = False
+      except NameError:
+          RESULT = True
+  - id: c
+    texte: Une \texttt{SyntaxError}
+    correcte: false
+    explication: La syntaxe est valide ; c'est le nom qui est inconnu à l'exécution.
+    verification: |-
+      try:
+          compile("Print('a')", 's', 'exec')
+          RESULT = False
+      except SyntaxError:
+          RESULT = True
+  - id: d
+    texte: Rien, la ligne est ignorée
+    correcte: false
+    explication: 'Une erreur est levée : aucune ligne n''est ignorée.'
+  corrige: Distinguer {\bf erreur de syntaxe} (détectée avant exécution) et {\bf erreur d'exécution} (\texttt{NameError}, \texttt{TypeError}, \texttt{IndexError}...).
+- id: b1q710
+  niveau: 2
+  niveau_libelle: Compréhension conceptuelle
+  type: unique
+  difficulte: 2
+  notion_evaluee: Priorité des opérateurs
+  prerequis: []
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Que vaut \texttt{2 ** 3 ** 2} ?
+  propositions:
+  - id: a
+    texte: '64'
+    correcte: false
+    explication: 'Évalue de gauche à droite : $(2^3)^2$. La puissance est associative {\bf à droite}.'
+    verification: RESULT = (2**3**2 == 64)
+  - id: b
+    texte: '512'
+    correcte: true
+    explication: '$2^{(3^2)}=2^9=512$ : \texttt{**} s''évalue de droite à gauche.'
+    verification: RESULT = (2**3**2 == 512)
+  - id: c
+    texte: '36'
+    correcte: false
+    explication: 'Confond avec $(2+... )$ : aucun calcul ne conduit à 36.'
+    verification: RESULT = (2**3**2 == 36)
+  - id: d
+    texte: '18'
+    correcte: false
+    explication: '$2\times3^2$ : confond puissance et produit.'
+    verification: RESULT = (2**3**2 == 18)
+  corrige: 'Dans le doute, parenthéser : \texttt{(2**3)**2} ou \texttt{2**(3**2)}.'
+- id: b1q712
+  niveau: 2
+  niveau_libelle: Compréhension conceptuelle
+  type: unique
+  difficulte: 2
+  notion_evaluee: Affectation et comparaison
+  prerequis:
+  - b1q701
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Laquelle de ces lignes provoque une \texttt{SyntaxError} ?
+  propositions:
+  - id: a
+    texte: a = 3
+    correcte: false
+    explication: Affectation correcte.
+    verification: |-
+      try:
+          compile('a = 3', 's', 'exec')
+          RESULT = False
+      except SyntaxError:
+          RESULT = True
+  - id: b
+    texte: 'if a = 3: print(a)'
+    correcte: true
+    explication: Dans une condition on compare avec \texttt{==} ; \texttt{=} est une affectation, qui n'est pas une expression.
+    verification: |-
+      try:
+          compile('if a = 3: print(a)', 's', 'exec')
+          RESULT = False
+      except SyntaxError:
+          RESULT = True
+  - id: c
+    texte: 'if a == 3: print(a)'
+    correcte: false
+    explication: Comparaison correcte.
+    verification: |-
+      try:
+          compile('if a == 3: print(a)', 's', 'exec')
+          RESULT = False
+      except SyntaxError:
+          RESULT = True
+  - id: d
+    texte: a == 3
+    correcte: false
+    explication: Une comparaison seule est une expression valide (qui renvoie un booléen).
+    verification: |-
+      try:
+          compile('a == 3', 's', 'eval')
+          RESULT = False
+      except SyntaxError:
+          RESULT = True
+  corrige: \texttt{=} affecte, \texttt{==} compare. Contrairement à C, l'affectation dans une condition est refusée (sauf l'opérateur \texttt{:=}).
+- id: b1q806
+  niveau: 6
+  niveau_libelle: Débogage et identification d'erreurs
+  type: unique
+  difficulte: 5
+  notion_evaluee: Test d'arrêt sur un flottant
+  prerequis:
+  - b1q101
+  source: Nouvelle question (extension niveau 6)
+  enonce: Ce programme ne se termine jamais. Pourquoi ?
+  code: |-
+    x = 0.0
+    while x != 1.0:
+        x += 0.1
+  propositions:
+  - id: a
+    texte: '\texttt{x} n''atteint jamais exactement 1.0 : $10\times0{,}1$ vaut $0{,}9999999999999999$ par accumulation d''erreurs d''arrondi'
+    correcte: true
+    explication: 'Le test \texttt{x != 1.0} reste vrai : \texttt{x} passe de $0{,}9999999999999999$ à $1{,}0999999999999999$ sans jamais valoir 1.'
+    verification: |-
+      x=0.0;n=0
+      while x != 1.0 and n<50:
+          x+=0.1;n+=1
+      RESULT = (n==50)
+  - id: b
+    texte: La boucle \texttt{while} n'a pas de condition d'arrêt
+    correcte: false
+    explication: Elle en a une, mais elle n'est jamais satisfaite.
+  - id: c
+    texte: L'opérateur \texttt{+=} est incorrect pour les flottants
+    correcte: false
+    explication: \texttt{+=} est correct ; c'est le test d'égalité qui ne l'est pas.
+  - id: d
+    texte: Il faut utiliser un entier pour \texttt{x}
+    correcte: false
+    explication: Remède possible, mais pas la cause.
+  corrige: 'Condition d''arrêt robuste : \texttt{while x < 1.0 - 1e-12}, ou boucle \texttt{for k in range(10)} avec $x=0{,}1\,k$ (dérive nulle).'

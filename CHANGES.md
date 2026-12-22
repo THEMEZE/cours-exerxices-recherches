@@ -103,3 +103,6 @@ Déplacé : `td/projet1_Tsiolkovski` → `projet/projet1_Tsiolkovski`.
 
 ### Puis : fichiers par profil, show_* explicites, héritage `visibilite:`
 `fichiers:` accepte `profils` / `sauf` / `si` ; profils réécrits avec un `show_*` par élément (+ `show_metadonnees` sur le site) ; cibles PDF `visibilite: <profil|état>` (`common_data.apply_visibility_to_target`, empreinte `pdf_status`) ; nouveaux contrôles dans `tools/check_evolutions.py`.
+
+### Puis : clé USB / macOS
+`tools/check_quartz_links.py` ignore les fichiers cachés (`._*.md` AppleDouble, `.DS_Store`) et nomme un fichier illisible au lieu de planter ; `tools/clean_mac_junk.sh` les repère / supprime ; `build/pdf_status.py` ignore `._*.yaml`.

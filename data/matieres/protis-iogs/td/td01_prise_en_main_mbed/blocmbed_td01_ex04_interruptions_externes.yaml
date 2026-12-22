@@ -1,0 +1,163 @@
+id: "blocmbed_td01_ex04"
+intitule: "Interruptions sur événements externes : scrutation contre interruption"
+td: "blocmbed_td01"
+facultatif: true
+seance: 1
+cours_rattache:
+  - "mbed.interruptions_externes"
+  - "mbed.scrutation"
+metadonnees:
+  duree_estimee: "45 min"
+  difficulte: 3
+  type_exercice: "Test de code fourni et programmation"
+  indispensable: true
+enonce_intro: |
+  On teste le code \texttt{interrupt\_on\_input.cpp} (disponible sur le site
+  du LEnsE, rubrique « Exemples MBED pour STM32 »), qui inverse une LED à
+  chaque front descendant d'une entrée. Puis on réalise un programme qui
+  allume une LED avec un premier interrupteur (\texttt{D7}) et l'éteint avec
+  un second (\texttt{D6}), en utilisant \emph{uniquement} le principe
+  d'interruption.
+accroche_point_cours_essentiel:
+  - duree_introduction: "3 min"
+    titre: "Surveiller sans regarder"
+    question_d_accroche: |
+      Un agent de sécurité peut vérifier une porte toutes les minutes, ou être prévenu par une alarme quand elle s'ouvre. Quelle méthode réagit le plus vite ? Laquelle laisse le temps de faire autre chose ?
+    texte: |
+      {\bf Une interruption retourne l'initiative au matériel} : un événement sur une broche interrompt le programme principal, exécute une routine courte, puis le programme reprend où il s'était arrêté.
+prerequis:
+  - titre: "Entrées/sorties numériques"
+    texte: "Exercices précédents."
+objectifs_pedagogiques_etudiants:
+  - titre: "Distinguer scrutation et interruption"
+    texte: "Avantages, limites, cas d'usage."
+  - titre: "Écrire une routine d'interruption"
+    texte: |
+      Déclarer un \texttt{InterruptIn}, associer une routine à un front montant ou descendant.
+objectifs_pedagogiques_enseignants:
+  - titre: "Document de référence"
+    texte: |
+      Les interruptions et le temps réel sont détaillés dans le tutoriel en ligne « polling, interrupts, RTOS » du LEnsE, à consulter avant la séance.
+point_cours:
+  - titre: "Scrutation (polling)"
+    texte: |
+      Le programme interroge périodiquement les périphériques. Réaction lente si la boucle est longue, microcontrôleur monopolisé.
+  - titre: "Interruption"
+    texte: |
+      Signal envoyé au microcontrôleur pour lui faire interrompre le programme principal et traiter une tâche prioritaire ; reprise ensuite là où le programme s'était arrêté. Permet de réagir vite à un événement externe sans scrutation permanente.
+  - titre: "Mise en œuvre"
+    texte: |
+      \begin{verbatim}
+      InterruptIn sw1(PA_8);         // hors de toute fonction
+      DigitalOut  led1(D10);
+
+      void sw_ISR(void) {            // routine d'interruption : pas de retour
+          bool led_state = led1;
+          led1 = !led_state;
+      }
+
+      int main() {
+          sw1.fall(&sw_ISR);         // front descendant (ou sw1.rise(...) : montant)
+          while (true) { }           // la boucle ne fait rien
+      }
+      \end{verbatim}
+      Les deux modes \texttt{rise} et \texttt{fall} peuvent être utilisés
+      ensemble, avec des routines identiques ou différentes.
+  - titre: "Variante recommandée : drapeau et traitement dans la boucle principale"
+    texte: |
+      Version recommandée : la routine ne fait que lever un drapeau
+      \texttt{volatile} ; le traitement (affichage, calcul) se fait dans la
+      boucle principale. La routine reste de l'ordre de la microseconde, ce qui
+      évite de retarder les autres événements.
+      \begin{verbatim}
+      InterruptIn bouton(PC_13, PullUp);
+      DigitalOut  led(LED1);
+      volatile bool changement = false;     // drapeau partage ISR / main
+
+      void appui() { changement = true; }   // ISR : tres courte
+
+      int main() {
+          bouton.fall(&appui);              // front descendant (bouton actif bas)
+          while (true) {
+              if (changement) {             // traitement dans la boucle
+                  changement = false;
+                  led = !led;
+                  printf("Appui detecte\r\n");
+              }
+              thread_sleep_for(10);
+          }
+      }
+      \end{verbatim}
+      Les codes du dossier \texttt{codes/} utilisent cette structure
+      partout où l'affichage n'est pas l'objet de la mesure.
+outils_informatiques:
+  - titre: "Programme demandé (deux interrupteurs)"
+    texte: |
+      \begin{verbatim}
+      #include "mbed.h"
+      InterruptIn swOn(D7), swOff(D6);
+      DigitalOut  led(D10);
+
+      void on_ISR()  { led = 1; }
+      void off_ISR() { led = 0; }
+
+      int main() {
+          swOn.fall(&on_ISR);       // adapter rise/fall au niveau actif du bouton
+          swOff.fall(&off_ISR);
+          while (true) { }
+      }
+      \end{verbatim}
+validation_resultats:
+  - titre: "Contrôles"
+    texte: |
+      Chaque appui sur \texttt{D7} allume la LED, chaque appui sur \texttt{D6} l'éteint, quelle que soit l'activité de la boucle principale (ajouter une attente longue pour le vérifier).
+interpretation_physique:
+  - titre: "Latence"
+    texte: |
+      Entre le front et le début de la routine, quelques microsecondes seulement.
+liens_autres_disciplines:
+  - discipline: "Informatique"
+    texte: |
+      Une routine d'interruption doit être courte et ne pas bloquer ; les variables partagées avec le programme principal sont \texttt{volatile}.
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Routine trop longue"
+    texte: |
+      Un \texttt{printf} ou une attente dans la routine retarde tout le reste.
+  - titre: "Rebonds"
+    texte: "Un appui peut déclencher plusieurs interruptions."
+  - titre: "Mauvais front"
+    texte: |
+      Un bouton actif à l'état bas déclenche sur front descendant à l'appui et montant au relâchement.
+remarques_pedagogiques_conseils_animation:
+  - titre: "Tester le comportement avec une attente longue"
+    texte: |
+      Ajouter \texttt{thread\_sleep\_for(5000)} dans la boucle et constater que la LED réagit immédiatement.
+bilan:
+  - titre: "À retenir"
+    texte: |
+      \texttt{InterruptIn} + \texttt{rise}/\texttt{fall} + routine courte : le matériel déclenche, le programme principal est libre.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Latence d'interruption"
+    enonce: |
+      Une boucle de scrutation dure $2$ ms. Quel est le retard maximal de détection d'un front ? Comparer à une interruption.
+    correction: |
+      Jusqu'à $2$ ms (le front peut survenir juste après la lecture). Une interruption réagit en quelques microsecondes quelle que soit la boucle.
+questions:
+  - id: "q1"
+    enonce: |
+      Tester \texttt{interrupt\_on\_input.cpp}. À quel moment la fonction \texttt{sw\_ISR()} est-elle appelée ?
+    coup_de_pouce: "Regarder la ligne \\texttt{sw1.fall(\\&sw\\_ISR)}."
+    correction: "À chaque front descendant sur l'entrée PA_8."
+    solution:
+      - titre: "Réponse"
+        texte: |
+          La fonction est appelée automatiquement par le matériel à chaque front descendant sur \texttt{PA\_8}, quel que soit ce que fait la boucle principale ; elle lit l'état de la LED puis l'inverse.
+  - id: "q2"
+    enonce: |
+      Réaliser le programme à deux interrupteurs (allumer / éteindre) uniquement par interruptions.
+    coup_de_pouce: "Une routine par bouton."
+    correction: "Voir le programme demandé."
+    solution:
+      - titre: "Programme"
+        texte: "Chaque bouton a sa routine ; la boucle principale reste vide."

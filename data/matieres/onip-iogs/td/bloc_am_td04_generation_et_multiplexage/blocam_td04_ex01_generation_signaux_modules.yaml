@@ -1,0 +1,112 @@
+id: blocam_td04_ex01
+intitule: Générer des signaux modulés et vérifier leur spectre
+td: blocam_td04
+facultatif: false
+seance: 4
+cours_rattache:
+- onip.modulation_amplitude
+- onip.fft
+metadonnees:
+  duree_estimee: 60 min
+  difficulte: 3
+  type_exercice: traitement de données instrumentales
+  indispensable: true
+enonce_intro: On génère des signaux AM (avec porteuse puis à porteuse supprimée), on prédit leur spectre analytiquement et on le compare à la FFT, on étudie la surmodulation et le repliement.
+accroche_point_cours_essentiel:
+- duree_introduction: 3 min
+  titre: Prédire un spectre sans calculer de FFT
+  question_d_accroche: Je module une porteuse de $20$ kHz par un ton de $500$ Hz à $60\,\%$. Combien de raies, où, de quelle hauteur ?
+  texte: '{\bf Trois raies : $20{,}0$ kHz ($A_p$) et $19{,}5$ et $20{,}5$ kHz ($0{,}3A_p$).} La FFT doit retrouver exactement ces valeurs : c''est le test de validité du code de génération.'
+prerequis:
+- titre: Spectre calibré
+  texte: 'TD02 : amplitude de raie lue en volts, échantillonnage cohérent.'
+objectifs_pedagogiques_etudiants:
+- titre: Prédire avant de calculer
+  texte: Écrire le spectre attendu et le comparer à la mesure, avec un critère numérique.
+- titre: Choisir $f_e$ et $N$
+  texte: Rendre la fenêtre cohérente et respecter Shannon.
+objectifs_pedagogiques_enseignants:
+- titre: Critère de réussite
+  texte: Les étudiants doivent obtenir des écarts de l'ordre de $10^{-15}$ V entre théorie et mesure avec une fenêtre cohérente (c'est une conséquence de l'arithmétique flottante, pas un hasard). Un écart de l'ordre de $10^{-2}$ signale une fenêtre non cohérente.
+point_cours:
+- titre: AM avec porteuse
+  texte: '$s=(1+K\cos\omega_mt)A_p\sin\omega_pt$ : raies en $f_p$ ($A_p$) et $f_p\pm f_m$ ($KA_p/2$). Condition de non-surmodulation : $K\le1$.'
+- titre: Porteuse supprimée (DSB-SC)
+  texte: '$s=\cos\omega_mt\cdot A_p\sin\omega_pt$ : deux raies de hauteur $A_p/2$ en $f_p\pm f_m$ et {\bf aucune} en $f_p$. Même largeur de bande, mais toute la puissance est dans l''information.'
+- titre: Repliement
+  texte: 'Si $f_p+f_m>f_e/2$ les raies se replient : $f_p=20$ kHz échantillonné à $30$ kHz apparaît à $10$ kHz.'
+outils_mathematiques:
+- titre: Modulante à deux tons
+  texte: '$m=a_1\cos\omega_1t+a_2\cos\omega_2t$ donne cinq raies : $f_p$ et $f_p\pm f_1$, $f_p\pm f_2$ de hauteurs $A_p$, $KA_pa_1/2$, $KA_pa_2/2$. Par linéarité en $m$.'
+outils_informatiques:
+- titre: Choix de $f_e$ et $N$
+  texte: 'Prendre $f_e=160$ kHz et $N=16\,000$ points ($0{,}1$ s) donne $\Delta f=10$ Hz : tout $f_p$ et $f_m$ multiple de $10$ Hz sont sur la grille. Toujours fixer $N$ par un entier (\texttt{np.arange(N)/fe}) plutôt que par \texttt{np.arange(0, T, 1/fe)}.'
+validation_resultats:
+- titre: Tests automatiques
+  texte: 'Écarts mesurés entre théorie et FFT : $9\times10^{-16}$ V pour la porteuse, $2\times10^{-15}$ V pour la raie basse, $4\times10^{-15}$ V pour la raie haute ; porteuse du DSB-SC à $7\times10^{-16}$ V (attendu $0$) ; cinq raies de la modulante à deux tons à moins de $10^{-9}$ V. Le script se termine par \texttt{assert} sur chaque valeur.'
+interpretation_physique:
+- titre: Surmodulation
+  texte: 'Pour $K=1{,}5$, $(1+K\cos\omega_mt)A_p$ prend des valeurs négatives jusqu''à $-1$ V : la porteuse est inversée en phase ; un détecteur d''enveloppe lirait $|{1+Km}|$ et rendrait un signal distordu. $K=1{,}0$ est la limite (min $=0$ V).'
+liens_autres_disciplines:
+- discipline: Électronique
+  texte: Le multiplieur analogique (mélangeur) réalise exactement le produit $m(t)p(t)$ ; son défaut principal est la fuite de la porteuse (isolation finie).
+- discipline: Acoustique
+  texte: Les battements entre deux notes proches ont le même spectre à deux raies qu'une modulation d'amplitude.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Fenêtre non cohérente
+  texte: Avec $N=15\,000$ points ($\Delta f=10{,}67$ Hz) et $f_p=20\,000$ Hz, la raie tombe entre deux bins et sa hauteur est sous-estimée ; l'étudiant croit alors son code faux.
+- titre: Confondre $K$ et $m_{\rm idx}$
+  texte: Si l'amplitude de $m(t)$ n'est pas 1, l'indice est $K\times$ amplitude de $m$.
+remarques_pedagogiques_conseils_animation:
+- titre: Rendre l'échec visible
+  texte: Faire générer le cas $f_p=20$ kHz, $f_e=30$ kHz et demander où est la raie avant de la tracer.
+bilan:
+- titre: À retenir
+  texte: On valide un générateur de signal en comparant son spectre à la prédiction ; une fenêtre cohérente rend la comparaison exacte ; la surmodulation et le repliement sont deux limites de validité du modèle.
+exercices_approfondissement:
+- niveau: licence
+  titre: 'Puissance dans les raies : rendement de l''AM'
+  enonce: Pour $K=0{,}6$ et $A_p=2$ V, quelle fraction de la puissance est portée par les bandes latérales ? Même question pour $K=1$. Comparer au DSB-SC.
+  correction: 'Puissances (sinusoïde d''amplitude $A$ : $A^2/2$) : porteuse $A_p^2/2=2$ W/$\Omega$ ; deux raies latérales de $KA_p/2$ : $2\times(KA_p/2)^2/2=K^2A_p^2/4=0{,}36$ pour $K=0{,}6$ ; fraction $=\dfrac{K^2/2}{1+K^2/2}=\dfrac{0{,}18}{1{,}18}=15{,}3\,\%$. Pour $K=1$ : $\dfrac{0{,}5}{1{,}5}=33{,}3\,\%$, maximum de l''AM à modulante sinusoïdale. Dans le DSB-SC, 100 \% de la puissance est dans les bandes latérales. C''est la raison d''être de la porteuse supprimée, au prix de la complexité du récepteur (problème de phase du TD03).'
+questions:
+- id: Q1
+  enonce: Écrire une fonction \texttt{generate\_am(t, fp, Ap, fm, K, with\_carrier)}. Choisir $f_e$ et $N$ pour $f_p=20$ kHz, $f_m=500$ Hz.
+  coup_de_pouce: Shannon impose $f_e>2(f_p+f_m)$. Pour une fenêtre cohérente, $N/f_e$ doit être un multiple de $1/f_p$ et de $1/f_m$.
+  correction: $f_e=160$ kHz, $N=16\,000$, $\Delta f=10$ Hz.
+  solution:
+  - titre: Fonction
+    texte: |-
+      \begin{verbatim}
+      def generate_am(t, fp, Ap, fm, K, with_carrier=True):
+          message = np.cos(2 * np.pi * fm * t)
+          carrier = Ap * np.sin(2 * np.pi * fp * t)
+          return ((1 + K * message) if with_carrier else message) * carrier
+      \end{verbatim}
+- id: Q2
+  enonce: Prédire puis mesurer le spectre pour $A_p=2$ V, $K=0{,}6$. Comparer.
+  coup_de_pouce: Développer le produit pour trouver les trois raies ; mesurer avec \texttt{amplitude\_spectrum}.
+  correction: 'Théorie : $2{,}0000$, $0{,}6000$, $0{,}6000$ V ; mesure identique à $10^{-15}$ V près.'
+  solution:
+  - titre: Comparaison
+    texte: 'Écarts : $8{,}9\times10^{-16}$, $2{,}0\times10^{-15}$ et $4{,}3\times10^{-15}$ V. Ces valeurs sont de l''ordre de l''erreur d''arrondi de la FFT ($\varepsilon\sqrt{\log_2N}\,\|x\|\sim10^{-15}$), ce qui prouve que le modèle et le code sont exacts.'
+- id: Q3
+  enonce: Générer le même signal sans porteuse. Que devient le spectre ?
+  coup_de_pouce: Comparer le produit à celui de la question précédente en supprimant le terme $1$.
+  correction: Deux raies de $1{,}0000$ V ($A_p/2$) en $19{,}5$ et $20{,}5$ kHz ; raie en $20$ kHz $\approx7\times10^{-16}$ V.
+  solution:
+  - titre: Interprétation
+    texte: '$\cos\omega_mt\cdot A_p\sin\omega_pt=\tfrac{A_p}2[\sin(\omega_p+\omega_m)t+\sin(\omega_p-\omega_m)t]$ : plus de porteuse. Pour le récepteur, c''est le type de signal de \texttt{data\_02} et \texttt{data\_03}.'
+- id: Q4
+  enonce: 'Étudier $K=0{,}5$, $1{,}0$, $1{,}5$ : valeur minimale de $(1+Km)A_p$ et conséquences.'
+  coup_de_pouce: Le minimum de $\cos$ vaut $-1$.
+  correction: '$+1{,}00$ V, $0{,}00$ V, $-1{,}00$ V : surmodulation pour $K>1$.'
+  solution:
+  - titre: Conséquence
+    texte: 'Pour $K>1$ l''enveloppe $(1+Km)A_p$ devient négative : la porteuse est inversée en phase, l''enveloppe visible est $|1+Km|A_p$ et ne reproduit plus $m(t)$ (distorsion : redressement sur la partie négative).'
+- id: Q5
+  enonce: Que se passe-t-il pour $f_p=20$ kHz échantillonné à $30$ kHz ?
+  coup_de_pouce: Appliquer la formule de repliement $|f-nf_e|$.
+  correction: Pic à $10$ kHz $=|20-30|$ kHz.
+  solution:
+  - titre: Repliement
+    texte: 'La FFT donne un pic à $10\,000$ Hz au lieu de $20\,000$ Hz : $f_p\to|f_p-f_e|$. Ni le code ni la FFT n''indiquent d''erreur : seul le raisonnement sur $f_e>2(f_p+f_m)$ protège.'

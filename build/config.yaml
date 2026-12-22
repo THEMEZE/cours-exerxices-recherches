@@ -23,6 +23,7 @@
 #  Guide complet : GUIDE_EVOLUTIONS.md
 # #####################################################################
 
+
 # ---------------------------------------------------------------------
 # AUTEURS (en-tête des PDF) : à ne pas confondre avec les « profils de visibilité » de `publication:`.
 # ---------------------------------------------------------------------
@@ -98,8 +99,10 @@ types_documents:
   tp:     {label: "TP",          forme: exercices}
   projet: {label: "Mini-Projet", forme: exercices}
   cours:  {label: "Cours",       forme: sections}
+  annales: {label: "Annales et sujets des années précédentes", forme: exercices}
   # labo:   {label: "Labo",       forme: exercices}      # <- exemple : décommenter pour un nouveau type
   # devoir: {label: "Devoirs",    forme: exercices}
+  
 
 # =====================================================================
 # RUBRIQUES pédagogiques affichées sur le site (clés YAML des _meta.yaml / exercices / questions).
@@ -130,6 +133,161 @@ rubriques:
   #   repli: "-"
   # bilan: {public: eleve}          # exemple : rendre le bilan visible aux élèves
 
+# rubriques:
+#   prerequis:                       {titre: "À savoir avant", icone: "🧠", repli: "-"}
+#   accroche_point_cours_essentiel:  {icone: "🪝",  repli: "-"}
+#   objectifs_pedagogiques_etudiants: {titre: "Ce que tu sauras faire", icone: "🎯", repli: "-"}
+#   point_cours:                     {titre: "Rappel de cours", callout: tip , repli: "-"}
+
+
+# rubriques:
+  organisation:
+    titre: "Organisation"
+    icone: "🗓️"
+    callout: info
+    repli: "-"
+    public: eleve
+    position: debut
+    ordre: 1
+
+  accroche_point_cours_essentiel:
+    titre: "Accroche"
+    icone: "🪝"
+    callout: question
+    repli: "-"
+    public: eleve
+    position: debut
+    ordre: 2
+
+  prerequis:
+    titre: "À savoir avant"
+    icone: "🧠"
+    callout: abstract
+    repli: "-"
+    public: eleve
+    position: debut
+    ordre: 3
+
+  objectifs_pedagogiques_etudiants:
+    titre: "Ce que tu sauras faire"
+    icone: "🎯"
+    callout: info
+    repli: "-"
+    public: eleve
+    position: debut
+    ordre: 4
+
+  objectifs_pedagogiques_enseignants:
+    titre: "Objectifs pédagogiques"
+    icone: "🧑‍🏫"
+    callout: info
+    repli: "-"
+    public: prof
+    position: debut
+    ordre: 5
+
+  point_cours:
+    titre: "Rappel de cours"
+    icone: "📖"
+    callout: tip
+    repli: "-"
+    public: eleve
+    position: debut
+    ordre: 6
+
+  outils_mathematiques:
+    titre: "Outils mathématiques"
+    icone: "🧮"
+    callout: note
+    repli: "-"
+    public: eleve
+    position: debut
+    ordre: 7
+
+  materiel:
+    titre: "Matériel nécessaire"
+    icone: "🧰"
+    callout: note
+    repli: "-"
+    public: eleve
+    position: debut
+    ordre: 8
+
+  securite:
+    titre: "Sécurité"
+    icone: "🦺"
+    callout: danger
+    repli: ""
+    public: eleve
+    position: debut
+    ordre: 9
+
+  manipulation:
+    titre: "Manipulation"
+    icone: "🔬"
+    callout: note
+    repli: "-"
+    public: eleve
+    position: debut
+    ordre: 10
+
+  attention:
+    titre: "Points de vigilance"
+    icone: "⚠️"
+    callout: warning
+    repli: ""
+    public: eleve
+    position: debut
+    ordre: 11
+
+  liens_autres_disciplines:
+    titre: "Liens avec d'autres disciplines"
+    icone: "🔗"
+    callout: note
+    repli: "-"
+    public: eleve
+    position: fin
+    ordre: 12
+
+  lien_aviation:
+    titre: "Application à l'aviation"
+    icone: "✈️"
+    callout: example
+    repli: "-"
+    public: eleve
+    position: fin
+    ordre: 13
+
+  remarques_pedagogiques_ecueils_classiques:
+    titre: "Écueils classiques"
+    icone: "🪤"
+    callout: warning
+    repli: "-"
+    public: prof
+    position: fin
+    ordre: 14
+
+  remarques_pedagogiques_conseils_animation:
+    titre: "Conseils d'animation"
+    icone: "🎙️"
+    callout: tip
+    repli: "-"
+    public: prof
+    position: fin
+    ordre: 15
+
+  bilan:
+    titre: "Bilan pédagogique"
+    icone: "🏁"
+    callout: success
+    repli: "-"
+    public: prof
+    position: fin
+    ordre: 16
+
+
+  
+  
 # =====================================================================
 # FICHIERS RATTACHÉS à un document ou à un exercice (affichés en lien sur sa page Quartz ET dans la liste
 # de la matière). Deux sortes d'entrées :
@@ -178,6 +336,73 @@ fichiers:
         exercices:
           ex1_mouvement_2d:
             - {label: "PDF de l'exercice 1 (test)", cible: test}      # PDF construit par l'appli, rattaché à UN exercice
+  
+  onip-iogs:
+    td:
+      bloc_am_td01_lecture_donnees:
+        document:
+          - label: "Introduction"
+            fichier: "fichiers/Bloc 1/Contenu/ONIP_Bloc_Intro.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Sujet 1"
+            fichier: "fichiers/Bloc 1/Contenu/5N-ONIP-bloc1_sujet_1_fr.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Correction 1 "
+            fichier: "fichiers/Bloc 1/Contenu/5N-ONIP-bloc1_sujet_1_fr_correction.pdf"
+            profils: [corrige_complet, all_eleve, all_fast, all_prof, all]
+
+  protis-iogs:
+    td:
+      td02_interruptions_et_mesure_de_temps:
+        document:
+          - label: "Introduction"
+            fichier: "fichiers/S6_IntNum_TP_Intro_MBED_uvision.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Sujet"
+            fichier: "fichiers/S8_ProTIS_TP_Intro_MBED_uvision.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+  
+  agregation-physique:
+    annales:
+      2026_Physique:
+        document:
+          - label: "Sujet"
+            fichier: "annales/2026_Physique/Composition_de_physique—Sujet—2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Corrigé Physique"
+            fichier: "annales/2026_Physique/Composition_de_physique-Corrigé-2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+
+      2026_Chimie:
+        document:
+          - label: "Sujet"
+            fichier: "annales/2026_Chimie/Composition_de_chimie—Sujet—2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Corrigé Chimie"
+            fichier: "annales/2026_Chimie/Composition_de_chimie-Corrigé-2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+
+      2026_Probleme:
+        document:
+          - label: "Sujet"
+            fichier: "annales/2026_Probleme/Problème_de_physique—Sujet—2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Corrigé Chimie"
+            fichier: "annales/2026_Probleme/probleme-de-physique-Corrigé-2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+
+      2026_Physique_Chimie_Docteur:
+        document:
+          - label: "Sujet"
+            fichier: "annales/2026_Physique_Chimie_Docteur/Composition_de_physique-chimie—Sujet—2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Corrigé Physique"
+            fichier: "annales/2026_Physique_Chimie_Docteur/Partie_a_dominante_physique-Corrige-2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Corrigé Chimie"
+            fichier: "annales/2026_Physique_Chimie_Docteur/Partie_a_dominante_chimie-Corrige-2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+
 
 # =====================================================================
 # QCM  (data/matieres/<matiere>/qcm/<chapitre>.yaml -- autant de questions que tu veux
@@ -299,37 +524,65 @@ publication:
       defaut: all_eleve
       cours:
         lecon_oscillateurs: all_eleve   # Leçon — Oscillateurs mécaniques, portrait de phase
+      annales:
+        2026_Physique: all_prof
+        2026_Chimie: all_prof
+        2026_Probleme: all_prof
+        2026_Physique_Chimie_Docteur: all_prof
+
     mecanique-de-point-ipsa:   # Mécanique du point — IPSA
-      defaut: all_eleve
+      defaut: all_prof
       cours:
         chap1_intro: all_eleve   # Chapitre 1 — : introduction
       td:
-        td1_cinematique_cartesiennes: all_prof  # Cinématique en coordonnées cartésiennes
-        td2_cinematique_en_coordonnees_polaire_ou_cylindrique: all_eleve   # Cinématique en coordonnées polaires (2D) et cylindriques (3D)
-        td3_base_de_frenet: # avant_seance   # Base de Frenet, rayon de courbure et accélérations tangentielle et nor
-          profil: all_fast
-          exercices:
-            ex1_base_frenet: all_fast
-            ex2_mouvement_curviligne_uniforme: all_fast
-            ex3_circuit_monaco: all_fast
-            ex4_abscisse_curviligne: all_eleve
-            ex5_cycloide: all_eleve
-            ex6_raccordement_clothoide: all_eleve
-            ex7_cercle_adherence: all_eleve
-            ex8_tir_parabolique_frenet: all_prof
+        td1_cinematique_cartesiennes: all_prof # Cinématique en coordonnées cartésiennes
+        td2_cinematique_en_coordonnees_polaire_ou_cylindrique: all_prof  # Cinématique en coordonnées polaires (2D) et cylindriques (3D)
+        td3_base_de_frenet: all_prof # avant_seance   # Base de Frenet, rayon de courbure et accélérations tangentielle et nor
+          # profil: all_fast
+          # exercices:
+          #   ex1_base_frenet: all_fast
+          #   ex2_mouvement_curviligne_uniforme: all_fast
+          #   ex3_circuit_monaco: all_fast
+          #   ex4_abscisse_curviligne: all_eleve
+          #   ex5_cycloide: all_eleve
+          #   ex6_raccordement_clothoide: all_eleve
+          #   ex7_cercle_adherence: all_eleve
+          #   ex8_tir_parabolique_frenet: en_cours
         td4_loi_de_newton: all_prof
-        td5_nrj: en_cours
-        td6_choc: en_cours
-        td7_ref: en_cours
+        td5_nrj: all_prof
+        td6_choc: all_prof
+        td7_ref: all_prof
       projet:
         projet1_Tsiolkovski: en_cours
     
     onip-iogs:   # Outils Numériques pour l'Ingénieur·e en Physique (ONIP)
-      defaut: all_eleve
+      defaut: en_cours
       td:
-        td1_intro: all_eleve   # Intro — Prise en main de PyCharm, débogage et bonnes pratiques Python
-        td2_seance2: all_eleve   # Séance 2 — Listes, fonctions, Numpy et matplotlib
-        td3_seance3: all_eleve  # Séance 3 — FFT 1D/2D, meshgrid et tramage
+        # bloc_intro:
+        #   td01_introduction : all_prof
+        #   td02_seance2 : all_prof
+        #   td03_seance3 : all_prof
+        bloc_intro_td01_introduction : all_prof
+        bloc_intro_td02_seance2 : all_prof
+        bloc_intro_td03_seance3 : all_prof
+        bloc_am_td01_lecture_donnees : all_prof
+        bloc_am_td02_spectre_et_modulation : all_prof
+        bloc_am_td03_demodulation: all_prof
+        bloc_am_td04_generation_et_multiplexage: all_prof
+        bloc_am_oral_evaluation: all_prof
+        bloc_laser_td01_image_seule: all_prof
+        bloc_laser_td02_ajustement_gaussien: all_prof
+        bloc_laser_td03_serie_et_facteur_M2: all_prof
+        bloc_laser_td04_analyse_critique_et_approfondissements: all_prof
+        bloc_laser_oral_evaluation: all_prof
+        # td1_intro: all_eleve   # Intro — Prise en main de PyCharm, débogage et bonnes pratiques Python
+        # td2_seance2: all_eleve   # Séance 2 — Listes, fonctions, Numpy et matplotlib
+        # td3_seance3: all_eleve  # Séance 3 — FFT 1D/2D, meshgrid et tramage
+    
+    protis-iogs:   # Outils Numériques pour l'Ingénieur·e en Physique (ONIP)
+      defaut:  all_prof
+    
+    
     physique-ondes-ipsa:   # Physique des ondes
       defaut: all_eleve
       cours:
@@ -2006,7 +2259,6 @@ targets:
     show_bilan: false
     aller_plus_loin_niveaux: []
 
-
   - name: td3_PhV212_enonce
     titre: "TD 3 -- Coefficients de réflexion et transmission, impédance -- Énoncés"
     matiere: physique-ondes-ipsa
@@ -2055,7 +2307,6 @@ targets:
     show_remarques_pedagogiques_conseils_animation: false
     show_bilan: false
     aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
-
 
   - name: td3_PhV212_corrige
     titre: "TD 3 -- Coefficients de réflexion et transmission, impédance -- Corrigé"
@@ -2183,7 +2434,6 @@ targets:
     show_bilan: false
     aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
 
-
   - name: td4_PhV212_corrige
     titre: "TD 4 -- Oscillateurs couplés : petites oscillations, modes propres et battements -- Corrigé"
     matiere: physique-ondes-ipsa
@@ -2236,6 +2486,1885 @@ targets:
     aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
 
 # ---------------- IOGS ----------------
+
+  - name: bloc_intro_td01_ONIP1_enonce
+    titre: "Bloc 1 - TD 1 -- Intro — Prise en main de PyCharm, débogage et bonnes pratiques Python -- Énoncés"
+    matiere: onip-iogs
+    type_doc: td
+    # doc: bloc_intro/td01_introduction
+    doc: bloc_intro_td01_introduction
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: bloc_intro_td01_ONIP1_aides
+    titre: "Bloc 1 - TD 1 -- Intro — Prise en main de PyCharm, débogage et bonnes pratiques Python -- Aides"
+    matiere: onip-iogs
+    type_doc: td
+    # doc: bloc_intro/td01_introduction
+    doc: bloc_intro_td01_introduction
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: bloc_intro_td01_ONIP1_corrige
+    titre: "Bloc 1 - TD 1 -- Intro — Prise en main de PyCharm, débogage et bonnes pratiques Python -- Corrigé"
+    matiere: onip-iogs
+    type_doc: td
+    # doc: bloc_intro/td01_introduction
+    doc: bloc_intro_td01_introduction
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_intro_td01_ONIP1_fiche
+    titre: "Bloc 1 - TD 1 -- Intro — Prise en main de PyCharm, débogage et bonnes pratiques Python -- Fiche"
+    matiere: onip-iogs
+    type_doc: td
+    # doc: bloc_intro/td01_introduction
+    doc: bloc_intro_td01_introduction
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_intro_td02_ONIP1_enonce
+    titre: "Bloc 1 - Séance 2 — Listes, fonctions, Numpy et matplotlib -- Énoncés"
+    matiere: onip-iogs
+    type_doc: td
+    # doc: bloc_intro/td02_seance2
+    doc: bloc_intro_td02_seance2
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: bloc_intro_td02_ONIP1_aides
+    titre: "Bloc 1 - Séance 2 — Listes, fonctions, Numpy et matplotlibn -- Aides"
+    matiere: onip-iogs
+    type_doc: td
+    # doc: bloc_intro/td02_seance2
+    doc: bloc_intro_td02_seance2
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: bloc_intro_td02_ONIP1_corrige
+    titre: "Bloc 1 - Séance 2 — Listes, fonctions, Numpy et matplotlib -- Corrigé"
+    matiere: onip-iogs
+    type_doc: td
+    # doc: bloc_intro/td02_seance2
+    doc: bloc_intro_td02_seance2
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_intro_td02_ONIP1_fiche
+    titre: "Bloc 1 - Séance 2 — Listes, fonctions, Numpy et matplotlib -- Fiche"
+    matiere: onip-iogs
+    type_doc: td
+    # doc: bloc_intro/td02_seance2
+    doc: bloc_intro_td02_seance2
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_intro_td03_ONIP1_enonce
+    titre: "Bloc 1 - Séance 3 — FFT 1D/2D, meshgrid et tramage -- Énoncés"
+    matiere: onip-iogs
+    type_doc: td
+    #doc: bloc_intro/td03_seance3
+    doc: bloc_intro_td03_seance3
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: bloc_intro_td03_ONIP1_aides
+    titre: "Bloc 1 - Séance 3 — FFT 1D/2D, meshgrid et tramage -- Aides"
+    matiere: onip-iogs
+    type_doc: td
+    #doc: bloc_intro/td03_seance3
+    doc: bloc_intro_td03_seance3
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: bloc_intro_td03_ONIP1_corrige
+    titre: "Bloc 1 - Séance 3 — FFT 1D/2D, meshgrid et tramage -- Corrigé"
+    matiere: onip-iogs
+    type_doc: td
+    #doc: bloc_intro/td03_seance3
+    doc: bloc_intro_td03_seance3
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_intro_td03_ONIP1_fiche
+    titre: "Bloc 1 - Séance 3 — FFT 1D/2D, meshgrid et tramage -- Fiche"
+    matiere: onip-iogs
+    type_doc: td
+    #doc: bloc_intro/td03_seance3
+    doc: bloc_intro_td03_seance3
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_am_td01_ONIP1_enonce
+    titre: "Bloc AM - Étape 1 — Lire des fichiers de données (CSV d'oscilloscope, binaire Base64) -- Énoncés"
+    matiere: onip-iogs
+    type_doc: td
+    #doc: bloc_intro/td03_seance3
+    doc: bloc_am_td01_lecture_donnees
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: bloc_am_td01_ONIP1_aides
+    titre: "Bloc AM - Étape 1 — Lire des fichiers de données (CSV d'oscilloscope, binaire Base64) -- Aides"
+    matiere: onip-iogs
+    type_doc: td
+    #doc: bloc_intro/td03_seance3
+    doc: bloc_am_td01_lecture_donnees
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: bloc_am_td01_ONIP1_corrige
+    titre: "Bloc AM - Étape 1 — Lire des fichiers de données (CSV d'oscilloscope, binaire Base64) -- Corrigé"
+    matiere: onip-iogs
+    type_doc: td
+    #doc: bloc_intro/td03_seance3
+    doc: bloc_am_td01_lecture_donnees
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_am_td01_ONIP1_fiche
+    titre: "Bloc AM - Étape 1 — Lire des fichiers de données (CSV d'oscilloscope, binaire Base64) -- Fiche"
+    matiere: onip-iogs
+    type_doc: td
+    #doc: bloc_intro/td03_seance3
+    doc: bloc_am_td01_lecture_donnees
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_am_td02_ONIP1_enonce
+    titre: "Bloc AM - Étape 2 — Spectre d'un signal modulé en amplitude -- Énoncés"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_td02_spectre_et_modulation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: bloc_am_td02_ONIP1_aides
+    titre: "Bloc AM - Étape 2 — Spectre d'un signal modulé en amplitude -- Aides"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_td02_spectre_et_modulation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: bloc_am_td02_ONIP1_corrige
+    titre: "Bloc AM - Étape 2 — Spectre d'un signal modulé en amplitude -- Corrigé"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_td02_spectre_et_modulation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_am_td02_ONIP1_fiche
+    titre: "Bloc AM - Étape 2 — Spectre d'un signal modulé en amplitude -- Fiche"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_td02_spectre_et_modulation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_am_td03_ONIP1_enonce
+    titre: "Bloc AM - Étape 3 — Démodulation d'un signal sonore -- Énoncés"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_td03_demodulation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: bloc_am_td03_ONIP1_aides
+    titre: "Bloc AM - Étape 3 — Démodulation d'un signal sonore -- Aides"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_td03_demodulation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: bloc_am_td03_ONIP1_corrige
+    titre: "Bloc AM - Étape 3 — Démodulation d'un signal sonore -- Corrigé"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_td03_demodulation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_am_td03_ONIP1_fiche
+    titre: "Bloc AM - Étape 3 — Démodulation d'un signal sonore -- Fiche"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_td03_demodulation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_am_td04_ONIP1_enonce
+    titre: "Bloc AM - Étape 4 — Générer des signaux modulés ; multiplexage -- Énoncés"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_td04_generation_et_multiplexage
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: bloc_am_td04_ONIP1_aides
+    titre: "Bloc AM - Étape 4 — Générer des signaux modulés ; multiplexage -- Aides"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_td04_generation_et_multiplexage
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: bloc_am_td04_ONIP1_corrige
+    titre: "Bloc AM - Étape 4 — Générer des signaux modulés ; multiplexage -- Corrigé"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_td04_generation_et_multiplexage
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_am_td04_ONIP1_fiche
+    titre: "Bloc AM - Étape 4 — Générer des signaux modulés ; multiplexage -- Fiche"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_td04_generation_et_multiplexage
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_am_oral_ONIP1_enonce
+    titre: "Bloc AM - Évaluation orale — questions, réponses et barème sur 20 -- Énoncés"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_oral_evaluation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: bloc_am_oral_ONIP1_aides
+    titre: "Bloc AM - Évaluation orale — questions, réponses et barème sur 20 -- Aides"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_oral_evaluation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: bloc_am_oral_ONIP1_corrige
+    titre: "Bloc AM - Évaluation orale — questions, réponses et barème sur 20 -- Corrigé"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_oral_evaluation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_am_oral_ONIP1_fiche
+    titre: "Bloc AM - Évaluation orale — questions, réponses et barème sur 20 -- Fiche"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_am_oral_evaluation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+
+  - name: bloc_laser_td01_ONIP1_enonce
+    titre: "Bloc Laser - Image seule — lecture, barycentre (Profil1.tif) -- Énoncés"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td01_image_seule
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: bloc_laser_td01_ONIP1_aides
+    titre: "Bloc Laser - Image seule — lecture, barycentre (Profil1.tif) -- Aides"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td01_image_seule
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: bloc_laser_td01_ONIP1_corrige
+    titre: "Bloc Laser - Image seule — lecture, barycentre (Profil1.tif) -- Corrigé"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td01_image_seule
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_laser_td01_ONIP1_fiche
+    titre: "Bloc Laser - Image seule — lecture, barycentre (Profil1.tif) -- Fiche"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td01_image_seule
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_laser_td02_ONIP1_enonce
+    titre: "Bloc Laser - Image seule — profils, gaussienne, moindres carrés -- Énoncés"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td02_ajustement_gaussien
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: bloc_laser_td02_ONIP1_aides
+    titre: "Bloc Laser - Image seule — profils, gaussienne, moindres carrés -- Aides"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td02_ajustement_gaussien
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: bloc_laser_td02_ONIP1_corrige
+    titre: "Bloc Laser - Image seule — profils, gaussienne, moindres carrés -- Corrigé"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td02_ajustement_gaussien
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_laser_td02_ONIP1_fiche
+    titre: "Bloc Laser - Image seule — profils, gaussienne, moindres carrés -- Fiche"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td02_ajustement_gaussien
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_laser_td03_ONIP1_enonce
+    titre: "Bloc Laser - Ensemble des 15 images — rayons $w(z)$ et facteur $M^2$ -- Énoncés"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td03_serie_et_facteur_M2
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: bloc_laser_td03_ONIP1_aides
+    titre: "Bloc Laser - Ensemble des 15 images — rayons $w(z)$ et facteur $M^2$ -- Aides"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td03_serie_et_facteur_M2
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: bloc_laser_td03_ONIP1_corrige
+    titre: "Bloc Laser - Ensemble des 15 images — rayons $w(z)$ et facteur $M^2$ -- Corrigé"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td03_serie_et_facteur_M2
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_laser_td03_ONIP1_fiche
+    titre: "Bloc Laser - Ensemble des 15 images — rayons $w(z)$ et facteur $M^2$ -- Fiche"
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td03_serie_et_facteur_M2
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_laser_td04_ONIP1_enonce
+    titre: 
+      Bloc Laser - Analyse critique, $D4 \sigma$, modes de Laguerre-Gauss -- Énoncés
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td04_analyse_critique_et_approfondissements
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: bloc_laser_td04_ONIP1_aides
+    titre: 
+      Bloc Laser - Bloc Laser - Analyse critique, $D4 \sigma$, modes de Laguerre-Gauss -- Aides
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td04_analyse_critique_et_approfondissements
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: bloc_laser_td04_ONIP1_corrige
+    titre: 
+      Bloc Laser - Bloc Laser - Analyse critique, $D4 \sigma$, modes de Laguerre-Gauss -- Corrigé
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td04_analyse_critique_et_approfondissements
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_laser_td04_ONIP1_fiche
+    titre: 
+      Bloc Laser - Bloc Laser - Analyse critique, $D4 \sigma$, modes de Laguerre-Gauss -- Fiche
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_td04_analyse_critique_et_approfondissements
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_laser_oral_ONIP1_enonce
+    titre: 
+      Bloc Laser - Évaluation orale — questions, réponses et barème sur 20 -- Énoncés
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_oral_evaluation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: bloc_laser_oral_ONIP1_aides
+    titre: 
+      Bloc Laser - Évaluation orale — questions, réponses et barème sur 20 -- Aides
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_oral_evaluation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: bloc_laser_oral_ONIP1_corrige
+    titre: 
+      Bloc Laser - Évaluation orale — questions, réponses et barème sur 20 -- Corrigé
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_oral_evaluation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: bloc_laser_oral_ONIP1_fiche
+    titre: 
+      Bloc Laser - Évaluation orale — questions, réponses et barème sur 20 -- Fiche
+    matiere: onip-iogs
+    type_doc: td
+    doc: bloc_laser_oral_evaluation
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+
+
+  - name: td01_Protis_enonce
+    titre: 
+      Remise à niveau — Prise en main de Keil uVision, MBED-OS et de la Nucléo L476RG -- Énoncés
+    matiere: protis-iogs
+    type_doc: td
+    doc: td01_prise_en_main_mbed
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: td01_Protis_aides
+    titre: 
+      Remise à niveau — Prise en main de Keil uVision, MBED-OS et de la Nucléo L476RG -- Aides
+    matiere: protis-iogs
+    type_doc: td
+    doc: td01_prise_en_main_mbed
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: td01_Protis_corrige
+    titre: 
+      Remise à niveau — Prise en main de Keil uVision, MBED-OS et de la Nucléo L476RG -- Corrigé
+    matiere: protis-iogs
+    type_doc: td
+    doc: td01_prise_en_main_mbed
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: td01_Protis_fiche
+    titre: 
+      Remise à niveau — Prise en main de Keil uVision, MBED-OS et de la Nucléo L476RG -- Fiche
+    matiere: protis-iogs
+    type_doc: td
+    doc: td01_prise_en_main_mbed
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: td02_Protis_enonce
+    titre: 
+      Phase 1-A — Systèmes embarqués et interruptions (mesures de temps à l'oscilloscope) -- Énoncés
+    matiere: protis-iogs
+    type_doc: td
+    doc: td02_interruptions_et_mesure_de_temps
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: td02_Protis_aides
+    titre: 
+     Phase 1-A — Systèmes embarqués et interruptions (mesures de temps à l'oscilloscope) -- Aides
+    matiere: protis-iogs
+    type_doc: td
+    doc: td02_interruptions_et_mesure_de_temps
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: td02_Protis_corrige
+    titre: 
+      Phase 1-A — Systèmes embarqués et interruptions (mesures de temps à l'oscilloscope) -- Corrigé
+    matiere: protis-iogs
+    type_doc: td
+    doc: td02_interruptions_et_mesure_de_temps
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: td02_Protis_fiche
+    titre: 
+      Phase 1-A — Systèmes embarqués et interruptions (mesures de temps à l'oscilloscope) -- Fiche
+    matiere: protis-iogs
+    type_doc: td
+    doc: td02_interruptions_et_mesure_de_temps
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: td02_Protis_enonce
+    titre: 
+      Phase 1-A — Systèmes embarqués et interruptions (mesures de temps à l'oscilloscope) -- Énoncés
+    matiere: protis-iogs
+    type_doc: td
+    doc: td02_interruptions_et_mesure_de_temps
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: td03_Protis_enonce
+    titre: 
+      Phase 1-B — Traitement du signal embarqué (moyenne glissante, capteur analogique  -- Énoncés
+    matiere: protis-iogs
+    type_doc: td
+    doc: td03_traitement_du_signal
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: td03_Protis_aides
+    titre: 
+     Phase 1-B — Traitement du signal embarqué (moyenne glissante, capteur analogique -- Aides
+    matiere: protis-iogs
+    type_doc: td
+    doc: td03_traitement_du_signal
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: td03_Protis_corrige
+    titre: 
+      Phase 1-B — Traitement du signal embarqué (moyenne glissante, capteur analogique -- Corrigé
+    matiere: protis-iogs
+    type_doc: td
+    doc: td03_traitement_du_signal
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: td03_Protis_fiche
+    titre: 
+      Phase 1-B — Traitement du signal embarqué (moyenne glissante, capteur analogique -- Fiche
+    matiere: protis-iogs
+    type_doc: td
+    doc: td03_traitement_du_signal
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+
+  - name: td04_Protis_enonce
+    titre: 
+      Phase 1-C — Pilotage d'un composant de puissance (moteur à courant continu ou bandeau de LEDs RGB) -- Énoncés
+    matiere: protis-iogs
+    type_doc: td
+    doc: td04_pilotage_puissance
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: td04_Protis_aides
+    titre: 
+     Phase 1-B — Traitement du signal embarqué (moyenne glissante, capteur analogique -- Aides
+    matiere: protis-iogs
+    type_doc: td
+    doc: td04_pilotage_puissance
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: td04_Protis_corrige
+    titre: 
+      Phase 1-C — Pilotage d'un composant de puissance (moteur à courant continu ou bandeau de LEDs RGB) -- Corrigé
+    matiere: protis-iogs
+    type_doc: td
+    doc: td04_pilotage_puissance
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: td04_Protis_fiche
+    titre: 
+      Phase 1-C — Pilotage d'un composant de puissance (moteur à courant continu ou bandeau de LEDs RGB) -- Fiche
+    matiere: protis-iogs
+    type_doc: td
+    doc: td04_pilotage_puissance
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: td05_Protis_enonce
+    titre: 
+      "Phase 1-D — Premier système : du capteur analogique au moteur -- Énoncés"
+    matiere: protis-iogs
+    type_doc: td
+    doc: td05_premier_systeme
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_figure: true
+    show_animation_note: false
+    show_prerequis: false
+    show_attention: false
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: false
+    show_coup_de_pouce: false
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: []
+
+  - name: td05_Protis_aides
+    titre: 
+     "Phase 1-D — Premier système : du capteur analogique au moteur -- Aides"
+    matiere: protis-iogs
+    type_doc: td
+    doc: td05_premier_systeme
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: false
+    show_solution: false
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, cpge, CPGE,  prepa, licence]
+
+  - name: td05_Protis_corrige
+    titre: 
+      "Phase 1-D — Premier système : du capteur analogique au moteur -- Corrigé"
+    matiere: protis-iogs
+    type_doc: td
+    doc: td05_premier_systeme
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: false
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: false
+    show_objectifs_pedagogiques_enseignants: false
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: false
+    show_remarques_pedagogiques_conseils_animation: false
+    show_bilan: false
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: td05_Protis_fiche
+    titre: 
+      "Phase 1-D — Premier système : du capteur analogique au moteur -- Fiche"
+    matiere: protis-iogs
+    type_doc: td
+    doc: td05_premier_systeme
+    etablissement: IOGS
+    promo: A2
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+   # --------------- ----------------
+
+  
+
+  # --------------- ----------------
 
   - name: td1_ONIP1_fiche
     titre: "TD 1 --  -- Fiche"
@@ -2429,6 +4558,114 @@ targets:
     aller_plus_loin_niveaux: [licence, master]
 
   # ---------------- Exemples pour les autres matières ----------------
+
+  - name: annales_2026_Physique_Agreg
+    titre: 
+      "Étude d’écoulements tourbillonnaires en géophysique"
+    matiere: agregation-physique
+    type_doc: annales
+    doc: 2026_Physique
+    etablissement: Moi
+    promo: Guillaume
+    annee: "2025-2026"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: annales_2026_Chimie_Agreg
+    titre: |
+      LES HOMOPHONES \VƐʁ\
+    matiere: agregation-physique
+    type_doc: annales
+    doc: 2026_Chimie
+    etablissement: Moi
+    promo: Guillaume
+    annee: "2025-2026"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: annales_2026_Probleme_Agreg
+    titre: |
+      Marée thermique atmosphérique
+    matiere: agregation-physique
+    type_doc: annales
+    doc: 2026_Probleme
+    etablissement: Moi
+    promo: Guillaume
+    annee: "2025-2026"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: annales_2026_Physique_Chimie_Agreg_Docteur
+    titre: 
+      "Mesures avec des micro-oscillateurs mécaniques et L’azoture de sodium : de l’airbag à la chimie ≪ click ≫"
+    matiere: agregation-physique
+    type_doc: annales
+    doc: 2026_Physique_Chimie_Docteur
+    etablissement: Moi
+    promo: Guillaume
+    annee: "2025-2026"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
 
   - name: agregation_physique_lecon_oscillateurs
     titre: "Agrégation physique -- Leçon : Oscillateurs mécaniques"

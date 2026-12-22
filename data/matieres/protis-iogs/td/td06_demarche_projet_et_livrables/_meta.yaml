@@ -1,0 +1,90 @@
+id: "blocmbed_td06"
+titre: |
+  Démarche projet ProTIS — journal de bord, astuces, bilan et cahier des charges
+chapitre_cours: |
+  Bloc MBED — Systèmes embarqués / ProTIS, Semestre 8 (cadre du module 8P-151-SCI)
+seance: 2
+niveau_public:
+  - "ecole_ingenieur"
+  - "S8"
+exercices_ordre:
+  - "blocmbed_td06_ex01_journal_de_bord"
+  - "blocmbed_td06_ex02_tableau_astuces_bonnes_pratiques"
+  - "blocmbed_td06_ex03_bilan_individuel_et_competences"
+  - "blocmbed_td06_ex04_cahier_des_charges_et_sobriete"
+bloc: "blocmbed"
+titre_bloc: "Bloc MBED — Systèmes embarqués sur Nucléo / STM32"
+numero_td_dans_bloc: 6
+accroche_point_cours_essentiel:
+  - duree_introduction: "5 min"
+    titre: "Le projet se juge à la démarche"
+    question_d_accroche: |
+      Les performances du prototype ne sont pas le critère principal. Qu'est-ce qui est évalué alors ?
+    texte: |
+      {\bf La démarche documentée} : journal de bord, astuces partagées, bilan individuel, traces vers les résultats, analyse de sa progression en compétences.
+prerequis:
+  - titre: "Phase 1 de prise en main"
+    texte: "Les exercices techniques fournissent la matière à documenter."
+objectifs_pedagogiques_etudiants:
+  - titre: "Documenter sa démarche"
+    texte: "Journal reproductible."
+  - titre: "Capitaliser"
+    texte: "Astuces formulées et vérifiées."
+  - titre: "Analyser sa progression"
+    texte: "Bilan relié à des traces ; préparation C9 et C1 à C6."
+  - titre: "Spécifier un projet sobre"
+    texte: "Sous-fonctions, budget énergétique."
+point_cours:
+  - titre: "Livrables de la phase 1"
+    texte: |
+      Journal de bord (interne binôme), bilan individuel, entrée du tableau des astuces à chaque fin de séance, une astuce à l'oral en fin de séance 1.
+  - titre: "Livrables des phases suivantes"
+    texte: |
+      Espace de travail collaboratif (phases 2 et 3), suivi de compétences (phase 3), rapport technique et démonstration (phase 4).
+  - titre: "Conditions de validation"
+    texte: |
+      Présence et ponctualité, participation active, productions individuelles et collectives, démonstration finale, analyse de progression en C9 et au moins une compétence parmi C1 à C6.
+outils_informatiques:
+  - titre: "Outils"
+    texte: |
+      Carnet papier ou numérique, dépôt de fichiers, tableau partagé des astuces.
+validation_resultats:
+  - titre: "Critères"
+    texte: |
+      Chaque entrée du journal est reproductible par un tiers ; chaque astuce a une cause vérifiée ; chaque ligne du bilan pointe vers une trace.
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Rédiger à la fin"
+    texte: "Souvenirs approximatifs."
+  - titre: "Astuces vagues"
+    texte: "Pas de cause ni de preuve."
+  - titre: "Bilan sans traces"
+    texte: "Auto-évaluation non vérifiable."
+bilan:
+  - titre: "À retenir du TP"
+    texte: |
+      Tracer, partager, se situer : la démarche documentée est le critère de réussite du module.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Plan d'un rapport technique"
+    enonce: |
+      Proposer le plan du rapport technique à partir des attentes de la phase 4.
+    correction: |
+      Objectifs et démarche ; scénario d'usage ; objectif technique chiffré ; sous-fonctions avec entrées/sorties ; solution et tests par sous-fonction ; tests d'intégration ; bilan et perspectives.
+questions:
+  - id: "q1"
+    enonce: "Qu'est-ce qui distingue une astuce d'une simple remarque ?"
+    coup_de_pouce: "Pensez à ce qu'un autre binôme peut en faire."
+    correction: |
+      Une astuce est réutilisable : symptôme, cause vérifiée, remède, preuve.
+    solution:
+      - titre: "Réponse"
+        texte: |
+          Une remarque décrit ; une astuce permet à quelqu'un d'autre d'éviter ou de résoudre un problème sans nous poser de question.
+  - id: "q2"
+    enonce: "Que doit contenir une entrée de journal de bord ?"
+    coup_de_pouce: "Chronologie, protocole, résultat."
+    correction: "Date, objectif, réglages, protocole, mesure, analyse, suite."
+    solution:
+      - titre: "Contenu"
+        texte: |
+          Assez de détails pour refaire la mesure : matériel, réglages, code, valeurs avec unités, capture.

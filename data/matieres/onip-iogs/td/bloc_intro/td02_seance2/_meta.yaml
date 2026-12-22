@@ -1,0 +1,16 @@
+id: bloc1_td02
+titre: "Séance 2 — Listes, fonctions, Numpy et matplotlib"
+chapitre_cours: "Outils Numériques pour l'Ingénieur·e en Physique (ONIP) — 5N-028-SCI"
+seance: 2
+niveau_public: [ecole_ingenieur, S5]
+exercices_ordre:
+  - bloc1_td02_ex01_listes_vecteur_temps
+  - bloc1_td02_ex02_fonction_get_list_temps_execution
+  - bloc1_td02_ex03_numpy_vectorisation
+  - bloc1_td02_ex04_signaux_matplotlib
+  - bloc1_td02_ex05_fonction_porte
+  - bloc1_td02_ex06_matrices_numpy
+  - bloc1_td02_ex07_equation_second_degre
+bloc: bloc1
+titre_bloc: "Bloc 1 — Introduction à Python scientifique"
+numero_td_dans_bloc: 2

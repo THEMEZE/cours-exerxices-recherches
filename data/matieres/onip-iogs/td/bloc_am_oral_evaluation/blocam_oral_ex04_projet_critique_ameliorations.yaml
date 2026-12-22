@@ -1,0 +1,84 @@
+id: blocam_oral_ex04
+intitule: 'Projet : présentation, résultats, critique et améliorations (5 points)'
+td: blocam_oral
+facultatif: false
+seance: 4
+cours_rattache:
+- onip.modulation_am
+- onip.fft
+metadonnees:
+  duree_estimee: 10
+  difficulte: 3
+  type_exercice: évaluation orale de projet
+  indispensable: true
+enonce_intro: Présentation de 5 min, résultats, recul et pistes d'amélioration (total 5 points).
+accroche_point_cours_essentiel:
+- duree_introduction: 1 min
+  titre: Recul
+  question_d_accroche: Votre démodulation marche-t-elle sur toute la durée du son ?
+  texte: '{\bf Une phase de porteuse inconnue ou qui dérive fait varier le volume.}'
+prerequis:
+- titre: Énoncé
+  texte: Les quatre étapes.
+objectifs_pedagogiques_etudiants:
+- titre: Critiquer
+  texte: Limites, causes, remèdes.
+objectifs_pedagogiques_enseignants:
+- titre: Faire écouter
+  texte: Écouter le son démodulé avec eux.
+point_cours: []
+liens_autres_disciplines:
+- discipline: Ingénierie
+  texte: Synchronisation d'un récepteur.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Résultat non vérifié
+  texte: Présenter un son sans l'avoir écouté ni regardé son spectre.
+bilan:
+- titre: À retenir
+  texte: Une démodulation se juge sur la durée entière.
+questions:
+- id: PJ1
+  enonce: '[N1, 1 pt] Présentation et exécution du code en 5 min.'
+  coup_de_pouce: Ne pas interrompre.
+  correction: Démarche claire, code qui s'exécute, temps respecté.
+  solution:
+  - titre: Notation
+    texte: '0,5 : démarche ; 0,5 : exécution. Ne pas pénaliser l''absence de diapositives.'
+- id: PJ2
+  enonce: '[N1, 1 pt] Résumer les résultats pour les trois fichiers.'
+  coup_de_pouce: Fréquences, indice, contenu des sons.
+  correction: $f_p=2000$ Hz, $f_m=400$ Hz, $m=0{,}5$ ; $6$ kHz ; $12$, $24$, $36$ kHz.
+  solution:
+  - titre: Notation
+    texte: '0,5 : \texttt{data\_01} ; 0,25 : \texttt{data\_02} ; 0,25 : \texttt{data\_03}.'
+- id: PJ5
+  enonce: '[N1, 0,5 pt] Qui a fait quoi ? Quelle difficulté ?'
+  coup_de_pouce: Demander la ligne concernée.
+  correction: Récit précis et cohérent.
+  solution:
+  - titre: Notation
+    texte: 0,5 si chacun décrit une difficulté réelle et sa solution.
+- id: PJ3
+  enonce: '[N3, 1,5 pt] Critiquez vos résultats : quelles hypothèses sont fragiles ?'
+  coup_de_pouce: Phase, fréquence exacte de la porteuse, coupure du filtre.
+  correction: Phase supposée nulle, fréquence supposée exacte, filtre et coupure choisis à la main.
+  solution:
+  - titre: Phase et fréquence
+    texte: 'Un écart $\Delta f$ multiplie le message par $\cos(2\pi\Delta f\,t+\varphi)$. Écart estimé par le code de référence : $+0{,}03$ Hz sur \texttt{data\_02}, $-0{,}23$ Hz sur \texttt{data\_02\_fr}, où le signe du signal finit par s''inverser.'
+  - titre: Filtre
+    texte: 'Coupure trop basse : son étouffé ; trop haute : bruit et résidus. Effets de bord au début et à la fin.'
+  - titre: Données
+    texte: Quantification de 0,04 V sur data\_01 ; fichiers incomplets ; contradiction de l'énoncé sur la modulante.
+  - titre: Notation
+    texte: 0,5 par critique pertinente et expliquée, trois au maximum.
+- id: PJ4
+  enonce: '[N3, 1 pt] Comment améliorer ? Deux pistes et leur validation.'
+  coup_de_pouce: Comment démoduler sans connaître la phase ?
+  correction: Démodulation en quadrature, suivi de phase, meilleur filtre, ajustement de l'enveloppe.
+  solution:
+  - titre: Pistes
+    texte: 'Calculer $I$ (cos) et $Q$ (sin) : $\sqrt{I^2+Q^2}=|m|$ est insensible à la phase, mais perd le signe ; la démodulation cohérente suit la phase et le conserve.'
+  - titre: Validation
+    texte: Signal synthétique avec phase et écart de fréquence connus.
+  - titre: Notation
+    texte: '0,5 : deux pistes ; 0,5 : validation.'

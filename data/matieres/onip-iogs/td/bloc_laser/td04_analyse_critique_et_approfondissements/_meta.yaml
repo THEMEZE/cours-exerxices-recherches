@@ -1,0 +1,14 @@
+id: bloclaser_td04
+titre: Analyse critique, D4σ, modes de Laguerre-Gauss
+chapitre_cours: Bloc Laser — Faisceaux laser et facteur M² / ONIP, Semestre 5
+seance: 4
+niveau_public:
+- ecole_ingenieur
+- S5
+exercices_ordre:
+- bloclaser_td04_ex01_analyse_critique_fond_et_ellipse
+- bloclaser_td04_ex02_methode_d4sigma
+- bloclaser_td04_ex03_modes_laguerre_gauss
+bloc: bloclaser
+titre_bloc: Bloc Laser — Caractérisation de faisceaux laser
+numero_td_dans_bloc: 4

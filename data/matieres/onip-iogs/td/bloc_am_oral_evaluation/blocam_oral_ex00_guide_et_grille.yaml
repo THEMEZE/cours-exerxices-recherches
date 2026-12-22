@@ -1,0 +1,77 @@
+id: blocam_oral_ex00
+intitule: 'Guide de l''examinateur : déroulé, grille sur 20, aide-mémoire des valeurs'
+td: blocam_oral
+facultatif: false
+seance: 4
+cours_rattache:
+- onip.modulation_am
+- onip.fft
+metadonnees:
+  duree_estimee: 10
+  difficulte: 1
+  type_exercice: évaluation orale de projet
+  indispensable: true
+enonce_intro: '{\bf Document réservé à l''enseignant.} Déroulé annoncé aux élèves : 10 min de préparation, puis 15 min réparties à titre indicatif en 5 min de présentation, 5 min de questions et 5 min de retours et d''échanges (voir la fiche « Retours et échanges »). Les diapositives sont facultatives ; l''énoncé AM demande au moins une exécution du code. Barème : physique 5, programmation 6, graphiques 4, projet 5.'
+accroche_point_cours_essentiel:
+- duree_introduction: 2 min
+  titre: Ce que l'on cherche à savoir
+  question_d_accroche: Savent-ils lire un spectre et expliquer leur démodulation ?
+  texte: '{\bf Trois preuves :} placer les raies sans calculer le code, expliquer une ligne, prévoir l''effet d''une modification.'
+prerequis:
+- titre: Préparation
+  texte: Avoir les trois fichiers et un casque pour écouter les sons démodulés.
+objectifs_pedagogiques_etudiants:
+- titre: Pour l'élève
+  texte: Relier formule, spectre et son.
+objectifs_pedagogiques_enseignants:
+- titre: Vérifier l'appropriation
+  texte: Alterner questions de physique et questions « montre-moi la ligne ».
+point_cours: []
+liens_autres_disciplines:
+- discipline: Métrologie
+  texte: Une fréquence se donne avec la résolution de l'analyse.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Juger à l'oreille seulement
+  texte: 'Un son reconnaissable peut venir d''un code incomplet : vérifier le spectre et le filtre.'
+bilan:
+- titre: Règle de notation
+  texte: Note commune sur les graphiques et résultats ; modulation individuelle sur les réponses.
+questions:
+- id: D1
+  enonce: Parcours express A.
+  coup_de_pouce: Une question par minute.
+  correction: PH1 (spectre), PR3 (FFT), PH3 (démodulation), PR6-a (sin ou cos), PJ3 (critique).
+  solution:
+  - titre: Détail
+    texte: Les graphiques se notent pendant la présentation.
+- id: D2
+  enonce: Parcours express B (binôme suivant).
+  coup_de_pouce: Mêmes compétences, autres questions.
+  correction: PH2 (indice), PR2 (Base64), PH4 (porteuse supprimée), PR6-b (axe des fréquences), PJ4 (améliorations).
+  solution:
+  - titre: Détail
+    texte: Même difficulté que le parcours A.
+- id: D3
+  enonce: 'Grille d''appropriation : ont-ils fait le travail eux-mêmes ?'
+  coup_de_pouce: Choisir une ligne au hasard.
+  correction: 'Acquis : explique, prévoit, corrige. Non acquis : ne sait pas ce que contient une variable.'
+  solution:
+  - titre: Signes favorables
+    texte: Cite la fréquence d'échantillonnage sans chercher ; a écouté ses sons ; raconte une erreur corrigée.
+  - titre: Signes d'alerte
+    texte: Ne sait pas expliquer \texttt{fftshift}, la normalisation ou le filtre présents dans son code.
+  - titre: Conduite à tenir
+    texte: Demander une modification en direct (PR6).
+- id: D4
+  enonce: 'Aide-mémoire : valeurs de référence.'
+  coup_de_pouce: Comparer avec les chiffres annoncés.
+  correction: '\texttt{data\_01} : $f_p=2000$ Hz, $f_m=400$ Hz, $A_p=0{,}50$ V, $m=0{,}50$.'
+  solution:
+  - titre: data\_01
+    texte: $N=4000$, $f_e=25$ kHz, durée $160$ ms, $\Delta f=6{,}25$ Hz ; raies à 1600, 2000, 2400 Hz d'amplitudes $0{,}125$ ; $0{,}50$ ; $0{,}125$ V.
+  - titre: data\_02
+    texte: '24 kHz, 16 bits, $181\,248$ échantillons ($7{,}55$ s), porteuse supprimée à $6000$ Hz. \texttt{data\_02\_fr} : $3{,}7$ s.'
+  - titre: data\_03
+    texte: 160 kHz ; porteuses supprimées à $12$, $24$, $36$ kHz. Le CSV dure $2$ s, le TXT $0{,}30$ s et en est le début.
+  - titre: Diagnostic des résultats faux
+    texte: 'Pic à 995 : FFT non normalisée. $m=0{,}25$ : facteur 2 oublié. Porteuse à $0{,}08$ : \texttt{fftfreq} sans \texttt{d=Te}. Porteuse à $-10\,500$ Hz : \texttt{fftshift} sur le spectre mais pas sur l''axe. Canaux à 12,5 / 25 / 37,5 kHz : $f_e$ calculée sur les deux premiers instants arrondis.'

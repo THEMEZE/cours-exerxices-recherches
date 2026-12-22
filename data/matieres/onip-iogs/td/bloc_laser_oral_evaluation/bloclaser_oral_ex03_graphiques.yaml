@@ -1,0 +1,85 @@
+id: bloclaser_oral_ex03
+intitule: 'Graphiques : points de contrôle et questions (4 points)'
+td: bloclaser_oral
+facultatif: false
+seance: 4
+cours_rattache:
+- onip.faisceaux_gaussiens
+- onip.moindres_carres
+metadonnees:
+  duree_estimee: 4
+  difficulte: 2
+  type_exercice: évaluation orale de projet
+  indispensable: true
+enonce_intro: Trois figures attendues (image, profils, $w(z)$) et la forme générale (total 4 points). Noter d'abord la figure, puis poser la question.
+accroche_point_cours_essentiel:
+- duree_introduction: 1 min
+  titre: Test de la figure isolée
+  question_d_accroche: La figure se comprend-elle sans le code ni l'oral ?
+  texte: '{\bf Titre, grandeurs, unités, légende, valeurs :} sans cela, la figure n''est pas exploitable.'
+prerequis:
+- titre: Matplotlib
+  texte: \texttt{imshow}, \texttt{plot}, \texttt{scatter}, \texttt{subplot}.
+objectifs_pedagogiques_etudiants:
+- titre: Lire une figure
+  texte: Commenter ce que la courbe montre et ce qu'elle ne montre pas.
+objectifs_pedagogiques_enseignants:
+- titre: Faire parler la figure
+  texte: 'Demander : où voyez-vous que le modèle est bon ou mauvais ?'
+point_cours: []
+liens_autres_disciplines:
+- discipline: Communication scientifique
+  texte: La figure est la première chose lue dans un rapport.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Unités
+  texte: Axes en pixels et légende en $\mu$m sans le dire ; « um » au lieu de $\mu$m.
+- titre: Mesures reliées par des segments
+  texte: Les points mesurés restent des points ; seul le modèle est une courbe continue.
+- titre: Modèle tracé sur les 15 abscisses
+  texte: 'La courbe est anguleuse : évaluer le modèle avec \texttt{np.linspace} sur 400 points.'
+- titre: Figures de référence imparfaites
+  texte: 'Elles n''ont pas de barre de couleur, de barres d''erreur ni de résidus : ne pas les prendre comme un maximum.'
+bilan:
+- titre: À retenir
+  texte: Une bonne figure montre à la fois le résultat et sa limite.
+questions:
+- id: GR1
+  enonce: '[N1, 1 pt] Image et barycentre : que faut-il y voir ?'
+  coup_de_pouce: Où est l'origine avec \texttt{imshow} ? Que signifie la couleur ?
+  correction: Axes nommés avec unité, barre de couleur, droites et croix sur le maximum, origine en haut à gauche.
+  solution:
+  - titre: À contrôler
+    texte: \texttt{plt.colorbar()} avec « niveaux de gris » ; \texttt{axvline(x\_bary)} verticale et \texttt{axhline(y\_bary)} horizontale ; aspect carré.
+  - titre: Piège
+    texte: 'Droites qui ratent le faisceau : formule de l''énoncé recopiée. Avec \texttt{imshow}, $y$ croît vers le bas.'
+  - titre: Notation
+    texte: '0,5 : axes, titre, barre de couleur ; 0,5 : droites correctes et commentées.'
+- id: GR4
+  enonce: '[N1, 0,5 pt] Lisibilité d''ensemble.'
+  coup_de_pouce: La figure est-elle lisible depuis le fond de la salle ?
+  correction: Polices lisibles, légendes hors des données, pas de chevauchement.
+  solution:
+  - titre: Notation
+    texte: 0,5 si lisible ; \texttt{tight\_layout} et taille de police adaptée.
+- id: GR2
+  enonce: '[N2, 1 pt] Profils et ajustement : le modèle est-il bon ?'
+  coup_de_pouce: Regarder le sommet et les pieds de la courbe.
+  correction: Données en points, ajustement en trait, $w$ avec unité ; écart visible au sommet de la coupe $x$.
+  solution:
+  - titre: À contrôler
+    texte: Abscisse en mm ou $\mu$m, deux sous-figures, légende avec la valeur de $w$.
+  - titre: Lecture critique
+    texte: 'Coupe $x$ : sommet mesuré à 171, ajusté à 165 ($A+B$) ; résidu rms $1{,}7$ niveaux. Un tracé des résidus est un plus.'
+  - titre: Notation
+    texte: '0,5 : figure complète ; 0,5 : commentaire de la qualité de l''ajustement.'
+- id: GR3
+  enonce: '[N2, 1,5 pt] Courbes $\omega_x(z)$ et $\omega_y(z)$ : commenter. La courbe passe-t-elle par les points ? Le col est-il en $z=0$ ?'
+  coup_de_pouce: Comparer les points à $z=-51$ mm et le modèle. La courbe est-elle symétrique par rapport aux données ?
+  correction: 'Allure hyperbolique ; avec $z_0=0$ le modèle est trop haut à gauche : le col est plutôt vers $-3$ à $-5$ mm.'
+  solution:
+  - titre: À contrôler
+    texte: Points mesurés, modèle continu, $z$ en mm, $w$ en $\mu$m, mêmes échelles en $x$ et $y$, $w_0$ et $M^2$ écrits sur la figure.
+  - titre: Lecture critique
+    texte: 'Écart systématique et non aléatoire : défaut de modèle, pas simple bruit. Barres d''erreur statistiques (0,1 à 3 $\mu$m) invisibles à cette échelle.'
+  - titre: Notation
+    texte: '0,5 : figure complète ; 0,5 : forme expliquée ; 0,5 : écart au modèle repéré.'

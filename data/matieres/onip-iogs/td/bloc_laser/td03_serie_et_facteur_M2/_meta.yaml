@@ -1,0 +1,13 @@
+id: bloclaser_td03
+titre: Ensemble des 15 images — rayons w(z) et facteur M²
+chapitre_cours: Bloc Laser — Faisceaux laser et facteur M² / ONIP, Semestre 5
+seance: 3
+niveau_public:
+- ecole_ingenieur
+- S5
+exercices_ordre:
+- bloclaser_td03_ex01_serie_images_et_rayons
+- bloclaser_td03_ex02_rayon_et_facteur_M2
+bloc: bloclaser
+titre_bloc: Bloc Laser — Caractérisation de faisceaux laser
+numero_td_dans_bloc: 3

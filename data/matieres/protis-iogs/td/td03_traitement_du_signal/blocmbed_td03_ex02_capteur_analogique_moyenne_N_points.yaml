@@ -1,0 +1,242 @@
+id: blocmbed_td03_ex02
+intitule: |
+  Capteur analogique : acquisition à intervalle régulier avec moyennage sur $N$ points
+td: blocmbed_td03
+facultatif: false
+seance: 2
+cours_rattache:
+  - mbed.ticker
+  - mbed.conversion_analogique_numerique
+  - mbed.capteur_analogique
+  - mbed.metrologie_embarquee
+
+metadonnees:
+  duree_estimee: "75 min"
+  difficulte: 3
+  type_exercice: "Mise en œuvre d'un capteur et validation métrologique"
+  indispensable: true
+
+enonce_intro: |
+  On dispose d'un capteur analogique tiré au sort (position angulaire,
+  température, distance, luminosité...). Il faut en faire l'acquisition à
+  intervalle régulier, en moyennant sur $N$ points, convertir la valeur
+  en grandeur physique et l'afficher sur la console série. On rédige le
+  protocole de test validant le système et une analyse succincte des
+  résultats.
+
+accroche_point_cours_essentiel:
+- duree_introduction: 3 min
+  titre: Une tension n'est pas une température
+  question_d_accroche: "Le microcontrôleur lit $0{,}62$. Est-ce chaud, loin, ou incliné ? Que faut-il savoir du capteur pour répondre ?"
+  texte: '{\bf Une mesure est une chaîne} : grandeur physique $\to$ tension (loi du capteur) $\to$ mot numérique (ADC) $\to$ grandeur physique (loi inverse). Il faut connaître la loi du capteur (documentation) et l''{\bf étalonner} par quelques points de référence.'
+
+prerequis:
+  - titre: "Échantillonnage par Ticker et affichage"
+    texte: |
+      Exercices précédents : \texttt{Ticker}, \texttt{AnalogIn}, conversion
+      de la valeur normalisée en volts.
+  - titre: "Documentation du capteur"
+    texte: |
+      Plage d'alimentation (ne pas dépasser $3{,}3$ V sur l'entrée de la
+      Nucléo), plage de sortie, loi $V=f(\text{grandeur})$ et sensibilité.
+
+objectifs_pedagogiques_etudiants:
+  - titre: "Mesurer une grandeur physique"
+    texte: |
+      Convertir la tension lue en grandeur physique et la mettre en
+      forme (unité, décimales cohérentes).
+  - titre: "Réduire le bruit par moyennage"
+    texte: |
+      Choisir $N$ en fonction du bruit observé et de la vitesse de
+      variation de la grandeur.
+  - titre: "Valider une mesure"
+    texte: |
+      Comparer à une référence, estimer répétabilité et incertitude.
+
+objectifs_pedagogiques_enseignants:
+  - titre: "Capteurs et alimentation"
+    texte: |
+      Vérifier avant toute connexion la tension maximale que le capteur
+      peut délivrer : une sortie référencée à $5$ V détruit l'entrée de
+      la Nucléo ; au besoin, ajouter un pont diviseur.
+
+point_cours:
+  - titre: "Moyenne sur $N$ points"
+    texte: |
+      $$\bar V=\frac1N\sum_{i=1}^{N}V_i,\qquad
+      \sigma_{\bar V}=\frac{\sigma_V}{\sqrt N}\ \text{(bruit blanc non corrélé).}$$
+      L'acquisition de $N$ points à la cadence $f_e$ dure $NT_e$ : la
+      période de mise à jour de la mesure est donc $NT_e$ (si la moyenne
+      est recalculée par blocs) ; la grandeur doit varier peu pendant
+      cette durée.
+  - titre: "Code de principe (moyenne par blocs)"
+    texte: |
+      \begin{verbatim}
+      #include "mbed.h"
+
+      #define N 16                        // points par moyenne
+
+      AnalogIn inCapteur(PA_0);           // capteur sur E1 / A0
+      Ticker   tik;
+
+      volatile float sum = 0;
+      volatile int   nb = 0;
+      volatile bool  ready = false;
+      volatile float mean_v = 0;          // moyenne en [0 ; 1]
+
+      void sampling() {
+          sum += inCapteur.read();
+          if (++nb == N) {                // bloc complet
+              mean_v = sum / N;
+              sum = 0; nb = 0;
+              ready = true;
+          }
+      }
+
+      int main() {
+          tik.attach(&sampling, 10ms);    // f_e = 100 Hz
+          while (true) {
+              if (ready) {
+                  ready = false;
+                  float volts = mean_v * 3.3f;
+                  printf("V = %.3f V\r\n", volts);
+                  // grandeur = a * volts + b  (etalonnage)
+              }
+          }
+      }
+      \end{verbatim}
+      L'affichage est fait dans la boucle principale (pas dans la
+      routine d'interruption), à l'aide d'un drapeau \texttt{ready}.
+
+outils_informatiques:
+  - titre: "Protocole de test"
+    texte: |
+      \begin{enumerate}
+        \item \textbf{Étalonnage} : relever la tension pour au moins 3
+          valeurs connues de la grandeur ; déterminer la droite
+          $V=aG+b$ (régression) et vérifier la linéarité.
+        \item \textbf{Bruit} : pour une grandeur fixe, enregistrer $200$
+          mesures avec $N=1$, puis avec différentes valeurs de $N$ ;
+          calculer l'écart-type et le comparer à $\sigma/\sqrt N$.
+        \item \textbf{Temps de réponse} : provoquer un échelon de la
+          grandeur et mesurer le temps pour atteindre $90\,\%$ de la
+          valeur finale en fonction de $N$.
+        \item \textbf{Répétabilité} : 3 séries de mesures indépendantes
+          pour estimer la dispersion.
+      \end{enumerate}
+
+validation_resultats:
+  - titre: "Contrôles"
+    texte: |
+      La valeur lue pour une entrée à $0$ V est inférieure à quelques
+      quanta ($0{,}8$ mV) ; une sortie de capteur à $3{,}3$ V sature à
+      $1$. L'écart-type mesuré diminue d'un facteur proche de
+      $\sqrt N$ (pour $N=16$, un facteur $4$) tant que le bruit est blanc ;
+      une saturation de ce gain indique un bruit corrélé (secteur,
+      dérive).
+
+interpretation_physique:
+  - titre: "Compromis bruit / réactivité"
+    texte: |
+      Plus $N$ est grand, plus la mesure est précise mais plus elle est
+      lente à suivre la grandeur. $N$ se choisit d'après la dynamique de
+      la grandeur : une température évolue en secondes, une position de
+      potentiomètre en dixièmes de secondes.
+
+liens_autres_disciplines:
+  - discipline: "Métrologie"
+    texte: |
+      On distingue la \emph{répétabilité} (dispersion à conditions
+      identiques) de la \emph{justesse} (écart à la valeur vraie) :
+      le moyennage améliore la première, pas la seconde.
+  - discipline: "Capteurs"
+    texte: |
+      La sensibilité du capteur (V par unité de grandeur) fixe la
+      résolution : résolution = quantum / sensibilité.
+
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Moyenne calculée avec des entiers"
+    texte: |
+      \texttt{int} pour la somme de valeurs normalisées donne $0$ : utiliser
+      \texttt{float}.
+  - titre: "Affichage dans la routine d'interruption"
+    texte: |
+      Ralentit l'échantillonnage et peut fausser la fréquence : afficher
+      dans la boucle principale.
+  - titre: "Variable partagée sans \\texttt{volatile}"
+    texte: |
+      Le drapeau \texttt{ready} peut ne jamais être vu comme modifié si
+      la variable n'est pas \texttt{volatile}.
+  - titre: "Fausse précision"
+    texte: |
+      Afficher $0{,}123456$ V alors que le quantum est $0{,}8$ mV : trois
+      décimales suffisent.
+
+remarques_pedagogiques_conseils_animation:
+  - titre: "Chaque capteur a sa loi"
+    texte: |
+      Les capteurs étant tirés au sort, imposer une fiche d'une demi-page :
+      principe, plage, loi $V=f(G)$, tension de sortie maximale, câblage.
+      Cette fiche sera réutilisée dans l'exercice « premier système ».
+
+bilan:
+  - titre: "À retenir"
+    texte: |
+      Mesurer = chaîne capteur-ADC-calcul ; moyenner sur $N$ points réduit
+      le bruit en $1/\sqrt N$ au prix de la réactivité ; la mesure se
+      valide par étalonnage et répétabilité.
+
+exercices_approfondissement:
+  - niveau: licence
+    titre: "Choix de N"
+    enonce: "Un bruit blanc d'écart-type $3$ mV (en tension) affecte la mesure. Quelle valeur de $N$ ramène l'écart-type sous $0{,}8$ mV (un quantum) ? Quelle durée d'acquisition pour $f_e=100$ Hz ?"
+    correction: "$N\\geq(3/0{,}8)^2\\approx14{,}1$ donc $N=15$ ou plus (on prend $N=16$). Durée $NT_e=16\\times10$ ms $=160$ ms."
+  - niveau: licence
+    titre: "Dithering"
+    enonce: "Pourquoi un léger bruit peut-il améliorer la résolution d'une mesure moyennée au-delà du quantum de l'ADC ?"
+    correction: "Un bruit d'amplitude comparable au quantum fait basculer aléatoirement le mot converti entre deux niveaux voisins ; la proportion d'états hauts dépend de la valeur vraie, donc la moyenne restitue des valeurs intermédiaires. Sans bruit, la moyenne de valeurs identiques ne gagne rien."
+
+questions:
+  - id: q1
+    enonce: |
+      Écrire le programme d'acquisition à intervalle régulier avec
+      moyennage sur $N$ points et affichage en grandeur physique pour le
+      capteur tiré au sort.
+    coup_de_pouce: |
+      Mettre dans la routine du \texttt{Ticker} uniquement la lecture et
+      la somme ; faire l'affichage dans \texttt{main}.
+    correction: "Voir le code de principe ; adapter la loi de conversion au capteur."
+    solution:
+      - titre: "Conversion en grandeur physique"
+        texte: |
+          Après étalonnage $V=aG+b$, la grandeur vaut
+          $G=(V-b)/a$ ; dans le code remplacer le commentaire par
+          \texttt{float g = (volts - b) / a;} et afficher avec l'unité.
+  - id: q2
+    enonce: |
+      Rédiger le protocole de test validant le système.
+    coup_de_pouce: |
+      Une grandeur de référence connue, des mesures répétées, une
+      comparaison à l'incertitude attendue.
+    correction: "Étalonnage, bruit, temps de réponse, répétabilité."
+    solution:
+      - titre: "Protocole"
+        texte: |
+          Reprendre les quatre étapes de la section « Protocole de test »
+          en indiquant pour chacune la grandeur d'entrée, la mesure
+          effectuée, la valeur attendue et le critère d'acceptation
+          (par exemple : écart à la référence inférieur à l'incertitude
+          du capteur).
+  - id: q3
+    enonce: |
+      Rédiger une analyse succincte des résultats obtenus.
+    coup_de_pouce: |
+      Comparer l'écart-type observé avec $\sigma/\sqrt N$ et discuter le
+      choix de $N$.
+    correction: "Bruit réduit en 1/√N ; N choisi selon la dynamique de la grandeur."
+    solution:
+      - titre: "Éléments d'analyse"
+        texte: |
+          Indiquer pour chaque $N$ testé l'écart-type, le gain par
+          rapport à $N=1$ et le temps de réponse ; conclure sur le $N$
+          retenu et justifier par la dynamique du phénomène mesuré.

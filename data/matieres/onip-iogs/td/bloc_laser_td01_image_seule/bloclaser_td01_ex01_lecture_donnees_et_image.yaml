@@ -1,0 +1,98 @@
+id: bloclaser_td01_ex01
+intitule: Lire data.csv et une image de caméra (Profil1.tif)
+td: bloclaser_td01
+facultatif: false
+seance: 1
+cours_rattache:
+- onip.images_numpy
+metadonnees:
+  duree_estimee: 50 min
+  difficulte: 2
+  type_exercice: traitement de données instrumentales
+  indispensable: true
+enonce_intro: 'Le projet exploite 15 images d''un faisceau laser prises à des distances $z$ différentes du col (waist). Les distances sont dans \texttt{data.csv} (colonne 1 en {\bf mm}, colonne 2 : nom du fichier image). Ici, on lit ce fichier et {\bf une} image (\texttt{Profil1.tif}, $z=-51$ mm), on affiche l''image et on en relève les extrema.'
+accroche_point_cours_essentiel:
+- duree_introduction: 4 min
+  titre: Un faisceau laser vu par une caméra
+  question_d_accroche: Une caméra voit une tache lumineuse. Que peut-on mesurer à partir d'une seule image ? De combien d'images a-t-on besoin pour savoir si le faisceau est « bon » ?
+  texte: '{\bf Une image donne la taille du faisceau à une distance $z$ ; la qualité du faisceau se lit dans l''évolution de cette taille avec $z$.} D''où les 15 images prises à des positions différentes.'
+prerequis:
+- titre: Python et Numpy
+  texte: Listes, tableaux, \texttt{np.append}, indexation 2D, Bloc 1.
+- titre: Matplotlib
+  texte: \texttt{plt.imread}, \texttt{plt.imshow}.
+objectifs_pedagogiques_etudiants:
+- titre: Lire un fichier CSV
+  texte: Comprendre ce que font les lignes fournies par l'énoncé et en proposer une version plus robuste.
+- titre: Contrôler le type des données
+  texte: Constater qu'une image « 8 bits » est ici stockée en \texttt{uint16} et en tirer les conséquences.
+objectifs_pedagogiques_enseignants:
+- titre: Points de vigilance
+  texte: '(i) Les fichiers sont des TIFF \texttt{uint16} big-endian (valeurs 0--222), alors que l''énoncé annonce 8 bits ; (ii) \texttt{data.csv} a 15 lignes mais le dossier contient 16 images plus \texttt{Profil5ini.tif} : \texttt{Profil16.tif} n''est pas référencé ; (iii) \texttt{Profil5ini.tif} est la même mesure que \texttt{Profil5.tif} avec un fond non nul (voir TD04).'
+point_cours:
+- titre: Structure d'une image
+  texte: 'Une image en niveaux de gris est un tableau \texttt{image[ligne, colonne]} $=$ \texttt{image[y, x]} : le {\bf premier} indice est l''ordonnée (vers le bas). Ici $500\times500$ pixels, valeurs de $0$ (noir) à $222$ au maximum selon l''image.'
+- titre: Unités
+  texte: $z$ est donné en {\bf mm} ; la taille d'un pixel est $4{,}65\ \mu$m ; la longueur d'onde est $1{,}3\ \mu$m. Les ajustements se font en unités SI (mètres) pour que les paramètres aient des ordres de grandeur comparables.
+outils_informatiques:
+- titre: Lecture robuste de data.csv
+  texte: |-
+    Les lignes fournies construisent deux tableaux en ajoutant un élément à la fois :
+    \begin{verbatim}
+    z = []; nom = []
+    with open('data.csv', 'r') as f:
+        reader = csv.reader(f, delimiter=',')
+        for row in reader:
+            z = np.append(z, float(row[0]))
+            nom = np.append(nom, row[1])
+    \end{verbatim}
+    Elles lisent chaque ligne, convertissent la 1\up{re} colonne en flottant et gardent la 2\up{e} comme chaîne : \texttt{z} contient les 15 positions (mm), \texttt{nom} les 15 noms de fichiers. Défaut : \texttt{np.append} {\bf recopie} le tableau à chaque appel (coût $O(n^2)$ au total) ; sans importance pour 15 lignes, mais à éviter pour 15\,000. Variante recommandée : accumuler dans des listes puis convertir une fois avec \texttt{np.array}, ouvrir avec \texttt{newline=''} (recommandation du module \texttt{csv}), et convertir $z$ en mètres.
+difficultes_numeriques:
+- titre: Entiers non signés
+  texte: 'Un \texttt{uint16} {\bf enroule} : \texttt{image - 5} vaut $65\,535$ là où \texttt{image} $<5$ (mesuré : maximum $65\,535$ au lieu de $166$). Convertir d''abord en \texttt{float64} : \texttt{image.astype(float)}. Les produits $I^2$ sont sûrs ici ($222^2=49\,284<65\,536$) mais cela tient du hasard des valeurs.'
+validation_resultats:
+- titre: Contrôles
+  texte: '(i) $z$ a 15 éléments de $-51$ à $+106$ mm, \texttt{nom[0]} vaut \texttt{Profil1.tif} ; (ii) image de forme $(500,500)$ ; (iii) \texttt{dtype} : \texttt{>u2} ; (iv) $I_{\max}=171$ et $I_{\min}=0$ pour \texttt{Profil1.tif}.'
+interpretation_physique:
+- titre: Ce que montre l'image
+  texte: 'Une tache brillante à peu près gaussienne, décentrée par rapport au centre du capteur (barycentre en $(241,265)$ pour un centre à $(249{,}5;249{,}5)$) : le faisceau ne se propage pas exactement selon l''axe de translation de la caméra.'
+liens_autres_disciplines:
+- discipline: Instrumentation
+  texte: Une caméra CCD/CMOS est une matrice de capteurs ; chaque pixel intègre une énergie convertie en niveaux de gris sur $n$ bits.
+- discipline: Informatique
+  texte: 'Boutisme (endianness) : l''ordre des octets des \texttt{uint16} d''un TIFF est déclaré dans le fichier ; une bibliothèque d''images le lit pour vous.'
+remarques_pedagogiques_ecueils_classiques:
+- titre: Confondre mm et m
+  texte: $z=-51$ correspond à $-0{,}051$ m ; un oubli de conversion donne un M$^2$ faux d'un facteur $10^3$.
+- titre: Lire \texttt{image[x, y]}
+  texte: L'indexation est \texttt{image[y, x]} ; l'inversion produit des profils transposés.
+- titre: Supposer 8 bits
+  texte: 'Le type est \texttt{uint16} : toute opération qui suppose des \texttt{uint8} (division, comparaison à $255$) est à vérifier.'
+remarques_pedagogiques_conseils_animation:
+- titre: Faire vérifier le type
+  texte: Demander à chaque binôme d'imprimer \texttt{image.dtype} et \texttt{image.max()} avant toute autre opération.
+bilan:
+- titre: À retenir
+  texte: Une image est un tableau \texttt{[y, x]} dont il faut contrôler type, forme et unités avant calcul ; $z$ en mm doit être converti ; le type entier non signé impose une conversion en flottant.
+questions:
+- id: Q1
+  enonce: Écrire les lignes de lecture de \texttt{data.csv} fournies. Que permettent-elles de faire ?
+  coup_de_pouce: Que contient \texttt{row} à chaque itération ? Quel est le type de \texttt{z} et de \texttt{nom} à la fin ?
+  correction: Elles lisent \texttt{data.csv} et construisent \texttt{z} (15 positions en mm, flottants) et \texttt{nom} (15 noms de fichiers).
+  solution:
+  - titre: Contrôle
+    texte: 'Avec la fonction \texttt{read\_positions} de \texttt{laser\_utils.py} : 15 lignes, $z$ de $-51$ à $106$ mm, \texttt{nom[0] = Profil1.tif}. Le fichier a des fins de ligne de type Windows (\texttt{CRLF}) et pas de saut de ligne final : \texttt{csv.reader} gère les deux.'
+- id: Q2
+  enonce: Lire \texttt{Profil1.tif} et l'afficher.
+  coup_de_pouce: \texttt{plt.imread} puis \texttt{plt.imshow}. Avant d'afficher, regarder la forme et le type du tableau.
+  correction: Tableau $(500,500)$ de type \texttt{uint16} ; faisceau décentré, de forme proche d'une gaussienne.
+  solution:
+  - titre: Conversion
+    texte: '\texttt{image = np.asarray(Image.open(''Profil1.tif'')).astype(float)} garantit un tableau \texttt{float64}. \texttt{plt.imread} renvoie ici un \texttt{uint16}, mais renverrait des flottants dans $[0,1]$ pour un PNG : le comportement dépend du format, d''où l''intérêt de convertir explicitement.'
+- id: Q4
+  enonce: Que valent l'intensité maximale et l'intensité minimale de l'image ?
+  coup_de_pouce: \texttt{image.max()}, \texttt{image.min()}. Que dire de la saturation de la caméra ?
+  correction: 'Maximum $171$, minimum $0$ : le capteur n''est pas saturé (la limite d''un 8 bits serait 255 ; pour la série, le maximum atteint $222$).'
+  solution:
+  - titre: Interprétation
+    texte: 'Un minimum à $0$ indique un fond nul après prétraitement des images. Le maximum varie d''une image à l''autre ($171$ pour \texttt{Profil1}, $200$ pour \texttt{Profil7}, $222$ pour \texttt{Profil16}) : l''exposition n''est pas constante, ce qui est sans conséquence pour la largeur du faisceau mais interdit de comparer les intensités absolues.'

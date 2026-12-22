@@ -1,0 +1,101 @@
+id: bloclaser_td01_ex02
+intitule: Calculer le barycentre d'une image (boucles, meshgrid, pièges d'indices)
+td: bloclaser_td01
+facultatif: false
+seance: 1
+cours_rattache:
+- onip.images_numpy
+metadonnees:
+  duree_estimee: 70 min
+  difficulte: 3
+  type_exercice: traitement de données instrumentales
+  indispensable: true
+enonce_intro: 'Le barycentre de l''image est le point moyen pondéré par l''intensité : c''est le centre du faisceau. On le calcule de trois façons (double boucle, \texttt{meshgrid}, \texttt{np.average}), on compare au résultat de la formule {\bf littérale} de l''énoncé et on trace les droites $x=x_{\rm bary}$ et $y=y_{\rm bary}$ sur l''image.'
+accroche_point_cours_essentiel:
+- duree_introduction: 3 min
+  titre: Où est le centre d'une tache lumineuse ?
+  question_d_accroche: Si un coin de l'image contient un peu de lumière parasite, le centre calculé reste-t-il le centre du faisceau ?
+  texte: '{\bf Non : le barycentre est une moyenne pondérée, il subit toute lumière, même faible, qui est loin du centre.} C''est l''objet de l''analyse critique (TD04).'
+prerequis:
+- titre: Exercice précédent
+  texte: Lecture d'image.
+- titre: Meshgrid
+  texte: '\texttt{np.meshgrid} : Bloc 1, séance 3.'
+objectifs_pedagogiques_etudiants:
+- titre: Vectoriser un calcul d'image
+  texte: Passer d'une double boucle à \texttt{meshgrid} et vérifier l'égalité des résultats.
+- titre: Détecter une convention incohérente
+  texte: Voir qu'une formule recopiée sans contrôle donne des axes inversés.
+objectifs_pedagogiques_enseignants:
+- titre: L'erreur de l'énoncé
+  texte: 'La formule donnée écrit $x_{\rm bary}=\sum_j\sum_i i\,I(i,j)/\sum I$ où $i$ est l''indice de {\bf ligne} ($1\ldots n$) : appliquée littéralement, elle donne une coordonnée de ligne notée $x$ et une origine à 1. Pour \texttt{Profil1} : $266{,}059$ au lieu de $240{,}886$ (colonne) ; et $241{,}886$ au lieu de $265{,}059$. L''étape 5 (tracer les droites et vérifier qu''elles se coupent au barycentre) permet aux étudiants de {\bf détecter} l''erreur : à encourager plutôt qu''à corriger d''emblée.'
+point_cours:
+- titre: Définition
+  texte: 'Pour une image $I(x,y)$ discrète : $x_{\rm bary}=\dfrac{\sum_{y}\sum_{x}x\,I(x,y)}{\sum_y\sum_xI(x,y)}$, de même pour $y_{\rm bary}$. C''est le centre de masse d''une plaque de densité $I$.'
+- titre: Meshgrid
+  texte: \texttt{X, Y = np.meshgrid(np.arange(nx), np.arange(ny))} fournit deux tableaux de forme $(n_y,n_x)$ avec \texttt{X[i,j] = j} (colonne) et \texttt{Y[i,j] = i} (ligne). Alors \texttt{(X*image).sum()/image.sum()} est $x_{\rm bary}$.
+outils_mathematiques:
+- titre: Moyenne pondérée et centre de masse
+  texte: '$x_{\rm bary}=\sum_kx_kw_k/\sum_kw_k$ avec $w_k=I_k\ge0$. Propriété utile : le barycentre est {\bf linéaire} en $I$ ; pour $I\to I+c$ (fond constant), $x_{\rm bary}\to\dfrac{S\,x_{\rm bary}+c\,N\,x_{\rm centre}}{S+cN}$ où $S=\sum I$, $N$ nombre de pixels et $x_{\rm centre}=249{,}5$.'
+outils_informatiques:
+- titre: Trois implémentations
+  texte: |-
+    \begin{verbatim}
+    # (a) double boucle (250 000 iterations Python) -- pedagogique
+    for i in range(ny):
+        for j in range(nx):
+            total += I[i, j]; sx += j * I[i, j]; sy += i * I[i, j]
+    # (b) vectorise
+    X, Y = np.meshgrid(np.arange(nx), np.arange(ny))
+    x_bary = (X * I).sum() / I.sum()
+    # (c) verification
+    x_bary = np.average(X, weights=I)
+    \end{verbatim}
+    La version (b) est environ cent fois plus rapide que (a) : le travail est fait en C par Numpy.
+algorithmes:
+- titre: Complexité
+  texte: Les trois versions sont en $O(n_xn_y)$ ; seule la constante change. La vectorisation fait aussi disparaître les erreurs de bornes de boucle.
+validation_resultats:
+- titre: Contrôles
+  texte: 'Pour \texttt{Profil1} : $(x_{\rm bary},y_{\rm bary})=(240{,}8859;\,265{,}0594)$ px pour les trois méthodes (écart $<10^{-9}$ px) ; formule littérale : $(266{,}0594;\,241{,}8859)=(y_{\rm bary}+1;\,x_{\rm bary}+1)$. Ces valeurs coïncident avec le notebook de l''enseignant (\texttt{essai-barycentre.ipynb}).'
+interpretation_physique:
+- titre: Décentrage
+  texte: 'Le centre de l''image est en $(249{,}5;\,249{,}5)$ : le faisceau est décalé de $\approx(-8{,}6;\,+15{,}6)$ px, soit $\approx(-40;\,+72)\ \mu$m. Sur la série, le barycentre bouge de $x\approx201$ à $380$ px : le faisceau n''est pas parallèle à l''axe de translation de la caméra.'
+liens_autres_disciplines:
+- discipline: Mécanique
+  texte: Même formule que le centre de masse d'un solide de densité $\rho(x,y)$.
+- discipline: Statistiques
+  texte: Le barycentre est la moyenne d'une loi de probabilité $p(x,y)=I/\sum I$ ; les variances de la même loi fourniront le D4$\sigma$ (TD04).
+remarques_pedagogiques_ecueils_classiques:
+- titre: Recopier la formule de l'énoncé
+  texte: 'Les étudiants qui appliquent $\sum i\,I(i,j)$ obtiennent $x_{\rm bary}=266{,}06$ et tracent \texttt{plt.axvline(266)} : la droite verticale est à côté du faisceau. Question à poser : « quel indice parcourt les colonnes ? ».'
+- titre: Origine à 1
+  texte: Python indexe depuis $0$ ; la formule (indices de $1$ à $n$) décale le résultat de $+1$ px.
+- titre: Entiers non signés
+  texte: '\texttt{(X*image)} avec \texttt{image} en \texttt{uint16} et \texttt{X} en entiers peut dépasser $65\,535$ : convertir en flottant avant.'
+remarques_pedagogiques_conseils_animation:
+- titre: Laisser l'erreur apparaître
+  texte: 'Ne pas signaler la convention de l''énoncé : le tracé de l''étape 5 est conçu pour la révéler. Prévoir 10 minutes de discussion.'
+bilan:
+- titre: À retenir
+  texte: Un barycentre se calcule en une ligne avec \texttt{meshgrid} ; $x$ est l'indice de colonne ; on valide un calcul en traçant le résultat ; une formule d'énoncé doit être testée, pas crue.
+exercices_approfondissement:
+- niveau: licence
+  titre: Effet d'un fond constant sur le barycentre
+  enonce: On ajoute un fond constant $c$ à \texttt{Profil1}. (1) Établir la formule du nouveau barycentre. (2) Calculer le décalage pour $c=5$ et $c=20$. (3) Vérifier numériquement.
+  correction: '(1) $x''=\dfrac{\sum x(I+c)}{\sum(I+c)}=\dfrac{S\,x_{\rm bary}+c\sum_{\rm pixels}x}{S+cN}$ et $\sum x=N\,x_{\rm centre}$ avec $x_{\rm centre}=249{,}5$ : le barycentre est tiré vers le centre de l''image avec un poids $cN/(S+cN)$. (2) $S=1\,493\,884$, $N=250\,000$, $x_{\rm bary}=240{,}886$ : $c=5$ donne $x''=244{,}81$ ; $c=20$ donne $x''=247{,}52$ (décalages totaux, avec $y$ : $8{,}10$ px et $13{,}69$ px). (3) Les valeurs mesurées sont identiques : $244{,}81$ et $247{,}52$. Un fond de seulement $5$ niveaux sur un maximum de $171$ déplace le barycentre de plus de 8 pixels.'
+questions:
+- id: Q3
+  enonce: Calculer les coordonnées du barycentre $(x_{\rm bary},y_{\rm bary})$ en pixels par trois méthodes.
+  coup_de_pouce: Une double boucle d'abord, puis \texttt{np.meshgrid}. Quel tableau contient les indices de colonne ?
+  correction: $(240{,}886;\,265{,}059)$ px par les trois méthodes.
+  solution:
+  - titre: Comparaison
+    texte: 'Double boucle, \texttt{meshgrid} et \texttt{np.average} coïncident à $10^{-9}$ px. La formule littérale de l''énoncé donne $(266{,}059;\,241{,}886)$ : les deux coordonnées sont échangées et décalées de $1$.'
+- id: Q5
+  enonce: Tracer sur l'image les droites $x=x_{\rm bary}$ et $y=y_{\rm bary}$. Se coupent-elles au barycentre du faisceau ?
+  coup_de_pouce: \texttt{plt.axvline(x=...)} trace une droite verticale, c'est-à-dire à $x$ constant. Si les droites croisent le faisceau en dehors du maximum, que soupçonner ?
+  correction: Oui avec $(240{,}9;\,265{,}1)$ ; non avec les valeurs de la formule littérale.
+  solution:
+  - titre: Diagnostic visuel
+    texte: 'Avec $x_{\rm bary}=266{,}06$ (formule littérale), la droite verticale passe à $25$ px à droite du centre du faisceau, et la droite horizontale à $23$ px au-dessus : le point d''intersection est hors du maximum. Ce contrôle visuel est la seule validation de l''étape 3 ; une erreur sur les axes passe inaperçue d''un test purement numérique.'

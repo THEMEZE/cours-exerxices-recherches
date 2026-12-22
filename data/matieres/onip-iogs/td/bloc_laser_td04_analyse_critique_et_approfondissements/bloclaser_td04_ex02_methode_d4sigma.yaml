@@ -1,0 +1,127 @@
+id: bloclaser_td04_ex02
+intitule: 'Pour aller plus loin : la méthode D4$\sigma$ avec orientation de l''ellipse'
+td: bloclaser_td04
+facultatif: true
+seance: 4
+cours_rattache:
+- onip.faisceaux_gaussiens
+- onip.images_numpy
+metadonnees:
+  duree_estimee: 120 min
+  difficulte: 5
+  type_exercice: traitement de données instrumentales
+  indispensable: false
+enonce_intro: 'On implémente la méthode D4$\sigma$ (second moment) : le diamètre du faisceau est $D=4\sigma$ où $\sigma$ est l''écart-type de la distribution d''intensité. On prend en compte l''orientation de l''ellipse, on évalue les tailles le long des axes principaux et on en déduit l''ellipticité. L''exercice est facultatif.'
+accroche_point_cours_essentiel:
+- duree_introduction: 4 min
+  titre: Mesurer la taille d'un faisceau sans modèle
+  question_d_accroche: Un faisceau n'est pas gaussien. Comment définir sa taille ? Faut-il ajuster quand même une gaussienne ?
+  texte: '{\bf On peut définir la taille par la dispersion de l''intensité elle-même : l''écart-type $\sigma$ ; D4$\sigma$ $=4\sigma$.} Aucun modèle n''est requis, mais la méthode pèse fortement les ailes (poids $r^2$), donc le bruit et le halo.'
+prerequis:
+- titre: TD04 ex.1
+  texte: Biais d'orientation.
+- titre: Algèbre linéaire
+  texte: \texttt{np.linalg.eigh}, diagonalisation d'une matrice symétrique.
+objectifs_pedagogiques_etudiants:
+- titre: Implémenter un estimateur par moments
+  texte: Calculer centroïde et matrice de covariance d'une image, en déduire axes et angle.
+- titre: Mesurer la sensibilité à la fenêtre
+  texte: Montrer que le D4$\sigma$ dépend du protocole de traitement (fond, fenêtre) et justifier un protocole.
+objectifs_pedagogiques_enseignants:
+- titre: Résultat important et délicat
+  texte: 'Sur ces données le D4$\sigma$ est {\bf très sensible à la fenêtre}, à cause d''un halo large et faible. Exemple mesuré sur \texttt{Profil7} ($z=0$, ajustement gaussien : $w=84\ \mu$m) : fenêtre $\pm30$ px : $87{,}1\ \mu$m ; $\pm60$ px : $123{,}0$ ; $\pm90$ px : $167{,}1$ ; $\pm200$ px : $252{,}3$ ; la procédure itérative « $3\times$D4$\sigma$ » {\bf diverge} vers $252{,}3$. Profil radial de l''intensité moyenne (niveaux) : $87$ pour $r<18$ px, $5{,}2$ pour $18$--$36$, $0{,}61$ pour $36$--$54$, $0{,}36$ pour $54$--$90$, $0{,}10$ pour $100$--$150$, puis $0$ : un faisceau gaussien donnerait moins de $10^{-3}$ au-delà de $36$ px.'
+point_cours:
+- titre: Définition (ISO 11146)
+  texte: 'Pour une intensité $I(x,y)$ : $\bar x=\iint xI/\iint I$, $\sigma_{xx}=\iint(x-\bar x)^2I/\iint I$, $\sigma_{xy}=\iint(x-\bar x)(y-\bar y)I/\iint I$. Le D4$\sigma$ selon les axes principaux vaut $4\sqrt{\lambda_\pm}$ ($\lambda_\pm$ valeurs propres de $\Sigma$). Pour un faisceau gaussien $I\propto e^{-2r^2/w^2}$ : $\sigma=w/2$ et D4$\sigma=2w$.'
+- titre: Propriété utile
+  texte: 'La largeur de second moment $W=D4\sigma/2$ obéit en espace libre à $W^2(z)=W_0^2+\Theta^2(z-z_0)^2$ {\bf pour tout faisceau}, gaussien ou non (loi de propagation des moments, Siegman), avec $M^2=\pi W_0\Theta/\lambda$ : c''est la définition ISO du $M^2$. Démontré dans le premier approfondissement ci-dessous (niveau ENS / X).'
+outils_mathematiques:
+- titre: Diagonalisation
+  texte: $\Sigma\,v_\pm=\lambda_\pm v_\pm$ ; l'angle du grand axe avec $x$ est $\theta=\tfrac12\arctan2(2\sigma_{xy},\sigma_{xx}-\sigma_{yy})$ ; l'ellipticité $\epsilon=\sqrt{\lambda_-/\lambda_+}\in]0,1]$. L'angle n'est défini qu'à $180^\circ$ près et devient instable quand $\epsilon\to1$.
+algorithmes:
+- titre: Protocole reproductible retenu
+  texte: |-
+    \begin{enumerate}[label=\arabic*.]
+    \item $w_{\rm fit}$ = plus grand rayon gaussien ajusté (TD02) ;
+    \item fenêtre carrée fixe de demi-côté $2{,}5\,w_{\rm fit}$ ($=5\sigma$) centrée sur le centre robuste ;
+    \item fond = moyenne des pixels d'une couronne de $15$ px juste à l'extérieur ;
+    \item moments d'ordre 2 dans la fenêtre, diagonalisation ;
+    \item si la fenêtre sort du capteur : mesure déclarée {\bf non applicable}.
+    \end{enumerate}
+difficultes_numeriques:
+- titre: Sensibilité au bruit et au halo
+  texte: 'Chaque pixel contribue par $I\,r^2$ : un halo de niveau moyen $0{,}1$ sur une couronne de rayon $100$--$150$ px apporte $\sim6\times10^7$ à $\iint I r^2$ contre $\sim10^7$ pour le cœur du faisceau. Remède : fenêtre limitée et soustraction du fond local ; la procédure itérative ISO suppose un fond stable, ce qui n''est pas le cas ici.'
+validation_resultats:
+- titre: Validation sur ellipse synthétique et résultats
+  texte: 'Ellipse $a=60$, $b=90$ px, $\theta=30^\circ$ (fenêtre complète, sans fond) : $\mathrm{D4}\sigma/2=90{,}00$ et $60{,}00$ px (exacts), angle du grand axe $-60{,}0^\circ$ ($\equiv120^\circ$), centroïde $(250{,}00;\,250{,}00)$. Sur la série, $9$ images sur $15$ sont exploitables (fenêtre dans le capteur) : ellipticité $0{,}89$ à $0{,}97$ ; $\mathrm{D4}\sigma/2$ du grand axe de $434{,}9\ \mu$m ($z=-51$) à $91{,}9\ \mu$m ($z=0$) puis $339{,}5\ \mu$m ($z=44$). Les images de $z\ge56$ mm ou décentrées ($z=26$) ne sont pas utilisables. $M^2$ (col libre, $9$ points) : $1{,}53\pm0{,}30$ (grand axe), $1{,}28\pm0{,}26$ (petit axe).'
+interpretation_physique:
+- titre: Ce que disent les résultats
+  texte: 'D4$\sigma/2$ est systématiquement un peu supérieur à $w_{\rm fit}$ (par exemple $91{,}9$ contre $84{,}1$ à $z=0$) : le second moment inclut les ailes, l''ajustement gaussien non. Les deux $M^2$ sont compatibles ($1{,}39\pm0{,}05$ contre $1{,}53\pm0{,}30$ et $1{,}28\pm0{,}26$) mais l''incertitude du D4$\sigma$ est ici cinq à six fois plus grande, faute de points ($9$ au lieu de $15$). L''angle n''est pas fiable : il varie de $-34{,}5^\circ$ à $+75{,}8^\circ$ pour une ellipticité de $0{,}89$--$0{,}97$ (quasi circulaire).'
+liens_autres_disciplines:
+- discipline: Probabilités
+  texte: Une image normalisée est une densité de probabilité 2D ; D4$\sigma$ $=4\times$ écart-type ; la matrice de covariance est la même que celle de l'analyse en composantes principales (ACP).
+- discipline: Normes
+  texte: 'ISO 11146 définit $M^2$ par les moments d''ordre 2 : c''est la méthode normative, contrairement à l''ajustement gaussien.'
+remarques_pedagogiques_ecueils_classiques:
+- titre: Intégrer sur toute l'image
+  texte: 'Donne $252\ \mu$m au lieu de $\sim90\ \mu$m sur \texttt{Profil7} : le halo fausse tout.'
+- titre: Confondre D4$\sigma$ et $w$
+  texte: 'D4$\sigma=2w$ pour une gaussienne : comparer le {\bf rayon} D4$\sigma/2$ à $w$.'
+- titre: Oublier de centrer
+  texte: Les moments centrés exigent le centroïde ; des moments non centrés mélangent position et taille.
+remarques_pedagogiques_conseils_animation:
+- titre: Tracer la sensibilité
+  texte: 'Faire tracer D4$\sigma$ en fonction de la taille de la fenêtre : le plateau (quand il existe) donne la valeur ; ici il n''existe pas et la discussion porte sur le protocole.'
+bilan:
+- titre: À retenir
+  texte: 'D4$\sigma$ $=4\sigma$ se calcule par les moments et la diagonalisation de $\Sigma$ ; il est exact pour une ellipse synthétique ; il est très sensible aux ailes et au fond : le protocole (fenêtre, fond) fait partie du résultat.'
+exercices_approfondissement:
+- niveau: master
+  titre: D4$\sigma$ d'une gaussienne tronquée par une fenêtre
+  enonce: Une gaussienne 1D d'écart-type $\sigma$ est intégrée sur $[-L,L]$. Quelle est la variance tronquée ? Pour quelle valeur de $L/\sigma$ l'erreur relative sur D4$\sigma$ est-elle inférieure à $10^{-3}$ ?
+  correction: '$\sigma_L^2=\dfrac{\int_{-L}^Lx^2e^{-x^2/2\sigma^2}dx}{\int_{-L}^Le^{-x^2/2\sigma^2}dx}=\sigma^2\Big[1-\dfrac{2(L/\sigma)\,\varphi(L/\sigma)}{2\Phi(L/\sigma)-1}\Big]$ où $\varphi,\Phi$ sont la densité et la fonction de répartition de la loi normale centrée réduite. Pour $L=5\sigma$ ($=2{,}5w$) : $\varphi(5)=1{,}49\times10^{-6}$, d''où un biais relatif sur $\sigma^2$ de l''ordre de $10^{-5}$ : négligeable. Pour $L=3\sigma$ : $2\cdot3\cdot\varphi(3)=2{,}66\times10^{-2}$, biais $\approx2{,}7\,\%$ sur $\sigma^2$, $1{,}3\,\%$ sur D4$\sigma$. Il suffit donc de $L\gtrsim4\sigma$ ($=2w$) pour $10^{-3}$ ; le choix $2{,}5\,w$ est prudent. Cette troncature est un biais {\bf à la baisse} ; les ailes non gaussiennes (halo) donnent un biais à la hausse.'
+- niveau: master
+  titre: '[Niveau ENS / X] Loi de propagation des moments, invariance de $M^2$ et inégalité $M^2\ge1$'
+  enonce: |-
+    Cadre : champ scalaire paraxial à une dimension transverse $\psi(x,z)$ (le raisonnement est identique pour $y$), normalisé par $\int|\psi|^2dx=1$, solution de $i\,\partial_z\psi=-\dfrac1{2k_0}\partial_x^2\psi$ avec $k_0=2\pi/\lambda$. On suppose $\psi(\cdot,0)$ et $x\psi$, $\partial_x\psi$ de carré intégrable (moments finis). On note $X$ la multiplication par $x$, $K=-i\partial_x$ (donc $[X,K]=i$), $\bar x,\bar k$ les moyennes, $\sigma_x^2$ la variance de $x$ sous $|\psi|^2$, $\sigma_k^2$ celle de $k$ sous $|\hat\psi|^2/2\pi$, et $C=\tfrac12\langle(X-\bar x)(K-\bar k)+(K-\bar k)(X-\bar x)\rangle$.
+    (1) Montrer que $U(z)^\dagger XU(z)=X+\dfrac z{k_0}K$, où $U(z)=e^{-izK^2/2k_0}$. (2) En déduire, {\bf sans hypothèse sur la forme du faisceau}, $\sigma_x^2(z)=\sigma_x^2(0)+2\dfrac z{k_0}C+\dfrac{z^2}{k_0^2}\sigma_k^2$, puis $\sigma_x^2(z)=\sigma_0^2+\Theta^2(z-z_0)^2$ en précisant $z_0,\sigma_0,\Theta$. (3) Montrer que $\sigma_x^2\sigma_k^2-C^2$ ne dépend pas du plan $z$ où on la calcule. (4) Démontrer $\sigma_x^2\sigma_k^2-C^2\ge\tfrac14$ et caractériser le cas d'égalité. (5) En déduire que $M^2:=4\pi\sigma_0\Theta/\lambda$ vérifie $M^2\ge1$, avec égalité si et seulement si le faisceau est gaussien (à courbure de phase près), et que $M^2=\pi W_0\Theta_W/\lambda$ pour la largeur $W=D4\sigma/2=2\sigma_x$. (6) Calculer $M^2$ pour $\mathrm{HG}_m$.
+  correction: |-
+    {\bf (1)} $U$ est unitaire et commute avec $K$ ($K^2$ est une fonction de $K$). Comme $\dfrac{dU}{dz}=-\dfrac{iK^2}{2k_0}U$, on a $\dfrac d{dz}\big(U^\dagger XU\big)=U^\dagger\dfrac{i}{2k_0}[K^2,X]\,U$. Or $[K,X]=-i$, donc $[K^2,X]=K[K,X]+[K,X]K=-2iK$ et $\dfrac d{dz}(U^\dagger XU)=\dfrac{1}{k_0}U^\dagger KU=\dfrac K{k_0}$ (car $U^\dagger KU=K$). Avec $U(0)=1$, on intègre : $U^\dagger XU=X+\dfrac z{k_0}K$. (Interprétation : un faisceau est un « paquet d'ondes » dont chaque composante $k$ se propage à la pente $k/k_0$.)
+
+    {\bf (2)} Les moments à la distance $z$ sont ceux de $\psi_0$ pour l'opérateur $X_z=X+(z/k_0)K$ : $\bar x(z)=\bar x+\dfrac z{k_0}\bar k$ et, la variance étant quadratique, $\mathrm{Var}(aX+bK)=a^2\sigma_x^2+2ab\,C+b^2\sigma_k^2$ ({\bf la covariance doit être symétrisée} car $X$ et $K$ ne commutent pas). Avec $a=1$, $b=z/k_0$ : $\sigma_x^2(z)=\sigma_x^2(0)+2\dfrac z{k_0}C+\dfrac{z^2}{k_0^2}\sigma_k^2$, polynôme du second degré en $z$ de {\bf coefficient dominant strictement positif} ($\sigma_k>0$). Sa forme canonique donne $\sigma_x^2(z)=\sigma_0^2+\Theta^2(z-z_0)^2$ avec $\Theta=\sigma_k/k_0$, $z_0=-k_0C/\sigma_k^2$ et $\sigma_0^2=\sigma_x^2(0)-C^2/\sigma_k^2$. Aucune forme particulière du faisceau n'a été utilisée : la loi hyperbolique $W^2=W_0^2+\Theta_W^2(z-z_0)^2$ vaut pour tout faisceau de moments finis, ce qui justifie l'ajustement de $w^2(z)$ ou de $(D4\sigma/2)^2$ par une parabole.
+
+    {\bf (3)} $\sigma_k^2$ est indépendant de $z$ ($|\hat\psi(k,z)|$ ne change pas : la propagation n'ajoute qu'une phase). Dans le plan $z$ : $C(z)=C+\dfrac z{k_0}\sigma_k^2$ (même calcul avec $\mathrm{Cov}(X+\tfrac z{k_0}K,K)$). Alors $\sigma_x^2(z)\sigma_k^2-C(z)^2=\big(\sigma_x^2+2tC+t^2\sigma_k^2\big)\sigma_k^2-(C+t\sigma_k^2)^2=\sigma_x^2\sigma_k^2-C^2$ avec $t=z/k_0$. Cet invariant vaut $\sigma_0^2\sigma_k^2$ : le produit {\bf taille au col $\times$ divergence} est une propriété intrinsèque du faisceau.
+
+    {\bf (4)} Quitte à translater en $x$ et à multiplier $\psi$ par $e^{-i\bar kx}$, on suppose $\bar x=\bar k=0$. Posons $f=X\psi$ et $g=K\psi$ ; $\|f\|^2=\sigma_x^2$, $\|g\|^2=\sigma_k^2$ et $\langle f,g\rangle=\langle\psi|XK|\psi\rangle=\tfrac12\langle XK+KX\rangle+\tfrac12\langle[X,K]\rangle=C+\tfrac i2$. L'inégalité de Cauchy--Schwarz $|\langle f,g\rangle|^2\le\|f\|^2\|g\|^2$ s'écrit $C^2+\tfrac14\le\sigma_x^2\sigma_k^2$ : {\bf inégalité de Robertson--Schrödinger}. Égalité $\iff g=\mu f$ avec $\mu\in\mathbb C$ : $-i\psi'=\mu x\psi$, soit $\psi\propto\exp(i\mu x^2/2)$ ; l'intégrabilité impose $\mathrm{Im}\,\mu>0$ : c'est une {\bf gaussienne complexe} $e^{-(a-ib)x^2}$ ($a>0$), c'est-à-dire un faisceau gaussien avec courbure de phase $b$.
+
+    {\bf (5)} Avec $\Theta=\sigma_k/k_0=\lambda\sigma_k/2\pi$ : $M^2=4\pi\sigma_0\Theta/\lambda=2\sigma_0\sigma_k=2\sqrt{\sigma_x^2\sigma_k^2-C^2}\ge2\sqrt{1/4}=1$, avec égalité exactement dans le cas gaussien. Pour $W=2\sigma_x$ : $W_0=2\sigma_0$ et $\Theta_W=2\Theta$, d'où $\pi W_0\Theta_W/\lambda=4\pi\sigma_0\Theta/\lambda=M^2$ : c'est la définition ISO 11146 du $M^2$ à partir des largeurs D4$\sigma$.
+
+    {\bf (6)} Pour $\mathrm{HG}_m$ sans courbure, $C=0$ et $\sigma_x^2\sigma_k^2=(2m+1)^2/4$ (oscillateur harmonique : $\langle x^2\rangle\langle k^2\rangle=(m+\tfrac12)^2$) : $M^2=2m+1$.
+
+    {\bf Vérification numérique} (\texttt{laser\_06\_moments\_et\_M2.py}, propagation exacte par FFT) : pour $\mathrm{HG}_2$ avec courbure, une super-gaussienne avec courbure et une gaussienne avec courbure, l'écart relatif à la loi quadratique est $\le2{,}7\times10^{-10}$ ; l'invariant vaut $6{,}25$ ; $0{,}3427$ ; $0{,}2500$, donc $M^2=5{,}000$ ; $1{,}171$ ; $1{,}000$ (tous $\ge1$, égalité pour la gaussienne) ; $M^2(\mathrm{HG}_m)=1,3,5,7$.
+
+    {\bf Limites} : (i) la démonstration suppose $\sigma_x,\sigma_k<\infty$ : une ouverture à bords nets donne un spectre en sinc dont la variance diverge ($M^2=\infty$) ; (ii) sur une image réelle, un halo faible et large décroissant plus lentement que $r^{-4}$ rend $\sigma_x$ infini en théorie (et, en pratique, très dépendant de la fenêtre d'intégration), ce qu'on observe sur \texttt{Profil7} ; (iii) pour un faisceau {\bf tordu} (astigmatisme intrinsèque) les définitions ISO utilisent les dix moments d'ordre 2 ; la démonstration ci-dessus reste valable pour chaque marginale $x$ ou $y$, mais $M^2_x$ et $M^2_y$ ne décrivent alors plus tout le faisceau.
+questions:
+- id: P1
+  enonce: 'Implémenter le D4$\sigma$ : centroïde, matrice de covariance, axes principaux, angle, ellipticité. Valider sur une ellipse synthétique.'
+  coup_de_pouce: Avec \texttt{meshgrid}, écrire $\sum(X-\bar x)^2I/\sum I$, $\sum(X-\bar x)(Y-\bar y)I/\sum I$, puis \texttt{np.linalg.eigvalsh}.
+  correction: Rayons $90{,}00$ et $60{,}00$ px retrouvés exactement, angle $-60^\circ$ ($\equiv120^\circ$ mod $180^\circ$).
+  solution:
+  - titre: Code essentiel
+    texte: |-
+      \begin{verbatim}
+      xc = (X * I).sum() / I.sum();  yc = (Y * I).sum() / I.sum()
+      vxx = ((X - xc)**2 * I).sum() / I.sum()
+      vyy = ((Y - yc)**2 * I).sum() / I.sum()
+      vxy = ((X - xc) * (Y - yc) * I).sum() / I.sum()
+      val = np.linalg.eigvalsh([[vxx, vxy], [vxy, vyy]])
+      w_grand, w_petit = 2*np.sqrt(val.max()), 2*np.sqrt(val.min())
+      theta = 0.5 * np.arctan2(2*vxy, vxx - vyy)
+      \end{verbatim}
+- id: P2
+  enonce: Appliquer le D4$\sigma$ à la série, évaluer l'ellipticité et la sensibilité au protocole.
+  coup_de_pouce: 'Intégrer d''abord sur toute l''image : que constate-t-on pour \texttt{Profil7} ? Réduire la fenêtre et tracer le résultat.'
+  correction: 'Intégré sur toute l''image : $252{,}3\ \mu$m ; fenêtre fixe de $2{,}5\,w_{\rm fit}$ : $91{,}9\ \mu$m ; $w_{\rm fit}=84{,}1\ \mu$m. Ellipticité $0{,}89$ à $0{,}97$.'
+  solution:
+  - titre: Conclusion
+    texte: 'Le protocole fait partie du résultat : le D4$\sigma$ « sans protocole » est faux d''un facteur $3$ ; avec le protocole fixe il est cohérent avec l''ajustement (écart de $9\,\%$ dû aux ailes). L''ellipticité est faible ; le faisceau est quasi circulaire. Les images de $z\ge56$ mm sont trop grandes pour le capteur : on les exclut au lieu de les tronquer.'

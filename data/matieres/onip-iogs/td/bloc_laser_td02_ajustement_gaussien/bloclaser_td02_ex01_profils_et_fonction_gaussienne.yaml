@@ -1,0 +1,90 @@
+id: bloclaser_td02_ex01
+intitule: Profils transverses et fonction gaussienne $A+B\,e^{-2(x-x_0)^2/w^2}$
+td: bloclaser_td02
+facultatif: false
+seance: 2
+cours_rattache:
+- onip.faisceaux_gaussiens
+metadonnees:
+  duree_estimee: 60 min
+  difficulte: 3
+  type_exercice: traitement de données instrumentales
+  indispensable: true
+enonce_intro: On extrait de \texttt{Profil1.tif} les deux profils passant par le barycentre, on écrit la fonction gaussienne à quatre paramètres, on explique la signification de chacun et on la teste.
+accroche_point_cours_essentiel:
+- duree_introduction: 3 min
+  titre: 'Que mesure-t-on : la taille de la tache ?'
+  question_d_accroche: La tache n'a pas de bord net. Comment définir « sa taille » de façon reproductible ?
+  texte: '{\bf On convient du rayon à $1/e^2$ de l''intensité.} Pour un faisceau gaussien, $86{,}5\,\%$ de la puissance est contenue dans le disque de rayon $w$ ; la définition ne dépend ni de l''éclairement ni du réglage de la caméra.'
+prerequis:
+- titre: TD01
+  texte: 'Barycentre. Fonctions Python : \texttt{def}.'
+objectifs_pedagogiques_etudiants:
+- titre: Extraire une coupe
+  texte: Choisir ligne et colonne passant par le barycentre sans confondre les axes.
+- titre: Interpréter un modèle
+  texte: Donner la signification physique de $A,B,x_0,w$ et vérifier la définition du rayon à $1/e^2$.
+objectifs_pedagogiques_enseignants:
+- titre: Convention de nommage
+  texte: 'La coupe « selon $y=y_{\rm bary}$ » est la {\bf ligne} \texttt{image[iy, :]}, fonction de $x$ : elle donne $w_x$. La coupe « selon $x=x_{\rm bary}$ » est la colonne \texttt{image[:, ix]}, fonction de $y$ : elle donne $w_y$. L''énoncé dit « deux coupes dans la direction $x=x_{\rm bary}$ et $y=y_{\rm bary}$ » : la formulation est ambiguë, il faut la clarifier avec les étudiants.'
+point_cours:
+- titre: Faisceau gaussien
+  texte: 'L''intensité transverse est $I(x)=I_0\exp(-2x^2/w^2)$. Le {\bf rayon} $w$ est la distance du centre où l''intensité vaut $I_0/e^2\approx13{,}5\,\%$ du maximum : $\exp(-2)=0{,}1353$.'
+- titre: Modèle à quatre paramètres
+  texte: '$f(x)=A+B\exp\!\big(-2(x-x_0)^2/w^2\big)$ : $A$ fond (niveau hors du faisceau), $B$ hauteur du pic au-dessus du fond, $x_0$ centre, $w$ rayon à $1/e^2$ en intensité.'
+- titre: Largeur à mi-hauteur
+  texte: '$f=A+B/2$ pour $2(x-x_0)^2/w^2=\ln2$ : $\mathrm{FWHM}=w\sqrt{2\ln2}\approx1{,}1774\,w$. Utile pour initialiser $w$ à partir du graphe.'
+outils_mathematiques:
+- titre: Vérification de la définition du rayon
+  texte: '$f(x_0+w)-A=B\,e^{-2}=0{,}1353\,B$. Test numérique : \texttt{gauss(x0+w, A, B, x0, w) - A} $=0{,}135335\,B$ (pour $B=1$), égal à $e^{-2}$ à $10^{-6}$ près. Fraction de puissance dans le disque de rayon $w$ : $1-e^{-2}=86{,}5\,\%$.'
+outils_informatiques:
+- titre: Ordre des arguments de la fonction
+  texte: 'Pour \texttt{curve\_fit}, la variable doit être le {\bf premier} argument : \texttt{def gauss(x, A, B, x0, w)}. Le sujet cite $A,B,x_0,\omega$ ; le notebook de l''enseignant utilise \texttt{gauss(x, w, A, B, x0)} : l''ordre des paramètres doit être le même dans la fonction, dans \texttt{p0} et dans l''exploitation de \texttt{popt}.'
+validation_resultats:
+- titre: Tests de la fonction
+  texte: (i) \texttt{gauss(x0, A, B, x0, w)} $=A+B$ ; (ii) \texttt{gauss(x0+w)} $-A=Be^{-2}$ ; (iii) \texttt{gauss(x)} $\to A$ pour $|x-x_0|\gg w$ ; (iv) symétrie autour de $x_0$.
+interpretation_physique:
+- titre: Le paramètre $A$
+  texte: '$A$ n''est pas du bruit : c''est le niveau de fond de la caméra (courant d''obscurité, lumière parasite). Pour \texttt{Profil1}, $A=0{,}95$ (coupe en $x$) et $0{,}23$ (coupe en $y$), négligeable devant $B=164$ et $172$.'
+liens_autres_disciplines:
+- discipline: Probabilités
+  texte: '$\exp(-2x^2/w^2)$ est une loi normale de variance $\sigma^2=w^2/4$, donc $w=2\sigma$ : le rayon à $1/e^2$ vaut deux écarts-types de l''intensité.'
+- discipline: Optique
+  texte: 'Pour un faisceau gaussien, c''est la {\bf puissance} (et non l''amplitude) qui est gaussienne : le champ électrique varie en $\exp(-x^2/w^2)$.'
+remarques_pedagogiques_ecueils_classiques:
+- titre: Confondre intensité et amplitude
+  texte: Dans $\exp(-2x^2/w^2)$ le facteur 2 vient du carré de l'amplitude $\exp(-x^2/w^2)$. Oublier ce 2 donne un rayon sous-estimé d'un facteur $\sqrt2$.
+- titre: Axes inversés
+  texte: 'Prendre \texttt{image[:, iy]} au lieu de \texttt{image[iy, :]} : le profil tracé est celui d''une autre direction.'
+remarques_pedagogiques_conseils_animation:
+- titre: Tester avant d'ajuster
+  texte: Faire tracer \texttt{gauss} pour des valeurs choisies par les étudiants ($A=10$, $B=100$, $x_0=250$, $w=60$) et prédire la largeur à mi-hauteur ($70{,}6$ px) avant de la lire.
+bilan:
+- titre: À retenir
+  texte: '$A$ : fond, $B$ : amplitude, $x_0$ : centre, $w$ : rayon à $1/e^2$ de l''intensité ; $\mathrm{FWHM}=1{,}177\,w$ ; une coupe selon $y=y_{\rm bary}$ est une fonction de $x$.'
+questions:
+- id: Q6
+  enonce: Tracer, sur deux graphiques, les profils de \texttt{Profil1} selon la ligne $y=y_{\rm bary}$ et la colonne $x=x_{\rm bary}$.
+  coup_de_pouce: Arrondir $x_{\rm bary}$ et $y_{\rm bary}$ à l'entier le plus proche pour indexer. Quel indice choisit la ligne ? Quelle abscisse donner au graphe (pixels ou mètres) ?
+  correction: Deux profils en cloche, de maximum $171$ ; abscisse en pixels ou, mieux, en mètres (pixel $=4{,}65\ \mu$m).
+  solution:
+  - titre: Code
+    texte: |-
+      \begin{verbatim}
+      ix, iy = int(round(x_bary)), int(round(y_bary))     # 241, 265
+      profil_x = image[iy, :]      # ligne iy : fonction de x
+      profil_y = image[:, ix]      # colonne ix : fonction de y
+      \end{verbatim}
+      On observe que les maxima des deux coupes valent tous deux $171$ (le maximum de l'image) : les droites passent bien par le sommet.
+- id: Q7
+  enonce: Écrire la fonction \texttt{gauss(x, A, B, x0, w)}. Que représentent les quatre paramètres ? La tester.
+  coup_de_pouce: Que vaut la fonction en $x_0$ ? loin de $x_0$ ? en $x_0+w$ ?
+  correction: $A$ fond, $B$ amplitude du pic, $x_0$ centre, $w$ rayon à $1/e^2$ ; $\mathrm{gauss}(x_0+w)-A=Be^{-2}$.
+  solution:
+  - titre: Fonction et tests
+    texte: |-
+      \begin{verbatim}
+      def gauss(x, A, B, x0, w):
+          return A + B * np.exp(-2.0 * (x - x0) ** 2 / w ** 2)
+      \end{verbatim}
+      Tests : $f(x_0)=A+B$ ; $f(x_0\pm w)=A+B\,e^{-2}$ (mesuré : $0{,}135335=e^{-2}$) ; $f\to A$ à l'infini. {\bf Piège} : $w$ n'intervient que par $w^2$ : $(A,B,x_0,w)$ et $(A,B,x_0,-w)$ donnent la même courbe ; l'ajustement peut renvoyer $w<0$ : prendre la valeur absolue.

@@ -129,7 +129,7 @@ def _doc_sources(target: dict):
         d = resolve_child(tdir, doc)
         if not (d / "_meta.yaml").exists():
             return None
-        files.extend(sorted(d.glob("*.yaml")))
+        files.extend(sorted(p for p in d.glob("*.yaml") if not p.name.startswith(".")))   # pas de ._*.yaml (macOS)
     return files
 
 

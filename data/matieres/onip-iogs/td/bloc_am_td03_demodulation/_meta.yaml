@@ -1,0 +1,12 @@
+id: blocam_td03
+titre: II - AM - Étape 3 — Démodulation d'un signal sonore
+chapitre_cours: Bloc AM — Modulation d'amplitude / ONIP, Semestre 5
+seance: 3
+niveau_public:
+- ecole_ingenieur
+- S5
+exercices_ordre:
+- blocam_td03_ex01_demodulation_audio
+bloc: blocam
+titre_bloc: Bloc AM — Modulation d'amplitude
+numero_td_dans_bloc: 3

@@ -1,0 +1,115 @@
+id: blocam_oral_ex02
+intitule: Programme et méthodes numériques (6 points)
+td: blocam_oral
+facultatif: false
+seance: 4
+cours_rattache:
+- onip.modulation_am
+- onip.fft
+metadonnees:
+  duree_estimee: 8
+  difficulte: 3
+  type_exercice: évaluation orale de projet
+  indispensable: true
+enonce_intro: 'Questions sur {\bf le code des élèves} (total 6 points) : lecture, décodage, FFT, démodulation, génération.'
+accroche_point_cours_essentiel:
+- duree_introduction: 1 min
+  titre: Lire son propre code
+  question_d_accroche: Que contient ce tableau, avec quel type et quelle unité ?
+  texte: '{\bf En FFT, tout dépend de $N$ et de $f_e$.}'
+prerequis:
+- titre: Numpy
+  texte: \texttt{np.fft}, \texttt{frombuffer}, \texttt{genfromtxt}.
+objectifs_pedagogiques_etudiants:
+- titre: Expliquer et modifier
+  texte: Retrouver, expliquer et transformer une ligne.
+objectifs_pedagogiques_enseignants:
+- titre: Modification en direct
+  texte: Faire travailler sur une copie.
+point_cours: []
+liens_autres_disciplines:
+- discipline: Traitement du signal
+  texte: Échantillonnage, filtrage, analyse spectrale.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Pied de page du CSV
+  texte: \texttt{np.genfromtxt(..., skip\_header=3)} échoue sur \texttt{data\_01.csv} à cause des lignes \texttt{CH2 OFF}.
+- titre: Base64 incomplet
+  texte: \texttt{data\_03.txt} n'a pas son remplissage « = » ; \texttt{data\_02\_fr.txt} a un nombre impair d'octets.
+- titre: Temps arrondi
+  texte: 'Dans \texttt{data\_03.csv}, les instants sont arrondis à la microseconde : \texttt{1/(t[1]-t[0])} donne $166{,}7$ kHz au lieu de $160$.'
+- titre: Nom de colonne trompeur
+  texte: « Volt(V) » contient des entiers 16 bits dans \texttt{data\_03.csv}, pas des volts.
+bilan:
+- titre: À retenir
+  texte: 'Axe des fréquences : \texttt{np.fft.fftfreq(N, d=Te)}.'
+questions:
+- id: PR1
+  enonce: '[N1, 1 pt] Comment lisez-vous \texttt{data\_01.csv} ? Comment obtenez-vous $f_e$ ?'
+  coup_de_pouce: Regarder la fin du fichier.
+  correction: Ignorer en-tête et pied de page ; $f_e=1/$\texttt{np.mean(np.diff(t))}$=25$ kHz.
+  solution:
+  - titre: Solutions valables
+    texte: \texttt{genfromtxt} avec \texttt{skip\_header=3, max\_rows=4000}, \texttt{pandas.read\_csv} puis suppression des lignes invalides, ou lecture ligne à ligne.
+  - titre: Piège
+    texte: Utiliser la colonne d'index comme temps.
+  - titre: Notation
+    texte: '0,5 : lecture ; 0,5 : fréquence d''échantillonnage.'
+- id: PR2
+  enonce: '[N1, 1 pt] Comment décodez-vous le Base64 ? Pourquoi int16 ?'
+  coup_de_pouce: Que représente chaque paire d'octets ?
+  correction: '\texttt{np.frombuffer(base64.b64decode(data), np.int16)} : échantillons signés sur 16 bits.'
+  solution:
+  - titre: Détail
+    texte: Base64 code 3 octets sur 4 caractères ; chaque échantillon occupe 2 octets, petit-boutiste.
+  - titre: Effet d'un mauvais type
+    texte: '\texttt{int8} : deux fois trop d''échantillons ; \texttt{uint16} : valeurs de 0 à 65535 ; gros-boutiste \texttt{>i2} : bruit.'
+  - titre: Notation
+    texte: '0,5 : principe ; 0,5 : justification du type.'
+- id: PR3
+  enonce: '[N2, 1,5 pt] Expliquer le calcul du spectre : \texttt{fft}, \texttt{fftfreq}, \texttt{fftshift}, normalisation. Quelle est la résolution ?'
+  coup_de_pouce: Quelle hauteur attend-on pour la porteuse, en volts ?
+  correction: $f_k=kf_e/N$, $\Delta f=f_e/N=1/T$ ; amplitude $=2|S_k|/N$ pour $f>0$.
+  solution:
+  - titre: Détail
+    texte: 'La FFT (algorithme en $O(N\log N)$) calcule $S_k=\sum_n s_ne^{-2i\pi kn/N}$. \texttt{fftshift} ne fait que réordonner pour centrer $f=0$ : à appliquer au spectre {\bf et} à l''axe.'
+  - titre: Vérification
+    texte: Sur \texttt{data\_01}, $|S|=995$ à 2000 Hz, soit $0{,}498$ V après $2/N$.
+  - titre: Piège
+    texte: La composante continue ne se multiplie pas par 2.
+  - titre: Notation
+    texte: '0,5 : axe des fréquences ; 0,5 : fftshift ; 0,5 : normalisation ou résolution.'
+- id: PR4
+  enonce: '[N2, 1 pt] Montrer la démodulation. Comment est réalisé le passe-bas ? Quelle coupure ?'
+  coup_de_pouce: Que reste-t-il si on enlève le filtre ?
+  correction: Produit par $2\sin(2\pi f_pt)$ puis passe-bas (RIF, Butterworth ou masque en fréquence), coupure justifiée.
+  solution:
+  - titre: Détail
+    texte: Coupure de l'ordre de 1 à 1,5 kHz. Un masque « porte » dans la FFT est accepté s'il est symétrique (fréquences positives et négatives) ; il crée des oscillations de Gibbs.
+  - titre: Piège
+    texte: 'Masquer seulement les fréquences positives : \texttt{ifft} renvoie un signal complexe.'
+  - titre: Notation
+    texte: '0,5 : produit ; 0,5 : filtre et coupure.'
+- id: PR5
+  enonce: '[N3, 0,5 pt] Comment générez-vous un signal modulé pour tester votre code ?'
+  coup_de_pouce: \texttt{linspace} et \texttt{arange} donnent-ils le même pas ?
+  correction: \texttt{t = np.arange(N)/fe} ; fonction avec paramètres ; spectre comparé à la théorie.
+  solution:
+  - titre: Piège
+    texte: '\texttt{np.linspace(0, T, N)} a un pas $T/(N-1)$ : ajouter \texttt{endpoint=False}.'
+  - titre: Notation
+    texte: 0,5 si le test compare aux raies prévues.
+- id: PR6
+  enonce: '[N3, 1 pt] Épreuve en direct : prévoir puis exécuter.'
+  coup_de_pouce: La prévision se fait {\bf avant}.
+  correction: Modification réussie et interprétée.
+  solution:
+  - titre: a) Remplacer sin par cos en démodulation de data\_01
+    texte: 'La raie à 400 Hz (avec le facteur 2) passe d''environ $0{,}23$ V à $0{,}10$ V : la phase de la porteuse reçue n''est pas nulle.'
+  - titre: b) Oublier d=Te dans fftfreq
+    texte: 'L''axe va de $-0{,}5$ à $0{,}5$ : la porteuse est à $0{,}08=2000/25000$.'
+  - titre: c) Jouer data\_02 démodulé à 44,1 kHz
+    texte: Son plus aigu et plus court (facteur 1,84).
+  - titre: d) Mettre m = 1,5 dans le signal généré
+    texte: L'enveloppe change de signe ; chaque raie latérale vaut 0,75 fois la porteuse.
+  - titre: Notation
+    texte: '0,5 : modification ; 0,5 : interprétation.'

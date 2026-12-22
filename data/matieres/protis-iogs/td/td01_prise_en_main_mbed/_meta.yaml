@@ -1,0 +1,102 @@
+id: "blocmbed_td01"
+titre: |
+  Remise à niveau — Prise en main de Keil uVision, MBED-OS et de la Nucléo L476RG
+chapitre_cours: |
+  Bloc MBED — Systèmes embarqués / ProTIS, Semestre 8 (remise à niveau du S6 Interfaçage Numérique)
+seance: 1
+niveau_public:
+  - "ecole_ingenieur"
+  - "S8"
+exercices_ordre:
+  - "blocmbed_td01_ex08_architecture_carte_et_brochage"
+  - "blocmbed_td01_ex01_premier_programme_blinky"
+  - "blocmbed_td01_ex02_sorties_numeriques_led"
+  - "blocmbed_td01_ex03_entrees_numeriques_bouton"
+  - "blocmbed_td01_ex04_interruptions_externes"
+  - "blocmbed_td01_ex05_sorties_pwm"
+  - "blocmbed_td01_ex06_entree_analogique_potentiometre"
+  - "blocmbed_td01_ex07_interruptions_internes_ticker"
+  - "blocmbed_td01_ex09_application_potentiometre_pwm_led"
+  - "blocmbed_td01_ex10_methode_de_debogage"
+bloc: "blocmbed"
+titre_bloc: "Bloc MBED — Systèmes embarqués sur Nucléo / STM32"
+numero_td_dans_bloc: 1
+accroche_point_cours_essentiel:
+  - duree_introduction: "5 min"
+    titre: "Du code à la LED en une séance"
+    question_d_accroche: |
+      Au début de la séance vous ne savez pas faire clignoter une LED ; à la fin vous réglez sa luminosité avec un potentiomètre et vous la pilotez par interruption. Quelles briques faut-il ?
+    texte: |
+      {\bf Sept briques suffisent} : sortie numérique, entrée numérique, interruption externe, PWM, entrée analogique, Ticker, et la structure initialisation + boucle infinie. Tout le reste du module les combine.
+prerequis:
+  - titre: "Notions de C/C++"
+    texte: |
+      Variables, types (\texttt{int} contre \texttt{float}), fonctions, \texttt{printf} : fiche de remise à niveau du S6.
+  - titre: "Électronique de base"
+    texte: "Loi d'Ohm, LED et résistance de protection, tension $3{,}3$ V logique."
+objectifs_pedagogiques_etudiants:
+  - titre: "Faire fonctionner la chaîne complète"
+    texte: "Ouvrir, compiler, téléverser, observer sur la carte et la console."
+  - titre: "Maîtriser les 7 briques MBED"
+    texte: |
+      \texttt{DigitalOut}, \texttt{DigitalIn}, \texttt{InterruptIn}, \texttt{PwmOut}, \texttt{AnalogIn}, \texttt{Ticker}, \texttt{printf}.
+  - titre: "Diagnostiquer"
+    texte: "Appliquer la méthode de débogage couche par couche."
+point_cours:
+  - titre: "Structure type d'un programme embarqué"
+    texte: |
+      Déclarations hors fonction $\to$ routines d'interruption courtes $\to$ \texttt{main} : initialisation puis boucle infinie (acquisition, traitement, commande).
+  - titre: "Choisir entre scrutation et interruption"
+    texte: |
+      Scrutation : simple, réactivité liée à la boucle. Interruption : réaction en quelques µs, routine très courte, variables partagées \texttt{volatile}.
+  - titre: "Valeurs à retenir"
+    texte: |
+      ADC $12$ bits : quantum $3{,}3/4096\approx0{,}81$ mV ; PWM : valeur moyenne $=RC\times3{,}3$ V ; $R_{LED}>(V_{DD}-V_F)/I_{F\max}$.
+outils_informatiques:
+  - titre: "Équipement de la séance"
+    texte: |
+      Keil uVision, projet \texttt{hello-L476RG}, TeraTerm, oscilloscope, multimètre, platine de câblage.
+validation_resultats:
+  - titre: "Critères de fin de séance"
+    texte: |
+      Un programme par brique fonctionne et est vérifié à l'oscilloscope ou à la console ; chaque binôme a ajouté une entrée au journal de bord et une astuce au tableau commun.
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Câbler avant de calculer"
+    texte: |
+      Résistance de LED non dimensionnée, bouton non vérifié à $0$/$3{,}3$ V.
+  - titre: "\\texttt{int} à la place de \\texttt{float}"
+    texte: "La lecture analogique vaut alors $0$."
+  - titre: "Tout traiter dans l'interruption"
+    texte: "\\texttt{printf} ou attente dans une ISR."
+bilan:
+  - titre: "À retenir du TP"
+    texte: |
+      Initialisation + boucle, 7 briques MBED, scrutation contre interruption, PWM et ADC en $[0\,;1]$, débogage méthodique.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Fusionner deux briques"
+    enonce: |
+      Piloter la luminosité d'une LED avec un potentiomètre et inverser le comportement avec le bouton B1 par interruption. Quelle structure de code ?
+    correction: |
+      Un drapeau \texttt{volatile inverse} basculé dans l'ISR ; dans la boucle : \texttt{rc = inverse ? 1-mesure : mesure}.
+questions:
+  - id: "q1"
+    enonce: |
+      Citer, pour chaque brique MBED, un exemple de composant que l'on peut lui relier.
+    coup_de_pouce: |
+      Une brique par type de signal : numérique, analogique, modulé, événementiel.
+    correction: "Voir correction."
+    solution:
+      - titre: "Correspondance"
+        texte: |
+          \texttt{DigitalOut} : LED ; \texttt{DigitalIn} : bouton ; \texttt{InterruptIn} : bouton réactif ; \texttt{PwmOut} : variation de luminosité ; \texttt{AnalogIn} : potentiomètre, capteur ; \texttt{Ticker} : échantillonnage.
+  - id: "q2"
+    enonce: |
+      Pourquoi ne met-on pas de \texttt{printf} dans une routine d'interruption ?
+    coup_de_pouce: |
+      Penser à la durée d'une routine et à ce qui est bloqué pendant ce temps.
+    correction: "Elle retarde tout le reste et peut perturber les autres interruptions."
+    solution:
+      - titre: "Explication"
+        texte: |
+          Une ISR doit durer de l'ordre de la microseconde ; un affichage série dure de l'ordre de la milliseconde. On lève un drapeau et on affiche dans \texttt{main}.

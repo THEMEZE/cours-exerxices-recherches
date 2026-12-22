@@ -1,0 +1,253 @@
+id: blocmbed_td04_ex02
+intitule: |
+  Pilotage d'un bandeau de LEDs RGB 12 V par transistors MOSFET IRL540 et PWM
+td: blocmbed_td04
+facultatif: false
+seance: 3
+cours_rattache:
+  - mbed.pwm
+  - mbed.mosfet_commutation
+  - mbed.etage_de_puissance
+
+metadonnees:
+  duree_estimee: "90 min"
+  difficulte: 3
+  type_exercice: "Câblage, programmation et caractérisation d'un étage de puissance"
+  indispensable: false
+
+enonce_intro: |
+  On veut piloter la couleur d'un bandeau de LEDs RGB (12 V) à l'aide de
+  transistors MOSFET de type IRL540. L'intensité de chaque couleur est
+  imposée par une tension analogique (entrées \texttt{E1}, \texttt{E2}
+  par exemple). Il faut câbler le bandeau avec un étage de puissance,
+  réaliser le programme de pilotage, tester le système, rédiger un
+  rapport de test et réaliser le schéma fonctionnel. Cet exercice
+  remplace celui sur le moteur selon l'élément de puissance attribué.
+
+accroche_point_cours_essentiel:
+- duree_introduction: 3 min
+  titre: Un interrupteur commandé en tension
+  question_d_accroche: "Pour dimmer une LED de $12$ V à partir d'une broche à $3{,}3$ V, peut-on faire varier la tension de sortie de la broche ? Que faire à la place ?"
+  texte: '{\bf On ne fait pas varier la tension, on découpe} : le MOSFET se comporte comme un interrupteur fermé ou ouvert ; la PWM règle la fraction du temps où la LED est allumée, donc la puissance moyenne. L''œil, qui moyenne les variations rapides, perçoit une intensité proportionnelle au rapport cyclique.'
+
+prerequis:
+  - titre: "Sorties PWM"
+    texte: |
+      \texttt{PwmOut} : fréquence et rapport cyclique.
+  - titre: "Transistor MOSFET"
+    texte: |
+      Grille (G), drain (D), source (S) ; commande en tension
+      $V_{GS}$ ; conduction entre D et S au-delà d'un seuil.
+
+objectifs_pedagogiques_etudiants:
+  - titre: "Adapter tension et courant"
+    texte: |
+      Comprendre pourquoi une broche $3{,}3$ V ne peut pas piloter
+      directement une charge $12$ V à courant élevé.
+  - titre: "Piloter trois voies indépendantes"
+    texte: |
+      Assigner une sortie PWM et une consigne à chaque couleur.
+
+objectifs_pedagogiques_enseignants:
+  - titre: "Nombre de sorties PWM"
+    texte: |
+      La carte TUNIS ne présente que deux PWM dédiées (\texttt{PWM1} sur
+      \texttt{PB\_6}, \texttt{PWM2} sur \texttt{PC\_7}) pour trois
+      couleurs et deux entrées analogiques : la troisième voie
+      (\texttt{PWM} sur une autre broche libre compatible PWM, par
+      exemple \texttt{PB\_10}) et sa consigne (potentiomètre, ou
+      combinaison de \texttt{E1} et \texttt{E2}) font partie du travail
+      de conception.
+  - titre: "Valeurs à vérifier dans la documentation IRL540"
+    texte: |
+      Seuil de grille, résistance à l'état passant à $V_{GS}=3{,}3$ V,
+      puissance dissipée. Vérifier que le courant du bandeau utilisé est
+      compatible avec un pilotage à $3{,}3$ V.
+
+point_cours:
+  - titre: "Schéma d'une voie"
+    texte: |
+      \begin{verbatim}
+            +12 V
+              |
+        bandeau (LED + resistance integree)
+              |
+              D
+      PWM --- G   IRL540
+        |     S
+       R_GS   |
+        |     |
+       GND---GND (masse commune avec la Nucleo)
+      \end{verbatim}
+      $R_{GS}$ (de l'ordre de la dizaine de k$\Omega$) maintient la
+      grille à $0$ V lorsque la broche est en haute impédance (au
+      démarrage), pour que le bandeau soit éteint. Les masses de la
+      Nucléo et de l'alimentation $12$ V sont reliées.
+  - titre: "Ordre de grandeur du courant"
+    texte: |
+      À pleine puissance un bandeau trichrome consomme $7$ W par mètre
+      sous $12$ V :
+      $$I=\frac{P}{U}=\frac{7}{12}\approx0{,}58\ \text{A par mètre}$$
+      répartis entre les trois couleurs (de l'ordre de $0{,}2$ A par
+      couleur et par mètre si la répartition est uniforme ; à
+      confirmer par mesure). La broche de la Nucléo n'en fournit qu'une
+      infime fraction : d'où le MOSFET.
+  - titre: "Code de principe"
+    texte: |
+      \begin{verbatim}
+      #include "mbed.h"
+
+      PwmOut   pwmR(PB_6);        // PWM1 : rouge
+      PwmOut   pwmG(PC_7);        // PWM2 : vert
+      PwmOut   pwmB(PB_10);       // 3e PWM : bleu
+      AnalogIn inE1(PA_0);        // consigne rouge
+      AnalogIn inE2(PA_1);        // consigne vert
+      AnalogIn inPot(PB_0);       // consigne bleu (potentiometre sur A3)
+      Ticker   tik;
+
+      void update() {
+          pwmR.write(inE1.read());
+          pwmG.write(inE2.read());
+          pwmB.write(inPot.read());
+      }
+
+      int main() {
+          pwmR.period_us(1000);   // 1 kHz : pas de scintillement visible
+          pwmG.period_us(1000);
+          pwmB.period_us(1000);
+          tik.attach(&update, 20ms);
+          while (true) { wait_us(10); }
+      }
+      \end{verbatim}
+      Attention : \texttt{PA\_4} et \texttt{PA\_5} sont les sorties
+      \texttt{S1} et \texttt{S2} de la carte TUNIS : choisir pour la
+      troisième consigne une broche libre (ici \texttt{PB\_0}, entrée
+      analogique A3).
+
+outils_informatiques:
+  - titre: "Visualiser la commande"
+    texte: |
+      À l'oscilloscope : tension de grille (signal PWM $0$–$3{,}3$ V) sur
+      la voie 1, tension de drain (commutée entre $\approx0$ et $12$ V) sur
+      la voie 2, avec une sonde adaptée à $12$ V. Vérifier que le rapport
+      cyclique du drain est le complément de celui de la grille
+      (le drain est à $0$ V lorsque le transistor conduit).
+
+validation_resultats:
+  - titre: "Contrôles"
+    texte: |
+      Consigne $0$ $\Rightarrow$ couleur éteinte ; consigne maximale
+      $\Rightarrow$ intensité maximale. Les trois couleurs sont
+      commandables indépendamment et leur mélange donne les couleurs
+      attendues (rouge + vert = jaune ; rouge + vert + bleu = blanc). Aucun
+      échauffement notable du MOSFET pour un courant de l'ordre de
+      $0{,}2$ A.
+
+interpretation_physique:
+  - titre: "Perception de l'intensité"
+    texte: |
+      L'œil intègre la lumière sur des durées de l'ordre de dizaines de
+      millisecondes : au-dessus de $100$ Hz le scintillement n'est plus
+      perçu, et l'intensité perçue est liée au rapport cyclique (la
+      relation n'est pas linéaire : la sensibilité de l'œil est
+      logarithmique, d'où une correction gamma pour un dégradé visuellement
+      uniforme).
+
+liens_autres_disciplines:
+  - discipline: "Électronique de puissance"
+    texte: |
+      Le MOSFET en commutation dissipe peu : à l'état passant sa
+      résistance est faible, à l'état bloqué le courant est nul.
+  - discipline: "Photométrie"
+    texte: |
+      Le flux lumineux moyen est proportionnel au courant moyen donc au
+      rapport cyclique, tant que le rendement de la LED ne dépend pas du
+      courant instantané.
+
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Masses non reliées"
+    texte: |
+      Si la masse de l'alimentation $12$ V n'est pas reliée à celle de
+      la Nucléo, le MOSFET ne reçoit pas de $V_{GS}$ défini.
+  - titre: "Bandeau branché directement sur la Nucléo"
+    texte: |
+      Risque de détruire la broche : une broche ne délivre que quelques
+      milliampères et ne supporte pas $12$ V.
+  - titre: "Absence de résistance de grille à la masse"
+    texte: |
+      Au démarrage, grille flottante : le bandeau peut s'allumer
+      aléatoirement.
+  - titre: "Fréquence PWM trop basse"
+    texte: |
+      Scintillement visible ou perturbation de la caméra du téléphone
+      (bandes sombres) à des fréquences faibles.
+
+remarques_pedagogiques_conseils_animation:
+  - titre: "Un test à un canal d'abord"
+    texte: |
+      Faire valider une voie complète (câblage, programme, mesures) avant
+      de dupliquer pour les deux autres.
+
+bilan:
+  - titre: "À retenir"
+    texte: |
+      Un MOSFET est un interrupteur commandé en tension ; la PWM règle la
+      puissance moyenne ; la masse commune et la résistance de grille à
+      la masse sont indispensables.
+
+exercices_approfondissement:
+  - niveau: licence
+    titre: "Dimensionnement de R_GS et temps de commutation"
+    enonce: "La grille du MOSFET présente une capacité $C_{GS}\\approx2$ nF. Avec une résistance de $10$ k$\\Omega$ en série, quelle constante de temps cela donne-t-il ? Est-ce compatible avec une PWM à $1$ kHz ?"
+    correction: "$\\tau=RC=10^4\\times2\\times10^{-9}=20\\ \\mu$s, soit $2\\,\\%$ de la période de $1$ ms : acceptable. Pour une PWM à $20$ kHz (période $50\\ \\mu$s), $\\tau$ n'est plus négligeable et déforme le rapport cyclique. (La valeur de $C_{GS}$ est un ordre de grandeur à confirmer dans la documentation du composant.)"
+  - niveau: licence
+    titre: "Correction gamma"
+    enonce: "Pour que la luminosité perçue varie linéairement avec la consigne, on applique $\\alpha=c^{\\gamma}$ avec $\\gamma\\approx2{,}2$. Quel rapport cyclique pour une consigne $c=0{,}5$ ?"
+    correction: "$\\alpha=0{,}5^{2{,}2}\\approx0{,}22$."
+
+questions:
+  - id: q1
+    enonce: |
+      Câbler le bandeau à l'aide d'un étage de puissance (un MOSFET par
+      couleur) et dessiner le schéma fonctionnel du dispositif.
+    coup_de_pouce: |
+      Blocs : consignes, Nucléo, PWM, MOSFET, bandeau, alimentation
+      $12$ V ; masse commune.
+    correction: "Consignes → Nucléo → PWM (3 voies) → MOSFET IRL540 → bandeau 12 V."
+    solution:
+      - titre: "Schéma fonctionnel"
+        texte: |
+          \begin{verbatim}
+          E1, E2, pot --> Nucleo --PWM R,V,B--> IRL540 x3 --> Bandeau RGB
+                                                   ^              ^
+                                                 GND commun     +12 V
+          \end{verbatim}
+  - id: q2
+    enonce: |
+      Réaliser le programme de pilotage, tester le système et rédiger un
+      rapport de test.
+    coup_de_pouce: |
+      Tester une couleur à la fois, puis les mélanges.
+    correction: "Voir code de principe ; rapport : essais, résultats, écarts."
+    solution:
+      - titre: "Rapport de test"
+        texte: |
+          Pour chaque couleur : relation consigne $\to$ rapport cyclique
+          (oscilloscope sur la grille) $\to$ intensité perçue. Mesurer le
+          courant d'alimentation à pleine puissance et le comparer à
+          $0{,}58$ A par mètre de bandeau.
+  - id: q3
+    enonce: |
+      Pourquoi un MOSFET est-il nécessaire entre la Nucléo et le bandeau ?
+    coup_de_pouce: |
+      Comparer la tension et le courant demandés par le bandeau à ce que
+      fournit une broche.
+    correction: "La broche fournit 3,3 V et quelques mA ; le bandeau demande 12 V et plusieurs centaines de mA."
+    solution:
+      - titre: "Adaptation de niveau et amplification"
+        texte: |
+          Le MOSFET adapte le niveau (commande $3{,}3$ V, charge $12$ V) et
+          amplifie le courant (la grille ne consomme presque pas de
+          courant statique, le drain en conduit plusieurs centaines de
+          mA). Il agit comme un interrupteur dont la commande est
+          isolée en courant de la charge.

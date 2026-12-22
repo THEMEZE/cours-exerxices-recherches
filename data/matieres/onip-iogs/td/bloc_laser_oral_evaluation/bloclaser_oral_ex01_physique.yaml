@@ -1,0 +1,105 @@
+id: bloclaser_oral_ex01
+intitule: Physique et mathématiques du faisceau gaussien (5 points)
+td: bloclaser_oral
+facultatif: false
+seance: 4
+cours_rattache:
+- onip.faisceaux_gaussiens
+- onip.moindres_carres
+metadonnees:
+  duree_estimee: 6
+  difficulte: 3
+  type_exercice: évaluation orale de projet
+  indispensable: true
+enonce_intro: Cinq questions notées (total 5 points) sur le rayon $w$, l'évolution $w(z)$, le facteur $M^2$, le barycentre et la méthode D4$\sigma$.
+accroche_point_cours_essentiel:
+- duree_introduction: 1 min
+  titre: Sens physique
+  question_d_accroche: Un faisceau laser reste-t-il un cylindre de lumière ?
+  texte: '{\bf Non :} la diffraction l''élargit ; plus le col est petit, plus la divergence est grande.'
+prerequis:
+- titre: Énoncé
+  texte: Annexe « Faisceau gaussien ».
+objectifs_pedagogiques_etudiants:
+- titre: Relier formule et mesure
+  texte: Savoir ce que représentent $w$, $w_0$, $z$, $\lambda$, $M^2$.
+objectifs_pedagogiques_enseignants:
+- titre: Distinguer récitation et compréhension
+  texte: 'Demander un dessin : le profil, puis la courbe w(z).'
+point_cours: []
+liens_autres_disciplines:
+- discipline: Mécanique quantique
+  texte: La borne M² supérieur ou égal à 1 a la même origine que la relation d'incertitude de Heisenberg.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Intensité et amplitude
+  texte: Le facteur 2 de $\exp(-2x^2/w^2)$ vient du carré du champ.
+- titre: Rayon et diamètre
+  texte: $w$ est un rayon ; D4$\sigma$ est un diamètre.
+- titre: M² comme erreur d'ajustement
+  texte: $M^2$ est une propriété du faisceau, pas une mesure de la qualité du \texttt{fit}.
+bilan:
+- titre: À retenir
+  texte: $w(z)=w_0\sqrt{1+(z/z_R)^2}$ avec $z_R=\pi w_0^2/(M^2\lambda)$ ; divergence $\theta=M^2\lambda/(\pi w_0)$.
+questions:
+- id: PH1
+  enonce: '[N1, 1 pt] Que représente $\omega$ ? Pourquoi le facteur 2 et pourquoi $1/e^2$ ?'
+  coup_de_pouce: Que vaut l'intensité à la distance w du centre ?
+  correction: '$\omega$ : rayon où l''intensité tombe à $1/e^2\approx13{,}5\,\%$ du maximum.'
+  solution:
+  - titre: Réponse détaillée
+    texte: 'Le champ varie en $\exp(-r^2/w^2)$, l''intensité, son carré, en $\exp(-2r^2/w^2)$. La puissance dans le disque de rayon $r$ vaut $1-\exp(-2r^2/w^2)$, soit $86{,}5\,\%$ pour $r=w$. Lien avec l''écart-type : $w=2\sigma$. Largeur à mi-hauteur : $w\sqrt{2\ln2}\approx1{,}18\,w$.'
+  - titre: Piège
+    texte: Confondre $w$ avec la largeur à mi-hauteur ou avec un diamètre.
+  - titre: Notation
+    texte: '0,5 : définition à 1/e² de l''intensité ; 0,5 : origine du facteur 2 ou fraction de puissance.'
+- id: PH4
+  enonce: '[N1, 0,5 pt] Que représente le barycentre de l''image ? Qu''est-ce qui peut le fausser ?'
+  coup_de_pouce: Imaginer un léger fond uniforme sur tout le capteur.
+  correction: Centre de l'intensité ; un fond le tire vers le centre de l'image.
+  solution:
+  - titre: Réponse détaillée
+    texte: 'C''est un centre de masse dont la densité est l''intensité. Mesuré sur \texttt{Profil1} : ajouter un fond de 5 niveaux déplace le barycentre de $8$ px, un fond de 20 niveaux de $14$ px.'
+  - titre: Notation
+    texte: '0,25 : définition ; 0,25 : effet du fond.'
+- id: PH2
+  enonce: '[N2, 1 pt] Dessiner $\omega(z)$. Où est le col ? Que devient la courbe loin du col ?'
+  coup_de_pouce: Que vaut la formule pour $z=0$, puis pour $z$ très grand ?
+  correction: 'Hyperbole : minimum $w_0$ au col, asymptote $w\approx\theta|z|$ avec $\theta=M^2\lambda/(\pi w_0)$.'
+  solution:
+  - titre: Réponse détaillée
+    texte: 'Longueur de Rayleigh $z_R=\pi w_0^2/(M^2\lambda)$ : en $z=z_R$, $w=\sqrt2\,w_0$. Avec $w_0\approx80\ \mu$m et $M^2\approx1{,}33$ : $z_R\approx12$ mm et $\theta\approx7$ mrad.'
+  - titre: Question de relance
+    texte: Si on divise $w_0$ par 2 ? La divergence double, $z_R$ est divisée par 4.
+  - titre: Notation
+    texte: '0,5 : forme et col ; 0,5 : asymptote et divergence.'
+- id: PH3
+  enonce: '[N2, 1,5 pt] Qu''est-ce que le facteur $M^2$ ? Peut-il être inférieur à 1 ? Que change un $M^2$ de 1,3 en pratique ?'
+  coup_de_pouce: Comparer à un faisceau gaussien parfait de même col.
+  correction: 'Écart à la limite de diffraction : $M^2=\pi w_0\theta/\lambda\ge1$. À col égal, divergence 1,3 fois plus grande.'
+  solution:
+  - titre: Réponse détaillée
+    texte: '$M^2=1$ : faisceau gaussien fondamental. Un faisceau réel (modes supérieurs, aberrations) diverge plus vite. Après focalisation avec la même optique, la tache est environ $M^2$ fois plus grande et l''éclairement environ $(M^2)^2$ fois plus faible.'
+  - titre: Pourquoi au moins 1
+    texte: 'Relation d''incertitude entre largeur spatiale et largeur angulaire (transformée de Fourier) : la gaussienne atteint l''égalité.'
+  - titre: Piège
+    texte: Un résultat $M^2<1$ signale une erreur (facteur 2, unités, rayon), pas un faisceau exceptionnel.
+  - titre: Notation
+    texte: '0,5 : définition ; 0,5 : borne inférieure ; 0,5 : conséquence pratique.'
+- id: PH5
+  enonce: '[N3, 1 pt] Qu''est-ce que la méthode D4$\sigma$ ? Que vaut D4$\sigma$ pour un faisceau gaussien ? Avantage et défaut ?'
+  coup_de_pouce: '$\sigma$ est un écart-type : de quelle « distribution » ?'
+  correction: 'Diamètre $=4\sigma$, $\sigma$ écart-type de l''intensité ; gaussienne : D4$\sigma=2w$. Sans modèle, mais très sensible au fond et aux ailes.'
+  solution:
+  - titre: Réponse détaillée
+    texte: $\sigma_x^2=\iint(x-\bar x)^2I\,dx\,dy/\iint I\,dx\,dy$. La matrice de covariance, avec $\sigma_{xy}$, donne les axes de l'ellipse par diagonalisation. Norme ISO 11146. Elle vaut pour un faisceau non gaussien, contrairement à l'ajustement.
+  - titre: Mesure sur les données
+    texte: Sur \texttt{Profil7}, le rayon D4$\sigma/2$ du grand axe passe de $87$ à $252\ \mu$m quand on élargit la fenêtre, à cause d'un halo faible.
+  - titre: Notation
+    texte: '0,5 : définition ; 0,25 : lien avec w ; 0,25 : sensibilité au fond.'
+- id: PH6
+  enonce: '[Bonus] Peut-on mesurer $M^2$ avec seulement des images loin du col ?'
+  coup_de_pouce: Que reste-t-il de la formule quand $z\gg z_R$ ?
+  correction: 'Non : loin du col, on ne mesure que la pente $\theta=M^2\lambda/(\pi w_0)$.'
+  solution:
+  - titre: Réponse détaillée
+    texte: '$w_0$ et $M^2$ n''interviennent que par leur rapport : il faut des points près du col. ISO 11146 en demande à la fois près du col (dans $z_R$) et au-delà de $2z_R$. Dans l''ajustement, la corrélation entre $w_0$ et $M^2$ vaut $0{,}997$.'

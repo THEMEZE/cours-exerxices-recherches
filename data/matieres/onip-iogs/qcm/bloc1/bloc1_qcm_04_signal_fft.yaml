@@ -1,0 +1,485 @@
+id: bloc1_qcm_04_signal_fft
+intitule: Échantillonnage, repliement et transformée de Fourier
+bloc: bloc1
+theme: signal_fft
+questions:
+- id: b1q301
+  niveau: 3
+  niveau_libelle: Application directe
+  type: unique
+  difficulte: 3
+  notion_evaluee: Pas d'échantillonnage
+  prerequis:
+  - b1q101
+  source: Nouvelle question
+  enonce: \texttt{t = np.linspace(0, 1, 101)}. Quelle est la fréquence d'échantillonnage ?
+  propositions:
+  - id: a
+    texte: 100 Hz
+    correcte: true
+    explication: '101 points définissent 100 intervalles : $T_e=0{,}01$ s.'
+    verification: |-
+      import numpy as np
+      t=np.linspace(0,1,101)
+      RESULT = (abs(1/(t[1]-t[0])-100)<1e-9)
+  - id: b
+    texte: 101 Hz
+    correcte: false
+    explication: Confond nombre de points et nombre d'intervalles.
+    verification: |-
+      import numpy as np
+      t=np.linspace(0,1,101)
+      RESULT = (abs(1/(t[1]-t[0])-101)<1e-9)
+  - id: c
+    texte: 10 Hz
+    correcte: false
+    explication: Confond $T_e$ en dixièmes de seconde.
+  - id: d
+    texte: 1 Hz
+    correcte: false
+    explication: C'est $1/\text{durée}$.
+  corrige: '$T_e=(t_{\rm fin}-t_{\rm début})/(N-1)=0{,}01$ s donc $f_e=100$ Hz : l''erreur d''une unité sur le nombre d''intervalles est classique.'
+- id: b1q302
+  niveau: 4
+  niveau_libelle: Raisonnement mathématique
+  type: unique
+  difficulte: 4
+  notion_evaluee: Repliement spectral
+  prerequis:
+  - b1q301
+  source: Nouvelle question
+  enonce: Un signal sinusoïdal de 200 Hz est échantillonné à $f_e=300$ Hz. À quelle fréquence apparaît-il sur le spectre ?
+  propositions:
+  - id: a
+    texte: 200 Hz
+    correcte: false
+    explication: Vrai seulement si $f_e>2\times200$ Hz.
+    verification: |-
+      import numpy as np
+      t=np.arange(0,1,1/300);f=np.fft.rfftfreq(len(t),1/300);X=abs(np.fft.rfft(np.sin(2*np.pi*200*t)))
+      RESULT = (f[X.argmax()]==200)
+  - id: b
+    texte: 100 Hz
+    correcte: true
+    explication: '$|200-300|=100$ Hz : le signal se replie ($f>f_e/2=150$ Hz).'
+    verification: |-
+      import numpy as np
+      t=np.arange(0,1,1/300);f=np.fft.rfftfreq(len(t),1/300);X=abs(np.fft.rfft(np.sin(2*np.pi*200*t)))
+      RESULT = (f[X.argmax()]==100)
+  - id: c
+    texte: 150 Hz
+    correcte: false
+    explication: C'est la fréquence de Nyquist, pas une fréquence de repliement.
+    verification: |-
+      import numpy as np
+      t=np.arange(0,1,1/300);f=np.fft.rfftfreq(len(t),1/300);X=abs(np.fft.rfft(np.sin(2*np.pi*200*t)))
+      RESULT = (f[X.argmax()]==150)
+  - id: d
+    texte: 500 Hz
+    correcte: false
+    explication: La somme $200+300$ ne correspond à aucune fréquence d'un spectre limité à 150 Hz.
+  corrige: '$f_{\rm app}=|f-nf_e|$ avec $n$ l''entier le plus proche de $f/f_e$ : $|200-300|=100$ Hz.'
+- id: b1q303
+  niveau: 7
+  niveau_libelle: Question difficile ou transversale
+  type: multiple
+  difficulte: 5
+  notion_evaluee: Alias exact et signe
+  prerequis:
+  - b1q302
+  source: Nouvelle question
+  enonce: $f_e=1000$ Hz. On compare $s_1[k]=\sin(2\pi\,300\,k/f_e)$ et $s_2[k]=\sin(2\pi\,700\,k/f_e)$. Quelles affirmations sont vraies ?
+  propositions:
+  - id: a
+    texte: $s_2[k]=-s_1[k]$ pour tout $k$
+    correcte: true
+    explication: '$700=1000-300$ : $\sin(2\pi\,0{,}7k)=\sin(2\pi k-2\pi\,0{,}3k)=-\sin(2\pi\,0{,}3k)$.'
+    verification: |-
+      import numpy as np
+      k=np.arange(60)
+      RESULT = bool(np.allclose(np.sin(2*np.pi*700*k/1000),-np.sin(2*np.pi*300*k/1000)))
+  - id: b
+    texte: $s_2[k]=s_1[k]$ pour tout $k$
+    correcte: false
+    explication: Il y a une inversion de signe (phase $\pi$).
+    verification: |-
+      import numpy as np
+      k=np.arange(60)
+      RESULT = bool(np.allclose(np.sin(2*np.pi*700*k/1000),np.sin(2*np.pi*300*k/1000)))
+  - id: c
+    texte: Les deux spectres de module sont identiques
+    correcte: true
+    explication: Le signe change la phase, pas le module.
+    verification: |-
+      import numpy as np
+      k=np.arange(1000)
+      A=abs(np.fft.rfft(np.sin(2*np.pi*700*k/1000)));B=abs(np.fft.rfft(np.sin(2*np.pi*300*k/1000)))
+      RESULT = bool(np.allclose(A,B,atol=1e-8))
+  - id: d
+    texte: On peut distinguer 300 Hz de 700 Hz à partir des échantillons
+    correcte: false
+    explication: 'Impossible sans connaissance a priori : d''où le filtre anti-repliement placé avant le convertisseur.'
+  corrige: 'Après échantillonnage, 300 et 700 Hz sont indiscernables à $f_e=1$ kHz : seul un filtre analogique {\bf avant} l''échantillonnage peut empêcher la confusion.'
+- id: b1q304
+  niveau: 3
+  niveau_libelle: Application directe
+  type: unique
+  difficulte: 3
+  notion_evaluee: Résolution spectrale
+  prerequis:
+  - b1q301
+  source: Nouvelle question
+  enonce: On enregistre $N=1000$ points à $f_e=5$ kHz. Quelle est la résolution fréquentielle de la FFT ?
+  propositions:
+  - id: a
+    texte: 5 Hz
+    correcte: true
+    explication: $\Delta f=f_e/N=1/(NT_e)=1/0{,}2\ \text{s}=5$ Hz.
+    verification: |-
+      import numpy as np
+      f=np.fft.rfftfreq(1000,1/5000)
+      RESULT = (f[1]==5.0)
+  - id: b
+    texte: 1 Hz
+    correcte: false
+    explication: Il faudrait 5000 points.
+    verification: |-
+      import numpy as np
+      f=np.fft.rfftfreq(1000,1/5000)
+      RESULT = (f[1]==1.0)
+  - id: c
+    texte: 5 kHz
+    correcte: false
+    explication: C'est la fréquence d'échantillonnage.
+  - id: d
+    texte: 2,5 kHz
+    correcte: false
+    explication: C'est la fréquence maximale, $f_e/2$.
+  corrige: 'La résolution est l''inverse de la {\bf durée} d''observation : pour la raffiner, il faut observer plus longtemps (et non échantillonner plus vite).'
+- id: b1q305
+  niveau: 5
+  niveau_libelle: Analyse de code Python
+  type: unique
+  difficulte: 4
+  notion_evaluee: Lecture d'un spectre calculé
+  prerequis:
+  - b1q304
+  source: Nouvelle question
+  enonce: Qu'affiche ce code ?
+  code: |-
+    t = np.arange(0, 1, 1/1000)
+    x = np.sin(2 * np.pi * 50 * t)
+    f = np.fft.rfftfreq(len(t), 1/1000)
+    X = np.abs(np.fft.rfft(x))
+    print(f[X.argmax()])
+  propositions:
+  - id: a
+    texte: '50.0'
+    correcte: true
+    explication: Un seul pic, à la fréquence du signal (50 Hz est un multiple de la résolution 1 Hz).
+    verification: |-
+      import numpy as np
+      t=np.arange(0,1,1/1000);x=np.sin(2*np.pi*50*t);f=np.fft.rfftfreq(len(t),1/1000);X=abs(np.fft.rfft(x))
+      RESULT = (f[X.argmax()]==50.0)
+  - id: b
+    texte: '0.0'
+    correcte: false
+    explication: 'Le continu est nul : un sinus a une moyenne nulle.'
+    verification: |-
+      import numpy as np
+      t=np.arange(0,1,1/1000);x=np.sin(2*np.pi*50*t);f=np.fft.rfftfreq(len(t),1/1000);X=abs(np.fft.rfft(x))
+      RESULT = (f[X.argmax()]==0.0)
+  - id: c
+    texte: '100.0'
+    correcte: false
+    explication: Confusion avec $2f$ (harmoniques d'un signal non sinusoïdal).
+    verification: |-
+      import numpy as np
+      t=np.arange(0,1,1/1000);x=np.sin(2*np.pi*50*t);f=np.fft.rfftfreq(len(t),1/1000);X=abs(np.fft.rfft(x))
+      RESULT = (f[X.argmax()]==100.0)
+  - id: d
+    texte: '1000.0'
+    correcte: false
+    explication: C'est $f_e$.
+  corrige: \texttt{rfftfreq} donne les fréquences de 0 à $f_e/2$ ; \texttt{argmax} de l'amplitude repère la raie.
+- id: b1q306
+  niveau: 4
+  niveau_libelle: Raisonnement mathématique
+  type: unique
+  difficulte: 4
+  notion_evaluee: Amplitude d'une raie non normalisée
+  prerequis:
+  - b1q305
+  source: Nouvelle question
+  enonce: Un signal $x[n]=3\sin(2\pi\,50\,n/f_e)$ avec $f_e=1000$ Hz et $N=200$ échantillons (50 Hz tombe sur la grille). Que vaut $\max|X_k|$ pour \texttt{X = np.fft.fft(x)} ?
+  propositions:
+  - id: a
+    texte: '3'
+    correcte: false
+    explication: L'amplitude du signal n'est lue directement qu'après division par $N/2$.
+    verification: |-
+      import numpy as np
+      n=np.arange(200);x=3*np.sin(2*np.pi*50*n/1000)
+      RESULT = bool(abs(abs(np.fft.fft(x)).max()-3)<1e-6)
+  - id: b
+    texte: '300'
+    correcte: true
+    explication: $|X_k|=AN/2=3\times200/2=300$ aux indices $\pm k$.
+    verification: |-
+      import numpy as np
+      n=np.arange(200);x=3*np.sin(2*np.pi*50*n/1000)
+      RESULT = bool(abs(abs(np.fft.fft(x)).max()-300)<1e-6)
+  - id: c
+    texte: '600'
+    correcte: false
+    explication: Oublie que la sinusoïde se répartit sur $+f$ et $-f$ (facteur 2).
+    verification: |-
+      import numpy as np
+      n=np.arange(200);x=3*np.sin(2*np.pi*50*n/1000)
+      RESULT = bool(abs(abs(np.fft.fft(x)).max()-600)<1e-6)
+  - id: d
+    texte: '1.5'
+    correcte: false
+    explication: Confond avec $A/2$ sans le facteur $N$.
+  corrige: Un sinus réel d'amplitude $A$ donne deux raies de module $AN/2$ ; le spectre calibré s'obtient par $2|X_k|/N$.
+- id: b1q307
+  niveau: 7
+  niveau_libelle: Question difficile ou transversale
+  type: unique
+  difficulte: 5
+  notion_evaluee: Symétrie hermitienne et Parseval
+  prerequis:
+  - b1q306
+  source: Nouvelle question
+  enonce: Pour un signal réel $x$ de $N$ points, \texttt{X = np.fft.fft(x)}. Quelle relation est toujours vraie ?
+  propositions:
+  - id: a
+    texte: $\sum_n|x_n|^2=\frac1N\sum_k|X_k|^2$ et $X_{N-k}=\overline{X_k}$
+    correcte: true
+    explication: Parseval (avec la convention de \texttt{numpy}) et symétrie hermitienne d'un signal réel.
+    verification: |-
+      import numpy as np
+      x=np.random.default_rng(0).normal(size=64);X=np.fft.fft(x)
+      RESULT = bool(np.isclose((x**2).sum(),(abs(X)**2).sum()/64) and np.allclose(X[1:][::-1],np.conj(X[1:])))
+  - id: b
+    texte: $\sum_n|x_n|^2=\sum_k|X_k|^2$ et $X_{N-k}=X_k$
+    correcte: false
+    explication: Ni la normalisation ni la symétrie ne sont correctes ($X_{N-k}=X_k$ seulement pour un signal réel {\bf pair}).
+    verification: |-
+      import numpy as np
+      x=np.random.default_rng(0).normal(size=64);X=np.fft.fft(x)
+      RESULT = bool(np.isclose((x**2).sum(),(abs(X)**2).sum()) )
+  - id: c
+    texte: $\sum_n|x_n|^2=N\sum_k|X_k|^2$ et $X_{N-k}=-X_k$
+    correcte: false
+    explication: Facteur $N$ inversé et symétrie impaire (propre aux signaux impairs).
+    verification: |-
+      import numpy as np
+      x=np.random.default_rng(0).normal(size=64);X=np.fft.fft(x)
+      RESULT = bool(np.isclose((x**2).sum(),64*(abs(X)**2).sum()))
+  - id: d
+    texte: $\sum_n|x_n|^2=\frac1{\sqrt N}\sum_k|X_k|^2$ et $X_{N-k}=\overline{X_k}$
+    correcte: false
+    explication: La convention unitaire (\texttt{norm='ortho'}) donne $\sum|x|^2=\sum|X|^2$ ; ici la normalisation par $1/\sqrt N$ est fausse.
+    verification: |-
+      import numpy as np
+      x=np.random.default_rng(0).normal(size=64);X=np.fft.fft(x)
+      RESULT = bool(np.isclose((x**2).sum(),(abs(X)**2).sum()/np.sqrt(64)))
+  corrige: La symétrie hermitienne ($x$ réel) explique que l'on ne regarde que la moitié du spectre (\texttt{rfft}) ; Parseval relie énergie temporelle et spectrale.
+- id: b1q308
+  niveau: 6
+  niveau_libelle: Débogage et identification d'erreurs
+  type: unique
+  difficulte: 5
+  notion_evaluee: np.arange avec pas flottant
+  prerequis:
+  - b1q301
+  source: Nouvelle question
+  enonce: Combien d'éléments contient \texttt{np.arange(1, 1.3, 0.1)} ?
+  propositions:
+  - id: a
+    texte: '3'
+    correcte: false
+    explication: Attendu mathématiquement ($1,\,1{,}1,\,1{,}2$) mais pas ce que calcule Numpy.
+    verification: |-
+      import numpy as np
+      RESULT = (len(np.arange(1,1.3,0.1))==3)
+  - id: b
+    texte: '4'
+    correcte: true
+    explication: '\texttt{arange} utilise $\lceil(1{,}3-1)/0{,}1\rceil$ ; en flottant le rapport vaut $3{,}0000000000000004$, le plafond est 4 : la borne exclue apparaît dans le résultat.'
+    verification: |-
+      import numpy as np
+      RESULT = (len(np.arange(1,1.3,0.1))==4)
+  - id: c
+    texte: '2'
+    correcte: false
+    explication: Aucun raisonnement n'y conduit.
+  - id: d
+    texte: Une erreur
+    correcte: false
+    explication: Aucune erreur.
+  corrige: Avec des pas flottants, fixer plutôt le nombre de points (\texttt{linspace}, ou \texttt{np.arange(N)*Te}).
+- id: b1q713
+  niveau: 2
+  niveau_libelle: Compréhension conceptuelle
+  type: unique
+  difficulte: 3
+  notion_evaluee: Pourquoi un filtre anti-repliement avant l'échantillonnage
+  prerequis:
+  - b1q302
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Pourquoi place-t-on un filtre passe-bas {\bf avant} le convertisseur analogique-numérique plutôt que de filtrer {\bf après} ?
+  propositions:
+  - id: a
+    texte: 'Après l''échantillonnage, le repliement est irréversible : une fréquence repliée est indiscernable d''une fréquence réelle'
+    correcte: true
+    explication: À $f_e=1$ kHz, 700 Hz et 300 Hz donnent des échantillons identiques au signe près ; aucun traitement numérique ne peut les séparer.
+    verification: |-
+      import numpy as np
+      k=np.arange(60)
+      RESULT = bool(np.allclose(np.sin(2*np.pi*700*k/1000),-np.sin(2*np.pi*300*k/1000)))
+  - id: b
+    texte: Un filtre numérique est toujours moins précis qu'un filtre analogique
+    correcte: false
+    explication: 'Faux : un filtre numérique est souvent plus précis et plus reproductible. Le problème est l''ordre des opérations, pas la qualité du filtre.'
+  - id: c
+    texte: Le convertisseur ne peut pas mesurer les basses fréquences
+    correcte: false
+    explication: 'Il les mesure sans difficulté : c''est le contenu {\bf au-dessus} de $f_e/2$ qui pose problème.'
+  - id: d
+    texte: Cela évite de dépasser la plage de tension du convertisseur
+    correcte: false
+    explication: Rôle d'un atténuateur ou de l'étendue de mesure, pas du filtre passe-bas.
+  corrige: 'Le filtre anti-repliement coupe au-dessus de $f_e/2$ avant que l''information ne soit confondue. C''est l''objet de la discussion sur \texttt{data\_01} ($f_e=25$ kHz pour une porteuse de 2 kHz : marge de 6,25).'
+- id: b1q714
+  niveau: 2
+  niveau_libelle: Compréhension conceptuelle
+  type: multiple
+  difficulte: 3
+  notion_evaluee: 'Résolution spectrale : durée contre fréquence d''échantillonnage'
+  prerequis:
+  - b1q304
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: On veut {\bf réduire} l'écart $\Delta f$ entre deux points consécutifs du spectre de la FFT. Quelles actions y parviennent ?
+  propositions:
+  - id: a
+    texte: Enregistrer plus longtemps (à fréquence d'échantillonnage fixée)
+    correcte: true
+    explication: '$\Delta f=1/(NT_e)$ : doubler la durée divise $\Delta f$ par 2.'
+    verification: |-
+      import numpy as np
+      d1=np.fft.rfftfreq(1000,1/1000)[1];d2=np.fft.rfftfreq(2000,1/1000)[1]
+      RESULT = (d2==d1/2)
+  - id: b
+    texte: Augmenter $f_e$ en gardant la même durée
+    correcte: false
+    explication: 'À durée fixée, $N=f_eT$ augmente mais $\Delta f=1/T$ est inchangé : on ajoute des hautes fréquences, pas de finesse.'
+    verification: |-
+      import numpy as np
+      T=1.0
+      d1=np.fft.rfftfreq(int(1000*T),1/1000)[1];d2=np.fft.rfftfreq(int(2000*T),1/2000)[1]
+      RESULT = (d2<d1)
+  - id: c
+    texte: Compléter le signal par des zéros (zero-padding) avant la FFT
+    correcte: false
+    explication: Interpole le spectre (points plus rapprochés) sans améliorer la capacité à {\bf séparer} deux raies voisines ; la résolution réelle reste $1/T$.
+  - id: d
+    texte: Choisir une fréquence d'échantillonnage qui divise la fréquence du signal
+    correcte: false
+    explication: Aucun lien avec $\Delta f$.
+  corrige: Distinguer {\bf pas de grille} ($\Delta f=f_e/N$, modifiable par zero-padding) et {\bf résolution} (largeur du lobe principal $\approx1/T$, fixée par la durée). Seule la durée améliore la seconde.
+- id: b1q804
+  niveau: 6
+  niveau_libelle: Débogage et identification d'erreurs
+  type: unique
+  difficulte: 5
+  notion_evaluee: Axe des fréquences erroné
+  prerequis:
+  - b1q305
+  source: Nouvelle question (extension niveau 6)
+  enonce: Un signal de 50 Hz est échantillonné à $f_e=1000$ Hz ($N=1000$ points). Le code ci-dessous affiche une fréquence de pic de $5\times10^{-5}$ Hz. Quelle est l'erreur ?
+  code: |-
+    fe = 1000
+    t = np.arange(1000) / fe
+    x = np.sin(2 * np.pi * 50 * t)
+    f = np.fft.rfftfreq(len(t), fe)          # <-- ?
+    X = np.abs(np.fft.rfft(x))
+    print(f[X.argmax()])
+  propositions:
+  - id: a
+    texte: Le second argument de \texttt{rfftfreq} doit être $T_e=1/f_e$, pas $f_e$
+    correcte: true
+    explication: '\texttt{rfftfreq(n, d)} attend le {\bf pas d''échantillonnage} $d=T_e$. Avec $d=1000$, les fréquences sont divisées par $f_e^2$ : $50/10^6=5\times10^{-5}$.'
+    verification: |-
+      import numpy as np
+      fe=1000;t=np.arange(1000)/fe;x=np.sin(2*np.pi*50*t)
+      f=np.fft.rfftfreq(len(t),fe);X=abs(np.fft.rfft(x))
+      bad=f[X.argmax()]
+      f2=np.fft.rfftfreq(len(t),1/fe)
+      RESULT = bool(abs(bad-5e-5)<1e-9 and f2[X.argmax()]==50.0)
+  - id: b
+    texte: 'Le signal est mal généré : il faut \texttt{np.sin(50 * t)}'
+    correcte: false
+    explication: $\sin(2\pi\cdot50\,t)$ est correct pour une fréquence de 50 Hz.
+  - id: c
+    texte: Il faut utiliser \texttt{np.fft.fft} et non \texttt{rfft}
+    correcte: false
+    explication: \texttt{rfft} est adaptée au signal réel ; l'axe fréquentiel reste le problème.
+  - id: d
+    texte: Le nombre de points $N$ doit être une puissance de 2
+    correcte: false
+    explication: 'Pas nécessaire : \texttt{numpy} accepte tout $N$.'
+    verification: |-
+      import numpy as np
+      x=np.sin(2*np.pi*50*np.arange(1000)/1000)
+      f=np.fft.rfftfreq(1000,1/1000)
+      RESULT = bool(f[abs(np.fft.rfft(x)).argmax()]==50.0) is False   # N=1000 (non puissance de 2) donne pourtant 50 Hz : la proposition est FAUSSE
+  corrige: Toujours confronter la fréquence détectée à une valeur attendue (ici 50 Hz). Une valeur aberrante ($10^{-5}$) signale une erreur d'unité ou d'argument. Le même piège affecte \texttt{fftfreq}.
+- id: b1q805
+  niveau: 6
+  niveau_libelle: Débogage et identification d'erreurs
+  type: unique
+  difficulte: 5
+  notion_evaluee: Estimation erronée du pas d'échantillonnage
+  prerequis:
+  - b1q301
+  source: Nouvelle question (extension niveau 6)
+  enonce: \texttt{t = np.linspace(0, 1, 101)}. Un étudiant écrit \texttt{Te = (t[-1] - t[0]) / len(t)}. Quelle fréquence d'échantillonnage en déduit-il ?
+  code: |-
+    t = np.linspace(0, 1, 101)
+    Te = (t[-1] - t[0]) / len(t)
+    fe = 1 / Te
+  propositions:
+  - id: a
+    texte: 100 Hz
+    correcte: false
+    explication: Valeur exacte, mais pas celle du calcul fautif.
+    verification: |-
+      import numpy as np
+      t=np.linspace(0,1,101)
+      Te=(t[-1]-t[0])/len(t)
+      RESULT = bool(abs(1/Te-100)<1e-9)
+  - id: b
+    texte: 101 Hz
+    correcte: true
+    explication: 'Il divise par $N=101$ au lieu de $N-1=100$ intervalles : $T_e=1/101$, $f_e=101$ Hz (erreur de 1 \%).'
+    verification: |-
+      import numpy as np
+      t=np.linspace(0,1,101)
+      Te=(t[-1]-t[0])/len(t)
+      RESULT = bool(abs(1/Te-101)<1e-9)
+  - id: c
+    texte: 99 Hz
+    correcte: false
+    explication: Erreur en sens inverse.
+    verification: |-
+      import numpy as np
+      t=np.linspace(0,1,101)
+      Te=(t[-1]-t[0])/len(t)
+      RESULT = bool(abs(1/Te-99)<1e-9)
+  - id: d
+    texte: 1 Hz
+    correcte: false
+    explication: C'est $1/\text{durée}$.
+  corrige: Le pas se calcule par \texttt{t[1] - t[0]} ou \texttt{np.mean(np.diff(t))}, qui ne dépendent pas d'un décompte de points. Cette erreur d'une unité décale aussi la résolution spectrale $1/(NT_e)$.

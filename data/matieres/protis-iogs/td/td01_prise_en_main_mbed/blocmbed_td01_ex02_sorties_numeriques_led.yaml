@@ -1,0 +1,124 @@
+id: "blocmbed_td01_ex02"
+intitule: "Piloter des sorties numériques : LED et résistance de protection"
+td: "blocmbed_td01"
+facultatif: true
+seance: 1
+cours_rattache:
+  - "mbed.sorties_numeriques"
+  - "electronique.led_resistance"
+metadonnees:
+  duree_estimee: "45 min"
+  difficulte: 2
+  type_exercice: "Câblage et programmation"
+  indispensable: true
+enonce_intro: |
+  Câbler deux LEDs rouges sur les sorties \texttt{D10} (\texttt{PB\_6}) et
+  \texttt{D11}, dimensionner leur résistance de protection et réaliser un
+  programme qui les allume de manière complémentaire chaque seconde.
+accroche_point_cours_essentiel:
+  - duree_introduction: "3 min"
+    titre: "Une LED sans résistance ?"
+    question_d_accroche: |
+      Une LED branchée directement entre une broche à $3{,}3$ V et la masse : que se passe-t-il ?
+    texte: |
+      {\bf Une LED n'est pas limitée en courant par elle-même} : au-delà de sa tension de seuil $V_F$ le courant croît très vite. La résistance de protection impose le courant : $R=(V_{DD}-V_F)/I_F$.
+prerequis:
+  - titre: "Loi d'Ohm et tension de seuil d'une LED"
+    texte: "Documentation technique de la LED : $V_F$ et $I_{F\\max}$."
+objectifs_pedagogiques_etudiants:
+  - titre: "Dimensionner une résistance de protection"
+    texte: "Appliquer $R_{LED}>(V_{DD}-V_F)/I_{F\\max}$ avec $V_{DD}=3{,}3$ V."
+  - titre: "Configurer une broche en sortie"
+    texte: "Déclarer un \\texttt{DigitalOut} et lui affecter 0 ou 1."
+objectifs_pedagogiques_enseignants:
+  - titre: "Vérifier le câblage avant mise sous tension"
+    texte: |
+      Contrôler le sens de la LED et la présence de la résistance avant de brancher la carte. Les broches de la Nucléo n'acceptent que de faibles courants : vérifier la limite par broche dans la documentation du STM32L476.
+point_cours:
+  - titre: "Nom d'une broche"
+    texte: |
+      Format \texttt{PX\_N} : \texttt{X} port (A, B...), \texttt{N} numéro de la broche. \texttt{D10} correspond à \texttt{PB\_6}. Toute broche est utilisable en entrée ou sortie numérique (0 ou 1, ou \texttt{HIGH}/\texttt{LOW}).
+  - titre: "Dimensionnement"
+    texte: |
+      $$R_{LED}>\frac{V_{DD}-V_F}{I_{F\max}}$$
+      Exemple : LED rouge, $V_F\approx2$ V, $I_F=10$ mA :
+      $R>(3{,}3-2)/0{,}010=130\ \Omega$ ; on choisit $220\ \Omega$, ce qui donne
+      $I=(3{,}3-2)/220\approx5{,}9$ mA (valeurs à confirmer dans la
+      documentation de la LED utilisée).
+  - titre: "Programmation"
+    texte: |
+      \begin{verbatim}
+      DigitalOut led1(PB_6);       // declaration hors de toute fonction
+      DigitalOut led2(PB_7);       // exemple pour la 2e LED (a adapter a D11)
+
+      led1 = 1;                    // etat haut
+      led2 = 0;                    // etat bas
+      \end{verbatim}
+outils_informatiques:
+  - titre: "Programme demandé"
+    texte: |
+      \begin{verbatim}
+      #include "mbed.h"
+      DigitalOut led1(D10);
+      DigitalOut led2(D11);
+
+      int main() {
+          led1 = 1; led2 = 0;
+          while (true) {
+              thread_sleep_for(1000);
+              led1 = !led1;
+              led2 = !led2;          // etats complementaires
+          }
+      }
+      \end{verbatim}
+validation_resultats:
+  - titre: "Contrôles"
+    texte: |
+      Les deux LEDs ne sont jamais allumées en même temps ; chacune change d'état toutes les secondes. Mesurer à l'oscilloscope les deux sorties : elles sont en opposition de phase.
+interpretation_physique:
+  - titre: "Courant et luminosité"
+    texte: |
+      La luminosité d'une LED est liée au courant qui la traverse ; avec $220\ \Omega$ on obtient $\approx6$ mA, suffisant pour un témoin.
+liens_autres_disciplines:
+  - discipline: "Électronique"
+    texte: |
+      Une diode conduit au-delà de sa tension de seuil et se comporte alors comme une source de tension quasi constante $V_F$ : c'est la résistance qui fixe le courant.
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Pas de résistance de protection"
+    texte: "Risque de détruire la LED ou la broche."
+  - titre: "LED inversée"
+    texte: |
+      Une LED est polarisée : l'anode côté résistance/broche, la cathode à la masse.
+remarques_pedagogiques_conseils_animation:
+  - titre: "Faire calculer avant de câbler"
+    texte: "Chaque binôme calcule $R$ pour sa LED à partir de la documentation."
+bilan:
+  - titre: "À retenir"
+    texte: |
+      Une broche se déclare avec \texttt{DigitalOut} et se pilote par 0/1 ; une LED se protège par $R>(V_{DD}-V_F)/I_{F\max}$.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Courant maximum"
+    enonce: |
+      Quelle résistance minimale pour une LED à $V_F=1{,}8$ V et $I_{F\max}=20$ mA ?
+    correction: |
+      $(3{,}3-1{,}8)/0{,}020=75\ \Omega$ ; on prend une valeur normalisée supérieure (par exemple $100\ \Omega$).
+questions:
+  - id: "q1"
+    enonce: "Calculer la résistance de protection pour la LED fournie."
+    coup_de_pouce: "Relever $V_F$ et $I_{F\\max}$ dans la documentation."
+    correction: "R > (3,3 − V_F) / I_Fmax ; valeur normalisée supérieure."
+    solution:
+      - titre: "Calcul"
+        texte: |
+          Voir l'exemple : $R>130\ \Omega$ pour une LED rouge à $10$ mA ; $220\ \Omega$ convient.
+  - id: "q2"
+    enonce: |
+      Réaliser le programme allumant deux LEDs de façon complémentaire chaque seconde.
+    coup_de_pouce: |
+      Initialiser une LED à 1 et l'autre à 0, puis inverser les deux à chaque tour de boucle.
+    correction: "Voir le programme demandé."
+    solution:
+      - titre: "Programme"
+        texte: |
+          Les deux sorties sont inversées au même instant, après une attente de $1$ s ; l'une est allumée quand l'autre est éteinte.

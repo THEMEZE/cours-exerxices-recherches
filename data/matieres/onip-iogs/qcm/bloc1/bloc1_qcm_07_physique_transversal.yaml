@@ -1,0 +1,202 @@
+id: bloc1_qcm_07_physique_transversal
+intitule: 'Questions transversales : modulation AM et faisceaux laser'
+bloc: bloc1
+theme: physique_transversal
+questions:
+- id: b1q003
+  niveau: 5
+  niveau_libelle: Analyse de code Python
+  type: unique
+  difficulte: 4
+  notion_evaluee: Échantillonnage insuffisant (repliement) et lisibilité du code
+  prerequis:
+  - b1q001
+  source: QCM officiel IOGS (PDF), QCM 03
+  enonce: Que peut-on dire de ce code ? (Le signal doit être une sinusoïde de fréquence 3000 Hz et d'amplitude 10.)
+  code: |-
+    A = np.linspace(0, 1, 101)
+    b = 3000
+    C = 10
+    d = C * np.sin(b * 2 * np.pi * A)
+  propositions:
+  - id: a
+    texte: Ce code ne s'exécute pas
+    correcte: false
+    explication: 'Il s''exécute sans erreur : toutes les fonctions existent et les tailles sont compatibles.'
+    verification: |-
+      import numpy as np
+      A=np.linspace(0,1,101);b=3000;C=10;d=C*np.sin(b*2*np.pi*A)
+      RESULT = False
+  - id: b
+    texte: Les noms des variables sont bien choisis
+    correcte: false
+    explication: 'A, b, C, d ne disent rien (PEP 8 : noms explicites, en minuscules) ; \texttt{time}, \texttt{frequency}, \texttt{amplitude} seraient bien plus lisibles.'
+  - id: c
+    texte: Ce code donne un résultat faux
+    correcte: true
+    explication: 'Le vecteur temps a 101 points sur 1 s : $f_e=100$ Hz, très inférieure à $2\times3000$ Hz. Comme 3000 est multiple de $f_e$, tous les échantillons valent $\sin(60\pi k)=0$ : le signal est nul à $3\times10^{-11}$ près au lieu d''avoir pour amplitude 10.'
+    verification: |-
+      import numpy as np
+      A=np.linspace(0,1,101);d=10*np.sin(3000*2*np.pi*A)
+      RESULT = bool(np.abs(d).max() < 1e-9)
+  corrige: 'Le critère de Shannon ($f_e>2f$) est violé : $f_e=100$ Hz pour un signal de 3000 Hz. Aucune erreur n''est signalée : c''est un {\bf résultat faux silencieux}. Les noms de variables sont par ailleurs mal choisis.'
+- id: b1q601
+  niveau: 4
+  niveau_libelle: Raisonnement mathématique
+  type: unique
+  difficulte: 4
+  notion_evaluee: Spectre d'un signal AM
+  prerequis:
+  - b1q302
+  source: Nouvelle question (Bloc AM)
+  enonce: 'On module en amplitude une porteuse de 10 kHz par un signal de 1 kHz avec un indice $K=0{,}5$ : $s=(1+K\cos2\pi f_mt)\sin2\pi f_pt$. Où sont les raies ?'
+  propositions:
+  - id: a
+    texte: 9, 10 et 11 kHz
+    correcte: true
+    explication: Porteuse en $f_p$, raies latérales en $f_p\pm f_m$.
+    verification: |-
+      import numpy as np
+      fe=100000;N=100000;t=np.arange(N)/fe
+      s=(1+0.5*np.cos(2*np.pi*1000*t))*np.sin(2*np.pi*10000*t)
+      f=np.fft.rfftfreq(N,1/fe);A=2*abs(np.fft.rfft(s))/N
+      k=sorted(f[A>0.05])
+      RESULT = (k==[9000.0,10000.0,11000.0])
+  - id: b
+    texte: 1 et 10 kHz
+    correcte: false
+    explication: Confond avec la somme de deux signaux ; la modulation n'ajoute pas de raie à $f_m$.
+    verification: |-
+      import numpy as np
+      fe=100000;N=100000;t=np.arange(N)/fe
+      s=(1+0.5*np.cos(2*np.pi*1000*t))*np.sin(2*np.pi*10000*t)
+      f=np.fft.rfftfreq(N,1/fe);A=2*abs(np.fft.rfft(s))/N
+      RESULT = bool(A[1000]>0.05)
+  - id: c
+    texte: 10, 20 et 30 kHz
+    correcte: false
+    explication: 'Harmoniques de la porteuse : propres à une distorsion, pas à la modulation.'
+  - id: d
+    texte: 10 kHz seulement
+    correcte: false
+    explication: C'est le spectre d'une porteuse non modulée.
+  corrige: '$\cos\omega_mt\sin\omega_pt=\tfrac12[\sin(\omega_p+\omega_m)t+\sin(\omega_p-\omega_m)t]$ : la modulation translate le spectre de la modulante autour de $\pm f_p$.'
+- id: b1q602
+  niveau: 4
+  niveau_libelle: Raisonnement mathématique
+  type: unique
+  difficulte: 4
+  notion_evaluee: Indice de modulation
+  prerequis:
+  - b1q601
+  source: Nouvelle question (Bloc AM)
+  enonce: Le spectre d'un signal AM montre une porteuse de 2 V et deux raies latérales de 0{,}5 V chacune. Quel est l'indice de modulation $m$ ?
+  propositions:
+  - id: a
+    texte: 0{,}5
+    correcte: true
+    explication: Chaque raie latérale vaut $mA_p/2$, d'où $m=2\times0{,}5/2=0{,}5$.
+    verification: |-
+      import numpy as np
+      fe=100000;N=100000;t=np.arange(N)/fe
+      s=2*(1+0.5*np.cos(2*np.pi*1000*t))*np.sin(2*np.pi*10000*t)
+      f=np.fft.rfftfreq(N,1/fe);A=2*abs(np.fft.rfft(s))/N
+      RESULT = bool(abs(A[10000]-2)<1e-6 and abs(A[9000]-0.5)<1e-6)
+  - id: b
+    texte: 0{,}25
+    correcte: false
+    explication: Rapport raie/porteuse, sans le facteur 2.
+  - id: c
+    texte: 0{,}125
+    correcte: false
+    explication: 'Divise encore par 2 : oublie que les deux raies ont une amplitude égale à $mA_p/2$.'
+  - id: d
+    texte: '1'
+    correcte: false
+    explication: 'Surmodulation : l''amplitude des raies serait égale à celle de la porteuse divisée par 2 (1 V).'
+  corrige: $m=2A_{\rm lat}/A_p$ ; $m>1$ est une surmodulation (inversion de phase de l'enveloppe).
+- id: b1q603
+  niveau: 7
+  niveau_libelle: Question difficile ou transversale
+  type: unique
+  difficulte: 5
+  notion_evaluee: Démodulation synchrone et erreur de phase
+  prerequis:
+  - b1q602
+  source: Nouvelle question (Bloc AM)
+  enonce: On démodule $s(t)=m(t)\sin(\omega_pt)$ en le multipliant par $2\sin(\omega_pt+\varphi)$ puis en filtrant les hautes fréquences. Pour $\varphi=\pi/3$, par quel facteur le message est-il multiplié ?
+  propositions:
+  - id: a
+    texte: $\cos(\pi/3)=0{,}5$
+    correcte: true
+    explication: '$s\cdot2\sin(\omega_pt+\varphi)=m[\cos\varphi-\cos(2\omega_pt+\varphi)]$ : le terme basse fréquence est $m\cos\varphi$.'
+    verification: |-
+      import numpy as np
+      fs=24000;t=np.arange(24000)/fs;fc=3000
+      m=np.cos(2*np.pi*5*t);s=m*np.sin(2*np.pi*fc*t)
+      ph=np.pi/3
+      d=s*2*np.sin(2*np.pi*fc*t+ph)
+      h=np.ones(240)/240
+      y=np.convolve(d,h,'same')
+      seg=slice(2000,-2000)
+      g=np.dot(y[seg],m[seg])/np.dot(m[seg],m[seg])
+      RESULT = bool(abs(g-0.5)<0.02)
+  - id: b
+    texte: $\sin(\pi/3)\approx0{,}87$
+    correcte: false
+    explication: Facteur de la voie en quadrature (mélange par $\cos$).
+    verification: |-
+      import numpy as np
+      RESULT = bool(abs(np.sin(np.pi/3)-0.5)<0.02)
+  - id: c
+    texte: '1'
+    correcte: false
+    explication: Valable seulement si $\varphi=0$.
+  - id: d
+    texte: $0$
+    correcte: false
+    explication: 'Valable pour $\varphi=\pi/2$ (quadrature) : le message disparaît.'
+  corrige: 'Une dérive $\varphi(t)=2\pi\,\Delta f\,t$ fait fluctuer le niveau comme $\cos\varphi(t)$ : sur \texttt{data\_02}, $\Delta f=0{,}033$ Hz suffit à éteindre progressivement le signal.'
+- id: b1q604
+  niveau: 7
+  niveau_libelle: Question difficile ou transversale
+  type: unique
+  difficulte: 5
+  notion_evaluee: Biais du barycentre en présence d'un fond
+  prerequis:
+  - b1q201
+  source: Nouvelle question (Bloc Laser)
+  enonce: 'Une tache gaussienne centrée en $x=100$ sur un capteur de $N=200$ colonnes (centre du capteur : $99{,}5$) reçoit un fond uniforme non nul. Le barycentre en $x$ est alors :'
+  propositions:
+  - id: a
+    texte: tiré vers le centre du capteur (99,5)
+    correcte: true
+    explication: '$x''=(Sx_0+cN_px\,x_c)/(S+cN_{px})$ : le fond ajoute une moyenne pondérée vers le centre du capteur.'
+    verification: |-
+      import numpy as np
+      x=np.arange(200);I=100*np.exp(-2*(x-100.0)**2/10**2)
+      b0=(x*I).sum()/I.sum();b1=(x*(I+1)).sum()/(I+1).sum()
+      RESULT = bool(abs(b1-99.5)<abs(b0-99.5))
+  - id: b
+    texte: inchangé, car le fond est uniforme
+    correcte: false
+    explication: 'Un fond uniforme n''a pas de raison d''être inoffensif : il ajoute un poids $c$ à chaque pixel, y compris loin du faisceau.'
+    verification: |-
+      import numpy as np
+      x=np.arange(200);I=100*np.exp(-2*(x-100.0)**2/10**2)
+      b0=(x*I).sum()/I.sum();b1=(x*(I+1)).sum()/(I+1).sum()
+      RESULT = bool(abs(b1-b0)<1e-9)
+  - id: c
+    texte: tiré vers les grandes valeurs de $x$
+    correcte: false
+    explication: Le décalage dépend de la position relative du faisceau et du centre du capteur ; ici le centre est à gauche du faisceau.
+    verification: |-
+      import numpy as np
+      x=np.arange(200);I=100*np.exp(-2*(x-100.0)**2/10**2)
+      b0=(x*I).sum()/I.sum();b1=(x*(I+1)).sum()/(I+1).sum()
+      RESULT = bool(b1>b0)
+  - id: d
+    texte: décalé de $c\times N_{px}$ pixels
+    correcte: false
+    explication: 'Dimensionnellement faux : le décalage est une moyenne pondérée, pas une somme.'
+  corrige: Un fond de seulement 5 niveaux sur un faisceau de crête 171 a décalé de $8{,}1$ px le barycentre de \texttt{Profil1} ; sur \texttt{Profil5ini} (fond $\approx1{,}4$) l'erreur est de $47{,}6$ px.

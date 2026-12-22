@@ -1,0 +1,129 @@
+id: blocam_td01_ex01
+intitule: Lire l'export CSV d'un oscilloscope (data\_01.csv)
+td: blocam_td01
+facultatif: false
+seance: 1
+cours_rattache:
+- onip.fichiers_donnees
+metadonnees:
+  duree_estimee: 40 min
+  difficulte: 2
+  type_exercice: traitement de données instrumentales
+  indispensable: true
+enonce_intro: Le fichier \texttt{data\_01.csv} est l'enregistrement d'un signal modulé en amplitude, acquis par un oscilloscope numérique. Avant toute analyse, il faut le {\bf lire sans ambiguïté}, déterminer ses paramètres d'acquisition et l'afficher de façon scientifique (axes, unités, titre, légende).
+accroche_point_cours_essentiel:
+- duree_introduction: 4 min
+  titre: Un fichier « propre » n'existe pas
+  question_d_accroche: Votre collègue vous envoie l'export de son oscilloscope. La première commande \texttt{np.genfromtxt} échoue. Faut-il supprimer les lignes à la main dans le fichier ?
+  texte: '{\bf Non : on ne modifie jamais la donnée brute.} Le code de lecture documente et reproduit le nettoyage ; le fichier d''origine reste la référence. Ici, une fonction qui ne garde que les lignes contenant exactement 3 nombres suffit.'
+prerequis:
+- titre: Python de base et Numpy
+  texte: 'Boucles, listes, \texttt{np.array}, \texttt{np.diff}, \texttt{np.mean} (Bloc 1, séances 1 et 2). Notion d''échantillonnage : $T_e$, $f_e$ (Bloc 1, séance 2).'
+objectifs_pedagogiques_etudiants:
+- titre: Lire un fichier réel et imparfait
+  texte: Identifier l'en-tête et le pied de page d'un export instrumental et ne conserver que les données.
+- titre: Extraire les paramètres d'acquisition
+  texte: Déduire $T_e$, $f_e$, la durée $NT_e$ et la résolution de quantification à partir des seules données.
+objectifs_pedagogiques_enseignants:
+- titre: Ne pas laisser « ça plante » sans diagnostic
+  texte: 'L''erreur de \texttt{genfromtxt} est instructive : le message désigne la ligne 4006, c''est-à-dire la première ligne du pied de page. Faire lire le message et ouvrir le fichier dans un éditeur avant d''écrire du code.'
+point_cours:
+- titre: Structure du fichier
+  texte: 3 lignes d'en-tête (\texttt{\#CHANNEL:CH1}, \texttt{\#SIZE=4000} qui donne le nombre de points, puis \texttt{Index,Time(s),Volt(V)}), 4000 lignes de données à 3 colonnes (indice, temps en s, tension en V), puis des lignes parasites (\texttt{CH2 OFF}, \texttt{CH3 OFF}, \texttt{CH4 OFF}) séparées par des lignes vides. Les fins de ligne sont de type Windows (\texttt{CRLF}).
+- titre: Durée d'observation
+  texte: 'La durée est $NT_e=4000\times40\,\mu\text{s}=160$ ms et non $t_{\rm fin}-t_{\rm début}=159{,}96$ ms : un point représente un intervalle $T_e$ ; c''est $NT_e$ qui fixe la résolution spectrale $1/(NT_e)=6{,}25$ Hz.'
+outils_informatiques:
+- titre: Lecture robuste
+  texte: |-
+    On lit ligne par ligne, on découpe sur la virgule et on ne garde que les lignes à 3 champs convertibles en flottants :
+    \begin{verbatim}
+    rows = []
+    with open(path) as handle:
+        for line in handle:
+            fields = line.strip().split(",")
+            if len(fields) != 3:
+                continue
+            try:
+                rows.append([float(x) for x in fields])
+            except ValueError:
+                continue          # ligne d'en-tête
+    data = np.array(rows)
+    \end{verbatim}
+    Alternative : \texttt{np.genfromtxt(path, delimiter=',', skip\_header=3, max\_rows=4000)}, valable si l'on connaît le nombre de lignes de données.
+validation_resultats:
+- titre: Contrôles de la lecture
+  texte: '(i) $N=4000$ ; (ii) $T_e$ constant : écart-type de \texttt{np.diff(t)} de l''ordre de $10^{-17}$ s ; (iii) $f_e=25{,}0$ kHz ; (iv) extrema $-0{,}76$ V et $+0{,}80$ V ; (v) moyenne $0{,}0142$ V (décalage de zéro de l''instrument).'
+interpretation_physique:
+- titre: Quantification
+  texte: 'Les valeurs de tension sont des multiples de $0{,}04$ V : le convertisseur de l''oscilloscope a une résolution finie (39 niveaux utilisés sur l''excursion de $1{,}56$ V). Toute information en dessous de $\sim0{,}04$ V est perdue ou bruitée.'
+liens_autres_disciplines:
+- discipline: Instrumentation
+  texte: 'Un oscilloscope numérique échantillonne puis quantifie : $T_e$ et le pas $q$ sont les deux « grains » de la mesure (temporel et vertical).'
+- discipline: Reproductibilité
+  texte: Documenter dans le code les particularités du format (en-tête, pied de page) est la seule façon de relire la donnée dans plusieurs années.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Supprimer les lignes à la main
+  texte: 'Modifier le fichier brut détruit la traçabilité. Insister : on corrige le {\bf code}, pas la donnée.'
+- titre: Lire \texttt{t[-1]-t[0]} comme durée
+  texte: Donne $159{,}96$ ms au lieu de $160$ ms ; l'écart devient une erreur de $0{,}025\,\%$ sur la résolution fréquentielle, anodine ici mais conceptuellement fausse.
+remarques_pedagogiques_conseils_animation:
+- titre: Faire parler l'erreur
+  texte: Demander aux binômes de lire à voix haute le message d'erreur et de prédire ce qu'ils trouveront à la ligne 4006 avant d'ouvrir le fichier.
+bilan:
+- titre: À retenir
+  texte: Lire une donnée réelle = diagnostiquer son format ; les paramètres d'acquisition se {\bf déduisent} des données ; la durée est $NT_e$.
+exercices_approfondissement:
+- niveau: licence
+  titre: Résolution verticale et dynamique
+  enonce: Le pas de quantification vaut $q=0{,}04$ V et l'excursion utilisée $1{,}56$ V. (1) Combien de niveaux utilise-t-on ? (2) Si le convertisseur code sur $b$ bits sur une pleine échelle $V_{\rm pe}$, exprimer $q$. (3) Quel est le rapport signal sur bruit de quantification d'une sinusoïde pleine échelle codée sur $b$ bits ? Ici, qu'obtient-on pour $b=8$ ?
+  correction: '(1) $1{,}56/0{,}04=39$ niveaux. (2) $q=V_{\rm pe}/2^b$. (3) L''erreur de quantification est uniforme sur $[-q/2,q/2]$ : puissance $q^2/12$. Pour une sinusoïde d''amplitude $V_{\rm pe}/2$ (puissance $V_{\rm pe}^2/8$) : $\mathrm{SNR}=\dfrac{V_{\rm pe}^2/8}{q^2/12}=\dfrac32\,2^{2b}$, soit $6{,}02\,b+1{,}76$ dB : pour $b=8$, {\bf 49,9 dB}. Dans le cas de \texttt{data\_01}, $q/\sqrt{12}=0{,}0115$ V et le signal a une valeur efficace de $0{,}373$ V : le SNR de {\bf quantification seule} vaut $20\log_{10}(0{,}373/0{,}0115)=30{,}2$ dB, inférieur aux 49,9 dB d''une sinusoïde pleine échelle car le signal n''exploite que 39 niveaux.'
+questions:
+- id: Q1
+  enonce: Lire \texttt{data\_01.csv} avec \texttt{np.genfromtxt(..., skip\_header=3)}. Que se passe-t-il ? Expliquer le message d'erreur.
+  coup_de_pouce: Ouvrir le fichier dans un éditeur de texte et aller à la fin. Que contiennent les dernières lignes ?
+  correction: '\texttt{ValueError: Line \#4006 (got 1 columns instead of 3)} : la ligne 4006 est la première ligne du pied de page (\texttt{CH2 OFF}).'
+  solution:
+  - titre: Diagnostic
+    texte: Le fichier compte 3 lignes d'en-tête, puis 4000 lignes de données (lignes 4 à 4003), puis des lignes vides et \texttt{CH2 OFF}, \texttt{CH3 OFF}, \texttt{CH4 OFF}. \texttt{genfromtxt} attend un nombre constant de colonnes ; la première ligne à une seule colonne provoque l'erreur. Les erreurs des lignes 4006, 4008, 4010 sont les trois lignes \texttt{CHx OFF}.
+- id: Q2
+  enonce: Écrire une fonction \texttt{read\_oscilloscope\_csv(path)} qui renvoie les vecteurs temps et tension. Vérifier $N$.
+  coup_de_pouce: 'Une ligne de données a exactement 3 champs séparés par des virgules, tous convertibles en nombres. Une ligne d''en-tête a 3 champs mais pas convertibles : quel mécanisme Python permet de les ignorer ?'
+  correction: 'Voir le code ci-dessous : \texttt{N = 4000}.'
+  solution:
+  - titre: Fonction (fichier am\_utils.py)
+    texte: |-
+      \begin{verbatim}
+      def read_oscilloscope_csv(path, n_columns=3):
+          rows = []
+          with open(path, "r", encoding="utf-8", errors="replace") as handle:
+              for line in handle:
+                  fields = line.strip().split(",")
+                  if len(fields) != n_columns:
+                      continue
+                  try:
+                      rows.append([float(x) for x in fields])
+                  except ValueError:
+                      continue
+          data = np.array(rows)
+          return data[:, 1], data[:, 2]
+      \end{verbatim}
+      L'en-tête (\texttt{Index,Time(s),Volt(V)}) a bien 3 champs mais \texttt{float("Index")} lève \texttt{ValueError} : la ligne est ignorée. {\bf Pourquoi pas \texttt{except:} nu ?} Parce qu'il masquerait aussi des erreurs de programmation ; on n'intercepte que l'exception attendue.
+- id: Q3
+  enonce: Déterminer $T_e$, $f_e$, la durée d'observation et le pas de quantification. Quelle est la résolution spectrale prévisible ?
+  coup_de_pouce: Que vaut la différence entre deux temps consécutifs ? Est-elle strictement constante ? Pour la quantification, regarder les écarts entre valeurs de tension distinctes.
+  correction: $T_e=40{,}0\,\mu$s, $f_e=25{,}0$ kHz, $NT_e=160$ ms, $q=0{,}040$ V, $1/(NT_e)=6{,}25$ Hz.
+  solution:
+  - titre: Calcul et contrôle
+    texte: |-
+      \begin{verbatim}
+      Te = np.mean(np.diff(t));  fe = 1 / Te;  duree = t.size * Te
+      q = np.min(np.diff(np.unique(np.round(v, 6))))
+      \end{verbatim}
+      Exécution : \texttt{Te = 40.0 us}, \texttt{fe = 25.0 kHz}, écart-type des $T_e$ = $7{,}2\times10^{-18}$ s (strictement constant aux arrondis près), $q=0{,}040$ V, 39 niveaux utilisés. On vérifie par \texttt{assert} : \texttt{n == 4000} et \texttt{abs(fe - 25e3) < 1}.
+- id: Q4
+  enonce: Afficher le signal complet puis un zoom sur les 5 premières millisecondes, avec axes légendés, unités, titre et légende.
+  coup_de_pouce: Utiliser \texttt{plt.subplots(2, 1)}. Le zoom s'obtient par un masque booléen \texttt{t < 5e-3} (Bloc 1, séance 2). Afficher des marqueurs pour voir les échantillons individuels.
+  correction: Le zoom montre environ 12,5 points par période de porteuse ($f_e/f_p=25000/2000$).
+  solution:
+  - titre: Lecture du graphe
+    texte: 'Sur le signal complet, l''enveloppe oscille à 400 Hz (période $2{,}5$ ms, soit 64 périodes en $160$ ms). Sur le zoom, la porteuse de période $0{,}5$ ms est échantillonnée à $12{,}5$ points par période : assez pour une sinusoïde reconnaissable (critère de Shannon respecté avec marge $f_e/(2f_p)=6{,}25$).'

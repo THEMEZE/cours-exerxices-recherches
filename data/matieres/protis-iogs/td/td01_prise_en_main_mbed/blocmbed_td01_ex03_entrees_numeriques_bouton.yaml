@@ -1,0 +1,111 @@
+id: "blocmbed_td01_ex03"
+intitule: "Acquérir des données numériques : boutons-poussoirs"
+td: "blocmbed_td01"
+facultatif: true
+seance: 1
+cours_rattache:
+  - "mbed.entrees_numeriques"
+  - "mbed.scrutation"
+metadonnees:
+  duree_estimee: "45 min"
+  difficulte: 2
+  type_exercice: "Câblage et programmation"
+  indispensable: true
+enonce_intro: |
+  Câbler deux boutons-poussoirs sur les entrées \texttt{D6} et \texttt{D7}
+  et réaliser un programme qui allume chacune des deux LEDs de l'exercice
+  précédent à l'aide d'un bouton (un bouton par LED), par scrutation de
+  l'état des entrées.
+accroche_point_cours_essentiel:
+  - duree_introduction: "3 min"
+    titre: "Que lit une broche d'entrée ?"
+    question_d_accroche: "Un bouton relâché est-il à $0$ ou à $1$ ? Qui le décide ?"
+    texte: |
+      {\bf Une entrée numérique lit un niveau de tension} : au-dessus d'un seuil, $1$, sinon $0$. Une entrée laissée « en l'air » flotte : le montage doit imposer un niveau au repos (résistance de rappel).
+prerequis:
+  - titre: "Sorties numériques"
+    texte: "Exercice précédent."
+objectifs_pedagogiques_etudiants:
+  - titre: "Lire une entrée numérique"
+    texte: "\\texttt{DigitalIn} et lecture dans une variable."
+  - titre: "Vérifier un montage avant de le connecter"
+    texte: |
+      Contrôler à l'oscilloscope ou au voltmètre que la sortie du bouton vaut bien $0$ et $3{,}3$ V avant de la relier à la carte.
+objectifs_pedagogiques_enseignants:
+  - titre: "Schéma de câblage"
+    texte: |
+      Le schéma de câblage de référence est donné sur le sujet (figure). Le niveau au repos dépend du câblage (résistance vers $0$ ou $3{,}3$ V) : faire expliciter par chaque binôme le niveau actif.
+point_cours:
+  - titre: "Déclaration et lecture"
+    texte: |
+      \begin{verbatim}
+      DigitalIn sw1(PA_8);        // D7
+      int bpVal = sw1;            // 1 ou 0 selon l'etat de l'entree
+      \end{verbatim}
+  - titre: "Scrutation (polling)"
+    texte: |
+      Le programme interroge périodiquement l'entrée dans la boucle principale. Simple, mais la réactivité dépend de la durée de la boucle et le microcontrôleur est monopolisé par la lecture.
+outils_informatiques:
+  - titre: "Programme demandé"
+    texte: |
+      \begin{verbatim}
+      #include "mbed.h"
+      DigitalIn  sw1(D7), sw2(D6);
+      DigitalOut led1(D10), led2(D11);
+
+      int main() {
+          while (true) {
+              led1 = sw1;      // la LED suit le bouton (adapter si actif a l'etat bas)
+              led2 = sw2;
+          }
+      }
+      \end{verbatim}
+validation_resultats:
+  - titre: "Contrôles"
+    texte: |
+      Appuyer sur un bouton allume uniquement la LED correspondante. Si le comportement est inversé, le bouton est actif à l'état bas : écrire \texttt{led1 = !sw1;}.
+interpretation_physique:
+  - titre: "Niveau actif"
+    texte: |
+      Selon le montage (rappel à $3{,}3$ V ou à la masse), le bouton est actif à l'état bas ou haut.
+liens_autres_disciplines:
+  - discipline: "Électronique"
+    texte: |
+      Résistance de rappel (pull-up / pull-down) : fixe le niveau d'une entrée au repos.
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Entrée flottante"
+    texte: "Entrée non reliée à un niveau défini : valeurs aléatoires."
+  - titre: "Logique inversée"
+    texte: "Bouton actif à l'état bas non pris en compte."
+remarques_pedagogiques_conseils_animation:
+  - titre: "Faire mesurer avant de brancher"
+    texte: "Réflexe de vérification de tout montage avant de le relier à la carte."
+bilan:
+  - titre: "À retenir"
+    texte: |
+      \texttt{DigitalIn} lit un niveau 0/1 ; vérifier le niveau actif ; la scrutation est simple mais consomme tout le temps du microcontrôleur.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Anti-rebond"
+    enonce: |
+      Un contact mécanique rebondit pendant quelques ms. Quel effet sur un programme qui compte les appuis par scrutation ? Comment y remédier ?
+    correction: |
+      Plusieurs fronts sont comptés pour un seul appui. On ajoute un filtre RC matériel ou, en logiciel, une attente d'environ $20$ ms après la détection d'un front.
+questions:
+  - id: "q1"
+    enonce: "Câbler les boutons et vérifier leur sortie à l'oscilloscope."
+    coup_de_pouce: |
+      Observer la tension de sortie lorsque le bouton est enfoncé et relâché.
+    correction: "0 V et 3,3 V."
+    solution:
+      - titre: "Contrôle"
+        texte: |
+          La sortie doit prendre les niveaux $0$ et $3{,}3$ V sans dépasser cette plage.
+  - id: "q2"
+    enonce: "Réaliser le programme qui allume chaque LED avec son bouton."
+    coup_de_pouce: "Une variable ou directement l'affectation."
+    correction: "Voir le programme demandé."
+    solution:
+      - titre: "Programme"
+        texte: |
+          Lecture de chaque entrée dans la boucle et recopie sur la LED associée.

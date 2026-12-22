@@ -1,0 +1,83 @@
+id: bloclaser_td03_ex01
+intitule: 'Traiter les 15 images : rayons $w_x(z)$ et $w_y(z)$'
+td: bloclaser_td03
+facultatif: false
+seance: 3
+cours_rattache:
+- onip.images_numpy
+- onip.moindres_carres
+metadonnees:
+  duree_estimee: 60 min
+  difficulte: 3
+  type_exercice: traitement de données instrumentales
+  indispensable: true
+enonce_intro: On répète le traitement d'une image (barycentre, deux coupes, ajustement gaussien) pour les 15 images, avec {\bf une seule boucle \texttt{for}}, et on range $w_x$ et $w_y$ dans des tableaux.
+accroche_point_cours_essentiel:
+- duree_introduction: 3 min
+  titre: Automatiser sans se tromper
+  question_d_accroche: Vous répétez 15 fois le traitement de \texttt{Profil1}. Quelle partie du traitement ne doit surtout pas être « recopiée » depuis la première image ?
+  texte: '{\bf Tout ce qui dépend de l''image : le barycentre, la valeur de départ $p_0$, la taille du faisceau.} Seules les constantes (taille du pixel, fonction \texttt{gauss}) sont communes.'
+prerequis:
+- titre: TD01 et TD02
+  texte: Barycentre, coupes, \texttt{curve\_fit} avec $p_0$ raisonné.
+objectifs_pedagogiques_etudiants:
+- titre: Structurer un traitement répété
+  texte: Isoler les opérations par image dans une fonction ou un bloc de boucle et stocker les résultats dans des tableaux préalloués.
+- titre: Contrôler une série
+  texte: Repérer un ajustement raté ou une image aberrante en traçant les résultats avant de les exploiter.
+objectifs_pedagogiques_enseignants:
+- titre: Ce que montrent les données
+  texte: 'Le faisceau se déplace sur le capteur ($x_{\rm bary}$ de $201$ à $380$ px, $y_{\rm bary}$ de $240$ à $273$ px) : il faut {\bf recalculer} le barycentre de chaque image et non réutiliser celui de \texttt{Profil1}. Le fichier \texttt{Profil5.tif} a un barycentre ($327{,}9$) très différent de ses voisins ($258{,}9$ et $264{,}1$) car le faisceau y est réellement décentré : ce n''est pas un défaut de calcul (centre robuste à $325{,}8$).'
+point_cours:
+- titre: Une boucle, un tableau
+  texte: 'On préalloue \texttt{wx = np.zeros(15)} ; à chaque image : lire, calculer le barycentre, extraire deux coupes, ajuster, ranger \texttt{wx[k]}, \texttt{wy[k]}. Les $15$ barycentres, $30$ ajustements : le temps est dominé par la lecture et par la double boucle du barycentre si on la garde ; avec \texttt{meshgrid} la série s''exécute en quelques secondes.'
+outils_informatiques:
+- titre: Squelette de la boucle
+  texte: |-
+    \begin{verbatim}
+    wx, wy = np.zeros(15), np.zeros(15)
+    for k, nom in enumerate(noms):          # l'unique boucle for
+        image = read_image(nom)             # float64
+        x_bary, y_bary = barycentre(image)  # recalcule pour CHAQUE image
+        ix, iy = int(round(x_bary)), int(round(y_bary))
+        for profil, w in ((image[iy, :], wx), (image[:, ix], wy)):
+            popt, _ = curve_fit(gauss, u, profil,
+                                p0=initial_guess_gauss(u, profil))
+            w[k] = abs(popt[3])
+    \end{verbatim}
+    La boucle interne parcourt seulement les deux profils : la consigne « une seule boucle » porte sur le parcours des images ; on peut aussi dérouler les deux ajustements explicitement.
+validation_resultats:
+- titre: Contrôle de la série
+  texte: 'Valeurs mesurées ($\mu$m, $w_x$ puis $w_y$) : $z=-51$ : $328{,}5$ et $334{,}9$ ; $z=0$ : $84{,}1$ et $84{,}5$ (minimum) ; $z=106$ : $775{,}0$ et $794{,}4$. Les erreurs statistiques de $w$ croissent de $0{,}07$ à $3{,}3\ \mu$m avec $w$. Le minimum de $w$ est atteint en $z=0$ dans l''échantillon mais la dissymétrie ($w(-10)=104{,}7$ contre $w(+10)=128{,}4$ en $x$) montre que le vrai col est situé à $z<0$.'
+interpretation_physique:
+- titre: Divergence
+  texte: 'De $z=44$ à $106$ mm, $w_x$ passe de $309$ à $775\ \mu$m : pente $(775-309)/(106-44)\approx7{,}5$ mrad : on est dans le régime de champ lointain où $w\approx\theta\,|z-z_0|$.'
+liens_autres_disciplines:
+- discipline: Métrologie
+  texte: 'Tracer les résultats d''une série (w en fonction de z) avant tout ajustement est un contrôle élémentaire : un point aberrant se voit immédiatement.'
+remarques_pedagogiques_ecueils_classiques:
+- titre: Réutiliser le barycentre de Profil1
+  texte: 'Le faisceau se déplace de $\sim180$ px sur la série : la coupe tombe alors hors du faisceau et $w$ est faux.'
+- titre: Écraser les résultats
+  texte: 'Écrire \texttt{wx = popt[3]} dans la boucle écrase le tableau : on garde seulement la dernière valeur.'
+remarques_pedagogiques_conseils_animation:
+- titre: Tracer avant d'ajuster
+  texte: Demander le graphe $w_x(z)$ et $w_y(z)$ avant le calcul de $M^2$ et laisser les étudiants commenter sa forme (parabole/hyperbole) et son asymétrie.
+bilan:
+- titre: À retenir
+  texte: Tout ce qui dépend de l'image se recalcule dans la boucle ; on stocke les résultats dans des tableaux préalloués ; on trace la série avant d'ajuster.
+questions:
+- id: E1
+  enonce: Répéter le traitement pour les 15 images avec une seule boucle \texttt{for}.
+  coup_de_pouce: 'Que doit-on recalculer pour chaque image ? Quel est l''ordre : lire, barycentre, coupes, ajustement ?'
+  correction: Voir le squelette ci-dessus ; $30$ ajustements convergent avec $p_0$ raisonné.
+  solution:
+  - titre: Remarque
+    texte: Le fichier \texttt{data.csv} ne référence que \texttt{Profil1} à \texttt{Profil15} ; \texttt{Profil16.tif} et \texttt{Profil5ini.tif} sont présents dans le dossier mais hors série. \texttt{Profil5ini.tif} sert à l'analyse critique (TD04).
+- id: E2
+  enonce: Récupérer $w_x$ et $w_y$ dans des tableaux et les tracer en fonction de $z$.
+  coup_de_pouce: Préallouer deux tableaux de 15 éléments. Convertir $z$ en mètres si les rayons sont en mètres.
+  correction: 'Tableau des rayons : voir validation ; courbes en forme d''hyperbole, minimum près de $z=0$.'
+  solution:
+  - titre: Lecture du graphe
+    texte: 'La courbe $w(z)$ est une demi-hyperbole : $w^2=w_0^2+\theta^2(z-z_0)^2$. L''asymétrie ($w$ à $z=-10$ plus petit qu''à $+10$) est visible à l''œil : première indication que le col n''est pas exactement en $z=0$.'

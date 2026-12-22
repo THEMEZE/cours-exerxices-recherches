@@ -1,0 +1,13 @@
+id: bloc1_td03
+titre: "Séance 3 — FFT 1D/2D, meshgrid et tramage"
+chapitre_cours: "Outils Numériques pour l'Ingénieur·e en Physique (ONIP) — 5N-028-SCI"
+seance: 3
+niveau_public: [ecole_ingenieur, S5]
+exercices_ordre:
+  - bloc1_td03_ex01_fft_1d
+  - bloc1_td03_ex02_meshgrid
+  - bloc1_td03_ex03_tramage_fft_2d
+  - bloc1_td03_ex04_galerie_motifs_bonus
+bloc: bloc1
+titre_bloc: "Bloc 1 — Introduction à Python scientifique"
+numero_td_dans_bloc: 3

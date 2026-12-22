@@ -1,0 +1,75 @@
+id: "blocmbed_td05"
+titre: "Phase 1-D — Premier système : du capteur analogique au moteur"
+chapitre_cours: "Bloc MBED — Systèmes embarqués / ProTIS, Semestre 8"
+seance: 4
+niveau_public:
+  - "ecole_ingenieur"
+  - "S8"
+exercices_ordre:
+  - "blocmbed_td05_ex01_capteur_vers_moteur"
+bloc: "blocmbed"
+titre_bloc: "Bloc MBED — Systèmes embarqués sur Nucléo / STM32"
+numero_td_dans_bloc: 5
+accroche_point_cours_essentiel:
+  - duree_introduction: "5 min"
+    titre: "Assembler des briques testées"
+    question_d_accroche: |
+      Chaque brique marche seule ; ensemble, rien ne marche. Pourquoi, et comment l'éviter ?
+    texte: |
+      {\bf Spécifier avant de coder} : description fonctionnelle, cas d'utilisation, loi de commande explicite, tests aux bornes.
+prerequis:
+  - titre: "Acquisition moyennée du capteur"
+    texte: "TP03."
+  - titre: "Pilotage du moteur ou de l'actionneur"
+    texte: "TP04."
+objectifs_pedagogiques_etudiants:
+  - titre: "Décrire un système"
+    texte: "Fonctions, entrées/sorties, scénario."
+  - titre: "Définir et coder une loi de commande"
+    texte: "Fonction pure, saturations."
+  - titre: "Valider"
+    texte: "Tests nominaux, bornes, hors plage, changement de sens."
+point_cours:
+  - titre: "Chaîne du système"
+    texte: |
+      Acquisition $\to$ loi $\to$ commande ; séparer lecture, calcul et écriture.
+  - titre: "Loi linéaire saturée"
+    texte: "$\\alpha=\\min\\!\\big(1,\\max(0,(G-G_{\\min})/(G_{\\max}-G_{\\min}))\\big)$."
+outils_informatiques:
+  - titre: "Équipement"
+    texte: "Capteur tiré au sort, moteur, pont en H, console série, oscilloscope."
+validation_resultats:
+  - titre: "Critères"
+    texte: |
+      $\alpha$ conforme à la loi sur toute la plage ; comportement sain hors plage ; sens inversé sans défaut ; temps de réaction mesuré.
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Coder avant de spécifier"
+    texte: "Code intestable."
+  - titre: "Tester uniquement le nominal"
+    texte: "Les défauts sont aux bornes."
+bilan:
+  - titre: "À retenir du TP"
+    texte: |
+      Spécification, loi explicite, séparation des responsabilités dans le code, protocole de test complet.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Hystérésis"
+    enonce: "Ajouter une hystérésis au changement de sens commandé par seuil."
+    correction: "Deux seuils $G_h>G_b$ ; l'état est conservé entre les deux."
+questions:
+  - id: "q1"
+    enonce: "Pourquoi isoler la loi de commande dans une fonction pure ?"
+    coup_de_pouce: "Qu'est-ce qui se teste sans carte ?"
+    correction: "Elle se teste sans matériel."
+    solution:
+      - titre: "Explication"
+        texte: |
+          Une fonction sans accès aux broches se vérifie sur PC par un jeu de valeurs et se réutilise d'un capteur à l'autre.
+  - id: "q2"
+    enonce: "Quels tests de bornes proposer pour un capteur de température ?"
+    coup_de_pouce: "Aux limites de la loi et hors plage."
+    correction: "$G_{\\min}$, $G_{\\max}$, capteur débranché."
+    solution:
+      - titre: "Liste"
+        texte: |
+          Moteur à l'arrêt à $G_{\min}$, à pleine vitesse à $G_{\max}$, saturation et absence d'emballement si le capteur est débranché.

@@ -1,0 +1,110 @@
+id: bloclaser_td02_ex02
+intitule: 'Moindres carrés et \texttt{curve\_fit} : principe, initialisation, incertitudes'
+td: bloclaser_td02
+facultatif: false
+seance: 2
+cours_rattache:
+- onip.moindres_carres
+metadonnees:
+  duree_estimee: 90 min
+  difficulte: 4
+  type_exercice: traitement de données instrumentales
+  indispensable: true
+enonce_intro: On ajuste la fonction gaussienne sur les deux profils de \texttt{Profil1.tif} avec \texttt{scipy.optimize.curve\_fit}. Il faut comprendre ce que minimise la méthode, choisir des valeurs de départ \texttt{p0} {\bf à partir des données}, interpréter les incertitudes renvoyées et convertir les rayons en micromètres.
+accroche_point_cours_essentiel:
+- duree_introduction: 5 min
+  titre: Pourquoi pas simplement lire la largeur sur le graphe ?
+  question_d_accroche: Lire la largeur à mi-hauteur sur le graphe prend 10 secondes. Pourquoi ajuster une courbe ?
+  texte: '{\bf Un ajustement utilise les 500 points de la coupe, pas seulement deux, et fournit une incertitude.} Lecture directe : $\pm$ quelques pixels. Ajustement : $w=70{,}65\pm0{,}14$ px (statistique).'
+prerequis:
+- titre: Régression linéaire
+  texte: 'Bloc 1 séance 1 : moindres carrés pour une droite.'
+- titre: Dérivées partielles
+  texte: Dérivation, gradient, matrice jacobienne.
+objectifs_pedagogiques_etudiants:
+- titre: Principe
+  texte: Écrire $\chi^2(p)=\sum_k[f(x_k,p)-y_k]^2$ et savoir pourquoi on le minimise.
+- titre: Initialiser un ajustement non linéaire
+  texte: Déduire $p_0$ du graphe (fond, hauteur, position du maximum, largeur à mi-hauteur).
+- titre: Lire les incertitudes
+  texte: Interpréter la matrice de covariance renvoyée par \texttt{curve\_fit}.
+objectifs_pedagogiques_enseignants:
+- titre: Ce qui se passe avec p0 par défaut
+  texte: 'Mesuré sur \texttt{Profil1} avec $p_0=[1,1,1,1]$ : {\bf en pixels}, l''ajustement renvoie $w=-109$ (coupe $x$) et $-125$ (coupe $y$) avec des centres à $65$ et $76$ px au lieu de $241$ et $266$ : solutions aberrantes ; {\bf en mètres}, la coupe $x$ converge (par chance) et la coupe $y$ échoue (\texttt{RuntimeError}). Le comportement est {\bf erratique} : ne pas laisser les étudiants conclure que « ça marche » parce qu''une des deux coupes a convergé.'
+point_cours:
+- titre: Moindres carrés non linéaires
+  texte: 'On cherche $p^\star=\arg\min\chi^2(p)$. Le gradient est $\partial_{p_i}\chi^2=2\sum_k r_k\,\partial_{p_i}f(x_k)$ avec $r_k=f(x_k,p)-y_k$. Pour un modèle {\bf linéaire} en $p$, $f=J p$ ($J$ matrice des dérivées), le minimum est donné par les équations normales $J^{\!\top}J\,p=J^{\!\top}y$. Pour un modèle non linéaire (ici en $x_0$ et $w$), on itère : $p\leftarrow p-(J^{\!\top}J+\mu\,\mathrm{diag})^{-1}J^{\!\top}r$ (Gauss--Newton, amorti par Levenberg--Marquardt).'
+- titre: Minimum local
+  texte: '$\chi^2$ n''est pas convexe en $(x_0,w)$ : l''algorithme converge vers le minimum {\bf le plus proche} de $p_0$, pas forcément global. Un mauvais $p_0$ conduit à un minimum parasite (courbe presque plate, $w<0$) ou à l''échec.'
+- titre: Incertitudes
+  texte: 'Sous l''hypothèse d''un bruit indépendant de variance $s^2$ sur chaque point, la covariance des paramètres est $C=s^2(J^{\!\top}J)^{-1}$ avec $s^2=\chi^2/(n-p)$ ($p$ paramètres) ; \texttt{curve\_fit} renvoie $C$ (\texttt{pcov}) ; $\sigma_i=\sqrt{C_{ii}}$. C''est l''incertitude {\bf statistique} : elle ne contient aucune erreur de modèle.'
+outils_mathematiques:
+- titre: Moindres carrés = maximum de vraisemblance
+  texte: 'Si $y_k=f(x_k,p)+\epsilon_k$ avec $\epsilon_k\sim\mathcal N(0,s^2)$ indépendants, la vraisemblance est $\propto\exp(-\chi^2/2s^2)$ : maximiser la vraisemblance revient à minimiser $\chi^2$. L''hypothèse (bruit gaussien, homoscédastique, indépendant) justifie la méthode ; ici le « bruit » comprend aussi un défaut de modèle (halo, quantification).'
+- titre: Estimation initiale de $w$
+  texte: $w_0=\mathrm{FWHM}/\sqrt{2\ln2}$ où FWHM est la largeur du profil à la hauteur $A+B/2$ ; $A_0=\min$, $B_0=\max-\min$, $x_{00}$ = position du maximum.
+outils_informatiques:
+- titre: Appel de curve\_fit
+  texte: |-
+    \begin{verbatim}
+    x = np.arange(500) * 4.65e-6                       # metres
+    p0 = [profil.min(), profil.max() - profil.min(),   # A0, B0
+          x[np.argmax(profil)], fwhm / np.sqrt(2*np.log(2))]   # x00, w0
+    popt, pcov = curve_fit(gauss, x, profil, p0=p0)
+    sigma = np.sqrt(np.diag(pcov))
+    w = abs(popt[3])                                   # w apparait par w**2
+    \end{verbatim}
+algorithmes:
+- titre: Levenberg--Marquardt
+  texte: '\texttt{curve\_fit} utilise par défaut Levenberg--Marquardt : interpolation entre descente de gradient (loin du minimum, robuste) et Gauss--Newton (près du minimum, rapide). Le nombre d''évaluations de la fonction est borné (paramètre \texttt{maxfev}) ; un \texttt{RuntimeError} (« Number of calls to function has reached maxfev ») signale que la borne a été atteinte sans convergence.'
+difficultes_numeriques:
+- titre: Conditionnement et échelle des paramètres
+  texte: 'Avec $x$ en mètres ($\sim10^{-3}$), $w\sim3\times10^{-4}$, $B\sim170$, $A\sim1$ : les paramètres diffèrent de 6 ordres de grandeur, ce qui rend le problème mal conditionné pour une valeur de départ de $1$ partout. Travailler en pixels ($w\sim70$) rapproche les échelles mais ne suffit pas non plus avec $p_0=1$. La solution durable est de donner un $p_0$ du bon ordre de grandeur.'
+validation_resultats:
+- titre: Résultats mesurés sur Profil1
+  texte: 'Coupe $x$ : $w_x=70{,}655\pm0{,}14$ px $=328{,}54\pm0{,}67\ \mu$m ; $A=0{,}951$, $B=163{,}88$, $x_0=241{,}22$ px ; résidu rms $1{,}70$ niveaux. Coupe $y$ : $w_y=72{,}024\pm0{,}09$ px $=334{,}91\pm0{,}43\ \mu$m ; $A=0{,}229$, $B=171{,}51$, $y_0=266{,}34$ px ; résidu rms $1{,}12$. Ellipticité $w_y/w_x=1{,}019$. {\bf Test synthétique} : une gaussienne de paramètres connus ($A=1$, $B=160$, $w=325{,}5\ \mu$m) avec bruit $\mathcal N(0,1)$ est retrouvée à $0{,}16\,\%$ sur $w$ ($324{,}98\pm0{,}41\ \mu$m).'
+interpretation_physique:
+- titre: Centre ajusté et barycentre
+  texte: 'Le centre ajusté diffère du barycentre de $+0{,}34$ px (coupe $x$) et $+1{,}28$ px (coupe $y$) : en effet la coupe est prise sur une ligne {\bf entière} (pixel $265$), alors que le faisceau est incliné ; le maximum de la coupe $y$ est à $266{,}34$ et non à $265{,}06$. Cela préfigure l''effet d''ellipse inclinée du TD04.'
+liens_autres_disciplines:
+- discipline: Métrologie
+  texte: Toute grandeur ajustée doit être donnée avec son incertitude et ses hypothèses ; l'erreur statistique ($\pm0{,}67\ \mu$m) est ici très inférieure à l'incertitude systématique (définition du rayon, halo, quantification).
+- discipline: Optimisation
+  texte: L'initialisation guide la convergence de toutes les méthodes locales (réseaux de neurones, recalage d'images).
+remarques_pedagogiques_ecueils_classiques:
+- titre: Garder les paramètres à 1
+  texte: 'Voir mesures ci-dessus : l''ajustement peut « marcher » sur une coupe et échouer sur l''autre.'
+- titre: Se fier à $\sigma$
+  texte: '$\sigma_w=0{,}67\ \mu$m ne mesure que le bruit des points : tous les points sont affectés de la même erreur de modèle (halo, offset de position).'
+- titre: Oublier la valeur absolue
+  texte: Un $w$ négatif a un sens mathématique nul mais n'est pas signalé par \texttt{curve\_fit}.
+remarques_pedagogiques_conseils_animation:
+- titre: Faire échouer d'abord
+  texte: Faire lancer \texttt{curve\_fit} sans \texttt{p0}, observer l'échec ou le résultat absurde, puis demander comment déduire $p_0$ du graphe ; les étudiants redécouvrent seuls la règle $w=\mathrm{FWHM}/1{,}177$.
+bilan:
+- titre: À retenir
+  texte: Les moindres carrés minimisent $\chi^2$ ; pour un modèle non linéaire le résultat dépend de $p_0$ ; $p_0$ se déduit du graphe ; \texttt{pcov} donne une incertitude statistique seulement ; on valide l'ajustement sur un cas de paramètres connus.
+exercices_approfondissement:
+- niveau: licence
+  titre: Équations normales pour un modèle linéaire
+  enonce: Pour $f(x,p)=a x+b$ avec $\chi^2=\sum_k(ax_k+b-y_k)^2$, (1) écrire $\partial_a\chi^2=\partial_b\chi^2=0$ ; (2) résoudre ; (3) retrouver $a=S_{xy}/S_{xx}$ ; (4) montrer que $\mathrm{Var}(a)=s^2/S_{xx}$ pour la formule $C=s^2(J^{\!\top}J)^{-1}$.
+  correction: '(1) $\partial_a\chi^2=2\sum(ax_k+b-y_k)x_k=0$ ; $\partial_b\chi^2=2\sum(ax_k+b-y_k)=0$. (2) La 2\up{e} donne $b=\bar y-a\bar x$ ; en reportant dans la 1\up{re} : $a\sum x_k^2+(\bar y-a\bar x)n\bar x-\sum x_ky_k=0$ soit $a\big(\sum x_k^2-n\bar x^2\big)=\sum x_ky_k-n\bar x\bar y$. (3) Donc $a=S_{xy}/S_{xx}$. (4) $J=[x_k\ 1]$ ; $J^{\!\top}J=\begin{pmatrix}\sum x_k^2&n\bar x\\n\bar x&n\end{pmatrix}$, de déterminant $nS_{xx}$ ; l''élément $(1,1)$ de l''inverse vaut $n/(nS_{xx})=1/S_{xx}$ : $\mathrm{Var}(a)=s^2/S_{xx}$ (résultat vérifié par simulation au Bloc 1).'
+- niveau: master
+  titre: Bruit de la coupe et incertitude sur $w$
+  enonce: Pour la coupe $x$ de \texttt{Profil1}, le résidu rms vaut $1{,}70$ niveaux et l'incertitude statistique sur $w_x$ est $0{,}67\ \mu$m. (1) Comment l'incertitude dépend-elle du nombre de points effectivement dans le pic ? (2) Prévoir l'effet d'un facteur 2 sur le résidu.
+  correction: '(1) Seuls les points où $\partial_wf\neq0$ (le pic et ses flancs, de l''ordre de $4w/\Delta x\approx280$ pixels sur 500) informent sur $w$ ; $\mathrm{Var}(w)\propto s^2/(\sum_k(\partial_wf)^2)$, qui varie comme $1/N_{\rm utiles}$ : multiplier la résolution (plus de pixels sur le faisceau) réduit $\sigma_w$ en $1/\sqrt N$. (2) $\sigma_w\propto s$ : un résidu doublé double $\sigma_w$ ($1{,}3\ \mu$m). Mais comme l''erreur de modèle (halo) ne diminue pas avec $N$, il existe une borne inférieure irréductible sur l''incertitude totale.'
+questions:
+- id: Q8a
+  enonce: Mettre en place la méthode des moindres carrés avec \texttt{curve\_fit} sur les deux profils, d'abord avec \texttt{p0} par défaut puis avec un \texttt{p0} raisonné. Comment initialiser correctement ?
+  coup_de_pouce: Que vaut $A$ loin du pic ? que vaut $A+B$ ? où est le maximum ? Comment relier la largeur lue sur le graphe à $w$ ?
+  correction: '$p_0=[\min,\ \max-\min,\ x_{\rm argmax},\ \mathrm{FWHM}/\sqrt{2\ln2}]$ (unités SI). Avec $p_0=1$ : échec ou solution aberrante (voir ci-dessus).'
+  solution:
+  - titre: Résultats
+    texte: 'Avec $p_0$ raisonné : $w_x=328{,}5\ \mu$m et $w_y=334{,}9\ \mu$m (voir \texttt{laser\_02\_ajustement\_profil.py}). Pour la coupe $x$, $p_0=[0;171;1{,}111\times10^{-3};3{,}12\times10^{-4}]$ en SI ; la valeur ajustée de $w$ ($3{,}285\times10^{-4}$ m) diffère de $5\,\%$ de $w_0$ : une estimation à $20\,\%$ suffit.'
+- id: Q8b
+  enonce: La taille d'un pixel est $4{,}65\ \mu$m. Quelles sont les tailles de faisceau en $x$ et en $y$ ?
+  coup_de_pouce: L'ajustement a-t-il été fait en pixels ou en mètres ? Convertir une seule fois.
+  correction: $w_x=70{,}66$ px $=328{,}5\ \mu$m ; $w_y=72{,}02$ px $=334{,}9\ \mu$m.
+  solution:
+  - titre: Précision
+    texte: 'Incertitudes statistiques : $\pm0{,}67$ et $\pm0{,}43\ \mu$m. L''écart $w_y-w_x=6{,}4\ \mu$m ($1{,}9\,\%$) est {\bf 8 fois} l''incertitude statistique : le faisceau est légèrement elliptique, ce qui est cohérent avec la remarque de l''analyse critique.'

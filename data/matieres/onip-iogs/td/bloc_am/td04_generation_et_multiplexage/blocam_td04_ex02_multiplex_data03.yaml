@@ -1,0 +1,94 @@
+id: blocam_td04_ex02
+intitule: Un multiplex de plusieurs porteuses (data\_03)
+td: blocam_td04
+facultatif: false
+seance: 4
+cours_rattache:
+- onip.modulation_amplitude
+- onip.fft
+- onip.filtrage
+metadonnees:
+  duree_estimee: 90 min
+  difficulte: 4
+  type_exercice: traitement de données instrumentales
+  indispensable: false
+enonce_intro: \texttt{data\_03.csv} contient plusieurs signaux modulés en amplitude par des porteuses différentes, échantillonnés à $160$ kHz et transmis simultanément sur le même canal (multiplexage fréquentiel). Identifier les porteuses, démoduler chaque canal et décrire les messages.
+accroche_point_cours_essentiel:
+- duree_introduction: 4 min
+  titre: Trois radios sur un seul fil
+  question_d_accroche: Un seul câble transporte trois messages. Comment les retrouver sans qu'ils se mélangent ?
+  texte: '{\bf Chacun est translaté vers sa propre bande de fréquences.} Un filtrage (ici implicite dans le passe-bas après démodulation) sélectionne le canal voulu parmi les autres.'
+prerequis:
+- titre: Démodulation cohérente
+  texte: TD03.
+objectifs_pedagogiques_etudiants:
+- titre: Repérer les canaux
+  texte: Trouver les bandes occupées et les porteuses supprimées.
+- titre: Séparer sans diaphonie
+  texte: Choisir fréquences de coupure et de sous-échantillonnage cohérentes.
+objectifs_pedagogiques_enseignants:
+- titre: Données à connaître
+  texte: '\texttt{data\_03.txt} est le {\bf début} ($0{,}297$ s, vérifié échantillon par échantillon) du CSV de $2$ s ; les messages sont non stationnaires et je ne peux pas les écouter : seuls les tons dominants mesurés sont donnés. La colonne \texttt{Volt(V)} contient des {\bf entiers} (échantillons int16) : l''étiquette est trompeuse.'
+point_cours:
+- titre: Multiplexage fréquentiel (FDM)
+  texte: 'Chaque message occupe une bande autour de sa porteuse ; il n''y a pas de recouvrement si l''espacement des porteuses dépasse la largeur d''une bande : ici $12$ kHz d''espacement pour $\sim3$ kHz de bande utile.'
+- titre: Choix de $f_e$
+  texte: Avec $f_{\max}\approx36$ kHz $+$ demi-bande, $f_e=160$ kHz $>2\times38$ kHz respecte Shannon avec large marge.
+outils_mathematiques:
+- titre: Linéarité
+  texte: Le multiplex est une somme $s=\sum_k m_k(t)\cos(\omega_kt+\theta_k)$. Démoduler à $\omega_j$ donne $m_j/2$ plus des termes à $\omega_k\pm\omega_j$ ($\ge12$ kHz) éliminés par le passe-bas, tant que les bandes ne se recouvrent pas.
+outils_informatiques:
+- titre: Coût et décimation
+  texte: 'Un passe-bas RIF à 1601 coefficients appliqué à 320\,000 points coûte $\approx5\times10^8$ opérations : quelques secondes avec \texttt{np.convolve}. On réduit ensuite à $16$ kHz (facteur $10$) après un filtre anti-repliement pour écrire des WAV audibles.'
+algorithmes:
+- titre: Chaîne de traitement
+  texte: \begin{enumerate}[label=\arabic*.]\item spectre bilatéral, bandes de $1$ kHz ; \item porteuse par symétrie dans chaque bande ; \item démodulation cohérente (coupure $1{,}5$ kHz, 1601 coefficients) ; \item décimation par $10$ ; \item tons dominants du spectre de chaque canal.\end{enumerate}
+validation_resultats:
+- titre: Mesures
+  texte: 'Bandes de $1$ kHz portant plus de $0{,}5\,\%$ de l''énergie : $11$–$13$ kHz ($10{,}6\,\%$), $22$–$26$ kHz ($40{,}8\,\%$ au total, dont $39{,}4\,\%$ pour $23$–$25$ kHz), $35$–$37$ kHz ($47\,\%$). Porteuses (symétrie, corrélation miroir $\ge0{,}999$) : $12\,000{,}00$, $24\,000{,}00$ et $36\,000{,}00$ Hz. Résidu en quadrature : $0{,}8$, $1{,}3$ et $2{,}3\,\%$. Écarts de fréquence : $-0{,}24$, $+0{,}65$, $+0{,}19$ Hz.'
+interpretation_physique:
+- titre: Contenu des canaux
+  texte: 'Tons dominants de chaque canal en bande de base (amplitudes en unités arbitraires) : canal $12$ kHz : $502$ ($24$), $244$ ($22$), $471$ ($17$) Hz ; canal $24$ kHz : $291$ ($121$), $256$ ($62$), $224$ ($35$) Hz ; canal $36$ kHz : $288$ ($101$), $250$ ($71$), $220$ ($25$) Hz. Les fréquences voisines dans un même canal révèlent un message qui varie dans le temps ; le sujet annonce des « modulantes sinusoïdales » : il peut s''agir de notes successives. {\bf Ceci n''a pas été vérifié par écoute} ; une analyse temps-fréquence (spectrogramme) est nécessaire pour reconstituer la suite des notes.'
+liens_autres_disciplines:
+- discipline: Télécommunications
+  texte: 'FDM : radiodiffusion, télévision par câble, ADSL (OFDM).'
+- discipline: Optique
+  texte: Le multiplexage en longueur d'onde (WDM) des fibres optiques applique le même principe à des porteuses optiques.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Chercher les porteuses sur le spectre
+  texte: 'Il n''y a pas de raie : les porteuses sont supprimées ; on les trouve par la symétrie.'
+- titre: Écrire un WAV à $160$ kHz
+  texte: 'Beaucoup de lecteurs refusent cette fréquence : on sous-échantillonne à $16$ kHz après filtre anti-repliement.'
+remarques_pedagogiques_conseils_animation:
+- titre: Exercice facultatif
+  texte: Réservé aux binômes en avance ; à traiter après le TD03. Le spectrogramme (\texttt{plt.specgram}) est un bon prolongement.
+bilan:
+- titre: À retenir
+  texte: Un multiplexage fréquentiel se démultiplexe par démodulation à la porteuse de chaque canal suivie d'un passe-bas ; l'écart des porteuses et la largeur des messages déterminent la diaphonie.
+exercices_approfondissement:
+- niveau: master
+  titre: Diaphonie entre canaux adjacents
+  enonce: Les canaux à $24$ et $36$ kHz sont espacés de $12$ kHz et le passe-bas coupe à $1{,}5$ kHz. (1) Quelle est la fréquence d'un message du canal $36$ kHz vu après démodulation à $24$ kHz ? (2) Quel est le gain du filtre à cette fréquence ? (3) Quelle séparation minimale faut-il pour un message de largeur $B$ ?
+  correction: '(1) Un message du canal $36$ kHz de fréquence $u$ apparaît après mélange à $|36-24|\pm u=12\pm u$ kHz, soit au minimum $12-B$ kHz. (2) Avec $B\approx2$ kHz il reste $\ge10$ kHz, très loin de la coupure ($1{,}5$ kHz) : la réponse du filtre de $1601$ coefficients à $160$ kHz, mesurée, vaut $-6$ dB à $1{,}5$ kHz, $-55$ dB à $1{,}8$ kHz, $-97$ dB à $3$ kHz et $-146$ dB à $10$ kHz : la diaphonie est négligeable. (3) Condition de non-recouvrement des bandes : $\Delta f_{\rm porteuses}>2B$ ; condition de filtrabilité : coupure $f_c$ avec $B<f_c<\Delta f_{\rm porteuses}-B$. Ici $B=2$ kHz donne $2<f_c<10$ kHz.'
+questions:
+- id: Q1
+  enonce: Charger \texttt{data\_03.csv} et \texttt{data\_03.txt}. Quelle relation entre les deux ?
+  coup_de_pouce: Décoder le texte (attention au padding) et comparer au début du CSV avec \texttt{np.array\_equal}.
+  correction: Le TXT donne $47\,552$ échantillons identiques aux $47\,552$ premiers du CSV ($320\,000$ points, $2$ s).
+  solution:
+  - titre: Conséquence
+    texte: On travaille sur le CSV, plus long et donc de meilleure résolution fréquentielle ($0{,}5$ Hz contre $3{,}4$ Hz). Le fichier TXT seul ne contient que $0{,}297$ s de signal.
+- id: Q2
+  enonce: Combien de canaux, autour de quelles fréquences ?
+  coup_de_pouce: Calculer la part d'énergie par bande de $1$ kHz ; il n'y a pas de raie de porteuse.
+  correction: Trois canaux centrés à $12$, $24$ et $36$ kHz.
+  solution:
+  - titre: Résultats
+    texte: 'Bandes d''énergie notable : $11$–$13$ kHz, $22$–$26$ kHz, $35$–$37$ kHz. Centres par symétrie : $12\,000{,}00$, $24\,000{,}00$, $36\,000{,}00$ Hz (corrélations miroir $1{,}000$, $0{,}999$, $1{,}000$).'
+- id: Q3
+  enonce: Démoduler chaque canal, écrire un WAV par canal et lister les tons dominants.
+  coup_de_pouce: Appliquer \texttt{coherent\_demodulation} avec coupure $1{,}5$ kHz, puis décimer par $10$.
+  correction: Voir le tableau d'interprétation physique ci-dessus.
+  solution:
+  - titre: Réserve
+    texte: Les tons dominants sont des {\bf mesures} ; ni la nature des messages (notes, parole) ni leur succession ne sont établies par la seule FFT globale. Proposer un spectrogramme pour la suite.

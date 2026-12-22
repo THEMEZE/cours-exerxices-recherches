@@ -1,0 +1,349 @@
+# =============================================================================
+# FICHE D'ENCADREMENT DE TD - Outils Numériques pour l'Ingénieur·e en Physique
+# =============================================================================
+# Bloc : SÉANCE 2 (listes, fonctions, Numpy, matplotlib, matrices)
+# Sujet source : 5N-ONIP-bloc1_sujet_1_fr.pdf (LEnsE / IOGS), sections
+# "Séance 2" reproduites intégralement dans les champs 'enonce' ci-dessous.
+#
+# Contrairement au bloc Intro (fichiers 0 = originaux à corriger), ici il
+# n'y a pas de fichier de départ fourni par l'énoncé : chaque exercice est
+# une CRÉATION à partir de zéro. Le champ 'fichier_correction' pointe vers
+# le script Python que j'ai écrit et testé, largement commenté pour vous.
+#
+# Chargement : ce fichier est conçu pour être chargé par td_viewer.py aux
+# côtés de td_bloc_intro_seance1_remarques_encadrant.yaml (même motif
+# td_*.yaml, même schéma de champs).
+# =============================================================================
+
+metadata:
+  cours: "Outils Numériques pour l'Ingénieur·e en Physique (ONIP)"
+  code_cours: "5N-028-SCI / ONIP-1"
+  etablissement: "Institut d'Optique Graduate School (IOGS) / Université Paris-Saclay"
+  bloc: "Séance 2"
+  seance: 2
+  theme_seance: "Listes, fonctions, temps d'exécution, Numpy (vecteurs et matrices), matplotlib"
+  source_sujet: "https://lense.institutoptique.fr/ressources/Annee1/ONIP/onip_b1_python/5N-ONIP-bloc1_sujet_1_fr.pdf"
+  version_fiche: "1.0"
+
+bloc:
+  nom: "Séance 2"
+  objectifs_du_bloc:
+    - "Manipuler des listes Python et des vecteurs Numpy (création, taille, indexation)."
+    - "Écrire des fonctions avec paramètres par défaut et valeurs de retour multiples."
+    - "Mesurer et interpréter un temps d'exécution (time.perf_counter)."
+    - "Comprendre pourquoi Numpy est plus rapide qu'une boucle Python (vectorisation)."
+    - "Tracer des signaux avec matplotlib (titre, axes, légende, zoom)."
+    - "Manipuler des matrices Numpy : indexation, axes, dtype, produit élément par élément vs produit matriciel."
+  prerequis_etudiants:
+    - "Séance 1 validée : projet PyCharm fonctionnel, bases du débogueur."
+    - "Notions de base de Python : listes, fonctions, boucles for."
+  materiel_a_verifier_avant_la_seance:
+    - "Numpy et matplotlib installés dans l'interpréteur utilisé."
+    - "Aucun fichier de départ à fournir : les étudiants partent d'une page blanche pour chaque exercice."
+
+  exercices:
+
+    # =========================================================================
+    # EXERCICE 1 - Listes
+    # =========================================================================
+    - id: "s2ex1"
+      titre: "Listes"
+      notions: "Data Types and Display - Lists"
+      fichier_correction: "seance2/ex1_listes.py"
+      duree_estimee_min: 10
+      enonce: |
+        1. Générer une liste L_temps de 101 points régulièrement répartis
+           entre 0 et 1 s.
+        2. Afficher la taille de cette liste.
+        3. Afficher le dernier élément de la liste.
+        4. Quelle est la période d'échantillonnage ?
+
+      solution_resumee:
+        - "L_temps = [i * (1/100) for i in range(101)] : 101 points -> 100 intervalles, pas = 1/100."
+        - "len(L_temps) -> 101"
+        - "L_temps[-1] -> 1.0"
+        - "Te = L_temps[1] - L_temps[0] = 0.01 s"
+
+      erreurs_frequentes:
+        - symptome: "pas = 1 / 101 au lieu de 1 / 100"
+          consequence: "Le dernier point vaut environ 0.99 au lieu de 1.0 ; la liste ne couvre pas tout l'intervalle demandé."
+          remede: "Faire compter les intervalles sur un petit exemple (3 points sur [0,1] -> 2 intervalles de 0.5) avant de généraliser."
+        - symptome: "Utilisation de range(0, 1, pas) pour générer directement les temps"
+          consequence: "TypeError : range() n'accepte que des entiers."
+          remede: "Rappeler que range() est un outil de comptage d'entiers, pas de génération de valeurs réelles ; utiliser une compréhension de liste avec une multiplication."
+
+      questions_a_poser:
+        - "Combien d'intervalles y a-t-il entre 101 points ?"
+        - "Si je voulais un pas de 5 ms, combien de points faudrait-il pour couvrir 1 seconde ?"
+
+      remarques_encadrant: >-
+        Exercice d'échauffement rapide. Le seul vrai piège est le décompte
+        des intervalles (N points -> N-1 intervalles), qui reviendra à
+        chaque exercice de génération de vecteur du bloc : bien l'ancrer ici.
+
+    # =========================================================================
+    # EXERCICE 2 - Temps d'exécution et fonction
+    # =========================================================================
+    - id: "s2ex2"
+      titre: "Temps d'exécution et fonction"
+      notions: "Functions | Execution Time"
+      fichier_correction: "seance2/ex2_fonction_temps_execution.py"
+      duree_estimee_min: 15
+      enonce: |
+        1. Créer une fonction get_list qui génère une liste de N nombres
+           réels régulièrement répartis entre une valeur start et une
+           valeur stop. N, start et stop seront des paramètres de cette
+           fonction. start aura une valeur par défaut de 0.
+        2. Mesurer le temps d'exécution de la création d'une liste L_test
+           de 10 000 points répartis entre 0 et 1.
+
+      solution_resumee:
+        - "def get_list(N, stop, start=0): step = (stop-start)/(N-1); return [start+i*step for i in range(N)]"
+        - "Mesure avec time.perf_counter() encadrant uniquement l'appel de get_list."
+        - "Ordre de grandeur mesuré (référence, dépend fortement de la machine) : environ 0.0005 à 0.001 s pour 10 000 points."
+
+      points_de_vigilance:
+        - "L'ordre des paramètres (N, stop, start=0) est imposé par l'énoncé et diffère de np.linspace(start, stop, num) : bien faire lire la signature demandée plutôt que la deviner par analogie."
+        - "time.perf_counter() plutôt que time.time() : plus précis et non affecté par un changement d'horloge système."
+
+      erreurs_frequentes:
+        - symptome: "Mesure du temps incluant l'affichage (print) ou l'import"
+          consequence: "La mesure devient incomparable avec celle de l'exercice 3 (Numpy)."
+          remede: "N'encadrer de perf_counter() que la ligne d'appel de la fonction elle-même."
+        - symptome: "Confusion entre le nombre de points N et le nombre d'intervalles dans le calcul de step"
+          remede: "Même remède que l'exercice 1 : dessiner un petit exemple."
+
+      questions_a_poser:
+        - "Pourquoi perf_counter() plutôt que time() ?"
+        - "Si on répète la mesure plusieurs fois, obtient-on exactement la même valeur ? Pourquoi ?"
+
+      remarques_encadrant: >-
+        Ne pas s'attarder sur la valeur numérique du chronométrage : ce qui
+        compte est la méthode (isoler précisément la portion de code
+        mesurée) et la mise en perspective avec l'exercice 3 qui suit
+        immédiatement.
+
+    # =========================================================================
+    # EXERCICE 3 - Génération d'un vecteur avec Numpy
+    # =========================================================================
+    - id: "s2ex3"
+      titre: "Génération d'un vecteur avec Numpy"
+      notions: "Functions | Numpy Basics - Using Vectors | Execution Time"
+      fichier_correction: "seance2/ex3_numpy_vecteur.py"
+      duree_estimee_min: 15
+      enonce: |
+        1. Importer la bibliothèque Numpy.
+        2. Générer un vecteur V_test de 10 000 nombres réels répartis
+           entre 0 et 1 avec Numpy.
+        3. Afficher la taille de ce vecteur.
+        4. Afficher le dernier élément de ce vecteur.
+        5. Mesurer le temps d'exécution de cette génération.
+        6. Comparer à la mesure de l'exercice 2. Que concluez-vous ?
+
+      solution_resumee:
+        - "import numpy as np ; V_test = np.linspace(0, 1, 10_000)"
+        - "V_test.size -> 10000 ; V_test.shape -> (10000,) ; V_test[-1] -> 1.0"
+        - "Mesure typique observée (une exécution) : liste Python ~0.00067 s, Numpy ~0.00007 s, soit un facteur ~x10 (peut varier de x5 à x100 selon la machine et le bruit de mesure)."
+        - "Conclusion attendue : Numpy est plus rapide car vectorisé (code C, pas de boucle Python explicite, pas d'overhead d'interpréteur à chaque élément)."
+
+      points_de_vigilance:
+        - "Utiliser .size (nombre total d'éléments) plutôt que len() par habitude, même si len() fonctionne aussi en 1D : .size reste correct en 2D+, contrairement à len()."
+        - "Pour de très petits N, Numpy peut être plus lent que la liste Python à cause du coût fixe de création de l'objet ndarray : ne pas généraliser trop vite 'Numpy toujours plus rapide' sans préciser 'à partir d'une certaine taille'."
+
+      erreurs_frequentes:
+        - symptome: "Conclure uniquement 'Numpy est plus rapide' sans expliquer pourquoi"
+          remede: "Faire formuler explicitement : vectorisation, exécution en code compilé C, absence de boucle interprétée."
+        - symptome: "Comparaison biaisée (N différent entre les deux exercices, ou mesure incluant des opérations annexes)"
+          remede: "Vérifier que les deux mesures portent strictement sur la même tâche (10 000 points entre 0 et 1)."
+
+      questions_a_poser:
+        - "Le facteur d'accélération serait-il le même avec N=10 ou N=1 000 000 ?"
+        - "Pourquoi une boucle Python est-elle plus lente qu'une opération Numpy équivalente ?"
+
+      remarques_encadrant: >-
+        Résultat clé du bloc, qui sera réutilisé à la séance 3 (comparaison
+        boucle / meshgrid) : insister sur le principe général plutôt que sur
+        la valeur numérique précise du facteur d'accélération, qui varie
+        beaucoup d'une machine à l'autre.
+
+    # =========================================================================
+    # EXERCICE 4 - Génération de signaux et affichage
+    # =========================================================================
+    - id: "s2ex4"
+      titre: "Génération de signaux et affichage"
+      notions: "Functions | Numpy Basics - Using Vectors | Matplotlib Basics - Scientist figure"
+      fichier_correction: "seance2/ex4_signaux_affichage.py"
+      duree_estimee_min: 45
+      enonce: |
+        1. Créer un vecteur temps de 101 points régulièrement répartis
+           entre 0 et 1 s. Quelle est la période d'échantillonnage ?
+        2. Importer matplotlib.pyplot.
+        3. Tracer une sinusoïde de période 50 ms en rouge, avec titre,
+           axes et légende.
+        4. Que pensez-vous du résultat ? Améliorer le résultat.
+        5. Tracer sur le même graphique une sinusoïde de période 20 ms
+           en bleu.
+        6. Faire un zoom pour n'afficher que quelques périodes des deux
+           sinusoïdes.
+        7. Faire une fonction générant un signal sinusoïdal sur 10
+           périodes avec une fréquence d'échantillonnage 6 fois
+           supérieure à la fréquence du signal. Arguments : période et
+           amplitude.
+        8. Tester cette fonction avec une période de 30 ms et afficher
+           le signal.
+        9. Compléter la fonction pour qu'elle prenne un vecteur temps en
+           argument supplémentaire (défaut : liste vide). Si vide, même
+           comportement qu'avant ; sinon, générer le signal sur ce
+           vecteur. Message si la fréquence d'échantillonnage n'est pas
+           correcte.
+        10. Tester cette nouvelle fonctionnalité.
+
+      solution_resumee:
+        - "Q1 : time_vector = np.linspace(0,1,101) ; Te = 0.01 s."
+        - "Q3-4 : avec Te=10 ms et période=50 ms, on n'a que 5 points/période : rendu anguleux. Pas du sous-échantillonnage au sens de Nyquist (5 > 2), mais insuffisant pour un rendu visuel lisse -> régénérer un vecteur temps plus fin (ex. 2001 points) sans changer la durée."
+        - "Q7-8 : generate_sine_10_periods(period, amplitude) avec fe=6/period, duration=10*period, time_vector=np.arange(0, duration, Te)."
+        - "Q9 : ajout du paramètre time_vector=[] ; si len(time_vector)==0, comportement de Q7 ; sinon Te déduit de np.mean(np.diff(time_vector)) et vérification fe > 2*frequency (critère de Nyquist), sinon message d'avertissement affiché."
+        - "Vérifié à l'exécution : avec period=0.03 s et un vecteur de test à 5 points sur 0.3 s, fe déduite ≈13.3 Hz contre signal à 33.3 Hz -> message d'alerte bien déclenché."
+
+      points_de_vigilance:
+        - "Piège de l'argument par défaut MUTABLE (time_vector=[]) : c'est un piège Python classique (une valeur par défaut mutable est créée une seule fois et partagée entre appels). Ici sans conséquence car la fonction réaffecte time_vector sans le modifier en place, mais bon prétexte pédagogique pour montrer le piège avec un contre-exemple (liste à laquelle on fait .append())."
+        - "len(time_vector) == 0 est plus robuste que time_vector == [] pour tester un tableau Numpy potentiellement vide (une comparaison élémentaire lèverait une ambiguïté sur un ndarray non vide)."
+        - "np.arange(0, duration, Te) peut donner un point de plus ou de moins que prévu selon les arrondis flottants, contrairement à linspace où le nombre de points est fixé."
+        - "Bien distinguer le critère 'confort visuel' de la question 4 (largement plus que 2 points/période nécessaires) du critère de Nyquist strict utilisé dans le message d'alerte de la question 9 (fe > 2f)."
+
+      erreurs_frequentes:
+        - symptome: "Considérer que 5 points par période (Q3) est un bug de sous-échantillonnage Nyquist"
+          remede: "Distinguer clairement : Nyquist (minimum théorique de reconstruction, fe>2f) vs qualité visuelle de l'affichage (bien plus de points nécessaires en pratique)."
+        - symptome: "Utiliser 'time_vector == []' pour tester l'argument par défaut"
+          consequence: "Fonctionne pour une liste vide, mais lève une ValueError ('ambiguous truth value') si un tableau Numpy non vide est passé."
+          remede: "Utiliser len(time_vector) == 0."
+        - symptome: "Oublier de recalculer la fréquence d'échantillonnage à partir du vecteur temps FOURNI (question 9) et réutiliser fe=6*frequency codée en dur"
+          remede: "Rappeler que le message d'alerte n'a de sens que si fe est recalculée à partir du vecteur temps réellement fourni par l'utilisateur."
+
+      questions_a_poser:
+        - "Pourquoi 6 points par période (Q7-8) ne donnent-ils pas une belle sinusoïde à l'écran, alors que Nyquist est respecté ?"
+        - "Pourquoi utiliser len(time_vector)==0 plutôt que time_vector==[] ?"
+        - "Que se passerait-il avec un vecteur temps non régulièrement échantillonné (pas variable) ? Le calcul de Te par np.mean(np.diff(...)) resterait-il pertinent ?"
+
+      remarques_encadrant: >-
+        C'est l'exercice le plus long du bloc, à ne pas sacrifier en fin de
+        séance : les questions 7 à 10 (fonction avec argument optionnel et
+        message conditionnel) préparent directement le travail sur les
+        fonctions de la séance 3 (FFT, meshgrid). Prévoir de circuler
+        activement pendant les questions 3-4 (le point le plus visuel et le
+        plus fréquemment source de blocage).
+
+    # =========================================================================
+    # EXERCICE 5 - Fonction porte
+    # =========================================================================
+    - id: "s2ex5"
+      titre: "Fonction porte"
+      notions: "Numpy Basics - Using Vectors | Numpy Basics - Conditionals on arrays"
+      fichier_correction: "seance2/ex5_fonction_porte.py"
+      duree_estimee_min: 15
+      enonce: |
+        1. Créer une fonction porte qui renvoie un vecteur de booléens à
+           partir d'un vecteur v_in : vrai si v_in est compris entre min
+           et max, faux sinon. v_in, min et max sont des paramètres.
+        2. Tester cette fonction.
+
+      solution_resumee:
+        - "def porte(v_in, v_min, v_max): return (v_in >= v_min) & (v_in <= v_max)"
+        - "Test : v_in = np.linspace(-5,5,11) ; porte(v_in,-2,3) renvoie True pour les valeurs de -2 à 3 incluses."
+
+      erreurs_frequentes:
+        - symptome: "Utilisation de 'and' au lieu de '&'"
+          consequence: "ValueError : 'the truth value of an array with more than one element is ambiguous'."
+          remede: "Expliquer la différence entre opérateurs logiques Python (and/or, un seul booléen) et opérateurs Numpy bit à bit (&/|, élément par élément sur un tableau)."
+        - symptome: "Oubli des parenthèses autour de chaque comparaison"
+          consequence: "'&' a une priorité plus élevée que '>=' en Python : sans parenthèses, le résultat est faux ou provoque une erreur."
+          remede: "Toujours parenthéser chaque comparaison individuellement avant de les combiner avec & ou |."
+
+      questions_a_poser:
+        - "Que se passe-t-il avec 'and' au lieu de '&' ? Pourquoi cette erreur n'apparaît-elle pas avec un seul flottant ?"
+        - "Comment récupérer uniquement les valeurs de v_in qui sont DANS la porte (pas seulement True/False) ?"
+        - "Comment écrire l'inverse de la fonction porte (vrai EN DEHORS de l'intervalle) ?"
+
+      remarques_encadrant: >-
+        Exercice court mais dense en pièges Numpy classiques (and/&, priorité
+        des opérateurs) qui reviendront dans tout usage ultérieur de Numpy.
+        Bien insister ici plutôt que de laisser les étudiants buter dessus
+        plus tard sans comprendre l'origine de l'erreur.
+
+    # =========================================================================
+    # EXERCICE 6 - Matrices
+    # =========================================================================
+    - id: "s2ex6"
+      titre: "Matrices"
+      notions: "Numpy Basics - Using Vectors | Numpy Basics - Using Matrices"
+      fichier_correction: "seance2/ex6_matrices.py"
+      duree_estimee_min: 35
+      enonce: |
+        Soit la matrice A = [[4,6,-2,3],[2,-1,0,1],[-7,0,1,12]].
+        1. Créer A avec np.array et l'afficher.
+        2. Afficher le type de A, le type d'un élément, la taille de A.
+        3. Afficher la seconde colonne puis la troisième ligne.
+        4. Afficher la moyenne de tous les éléments, par colonne, par ligne.
+        5. Affichage formaté : "la moyenne de tous les éléments vaut ...".
+        6. Modifier A : 2 premières lignes x2, puis dernière colonne /3.
+           Quel est le type des éléments de A alors ?
+        7. Créer B (3x4, que des 2), remplacer sa première colonne par 0.
+        8. Que représente A*B ? Comment faire un produit matriciel entre
+           A et B ?
+        9. Créer CC : éléments de A*B supérieurs à 5 conservés, sinon 0.
+
+      solution_resumee:
+        - "type(A) -> numpy.ndarray ; A.dtype -> int64 ; A.shape -> (3,4)"
+        - "Seconde colonne (indice 1) : [6,-1,0] ; troisième ligne (indice 2) : [-7,0,1,12]"
+        - "Moyenne totale ≈ 1.583 ; moyenne par colonne (axis=0) : [-0.333, 1.667, -0.333, 5.333] ; moyenne par ligne (axis=1) : [2.75, 0.5, 1.5]"
+        - "Q6 : A doit être converti en float AVANT toute division (A = A.astype(float)), sinon la division par 3 est TRONQUÉE silencieusement dans le tableau d'entiers (piège vérifié à l'exécution : sans conversion, 2/3 devient 0 au lieu de 0.667)."
+        - "A*B : produit élément par élément (Hadamard), pas un produit matriciel. Produit matriciel réel : A @ B.T (3x3) ou A.T @ B (4x4), impossible de faire A @ B directement (formes 3x4 et 3x4 incompatibles)."
+        - "CC = np.where(A*B > 5, A*B, 0), calculé avec la matrice A déjà modifiée par la question 6 (voir note ci-dessous)."
+
+      points_de_vigilance:
+        - "PIÈGE PRINCIPAL (le plus important de l'exercice) : diviser une colonne d'un tableau Numpy d'ENTIERS et réassigner le résultat DANS ce même tableau tronque silencieusement le résultat, SANS ERREUR NI AVERTISSEMENT. Vérifié à l'exécution : A[:, -1] = A[:, -1] / 3 sur un tableau int64 donne 12/3=4 (correct par coïncidence) mais 2/3 -> 0 au lieu de 0.667 si on ne convertit pas au préalable en float. Toujours convertir avec .astype(float) avant ce genre de division en place."
+        - "axis=0 / axis=1 pour les moyennes : axis=0 parcourt les lignes -> résultat par colonne ; axis=1 parcourt les colonnes -> résultat par ligne. Confusion très fréquente, à illustrer au tableau."
+        - "A*B nécessite que A et B aient la même forme (ici 3x4 toutes les deux) ; un produit matriciel classique nécessiterait un nombre de colonnes du premier égal au nombre de lignes du second."
+        - "À partir de la question 8, A désigne la version MODIFIÉE de la question 6 (float), pas la matrice d'entiers d'origine du sujet : les valeurs de A*B et de CC dépendent de cette modification préalable."
+
+      erreurs_frequentes:
+        - symptome: "Diviser une colonne d'un tableau d'entiers sans conversion préalable en float"
+          consequence: "Résultat tronqué silencieusement (pas d'erreur), conclusion erronée sur le type final des éléments de A."
+          remede: "Toujours convertir avec A = A.astype(float) avant une division qu'on réassigne dans le même tableau. Tester avec une division qui NE tombe pas juste (par exemple diviser par 5) pour rendre le piège visible."
+        - symptome: "Utiliser A @ B directement pour la question 8"
+          consequence: "ValueError : dimensions incompatibles (3x4) @ (3x4)."
+          remede: "Faire chercher la condition de compatibilité (nb colonnes = nb lignes) et proposer A @ B.T ou A.T @ B."
+        - symptome: "Inverser axis=0 et axis=1 pour les moyennes par ligne/colonne"
+          remede: "Dessiner la matrice au tableau et suivre physiquement la direction parcourue par chaque axis."
+
+      questions_a_poser:
+        - "Pourquoi la division de la question 6 peut-elle donner un résultat faux sans qu'aucune erreur ne s'affiche ?"
+        - "Quelle différence entre A.shape, A.size et len(A) sur une matrice de plusieurs lignes ?"
+        - "À quelle condition A @ B est-il possible sans transposer B ?"
+
+      remarques_encadrant: >-
+        Le piège de troncature d'entiers (question 6) est LE point le plus
+        formateur de cet exercice et souvent invisible pour les étudiants
+        si leur division tombe juste par coïncidence : préparer un contre-
+        exemple où la troncature change visiblement le résultat, à montrer
+        en direct si personne dans la salle ne l'a remarqué spontanément.
+
+  # ===========================================================================
+  # SYNTHÈSE DU BLOC
+  # ===========================================================================
+  synthese_du_bloc:
+    fil_conducteur:
+      - "Toujours compter les INTERVALLES, pas les points, en générant un vecteur régulier (N points -> N-1 intervalles)."
+      - "Numpy est plus rapide qu'une boucle Python car vectorisé : ce constat (exercice 3) est réutilisé et amplifié en séance 3 (meshgrid vs double boucle)."
+      - "Les opérations Numpy sur tableaux d'entiers peuvent tronquer silencieusement un résultat non entier : convertir en float par précaution avant toute division en place."
+      - "'*' est toujours terme à terme sur des tableaux Numpy ; le produit matriciel s'écrit avec '@' (ou np.dot / np.matmul)."
+      - "'and'/'or' ne fonctionnent pas sur des tableaux de plusieurs éléments ; utiliser '&'/'|' avec des parenthèses explicites autour de chaque comparaison."
+    checklist_fin_de_seance:
+      - "Chaque étudiant sait expliquer pourquoi N points font N-1 intervalles."
+      - "Chaque étudiant a mesuré et comparé le temps d'exécution liste Python vs vecteur Numpy."
+      - "Chaque étudiant a tracé au moins un graphique avec titre, axes et légende, et a compris la notion de zoom (xlim)."
+      - "Chaque étudiant a identifié le piège de troncature entière sur la matrice A."
+    prolongements_possibles:
+      - "Réutiliser generate_sine_10_periods_v2 (exercice 4) comme brique de base pour la séance 3 (FFT)."
+      - "Relier le critère de Nyquist manipulé ici (exercice 4, question 9) au bug d'échantillonnage vu en séance 1 (first_try.py)."
+      - "Anticiper la séance 3 en montrant dès maintenant que le gain de vectorisation Numpy s'amplifie encore avec des matrices 2D (meshgrid)."

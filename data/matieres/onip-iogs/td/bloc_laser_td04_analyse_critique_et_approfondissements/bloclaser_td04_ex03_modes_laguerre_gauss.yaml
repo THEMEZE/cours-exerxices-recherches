@@ -1,0 +1,101 @@
+id: bloclaser_td04_ex03
+intitule: 'Pour aller encore plus loin : somme de modes de Laguerre-Gauss et D4$\sigma$'
+td: bloclaser_td04
+facultatif: true
+seance: 4
+cours_rattache:
+- onip.faisceaux_gaussiens
+- onip.algebre_lineaire
+metadonnees:
+  duree_estimee: 120 min
+  difficulte: 5
+  type_exercice: traitement de données instrumentales
+  indispensable: false
+enonce_intro: 'En partant de l''expression des modes de Laguerre-Gauss, on calcule l''intensité d''une somme de modes avec des amplitudes et des phases relatives différentes, et on évalue le diamètre D4$\sigma$ dans plusieurs cas. L''exercice est facultatif et théorique : tout est vérifié contre des formules analytiques.'
+accroche_point_cours_essentiel:
+- duree_introduction: 4 min
+  titre: 'Un faisceau en anneau : de quelle taille ?'
+  question_d_accroche: Un faisceau « donut » (LG$_0^1$) a un trou noir au centre. Est-il plus grand ou plus petit qu'un faisceau gaussien de même $w$ ?
+  texte: '{\bf Plus grand : $\mathrm{D4}\sigma=2w\sqrt2=2{,}83\,w$ contre $2w$.} L''énergie est repoussée vers l''extérieur ; $M^2=2$ pour LG$_0^{\pm1}$.'
+prerequis:
+- titre: Exercice D4$\sigma$
+  texte: Moments d'ordre 2.
+- titre: Optique ondulatoire
+  texte: Modes d'un faisceau paraxial ; polynômes de Laguerre.
+objectifs_pedagogiques_etudiants:
+- titre: Superposer des champs
+  texte: Sommer des {\bf amplitudes complexes} avant de prendre le module au carré.
+- titre: Comprendre l'effet de la phase
+  texte: Savoir quand la phase relative modifie le D4$\sigma$ et quand elle ne le modifie pas.
+objectifs_pedagogiques_enseignants:
+- titre: Rigueur sur les modes
+  texte: 'La formule est celle du plan du waist ($z=0$) ; en $z\ne0$ s''ajoutent une phase de Gouy $(2p+|l|+1)\psi(z)$ et le facteur $w(z)$. La phase de Gouy dépend du mode : une superposition de modes d''ordres différents {\bf change de forme} en se propageant. Tout le calcul ici est donc relatif à $z=0$.'
+point_cours:
+- titre: Modes de Laguerre-Gauss
+  texte: 'Dans le plan du col, $E_p^l(r,\varphi)=C_p^l\Big(\dfrac{\sqrt2r}{w}\Big)^{|l|}L_p^{|l|}\!\Big(\dfrac{2r^2}{w^2}\Big)e^{-r^2/w^2}e^{il\varphi}$ avec $C_p^l$ constante de normalisation ($\iint|E|^2=1$) et $L_p^\alpha$ les polynômes de Laguerre généralisés. Orthogonalité : $\iint E_p^{l*}E_{p''}^{l''}dA=\delta_{pp''}\delta_{ll''}$.'
+- titre: Second moment d'un mode
+  texte: '$\langle r^2\rangle=\dfrac{w^2}{2}(2p+|l|+1)$, donc $\mathrm{D4}\sigma_x=\mathrm{D4}\sigma_y=2w\sqrt{2p+|l|+1}$ et $M^2=2p+|l|+1$. Pour $\mathrm{HG}_{10}\propto x\,e^{-r^2/w^2}$ : $\mathrm{D4}\sigma_x=2w\sqrt3$, $\mathrm{D4}\sigma_y=2w$.'
+outils_mathematiques:
+- titre: Superposition cohérente
+  texte: 'Pour $E=\sum_kc_kE_k$ : $I=|E|^2=\sum_k|c_k|^2|E_k|^2+2\mathrm{Re}\sum_{k<k''}c_k^*c_{k''}E_k^*E_{k''}$. Les termes d''interférence dépendent de la {\bf phase relative}. Pour $l\ne l''$ ils contiennent $e^{i(l''-l)\varphi}$ : après intégration azimutale, ils ne contribuent à $\langle r^2\rangle$ que si $|l''-l|=0$, donc $\langle r^2\rangle$ {\bf autour de l''origine} ne dépend pas de la phase. Mais ils contribuent au {\bf centroïde} (terme en $e^{\pm i\varphi}$ pour $|l''-l|=1$) : le D4$\sigma$, calculé autour du centroïde, dépend donc de la phase par $\mathrm{D4}\sigma_x^2=16(\langle x^2\rangle-\bar x^2)$.'
+- titre: Cas de même $l$
+  texte: 'Pour $E=(E_0^0+e^{i\phi}E_1^0)/\sqrt2$, avec $\langle E_0^0|r^2|E_1^0\rangle=-w^2/2$ (valeur numérique $-0{,}50000\,w^2$) : $\langle r^2\rangle=\tfrac{w^2}{2}\big(\tfrac12+\tfrac32\big)+2\cdot\tfrac12\cos\phi\cdot\big(-\tfrac{w^2}{2}\big)=w^2\big(1-\tfrac12\cos\phi\big)$. D''où $\mathrm{D4}\sigma=4\sqrt{\langle r^2\rangle/2}$ : $\phi=0$ : $2{,}000\,w$ ; $\phi=\pi/2$ : $2{,}828\,w$ ; $\phi=\pi$ : $3{,}464\,w$. Valeurs {\bf mesurées} identiques ; le produit scalaire $\langle\mathrm{LG}_0^0|r^2|\mathrm{LG}_1^0\rangle$ vaut $-0{,}50000$ (en $w=1$).'
+- titre: Cas $l=0$ et $l'=1$
+  texte: 'Pour $E=(E_0^0+e^{i\phi}E_0^1)/\sqrt2$ : $\bar x=\cos\phi/(2\sqrt2)$, $\bar y=-\sin\phi/(2\sqrt2)$ (en unités de $w$), $\langle x^2\rangle=\langle y^2\rangle=3/8$, d''où $\mathrm{D4}\sigma_x=4\sqrt{3/8-\cos^2\phi/8}$ et $\mathrm{D4}\sigma_y=4\sqrt{3/8-\sin^2\phi/8}$. Vérifié numériquement pour $\phi=0$, $0{,}7$, $\pi/2$, $2{,}0$ et $\pi$ (écart $<10^{-4}$).'
+algorithmes:
+- titre: Polynômes de Laguerre par récurrence
+  texte: '$L_0^\alpha=1$, $L_1^\alpha(t)=1+\alpha-t$, $(k+1)L_{k+1}^\alpha=(2k+1+\alpha-t)L_k^\alpha-(k+\alpha)L_{k-1}^\alpha$. Implémentation écrite à la main puis comparée à \texttt{scipy.special.eval\_genlaguerre} ($n\le4$, $\alpha\le2$) : accord à $10^{-10}$.'
+difficultes_numeriques:
+- titre: Grille et normalisation
+  texte: 'La grille ($801\times801$ points sur $\pm8w$) doit couvrir les ailes ($e^{-2\cdot64}$ à $8w$) et résoudre les oscillations ; l''écart au résultat analytique est $<10^{-5}$ en relatif pour les modes testés. La normalisation se fait numériquement : $\sum|E|^2\,\Delta A=1$.'
+validation_resultats:
+- titre: Mesures (w = 1)
+  texte: 'Modes purs, D4$\sigma_x=$ D4$\sigma_y$ : LG$_0^0$ $2{,}00000$ ; LG$_0^{\pm1}$ $2{,}82843$ ; LG$_0^{2}$ $3{,}46410$ ; LG$_1^0$ $3{,}46410$ ; LG$_1^1$ $4{,}00000$ ; LG$_2^0$ $4{,}47214$ : tous égaux à $2\sqrt{2p+|l|+1}$. $(\mathrm{LG}_0^1+\mathrm{LG}_0^{-1})/\sqrt2$ : $3{,}4641$ et $2{,}0000$ ($=2\sqrt3$ et $2$). LG$_0^0$ + LG$_0^1e^{i\phi}$ : D4$\sigma$ $(2{,}000;\,2{,}449)$ pour $\phi=0$, $(2{,}449;\,2{,}000)$ pour $\phi=\pi/2$ et $(2{,}000;\,2{,}449)$ pour $\phi=\pi$ ; le centroïde est décalé de $0{,}354\,w$ selon l''axe correspondant ; l''axe de plus grand D4$\sigma$ tourne avec $\phi$. LG$_0^0$ + LG$_1^0e^{i\phi}$ : $2{,}000$, $2{,}828$, $3{,}464$ pour $\phi=0,\pi/2,\pi$ (formule ci-dessus).'
+interpretation_physique:
+- titre: Ce que montre le calcul
+  texte: 'Le $M^2$ d''une superposition n''est pas la moyenne des $M^2$ des modes : il dépend de la phase relative quand les modes ont le même $l$. En pratique, un laser multimode dont les phases relatives fluctuent présente un $M^2$ moyen (moyenne incohérente) ; un faisceau cohérent à phases fixes peut avoir un D4$\sigma$ très différent : le D4$\sigma$ mesure une distribution, pas un « nombre de modes ».'
+liens_autres_disciplines:
+- discipline: Optique quantique
+  texte: Les modes LG portent un moment cinétique orbital $l\hbar$ par photon.
+- discipline: Algèbre linéaire
+  texte: Les modes LG forment une base orthonormée de l'espace des champs paraxiaux ; la décomposition d'un faisceau sur cette base est un produit scalaire (projection).
+remarques_pedagogiques_ecueils_classiques:
+- titre: Sommer les intensités au lieu des amplitudes
+  texte: '$|E_1|^2+|E_2|^2$ supprime les interférences : le résultat ne dépend plus de la phase. Il faut sommer les champs {\bf complexes} puis prendre $|E|^2$.'
+- titre: Oublier la normalisation
+  texte: Sans $C_p^l$, les poids relatifs ne correspondent pas aux amplitudes affichées.
+- titre: Croire que D4$\sigma$ mesure $M^2$ seul
+  texte: Il faut le D4$\sigma$ à plusieurs $z$ pour obtenir $M^2$ (loi de propagation des moments).
+remarques_pedagogiques_conseils_animation:
+- titre: Exercice de recherche guidée
+  texte: Demander une prédiction analytique avant chaque simulation ; les trois cas ($l=l'$, $l\ne l'$, mode unique) donnent des comportements distincts à l'œil.
+bilan:
+- titre: À retenir
+  texte: On somme les amplitudes complexes ; les moments d'ordre 2 d'un mode LG valent $(2p+|l|+1)w^2/2$ ; la phase relative modifie le D4$\sigma$ pour des modes de même $l$ (et le centroïde dans les autres cas) ; toute simulation se valide contre un cas analytique.
+exercices_approfondissement:
+- niveau: master
+  titre: '[Niveau ENS / X] Second moment des modes LG pour tout $(p,l)$ et $M^2=2p+|l|+1$'
+  enonce: 'On utilise les deux propriétés classiques des polynômes de Laguerre généralisés $L_p^\alpha$ ($\alpha=|l|\ge0$) : orthogonalité $\int_0^\infty u^\alpha e^{-u}L_p^\alpha L_q^\alpha\,du=h_p\delta_{pq}$ avec $h_p=\Gamma(p+\alpha+1)/p!$, et récurrence $uL_p^\alpha=-(p+1)L_{p+1}^\alpha+(2p+\alpha+1)L_p^\alpha-(p+\alpha)L_{p-1}^\alpha$. (1) Montrer que $\langle r^2\rangle=\dfrac{w^2}2(2p+|l|+1)$ et en déduire $\mathrm{D4}\sigma_x$. (2) Montrer que la covariance $C_{xx}=\mathrm{Re}\langle X K_x\rangle$ est nulle pour $\psi=f(r)e^{il\varphi}$ avec $f$ réelle. (3) Sachant que $\mathrm{LG}_p^l$ est (à une phase près) sa propre transformée de Fourier, avec la largeur $w_k=2/w$, calculer $\sigma_{k_x}^2$ puis $M_x^2$.'
+  correction: |-
+    {\bf (1)} En coordonnées polaires, $|E|^2\,dA\propto r^{2\alpha+1}e^{-2r^2/w^2}\big[L_p^\alpha(2r^2/w^2)\big]^2dr\,d\varphi$ ; avec $u=2r^2/w^2$ ($r\,dr=\tfrac{w^2}4du$, $r^{2\alpha}\propto u^\alpha$), la loi radiale est $u^\alpha e^{-u}[L_p^\alpha(u)]^2du$, de normalisation $h_p$. Donc $\langle u\rangle=\dfrac1{h_p}\int_0^\infty u^\alpha e^{-u}\,\big[uL_p^\alpha\big]\,L_p^\alpha\,du$. On remplace $uL_p^\alpha$ par la récurrence : les termes en $L_{p\pm1}^\alpha$ sont orthogonaux à $L_p^\alpha$ et s'annulent ; il reste $(2p+\alpha+1)\int u^\alpha e^{-u}(L_p^\alpha)^2du=(2p+\alpha+1)h_p$. Ainsi $\langle u\rangle=2p+|l|+1$ et $\langle r^2\rangle=\dfrac{w^2}2\langle u\rangle=\dfrac{w^2}2(2p+|l|+1)$. La symétrie de révolution de $|E|^2$ donne $\langle x^2\rangle=\langle y^2\rangle=\langle r^2\rangle/2=\dfrac{w^2}4N$ avec $N=2p+|l|+1$, d'où $\mathrm{D4}\sigma_x=4\sqrt{\langle x^2\rangle}=2w\sqrt N$ (centroïde nul par symétrie).
+
+    {\bf (2)} $\mathrm{Re}\langle XK_x\rangle=\mathrm{Re}\int x\,\psi^*(-i\partial_x\psi)\,dA=\int x\,\mathrm{Im}(\psi^*\partial_x\psi)\,dA=\int x\,|\psi|^2\,\partial_x(\arg\psi)\,dA$. Pour $\arg\psi=l\varphi$ : $\partial_x\varphi=-y/r^2$, donc $C_{xx}=-l\int|\psi|^2\dfrac{xy}{r^2}dA=0$ car $|\psi|^2$ ne dépend que de $r$ et l'intégrande est impair en $x$.
+
+    {\bf (3)} La transformée de $e^{-r^2/w^2}$ est $\propto e^{-k^2w^2/4}=e^{-k^2/w_k^2}$ avec $w_k=2/w$ : le spectre est un $\mathrm{LG}_p^l$ de même $(p,l)$ et de largeur $w_k$. Le résultat (1) appliqué à l'espace des $k$ donne $\langle k_r^2\rangle=\dfrac{w_k^2}2N=\dfrac{2N}{w^2}$ et $\sigma_{k_x}^2=\langle k_r^2\rangle/2=N/w^2$. Alors $M_x^2=2\sqrt{\sigma_x^2\sigma_{k_x}^2-C_{xx}^2}=2\sqrt{\dfrac{w^2N}4\cdot\dfrac N{w^2}}=N=2p+|l|+1$ ; de même pour $y$.
+
+    {\bf Vérification numérique} (\texttt{laser\_06\_moments\_et\_M2.py}) : récurrence de Laguerre vérifiée pour $p\le3$, $\alpha\le2$ ; pour $(p,l)\in\{(0,0),(0,1),(0,2),(1,0),(1,1),(2,0),(2,3)\}$, $\langle r^2\rangle/(w^2/2)=1,2,3,3,4,5,8$ et $M_x^2$ calculé {\bf à partir du spectre par FFT 2D} vaut les mêmes entiers, à $10^{-5}$ près. {\bf Remarque} : les deux propriétés de Laguerre utilisées sont classiques (la récurrence figure dans Abramowitz--Stegun, chapitre 22, et se déduit de la fonction génératrice $(1-t)^{-\alpha-1}e^{-ut/(1-t)}$) ; l'auto-réciprocité de Fourier des modes LG est admise ici et confirmée par le calcul numérique de $M_x^2$.
+questions:
+- id: PP1
+  enonce: Écrire un code qui calcule l'intensité d'une somme de modes LG avec amplitudes et phases relatives. Valider chaque brique.
+  coup_de_pouce: Implémenter la récurrence de Laguerre, comparer à \texttt{scipy}. Normaliser numériquement. Sommer les champs complexes.
+  correction: 'Récurrence validée ; modes purs : $\mathrm{D4}\sigma=2w\sqrt{2p+|l|+1}$ à $10^{-5}$.'
+  solution:
+  - titre: Script
+    texte: 'Voir \texttt{laser\_05\_modes\_laguerre\_gauss.py} : fonctions \texttt{laguerre}, \texttt{lg\_mode}, \texttt{d4sigma\_xy}, avec assertions sur les formules analytiques.'
+- id: PP2
+  enonce: Évaluer le D4$\sigma$ dans plusieurs cas de superposition et interpréter.
+  coup_de_pouce: 'Prédire avant de calculer : le cas $l\ne l''$ dépend-il de la phase ? le cas $l=l''$ ?'
+  correction: 'Voir tableau de validation : les trois comportements sont retrouvés et comparés aux prévisions analytiques.'
+  solution:
+  - titre: Interprétation
+    texte: 'LG$_0^0$ + LG$_0^1$ : le moment d''ordre 2 autour de l''origine est indépendant de $\phi$, mais le centroïde se déplace de $0{,}354\,w$ dans une direction qui tourne avec $\phi$ ; le D4$\sigma$ centré varie de $2{,}000$ à $2{,}449$ selon l''axe (formule $4\sqrt{3/8-\cos^2\phi/8}$). LG$_0^0$ + LG$_1^0$ : D4$\sigma$ varie de $2{,}000$ à $3{,}464$ avec la phase (interférence directe sur $\langle r^2\rangle$).'

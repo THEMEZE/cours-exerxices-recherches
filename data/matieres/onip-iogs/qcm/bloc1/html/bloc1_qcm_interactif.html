@@ -1,0 +1,571 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QCM ONIP — Bloc 1</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>:root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--ok:#1b7f3b;--ko:#b3261e;--bd:#999}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--ok:#5fd98a;--ko:#ff8a80;--bd:#666}}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;max-width:820px;margin:auto;padding:1rem}
+.q{border:1px solid var(--bd);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+pre{overflow-x:auto;background:rgba(128,128,128,.15);padding:.5rem;border-radius:6px}
+label{display:block;margin:.3rem 0;cursor:pointer}.ok{color:var(--ok)}.ko{color:var(--ko)}.expl{font-size:.9em;margin-left:1.6rem;display:none}
+button{margin:.4rem .4rem 0 0}small{opacity:.75}</style></head><body><h1>QCM ONIP — Bloc 1</h1>
+<p><small>Questions générées depuis le YAML du projet. Cochez, puis « Corriger ».</small></p>
+<h2>Syntaxe, types et conditions</h2>
+<div class="q" id="b1q001"><b>b1q001</b> <small>niveau 1 — Connaissances fondamentales — une réponse</small><p>Que vaut <code>p</code> à la fin de l'exécution de ce code ?</p>
+<pre>a = 2
+b = 7
+p = a * b</pre>
+<label data-ok="0"><input type="radio" name="b1q001"> 27<div class="expl">Juxtapose les chiffres de a et de b : confusion avec l'écriture décimale ; Python n'a pas de concaténation numérique.</div></label>
+<label data-ok="1"><input type="radio" name="b1q001"> 14<div class="expl">L'opérateur <code>*</code> multiplie : $2\times7=14$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q001"> 9<div class="expl">C'est la somme a + b : confusion d'opérateur.</div></label>
+<button onclick="corr('b1q001')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> <code>p = a * b</code> calcule le produit des deux entiers : <code>p</code> vaut 14.</div></div>
+<div class="q" id="b1q002"><b>b1q002</b> <small>niveau 2 — Compréhension conceptuelle — plusieurs réponses</small><p>Avec <code>p = 14</code>, quelle(s) syntaxe(s) permettent d'afficher la <b>valeur</b> de la variable <code>p</code> ?</p>
+<pre>p = 14</pre>
+<label data-ok="0"><input type="checkbox" name="b1q002"> print('p')<div class="expl">Affiche le caractère p : un texte entre guillemets est une chaîne littérale, pas la variable.</div></label>
+<label data-ok="1"><input type="checkbox" name="b1q002"> print(f'p = {p}')<div class="expl">Chaîne formatée : ce qui est entre accolades est remplacé par la valeur de la variable ; affiche p = 14.</div></label>
+<label data-ok="1"><input type="checkbox" name="b1q002"> print(p)<div class="expl">Affichage standard de la valeur : 14.</div></label>
+<button onclick="corr('b1q002')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Seul le nom de variable, sans guillemets (<code>print(p)</code>) ou dans une chaîne formatée avec <code>f'...\{p\</code>'}, donne accès à la valeur. Remarque : le PDF d'origine utilisait des guillemets typographiques, qui provoqueraient une <code>SyntaxError</code>.</div></div>
+<div class="q" id="b1q004"><b>b1q004</b> <small>niveau 2 — Compréhension conceptuelle — une réponse</small><p>Quel est le type de la variable <code>z</code> ?</p>
+<pre>a = &quot;6&quot;
+n = 4
+c = 1.6
+z = c * n</pre>
+<label data-ok="0"><input type="radio" name="b1q004"> Entier<div class="expl">Le résultat d'un produit d'un entier et d'un flottant est un flottant.</div></label>
+<label data-ok="1"><input type="radio" name="b1q004"> Réel (flottant)<div class="expl">$1{,}6\times4=6{,}4$ : un flottant (<code>float</code>). La chaîne <code>a</code> n'intervient pas.</div></label>
+<label data-ok="0"><input type="radio" name="b1q004"> Caractère<div class="expl">z n'est pas calculé à partir de la chaîne a.</div></label>
+<button onclick="corr('b1q004')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> <code>z = c * n</code> avec <code>c = 1.6</code> (<code>float</code>) et <code>n = 4</code> (<code>int</code>) donne un <code>float</code> : <code>6.4</code>.</div></div>
+<div class="q" id="b1q005"><b>b1q005</b> <small>niveau 3 — Application directe — une réponse</small><p>Que donne l'affichage de <code>res</code> ?</p>
+<pre>a = &quot;6&quot;
+n = 4
+res = n * a</pre>
+<label data-ok="1"><input type="radio" name="b1q005"> 6666<div class="expl"><code>n * a</code> avec une chaîne répète la chaîne 4 fois : '6666'.</div></label>
+<label data-ok="0"><input type="radio" name="b1q005"> 24<div class="expl">Calcul numérique $6\times4$ : faux, <code>a</code> est une chaîne, pas un nombre.</div></label>
+<label data-ok="0"><input type="radio" name="b1q005"> Une erreur de type (TypeError)<div class="expl">Multiplier une chaîne par un entier est légal en Python (répétition).</div></label>
+<button onclick="corr('b1q005')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> L'opérateur <code>*</code> entre un entier et une chaîne est la répétition : <code>4 * '6'</code> vaut <code>'6666'</code>, de type <code>str</code>.</div></div>
+<div class="q" id="b1q006"><b>b1q006</b> <small>niveau 3 — Application directe — une réponse</small><p>Quelle est la réponse correcte ?</p>
+<pre>a = 4
+c = a // 5
+d = a / 5</pre>
+<label data-ok="0"><input type="radio" name="b1q006"> c = 0 / d = 0<div class="expl">d = a / 5 est une division réelle : 0.8, pas 0.</div></label>
+<label data-ok="0"><input type="radio" name="b1q006"> c = 0.8 / d = 0.8<div class="expl">c = a // 5 est la division entière (quotient) : 0.</div></label>
+<label data-ok="1"><input type="radio" name="b1q006"> c = 0 / d = 0.8<div class="expl"><code>//</code> : quotient entier, <code>/</code> : division réelle.</div></label>
+<button onclick="corr('b1q006')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> <code>4 // 5 = 0</code> (quotient de la division euclidienne) et <code>4 / 5 = 0.8</code>.</div></div>
+<div class="q" id="b1q007"><b>b1q007</b> <small>niveau 3 — Application directe — une réponse</small><p>Quelle affirmation est correcte ?</p>
+<pre>a = 7
+if a &lt;= 3:
+    print(2 * a)
+elif a &lt;= 10:
+    print(3 * a)
+else:
+    print(4 * a)</pre>
+<label data-ok="0"><input type="radio" name="b1q007"> Les indentations sont inutiles<div class="expl">En Python l'indentation <b>délimite</b> les blocs : sans elle, erreur de syntaxe ou logique différente.</div></label>
+<label data-ok="1"><input type="radio" name="b1q007"> Ce code affiche : 21<div class="expl">$a=7$ : <code>a &lt;= 3</code> faux, <code>a &lt;= 10</code> vrai : <code>print(3*a)</code> affiche 21.</div></label>
+<label data-ok="0"><input type="radio" name="b1q007"> Les nombres négatifs ne sont pas traités<div class="expl">Un nombre négatif est $\le3$ : il est traité par la première branche (<code>2*a</code>).</div></label>
+<button onclick="corr('b1q007')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Les conditions sont évaluées dans l'ordre : 7 est $&gt;3$ et $\le10$, donc 21.</div></div>
+<div class="q" id="b1q008"><b>b1q008</b> <small>niveau 3 — Application directe — plusieurs réponses</small><p>Quelles affirmations sont correctes ?</p>
+<pre>a = 49
+b = 49
+c = (a != b)</pre>
+<label data-ok="1"><input type="checkbox" name="b1q008"> c = False<div class="expl">49 != 49 est faux : <code>c</code> vaut <code>False</code>.</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q008"> c est une variable entière<div class="expl">C'est un booléen (<code>bool</code>). Piège : <code>bool</code> est une sous-classe de <code>int</code> en Python, mais son type est bien <code>bool</code>.</div></label>
+<label data-ok="1"><input type="checkbox" name="b1q008"> c = not True<div class="expl"><code>not True</code> vaut <code>False</code> : même valeur que <code>c</code>.</div></label>
+<button onclick="corr('b1q008')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> <code>(a != b)</code> est un booléen valant <code>False</code> ; <code>False</code> et <code>not True</code> sont égaux.</div></div>
+<div class="q" id="b1q101"><b>b1q101</b> <small>niveau 2 — Compréhension conceptuelle — plusieurs réponses</small><p>Quelles expressions valent <code>True</code> en Python ?</p>
+<label data-ok="0"><input type="checkbox" name="b1q101"> 0.1 + 0.2 == 0.3<div class="expl">$0{,}1$ et $0{,}2$ ne sont pas représentables exactement en binaire : la somme vaut $0{,}30000000000000004$.</div></label>
+<label data-ok="1"><input type="checkbox" name="b1q101"> abs(0.1 + 0.2 - 0.3) &lt; 1e-12<div class="expl">Comparaison avec une tolérance : la bonne pratique.</div></label>
+<label data-ok="1"><input type="checkbox" name="b1q101"> 0.5 + 0.25 == 0.75<div class="expl">$0{,}5=2^{-1}$, $0{,}25=2^{-2}$, $0{,}75$ sont des puissances de 2 sommées : exacts en binaire, aucune erreur d'arrondi.</div></label>
+<label data-ok="1"><input type="checkbox" name="b1q101"> np.isclose(0.1 + 0.2, 0.3)<div class="expl"><code>isclose</code> teste l'égalité à des tolérances relative et absolue.</div></label>
+<button onclick="corr('b1q101')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> On ne teste pas l'égalité de flottants avec <code>==</code> sauf si les valeurs sont exactement représentables. On utilise une tolérance (<code>abs(a-b) &lt; eps</code>, <code>np.isclose</code>).</div></div>
+<div class="q" id="b1q102"><b>b1q102</b> <small>niveau 3 — Application directe — une réponse</small><p>Que vaut <code>-7 // 2</code> en Python ?</p>
+<label data-ok="1"><input type="radio" name="b1q102"> -4<div class="expl">Python utilise la division <b>par défaut</b> (floor) : $\lfloor-3{,}5\rfloor=-4$, de sorte que $a=(a//b)b+a%b$ avec $a%b\ge0$ pour $b&gt;0$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q102"> -3<div class="expl">Résultat d'une troncature vers zéro (comportement de C) ; ce n'est pas celui de Python.</div></label>
+<label data-ok="0"><input type="radio" name="b1q102"> -3.5<div class="expl"><code>//</code> renvoie toujours la partie entière ; $-3{,}5$ serait <code>/</code>.</div></label>
+<label data-ok="0"><input type="radio" name="b1q102"> Une erreur<div class="expl">L'opération est définie pour tous les entiers.</div></label>
+<button onclick="corr('b1q102')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> $\lfloor-3{,}5\rfloor=-4$. Cela explique pourquoi $-3%2=1$ en Python.</div></div>
+<div class="q" id="b1q701"><b>b1q701</b> <small>niveau 1 — Connaissances fondamentales — une réponse</small><p>Quel est le type de la valeur <code>3.0</code> ?</p>
+<label data-ok="0"><input type="radio" name="b1q701"> int<div class="expl">Le point décimal suffit à faire un flottant, même si la partie fractionnaire est nulle.</div></label>
+<label data-ok="1"><input type="radio" name="b1q701"> float<div class="expl">Tout littéral contenant un point décimal est un <code>float</code>.</div></label>
+<label data-ok="0"><input type="radio" name="b1q701"> str<div class="expl">Une chaîne s'écrit entre guillemets.</div></label>
+<label data-ok="0"><input type="radio" name="b1q701"> bool<div class="expl">Seuls <code>True</code> et <code>False</code> sont des booléens.</div></label>
+<button onclick="corr('b1q701')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> <code>3</code> est un <code>int</code>, <code>3.0</code> un <code>float</code> : ils sont égaux (<code>3 == 3.0</code>) mais de types différents.</div></div>
+<div class="q" id="b1q703"><b>b1q703</b> <small>niveau 1 — Connaissances fondamentales — une réponse</small><p>Quel caractère introduit un commentaire en Python ?</p>
+<label data-ok="0"><input type="radio" name="b1q703"> //<div class="expl">Syntaxe de C, C++ ou Java ; en Python, <code>//</code> est la division entière.</div></label>
+<label data-ok="1"><input type="radio" name="b1q703"> #<div class="expl">Tout ce qui suit <code>#</code> sur la ligne est ignoré.</div></label>
+<label data-ok="0"><input type="radio" name="b1q703"> /* ... */<div class="expl">Commentaire de C : n'existe pas en Python.</div></label>
+<label data-ok="0"><input type="radio" name="b1q703"> --<div class="expl">Syntaxe de SQL ou de Lua ; en Python, <code>--</code> est une double négation.</div></label>
+<button onclick="corr('b1q703')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Seul <code>#</code> est valide ; les docstrings (<code>\"\"\"...\"\"\"</code>) documentent fonctions et modules mais ne sont pas des commentaires.</div></div>
+<div class="q" id="b1q704"><b>b1q704</b> <small>niveau 1 — Connaissances fondamentales — une réponse</small><p>Que vaut <code>len('Python')</code> ?</p>
+<label data-ok="0"><input type="radio" name="b1q704"> 5<div class="expl">Oublie une lettre : <code>P, y, t, h, o, n</code> fait 6 caractères.</div></label>
+<label data-ok="1"><input type="radio" name="b1q704"> 6<div class="expl"><code>len</code> compte les éléments d'une chaîne comme ceux d'une liste.</div></label>
+<label data-ok="0"><input type="radio" name="b1q704"> 7<div class="expl">Confond avec l'indice maximal $+2$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q704"> 'Python'<div class="expl"><code>len</code> renvoie un entier, pas la chaîne.</div></label>
+<button onclick="corr('b1q704')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Une chaîne est une séquence de caractères : <code>len</code>, l'indexation et le découpage fonctionnent comme pour une liste.</div></div>
+<div class="q" id="b1q706"><b>b1q706</b> <small>niveau 2 — Compréhension conceptuelle — une réponse</small><p>Que vaut <code>2 \^{</code> 3} en Python ?</p>
+<label data-ok="0"><input type="radio" name="b1q706"> 8<div class="expl">C'est <code>2 ** 3</code>. Le symbole <code>\^{</code>} n'est pas la puissance en Python.</div></label>
+<label data-ok="1"><input type="radio" name="b1q706"> 1<div class="expl"><code>\^{</code>} est le OU exclusif bit à bit : $010\ \oplus\ 011=001$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q706"> 6<div class="expl">C'est $2\times3$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q706"> Une erreur de syntaxe<div class="expl">L'expression est valide.</div></label>
+<button onclick="corr('b1q706')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Puissance : <code>**</code>. Écrire <code>x\^{</code>2} au lieu de <code>x**2</code> ne produit <b>aucune erreur</b> sur des entiers : c'est un résultat faux silencieux (et une <code>TypeError</code> sur des flottants).</div></div>
+<div class="q" id="b1q708"><b>b1q708</b> <small>niveau 1 — Connaissances fondamentales — une réponse</small><p>Que se passe-t-il à l'exécution de <code>Print('a')</code> ?</p>
+<label data-ok="0"><input type="radio" name="b1q708"> Affiche a<div class="expl">Python distingue majuscules et minuscules : <code>Print</code> n'est pas <code>print</code>.</div></label>
+<label data-ok="1"><input type="radio" name="b1q708"> Une <code>NameError</code> : le nom n'est pas défini<div class="expl"><code>Print</code> n'existe pas ; seule <code>print</code> est une fonction native.</div></label>
+<label data-ok="0"><input type="radio" name="b1q708"> Une <code>SyntaxError</code><div class="expl">La syntaxe est valide ; c'est le nom qui est inconnu à l'exécution.</div></label>
+<label data-ok="0"><input type="radio" name="b1q708"> Rien, la ligne est ignorée<div class="expl">Une erreur est levée : aucune ligne n'est ignorée.</div></label>
+<button onclick="corr('b1q708')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Distinguer <b>erreur de syntaxe</b> (détectée avant exécution) et <b>erreur d'exécution</b> (<code>NameError</code>, <code>TypeError</code>, <code>IndexError</code>...).</div></div>
+<div class="q" id="b1q710"><b>b1q710</b> <small>niveau 2 — Compréhension conceptuelle — une réponse</small><p>Que vaut <code>2 ** 3 ** 2</code> ?</p>
+<label data-ok="0"><input type="radio" name="b1q710"> 64<div class="expl">Évalue de gauche à droite : $(2^3)^2$. La puissance est associative <b>à droite</b>.</div></label>
+<label data-ok="1"><input type="radio" name="b1q710"> 512<div class="expl">$2^{(3^2)}=2^9=512$ : <code>**</code> s'évalue de droite à gauche.</div></label>
+<label data-ok="0"><input type="radio" name="b1q710"> 36<div class="expl">Confond avec $(2+... )$ : aucun calcul ne conduit à 36.</div></label>
+<label data-ok="0"><input type="radio" name="b1q710"> 18<div class="expl">$2\times3^2$ : confond puissance et produit.</div></label>
+<button onclick="corr('b1q710')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Dans le doute, parenthéser : <code>(2**3)**2</code> ou <code>2**(3**2)</code>.</div></div>
+<div class="q" id="b1q712"><b>b1q712</b> <small>niveau 2 — Compréhension conceptuelle — une réponse</small><p>Laquelle de ces lignes provoque une <code>SyntaxError</code> ?</p>
+<label data-ok="0"><input type="radio" name="b1q712"> a = 3<div class="expl">Affectation correcte.</div></label>
+<label data-ok="1"><input type="radio" name="b1q712"> if a = 3: print(a)<div class="expl">Dans une condition on compare avec <code>==</code> ; <code>=</code> est une affectation, qui n'est pas une expression.</div></label>
+<label data-ok="0"><input type="radio" name="b1q712"> if a == 3: print(a)<div class="expl">Comparaison correcte.</div></label>
+<label data-ok="0"><input type="radio" name="b1q712"> a == 3<div class="expl">Une comparaison seule est une expression valide (qui renvoie un booléen).</div></label>
+<button onclick="corr('b1q712')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> <code>=</code> affecte, <code>==</code> compare. Contrairement à C, l'affectation dans une condition est refusée (sauf l'opérateur <code>:=</code>).</div></div>
+<div class="q" id="b1q806"><b>b1q806</b> <small>niveau 6 — Débogage et identification d&#x27;erreurs — une réponse</small><p>Ce programme ne se termine jamais. Pourquoi ?</p>
+<pre>x = 0.0
+while x != 1.0:
+    x += 0.1</pre>
+<label data-ok="1"><input type="radio" name="b1q806"> <code>x</code> n'atteint jamais exactement 1.0 : $10\times0{,}1$ vaut $0{,}9999999999999999$ par accumulation d'erreurs d'arrondi<div class="expl">Le test <code>x != 1.0</code> reste vrai : <code>x</code> passe de $0{,}9999999999999999$ à $1{,}0999999999999999$ sans jamais valoir 1.</div></label>
+<label data-ok="0"><input type="radio" name="b1q806"> La boucle <code>while</code> n'a pas de condition d'arrêt<div class="expl">Elle en a une, mais elle n'est jamais satisfaite.</div></label>
+<label data-ok="0"><input type="radio" name="b1q806"> L'opérateur <code>+=</code> est incorrect pour les flottants<div class="expl"><code>+=</code> est correct ; c'est le test d'égalité qui ne l'est pas.</div></label>
+<label data-ok="0"><input type="radio" name="b1q806"> Il faut utiliser un entier pour <code>x</code><div class="expl">Remède possible, mais pas la cause.</div></label>
+<button onclick="corr('b1q806')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Condition d'arrêt robuste : <code>while x &lt; 1.0 - 1e-12</code>, ou boucle <code>for k in range(10)</code> avec $x=0{,}1\,k$ (dérive nulle).</div></div>
+<h2>Listes, boucles, fonctions et dictionnaires</h2>
+<div class="q" id="b1q009"><b>b1q009</b> <small>niveau 3 — Application directe — une réponse</small><p>Quel est le type de la variable <code>c</code> ?</p>
+<pre>a = [&#x27;7&#x27;, &#x27;8&#x27;, &#x27;2&#x27;, &#x27;0&#x27;]
+b = [&#x27;V&#x27;, &#x27;P&#x27;, &#x27;A&#x27;, &#x27;C&#x27;]
+c = (a * 2 + b * 2)[1:-1]</pre>
+<label data-ok="0"><input type="radio" name="b1q009"> Une chaîne de caractères<div class="expl">Chaque élément est une chaîne, mais le conteneur est une liste.</div></label>
+<label data-ok="1"><input type="radio" name="b1q009"> Une liste<div class="expl"><code>*</code> et <code>+</code> répètent et concatènent des listes, le découpage <code>[1:-1]</code> renvoie une liste.</div></label>
+<label data-ok="0"><input type="radio" name="b1q009"> Un entier<div class="expl">Aucune opération ne produit un entier.</div></label>
+<button onclick="corr('b1q009')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Le corrigé d'origine affichait <code>a*3+b*3</code> par erreur ; avec <code>a*2+b*2</code> comme dans l'énoncé, le type reste <code>list</code>.</div></div>
+<div class="q" id="b1q010"><b>b1q010</b> <small>niveau 4 — Raisonnement mathématique — une réponse</small><p>Quelle est la taille de la liste <code>c</code> ?</p>
+<pre>a = [&#x27;7&#x27;, &#x27;8&#x27;, &#x27;2&#x27;, &#x27;0&#x27;]
+b = [&#x27;V&#x27;, &#x27;P&#x27;, &#x27;A&#x27;, &#x27;C&#x27;]
+c = (a * 2 + b * 2)[1:-1]</pre>
+<label data-ok="0"><input type="radio" name="b1q010"> 1 élément<div class="expl">Confusion avec une liste contenant elle-même une liste.</div></label>
+<label data-ok="0"><input type="radio" name="b1q010"> 16 éléments<div class="expl">C'est la taille de <code>a*2+b*2</code> avant découpage ($8+8$) ; le découpage retire le premier et le dernier.</div></label>
+<label data-ok="1"><input type="radio" name="b1q010"> 14 éléments<div class="expl">$8+8=16$ éléments, moins le premier et le dernier.</div></label>
+<button onclick="corr('b1q010')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> <code>[1:-1]</code> retire le premier et le dernier élément : $16-2=14$.</div></div>
+<div class="q" id="b1q011"><b>b1q011</b> <small>niveau 1 — Connaissances fondamentales — une réponse</small><p>Comment obtenir la longueur de la liste <code>c</code> ?</p>
+<label data-ok="0"><input type="radio" name="b1q011"> print(c.len())<div class="expl">Les listes n'ont pas de méthode <code>len</code> : <code>AttributeError</code>.</div></label>
+<label data-ok="1"><input type="radio" name="b1q011"> print(len(c))<div class="expl"><code>len</code> est une fonction native qui prend l'objet en argument.</div></label>
+<label data-ok="0"><input type="radio" name="b1q011"> print(c.len)<div class="expl"><code>c.len</code> n'existe pas non plus (<code>AttributeError</code>).</div></label>
+<button onclick="corr('b1q011')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Longueur d'un conteneur : <code>len(objet)</code>.</div></div>
+<div class="q" id="b1q012"><b>b1q012</b> <small>niveau 3 — Application directe — plusieurs réponses</small><p><code>a = ['7', '8', '2', '0']</code>. Quelles instructions ajoutent un nouvel élément <code>'7'</code> après le dernier de la liste ?</p>
+<label data-ok="1"><input type="checkbox" name="b1q012"> a.append('7')<div class="expl"><code>append</code> modifie la liste en place.</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q012"> a[4] = '7'<div class="expl"><code>IndexError</code> : on ne peut affecter qu'un indice existant (0 à 3).</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q012"> a = a + '7'<div class="expl"><code>TypeError</code> : on ne concatène pas une liste et une chaîne.</div></label>
+<label data-ok="1"><input type="checkbox" name="b1q012"> a = a + ['7']<div class="expl">Concaténation de deux listes : crée une <b>nouvelle</b> liste (l'objet initial n'est pas modifié).</div></label>
+<button onclick="corr('b1q012')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Pour ajouter : <code>append</code>, ou concaténer deux <b>listes</b>. Le corrigé d'origine ne retenait que <code>append</code>, alors que <code>a = a + ['7']</code> est aussi correct.</div></div>
+<div class="q" id="b1q013"><b>b1q013</b> <small>niveau 3 — Application directe — une réponse</small><p>Quelle suite de nombres affiche ce code ?</p>
+<pre>for k in range(3):
+    print(k)</pre>
+<label data-ok="0"><input type="radio" name="b1q013"> 0 1 2 3<div class="expl"><code>range(n)</code> s'arrête à $n-1$ : la borne est exclue.</div></label>
+<label data-ok="1"><input type="radio" name="b1q013"> 0 1 2<div class="expl"><code>range(3)</code> produit 0, 1, 2.</div></label>
+<label data-ok="0"><input type="radio" name="b1q013"> Aucune<div class="expl">La boucle s'exécute 3 fois.</div></label>
+<button onclick="corr('b1q013')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> <code>range(3)</code> : trois valeurs, de 0 à 2.</div></div>
+<div class="q" id="b1q014"><b>b1q014</b> <small>niveau 3 — Application directe — une réponse</small><p>Quelle suite affiche ce code ?</p>
+<pre>for k in range(1, 10, 3):
+    print(k)</pre>
+<label data-ok="0"><input type="radio" name="b1q014"> 1 4 7 10<div class="expl">La borne 10 est exclue.</div></label>
+<label data-ok="0"><input type="radio" name="b1q014"> 1 2 3 4 5 6 7 8 9<div class="expl">Ignore le pas de 3.</div></label>
+<label data-ok="1"><input type="radio" name="b1q014"> 1 4 7<div class="expl">On part de 1, on ajoute 3 tant que la valeur est $&lt;10$ : 1, 4, 7 (le suivant, 10, est exclu).</div></label>
+<button onclick="corr('b1q014')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> <code>range(début, fin, pas)</code> : $1,4,7$ ; la borne de fin est exclue.</div></div>
+<div class="q" id="b1q015"><b>b1q015</b> <small>niveau 5 — Analyse de code Python — plusieurs réponses</small><p>Quels appels s'exécutent <b>sans erreur</b> ?</p>
+<pre>def mystere(a, b):
+    return 4 * (a + b)</pre>
+<label data-ok="1"><input type="checkbox" name="b1q015"> mystere(2, 5)<div class="expl">Deux arguments numériques : renvoie $4(2+5)=28$.</div></label>
+<label data-ok="1"><input type="checkbox" name="b1q015"> print(mystere('2', '4'))<div class="expl">Les chaînes se concatènent ('24') puis sont répétées 4 fois : '24242424'. L'appel s'exécute ; seul le <b>sens</b> est inattendu. Le corrigé d'origine le classait faux : c'est ambigu.</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q015"> mystere()<div class="expl"><code>TypeError</code> : deux arguments obligatoires, aucun fourni.</div></label>
+<button onclick="corr('b1q015')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Python n'impose pas de type aux arguments : une fonction écrite pour des nombres s'exécute aussi sur des chaînes, avec un résultat sans rapport. Ce type d'erreur est silencieux. Seul <code>mystere()</code>, avec des arguments manquants, lève une exception.</div></div>
+<div class="q" id="b1q016"><b>b1q016</b> <small>niveau 4 — Raisonnement mathématique — plusieurs réponses</small><p>Une fonction doit renvoyer <code>True</code> si l'entier <code>n</code> est pair et <code>False</code> s'il est impair. Quelles remarques sont fondées ?</p>
+<pre>def f(n):
+    if n % 2 == 0:
+        return True
+    else:
+        return False</pre>
+<label data-ok="1"><input type="checkbox" name="b1q016"> Le nom <code>f</code> n'est pas explicite<div class="expl">Un nom comme <code>est_pair</code> documente l'intention (PEP 8).</div></label>
+<label data-ok="1"><input type="checkbox" name="b1q016"> Il manque une documentation (docstring)<div class="expl">Une docstring précise l'argument, la valeur renvoyée et des exemples.</div></label>
+<label data-ok="1"><input type="checkbox" name="b1q016"> Le corps se réduit à <code>return n % 2 == 0</code>, de façon équivalente<div class="expl"><code>n % 2 == 0</code> est déjà un booléen : le <code>if/else</code> est redondant.</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q016"> La fonction donne un résultat faux pour les entiers négatifs<div class="expl">En Python, $-3%2=1$ : le reste est toujours dans $[0,2[$ ; la fonction est correcte pour tous les entiers.</div></label>
+<button onclick="corr('b1q016')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Les trois premières remarques portent sur la lisibilité et la concision, pas sur la justesse. La dernière est un <b>piège</b> : en C, $-3%2=-1$, mais en Python le reste a le signe du diviseur. Le PDF d'origine jugeait « le corps est mal écrit » : formulation subjective, remplacée ici par une propriété vérifiable (équivalence).</div></div>
+<div class="q" id="b1q017"><b>b1q017</b> <small>niveau 3 — Application directe — une réponse</small><p>Que vaut la variable <code>c</code> ?</p>
+<pre>d1 = {&#x27;x&#x27;: &#x27;w&#x27;, &#x27;k&#x27;: &#x27;s&#x27;, &#x27;j&#x27;: &#x27;k&#x27;, &#x27;r&#x27;: &#x27;u&#x27;}
+d2 = {&#x27;k&#x27;: &#x27;n&#x27;, &#x27;u&#x27;: &#x27;y&#x27;, &#x27;s&#x27;: &#x27;f&#x27;, &#x27;w&#x27;: &#x27;g&#x27;}
+c = d2[d1[&#x27;r&#x27;]]</pre>
+<label data-ok="0"><input type="radio" name="b1q017"> 'g'<div class="expl"><code>d1['r']</code> vaut 'u' et non 'w' : on lit la valeur associée à la clef 'r'.</div></label>
+<label data-ok="0"><input type="radio" name="b1q017"> 'r'<div class="expl">'r' est la clef utilisée dans <code>d1</code>, pas une valeur de <code>d2</code>.</div></label>
+<label data-ok="1"><input type="radio" name="b1q017"> 'y'<div class="expl"><code>d1['r']</code> $=$ 'u', puis <code>d2['u']</code> $=$ 'y'.</div></label>
+<button onclick="corr('b1q017')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Évaluer de l'intérieur vers l'extérieur : <code>d1['r']</code> puis <code>d2[...]</code>.</div></div>
+<div class="q" id="b1q103"><b>b1q103</b> <small>niveau 5 — Analyse de code Python — plusieurs réponses</small><p>Après <code>a = [1, 2, 3]</code>, <code>b = a</code>, <code>b.append(4)</code>, <code>c = a.copy()</code>, quelles expressions valent <code>True</code> ?</p>
+<label data-ok="1"><input type="checkbox" name="b1q103"> a is b<div class="expl"><code>b = a</code> ne copie pas : <code>b</code> et <code>a</code> sont deux noms du <b>même</b> objet.</div></label>
+<label data-ok="1"><input type="checkbox" name="b1q103"> len(a) == 4<div class="expl">L'ajout via <code>b</code> modifie l'objet partagé.</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q103"> a is c<div class="expl"><code>copy()</code> crée un nouvel objet.</div></label>
+<label data-ok="1"><input type="checkbox" name="b1q103"> a == c<div class="expl">Même contenu (copie faite après l'ajout) : l'égalité de valeur est vraie bien que les objets diffèrent.</div></label>
+<button onclick="corr('b1q103')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Distinguer <b>identité</b> (<code>is</code>) et <b>égalité</b> (<code>==</code>). Cette confusion cause des effets de bord : c'est le défaut de <code>y += noise</code> appliqué à un tableau partagé dans l'exercice de régression.</div></div>
+<div class="q" id="b1q104"><b>b1q104</b> <small>niveau 6 — Débogage et identification d&#x27;erreurs — une réponse</small><p>Qu'affiche ce code ?</p>
+<pre>def add(x, l=[]):
+    l.append(x)
+    return l
+
+add(1)
+print(add(2))</pre>
+<label data-ok="0"><input type="radio" name="b1q104"> [2]<div class="expl">Suppose que la liste par défaut est recréée à chaque appel : ce n'est pas le cas.</div></label>
+<label data-ok="1"><input type="radio" name="b1q104"> [1, 2]<div class="expl">La valeur par défaut est évaluée <b>une seule fois</b>, à la définition : la même liste sert à tous les appels.</div></label>
+<label data-ok="0"><input type="radio" name="b1q104"> Une erreur<div class="expl">Syntaxe valide.</div></label>
+<label data-ok="0"><input type="radio" name="b1q104"> [1]<div class="expl">Ne tient pas compte du second appel.</div></label>
+<button onclick="corr('b1q104')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Remède classique : <code>def add(x, l=None): if l is None: l = []</code>. Piège rencontré dans l'exercice « générer un signal » (valeur par défaut <code>[]</code>).</div></div>
+<div class="q" id="b1q702"><b>b1q702</b> <small>niveau 1 — Connaissances fondamentales — une réponse</small><p>Avec <code>a = [10, 20, 30]</code>, que vaut <code>a[1]</code> ?</p>
+<label data-ok="0"><input type="radio" name="b1q702"> 10<div class="expl">C'est <code>a[0]</code> : l'indexation commence à 0, pas à 1.</div></label>
+<label data-ok="1"><input type="radio" name="b1q702"> 20<div class="expl">L'indice 1 désigne le deuxième élément.</div></label>
+<label data-ok="0"><input type="radio" name="b1q702"> 30<div class="expl">C'est <code>a[2]</code> ou <code>a[-1]</code>.</div></label>
+<label data-ok="0"><input type="radio" name="b1q702"> Une erreur d'indice<div class="expl">Les indices valides sont 0, 1 et 2 : <code>a[1]</code> existe.</div></label>
+<button onclick="corr('b1q702')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Un indice $i$ désigne le $(i+1)$-ième élément. Cette convention est à l'origine de l'erreur d'une unité entre $N$ points et $N-1$ intervalles.</div></div>
+<div class="q" id="b1q707"><b>b1q707</b> <small>niveau 1 — Connaissances fondamentales — une réponse</small><p>Quel est le type de <code>(1, 2)</code> ?</p>
+<label data-ok="0"><input type="radio" name="b1q707"> list<div class="expl">Une liste s'écrit entre crochets.</div></label>
+<label data-ok="1"><input type="radio" name="b1q707"> tuple<div class="expl">Les parenthèses avec virgule définissent un tuple : séquence <b>immuable</b>.</div></label>
+<label data-ok="0"><input type="radio" name="b1q707"> set<div class="expl">Un ensemble s'écrit entre accolades.</div></label>
+<label data-ok="0"><input type="radio" name="b1q707"> dict<div class="expl">Un dictionnaire associe des clefs à des valeurs avec <code>\{clef: valeur\</code>}.</div></label>
+<button onclick="corr('b1q707')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> <code>[...]</code> liste, <code>(...)</code> tuple, <code>\{...\</code>} dictionnaire ou ensemble.</div></div>
+<div class="q" id="b1q711"><b>b1q711</b> <small>niveau 2 — Compréhension conceptuelle — plusieurs réponses</small><p>Quels objets sont <b>immuables</b> (on ne peut pas modifier un élément en place) ?</p>
+<label data-ok="1"><input type="checkbox" name="b1q711"> Une chaîne de caractères<div class="expl"><code>s[0] = 'x'</code> lève une <code>TypeError</code>.</div></label>
+<label data-ok="1"><input type="checkbox" name="b1q711"> Un tuple<div class="expl">Même comportement : <code>t[0] = ...</code> est impossible.</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q711"> Une liste<div class="expl">Les listes sont modifiables : c'est la source des effets de bord par alias.</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q711"> Un dictionnaire<div class="expl">On peut modifier ou ajouter une valeur : <code>d['k'] = v</code>.</div></label>
+<button onclick="corr('b1q711')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Immuables : <code>int</code>, <code>float</code>, <code>str</code>, <code>tuple</code>. Modifiables : <code>list</code>, <code>dict</code>, <code>set</code>, <code>ndarray</code>. Un argument par défaut doit être immuable (voir QCM sur <code>l=[]</code>).</div></div>
+<div class="q" id="b1q801"><b>b1q801</b> <small>niveau 6 — Débogage et identification d&#x27;erreurs — une réponse</small><p>On veut supprimer les nombres pairs de <code>l = [2, 4, 6, 1]</code>. Que contient <code>l</code> après ce code ?</p>
+<pre>l = [2, 4, 6, 1]
+for x in l:
+    if x % 2 == 0:
+        l.remove(x)
+print(l)</pre>
+<label data-ok="0"><input type="radio" name="b1q801"> [1]<div class="expl">Résultat attendu, mais pas celui obtenu : l'itérateur avance par <b>indice</b> pendant que la liste raccourcit.</div></label>
+<label data-ok="1"><input type="radio" name="b1q801"> [4, 1]<div class="expl">Après suppression de 2, la liste devient [4, 6, 1] et l'itérateur passe à l'indice 1 : il <b>saute</b> le 4. Il supprime ensuite 6 ; 4 reste.</div></label>
+<label data-ok="0"><input type="radio" name="b1q801"> Une erreur d'indice<div class="expl">Aucune exception n'est levée : le bug est silencieux.</div></label>
+<label data-ok="0"><input type="radio" name="b1q801"> [2, 4, 6, 1]<div class="expl">La liste est bien modifiée.</div></label>
+<button onclick="corr('b1q801')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Ne jamais modifier une liste qu'on parcourt. Remèdes : <code>l = [x for x in l if x % 2 != 0]</code> ou parcourir une copie (<code>for x in l.copy()</code>).</div></div>
+<div class="q" id="b1q802"><b>b1q802</b> <small>niveau 6 — Débogage et identification d&#x27;erreurs — une réponse</small><p>Après <code>sum = 0</code> (pour accumuler un total), que provoque l'appel <code>sum([1, 2, 3])</code> ?</p>
+<pre>sum = 0
+for v in [1, 2, 3]:
+    sum += v
+print(sum([1, 2, 3]))</pre>
+<label data-ok="0"><input type="radio" name="b1q802"> 6<div class="expl">La fonction native <code>sum</code> n'est plus accessible sous ce nom : la variable l'a <b>remplacée</b>.</div></label>
+<label data-ok="1"><input type="radio" name="b1q802"> Une <code>TypeError</code> : 'int' object is not callable<div class="expl"><code>sum</code> désigne maintenant l'entier 0 ; on ne peut pas appeler un entier.</div></label>
+<label data-ok="0"><input type="radio" name="b1q802"> Une <code>NameError</code><div class="expl">Le nom existe (il vaut 0) : l'erreur est de type.</div></label>
+<label data-ok="0"><input type="radio" name="b1q802"> 0<div class="expl">Python n'ignore pas l'appel.</div></label>
+<button onclick="corr('b1q802')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Ne pas nommer une variable <code>sum</code>, <code>max</code>, <code>min</code>, <code>list</code>, <code>id</code>, <code>input</code>... : utiliser <code>total</code>, <code>valeur_max</code>. C'est un défaut de lisibilité sanctionné par PEP 8 et par l'IDE.</div></div>
+<div class="q" id="b1q803"><b>b1q803</b> <small>niveau 6 — Débogage et identification d&#x27;erreurs — une réponse</small><p><code>def carre(x): print(x * x)</code>. Que provoque <code>y = carre(3) + 1</code> ?</p>
+<pre>def carre(x):
+    print(x * x)
+
+y = carre(3) + 1</pre>
+<label data-ok="0"><input type="radio" name="b1q803"> y vaut 10<div class="expl">La fonction affiche 9 mais ne <b>renvoie</b> rien.</div></label>
+<label data-ok="1"><input type="radio" name="b1q803"> Une <code>TypeError</code> : None + int<div class="expl">Sans <code>return</code>, la fonction renvoie <code>None</code> ; <code>None + 1</code> est impossible.</div></label>
+<label data-ok="0"><input type="radio" name="b1q803"> y vaut 1<div class="expl"><code>None</code> n'est pas converti en 0.</div></label>
+<label data-ok="0"><input type="radio" name="b1q803"> Une <code>SyntaxError</code><div class="expl">La syntaxe est valide.</div></label>
+<button onclick="corr('b1q803')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> <code>print</code> <b>affiche</b> une valeur, <code>return</code> la <b>renvoie</b> à l'appelant. Confusion fréquente chez les débutants qui testent la fonction à l'écran.</div></div>
+<div class="q" id="b1q807"><b>b1q807</b> <small>niveau 6 — Débogage et identification d&#x27;erreurs — une réponse</small><p>Ce code doit sommer les éléments de <code>a = [1, 2, 3]</code>. Que provoque-t-il ?</p>
+<pre>a = [1, 2, 3]
+total = 0
+for i in range(len(a)):
+    total += a[i + 1]</pre>
+<label data-ok="0"><input type="radio" name="b1q807"> 6<div class="expl">Le calcul serait correct sans l'indice <code>i + 1</code>.</div></label>
+<label data-ok="0"><input type="radio" name="b1q807"> 5<div class="expl">Somme de 2 et 3 seulement : l'exécution n'arrive pas à son terme.</div></label>
+<label data-ok="1"><input type="radio" name="b1q807"> Une <code>IndexError</code> au dernier tour de boucle<div class="expl">Pour $i=2$, <code>a[3]</code> n'existe pas (indices 0 à 2).</div></label>
+<label data-ok="0"><input type="radio" name="b1q807"> Une <code>NameError</code><div class="expl">Toutes les variables sont définies.</div></label>
+<button onclick="corr('b1q807')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Erreur « de clôture » classique : vérifier la plage de l'indice au premier et au dernier tour (valeurs aux bornes). Mieux : <code>for v in a:</code>.</div></div>
+<h2>Numpy : tableaux, axes, vues et types</h2>
+<div class="q" id="b1q201"><b>b1q201</b> <small>niveau 3 — Application directe — une réponse</small><p>Pour <code>A = np.array([[1, 2, 3], [4, 5, 6]])</code>, que vaut <code>A.sum(axis=0)</code> ?</p>
+<label data-ok="1"><input type="radio" name="b1q201"> [5 7 9]<div class="expl"><code>axis=0</code> <b>supprime</b> l'axe 0 (les lignes) : on somme chaque colonne.</div></label>
+<label data-ok="0"><input type="radio" name="b1q201"> [ 6 15]<div class="expl">Somme des lignes : c'est <code>axis=1</code>.</div></label>
+<label data-ok="0"><input type="radio" name="b1q201"> 21<div class="expl">Somme de tous les éléments : <code>A.sum()</code> sans argument.</div></label>
+<label data-ok="0"><input type="radio" name="b1q201"> [[1 2 3] [4 5 6]]<div class="expl">Le tableau lui-même.</div></label>
+<button onclick="corr('b1q201')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> <code>axis=k</code> désigne l'axe qui disparaît. Forme $(2,3)\to(3,)$.</div></div>
+<div class="q" id="b1q202"><b>b1q202</b> <small>niveau 5 — Analyse de code Python — une réponse</small><p>Qu'affiche ce code ?</p>
+<pre>a = np.arange(6)
+b = a[1:4]
+b[0] = 99
+print(a)</pre>
+<label data-ok="0"><input type="radio" name="b1q202"> [0 1 2 3 4 5]<div class="expl">Suppose que <code>b</code> est une copie. Un découpage simple renvoie une <b>vue</b>.</div></label>
+<label data-ok="1"><input type="radio" name="b1q202"> [ 0 99  2  3  4  5]<div class="expl"><code>a[1:4]</code> partage la mémoire de <code>a</code> : modifier <code>b</code> modifie <code>a</code>.</div></label>
+<label data-ok="0"><input type="radio" name="b1q202"> [ 0 99 99 99  4  5]<div class="expl">Une seule case est modifiée.</div></label>
+<label data-ok="0"><input type="radio" name="b1q202"> Une erreur<div class="expl">Aucune erreur.</div></label>
+<button onclick="corr('b1q202')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Découpage simple $\Rightarrow$ vue ; indexation par liste ou masque $\Rightarrow$ copie ; <code>.copy()</code> force une copie. Même mécanisme d'effet de bord que <code>y += noise</code>.</div></div>
+<div class="q" id="b1q203"><b>b1q203</b> <small>niveau 4 — Raisonnement mathématique — une réponse</small><p><code>x</code> est de forme $(3,1)$ et <code>y</code> de forme $(1,4)$. Quelle est la forme de <code>x + y</code> ?</p>
+<label data-ok="1"><input type="radio" name="b1q203"> (3, 4)<div class="expl">Chaque axe de taille 1 est dupliqué : $3\times4$ (c'est le principe de <code>meshgrid</code> implicite).</div></label>
+<label data-ok="0"><input type="radio" name="b1q203"> (4, 3)<div class="expl">Inverse l'ordre des axes.</div></label>
+<label data-ok="0"><input type="radio" name="b1q203"> (3, 1)<div class="expl">La forme de <code>x</code> seulement.</div></label>
+<label data-ok="0"><input type="radio" name="b1q203"> Une erreur de dimensions<div class="expl">Les formes sont compatibles : chaque axe est égal ou vaut 1.</div></label>
+<button onclick="corr('b1q203')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Règle : on aligne les formes par la droite ; deux axes sont compatibles s'ils sont égaux ou si l'un vaut 1.</div></div>
+<div class="q" id="b1q204"><b>b1q204</b> <small>niveau 5 — Analyse de code Python — une réponse</small><p>Qu'affiche ce code ?</p>
+<pre>a = np.array([1, 2, 3])
+a[0] = 2.7
+print(a)</pre>
+<label data-ok="0"><input type="radio" name="b1q204"> [2.7 2.  3. ]<div class="expl">Un tableau d'entiers ne devient pas flottant à l'affectation.</div></label>
+<label data-ok="1"><input type="radio" name="b1q204"> [2 2 3]<div class="expl">Le <code>dtype</code> du tableau reste <code>int</code> : <code>2.7</code> est <b>tronqué</b> à 2.</div></label>
+<label data-ok="0"><input type="radio" name="b1q204"> [3 2 3]<div class="expl">Pas d'arrondi au plus proche : troncature vers zéro.</div></label>
+<label data-ok="0"><input type="radio" name="b1q204"> Une erreur<div class="expl">Aucune erreur n'est levée : le piège est silencieux.</div></label>
+<button onclick="corr('b1q204')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Même mécanisme que <code>A[:, -1] = A[:, -1] / 3</code> sur un tableau d'entiers dans l'exercice sur les matrices : la valeur $2/3$ devient 0. Remède : <code>A = A.astype(float)</code> avant l'opération.</div></div>
+<div class="q" id="b1q205"><b>b1q205</b> <small>niveau 3 — Application directe — une réponse</small><p>Avec <code>X, Y = np.meshgrid(np.arange(3), np.arange(2))</code>, que valent la forme de <code>X</code> et <code>X[1, 2]</code> ?</p>
+<label data-ok="1"><input type="radio" name="b1q205"> (2, 3) et 2<div class="expl">$n_y=2$ lignes, $n_x=3$ colonnes : <code>X[i, j] = j</code>, donc <code>X[1, 2] = 2</code>.</div></label>
+<label data-ok="0"><input type="radio" name="b1q205"> (3, 2) et 1<div class="expl">Inverse lignes et colonnes (ce serait <code>indexing='ij'</code>).</div></label>
+<label data-ok="0"><input type="radio" name="b1q205"> (2, 3) et 1<div class="expl">Bonne forme, mais <code>X[i, j]</code> contient l'abscisse $j=2$, pas $i=1$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q205"> (6,) et 2<div class="expl">Les tableaux gardent leur structure 2D.</div></label>
+<button onclick="corr('b1q205')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Par défaut (<code>indexing='xy'</code>) : <code>X</code> varie le long des colonnes, <code>Y</code> le long des lignes ; forme $(n_y,n_x)$.</div></div>
+<div class="q" id="b1q206"><b>b1q206</b> <small>niveau 7 — Question difficile ou transversale — une réponse</small><p>Une image est stockée en <code>uint16</code> (valeurs de 0 à 222). On souhaite retrancher un fond de 5. Que donne <code>np.array([3], dtype=np.uint16) - np.array([5], dtype=np.uint16)</code> ?</p>
+<label data-ok="0"><input type="radio" name="b1q206"> [-2]<div class="expl">Un entier non signé ne peut pas représenter de nombre négatif.</div></label>
+<label data-ok="1"><input type="radio" name="b1q206"> [65534]<div class="expl">Arithmétique modulo $2^{16}$ : $3-5\equiv65534$. Aucune erreur n'est levée.</div></label>
+<label data-ok="0"><input type="radio" name="b1q206"> [0]<div class="expl">Pas de saturation : <code>numpy</code> enroule.</div></label>
+<label data-ok="0"><input type="radio" name="b1q206"> Une erreur<div class="expl">Silencieux.</div></label>
+<button onclick="corr('b1q206')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Un pixel sombre devient presque blanc : le barycentre et l'ajustement sont fausssés. On convertit d'abord (<code>image.astype(float)</code>).</div></div>
+<div class="q" id="b1q705"><b>b1q705</b> <small>niveau 1 — Connaissances fondamentales — plusieurs réponses</small><p>Après <code>import numpy as np</code>, quelles expressions valent $\pi$ à la précision machine ($\approx16$ chiffres) ?</p>
+<label data-ok="1"><input type="checkbox" name="b1q705"> np.pi<div class="expl">Constante flottante de Numpy : $3{,}141592653589793$.</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q705"> 3.14<div class="expl">Approximation à $5\times10^{-4}$ près : désastreuse quand $2\pi ft$ est grand (erreur de phase de plusieurs rad).</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q705"> np.PI<div class="expl">Python est sensible à la casse : <code>AttributeError</code>.</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q705"> np.pi()<div class="expl"><code>np.pi</code> est un nombre, pas une fonction : <code>TypeError</code> (on ne peut pas appeler un flottant).</div></label>
+<button onclick="corr('b1q705')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> L'erreur de $3{,}14$ au lieu de $\pi$ est le défaut n°2 de <code>first_try.py</code> : une erreur relative de $5\times10^{-4}$ multipliée par une phase de $2\times10^5$ rad donne $\sim100$ rad d'erreur.</div></div>
+<div class="q" id="b1q709"><b>b1q709</b> <small>niveau 1 — Connaissances fondamentales — une réponse</small><p>Quel est le dernier élément de <code>np.linspace(0, 1, 5)</code> ?</p>
+<label data-ok="0"><input type="radio" name="b1q709"> 0.8<div class="expl">Ce serait <code>np.arange(0, 1, 0.2)[-1]</code> : la borne n'est pas atteinte.</div></label>
+<label data-ok="1"><input type="radio" name="b1q709"> 1.0<div class="expl"><code>linspace</code> inclut les deux bornes (<code>endpoint=True</code>) : $0,\,0{,}25,\,0{,}5,\,0{,}75,\,1$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q709"> 0.9<div class="expl">Aucun raisonnement n'y conduit.</div></label>
+<label data-ok="0"><input type="radio" name="b1q709"> 0.0<div class="expl">C'est le premier élément.</div></label>
+<button onclick="corr('b1q709')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> $N$ points, bornes incluses, donc $N-1$ intervalles de largeur $(b-a)/(N-1)=0{,}25$ ici.</div></div>
+<div class="q" id="b1q718"><b>b1q718</b> <small>niveau 2 — Compréhension conceptuelle — une réponse</small><p>Avec <code>A = [1, 2]</code> et <code>B = np.array([1, 2])</code>, quelle expression produit <b>un tableau</b> où 3 est ajouté à chaque élément ?</p>
+<label data-ok="0"><input type="radio" name="b1q718"> A + 3<div class="expl"><code>TypeError</code> : on ne peut pas additionner une liste et un entier.</div></label>
+<label data-ok="1"><input type="radio" name="b1q718"> B + 3<div class="expl">Opération terme à terme avec diffusion : <code>[4 5]</code>.</div></label>
+<label data-ok="0"><input type="radio" name="b1q718"> A + [3]<div class="expl">Concatène : <code>[1, 2, 3]</code>.</div></label>
+<label data-ok="0"><input type="radio" name="b1q718"> A * 3<div class="expl">Répète : <code>[1, 2, 1, 2, 1, 2]</code>.</div></label>
+<button onclick="corr('b1q718')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Sur les listes, <code>+</code> concatène et <code>*</code> répète ; sur les tableaux Numpy ils opèrent terme à terme. C'est la raison pour laquelle <code>np.array(liste)</code> précède tout calcul numérique.</div></div>
+<div class="q" id="b1q719"><b>b1q719</b> <small>niveau 2 — Compréhension conceptuelle — une réponse</small><p>Que vaut <code>np.float32(0.1) == np.float64(0.1)</code> ?</p>
+<label data-ok="0"><input type="radio" name="b1q719"> True<div class="expl">La conversion en simple précision (24 bits de mantisse) arrondit $0{,}1$ à $\approx0{,}10000000149$ : différent de la double précision.</div></label>
+<label data-ok="1"><input type="radio" name="b1q719"> False<div class="expl"><code>float32</code> a $\approx7$ chiffres significatifs (erreur relative $\sim6\times10^{-8}$), <code>float64</code> $\approx16$ : les deux valeurs diffèrent.</div></label>
+<label data-ok="0"><input type="radio" name="b1q719"> Une erreur de type<div class="expl">La comparaison entre types numériques est permise.</div></label>
+<label data-ok="0"><input type="radio" name="b1q719"> Cela dépend de la machine<div class="expl">Le standard IEEE 754 impose le résultat pour deux types explicites.</div></label>
+<button onclick="corr('b1q719')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> <b>Piège de version</b> : <code>np.float32(0.1) == 0.1</code> (avec un flottant Python) vaut <code>False</code> avec NumPy 1.x mais <code>True</code> avec NumPy 2 (le littéral Python est « faible » et la comparaison se fait en simple précision). Pour comparer sans ambiguïté, typer explicitement les deux opérandes. Les images de caméra peuvent être en <code>uint8</code>, <code>uint16</code> ou <code>float32</code> : on convertit en <code>float64</code> avant calcul.</div></div>
+<div class="q" id="b1q720"><b>b1q720</b> <small>niveau 2 — Compréhension conceptuelle — une réponse</small><p>Pourquoi <code>np.sum(x)</code> est-il en général beaucoup plus rapide qu'une boucle Python <code>for</code> sur les éléments de <code>x</code> ?</p>
+<label data-ok="1"><input type="radio" name="b1q720"> La boucle est exécutée dans du code compilé, sur des nombres de même type stockés de façon contiguë en mémoire<div class="expl">Python interprété paie à chaque itération le coût de la création et du test des objets ; Numpy opère directement sur le tampon mémoire.</div></label>
+<label data-ok="0"><input type="radio" name="b1q720"> Numpy utilise automatiquement tous les cœurs du processeur<div class="expl">Faux en général : la plupart des opérations élémentaires de Numpy sont mono-cœur.</div></label>
+<label data-ok="0"><input type="radio" name="b1q720"> Numpy calcule avec une précision plus faible<div class="expl">Faux : <code>float64</code> par défaut. Le résultat est même souvent plus précis (sommation par paires).</div></label>
+<label data-ok="0"><input type="radio" name="b1q720"> Numpy saute les vérifications d'indices et peut donc lire hors du tableau<div class="expl">Faux : l'accès hors bornes lève <code>IndexError</code>.</div></label>
+<button onclick="corr('b1q720')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Règle pratique : tout calcul sur un tableau entier s'écrit comme une expression sur le tableau (pas de boucle élément par élément). Voir l'exercice sur le temps d'exécution.</div></div>
+<h2>Échantillonnage, repliement et transformée de Fourier</h2>
+<div class="q" id="b1q301"><b>b1q301</b> <small>niveau 3 — Application directe — une réponse</small><p><code>t = np.linspace(0, 1, 101)</code>. Quelle est la fréquence d'échantillonnage ?</p>
+<label data-ok="1"><input type="radio" name="b1q301"> 100 Hz<div class="expl">101 points définissent 100 intervalles : $T_e=0{,}01$ s.</div></label>
+<label data-ok="0"><input type="radio" name="b1q301"> 101 Hz<div class="expl">Confond nombre de points et nombre d'intervalles.</div></label>
+<label data-ok="0"><input type="radio" name="b1q301"> 10 Hz<div class="expl">Confond $T_e$ en dixièmes de seconde.</div></label>
+<label data-ok="0"><input type="radio" name="b1q301"> 1 Hz<div class="expl">C'est $1/\text{durée}$.</div></label>
+<button onclick="corr('b1q301')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> $T_e=(t_{\rm fin}-t_{\rm début})/(N-1)=0{,}01$ s donc $f_e=100$ Hz : l'erreur d'une unité sur le nombre d'intervalles est classique.</div></div>
+<div class="q" id="b1q302"><b>b1q302</b> <small>niveau 4 — Raisonnement mathématique — une réponse</small><p>Un signal sinusoïdal de 200 Hz est échantillonné à $f_e=300$ Hz. À quelle fréquence apparaît-il sur le spectre ?</p>
+<label data-ok="0"><input type="radio" name="b1q302"> 200 Hz<div class="expl">Vrai seulement si $f_e&gt;2\times200$ Hz.</div></label>
+<label data-ok="1"><input type="radio" name="b1q302"> 100 Hz<div class="expl">$|200-300|=100$ Hz : le signal se replie ($f&gt;f_e/2=150$ Hz).</div></label>
+<label data-ok="0"><input type="radio" name="b1q302"> 150 Hz<div class="expl">C'est la fréquence de Nyquist, pas une fréquence de repliement.</div></label>
+<label data-ok="0"><input type="radio" name="b1q302"> 500 Hz<div class="expl">La somme $200+300$ ne correspond à aucune fréquence d'un spectre limité à 150 Hz.</div></label>
+<button onclick="corr('b1q302')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> $f_{\rm app}=|f-nf_e|$ avec $n$ l'entier le plus proche de $f/f_e$ : $|200-300|=100$ Hz.</div></div>
+<div class="q" id="b1q303"><b>b1q303</b> <small>niveau 7 — Question difficile ou transversale — plusieurs réponses</small><p>$f_e=1000$ Hz. On compare $s_1[k]=\sin(2\pi\,300\,k/f_e)$ et $s_2[k]=\sin(2\pi\,700\,k/f_e)$. Quelles affirmations sont vraies ?</p>
+<label data-ok="1"><input type="checkbox" name="b1q303"> $s_2[k]=-s_1[k]$ pour tout $k$<div class="expl">$700=1000-300$ : $\sin(2\pi\,0{,}7k)=\sin(2\pi k-2\pi\,0{,}3k)=-\sin(2\pi\,0{,}3k)$.</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q303"> $s_2[k]=s_1[k]$ pour tout $k$<div class="expl">Il y a une inversion de signe (phase $\pi$).</div></label>
+<label data-ok="1"><input type="checkbox" name="b1q303"> Les deux spectres de module sont identiques<div class="expl">Le signe change la phase, pas le module.</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q303"> On peut distinguer 300 Hz de 700 Hz à partir des échantillons<div class="expl">Impossible sans connaissance a priori : d'où le filtre anti-repliement placé avant le convertisseur.</div></label>
+<button onclick="corr('b1q303')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Après échantillonnage, 300 et 700 Hz sont indiscernables à $f_e=1$ kHz : seul un filtre analogique <b>avant</b> l'échantillonnage peut empêcher la confusion.</div></div>
+<div class="q" id="b1q304"><b>b1q304</b> <small>niveau 3 — Application directe — une réponse</small><p>On enregistre $N=1000$ points à $f_e=5$ kHz. Quelle est la résolution fréquentielle de la FFT ?</p>
+<label data-ok="1"><input type="radio" name="b1q304"> 5 Hz<div class="expl">$\Delta f=f_e/N=1/(NT_e)=1/0{,}2\ \text{s}=5$ Hz.</div></label>
+<label data-ok="0"><input type="radio" name="b1q304"> 1 Hz<div class="expl">Il faudrait 5000 points.</div></label>
+<label data-ok="0"><input type="radio" name="b1q304"> 5 kHz<div class="expl">C'est la fréquence d'échantillonnage.</div></label>
+<label data-ok="0"><input type="radio" name="b1q304"> 2,5 kHz<div class="expl">C'est la fréquence maximale, $f_e/2$.</div></label>
+<button onclick="corr('b1q304')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> La résolution est l'inverse de la <b>durée</b> d'observation : pour la raffiner, il faut observer plus longtemps (et non échantillonner plus vite).</div></div>
+<div class="q" id="b1q305"><b>b1q305</b> <small>niveau 5 — Analyse de code Python — une réponse</small><p>Qu'affiche ce code ?</p>
+<pre>t = np.arange(0, 1, 1/1000)
+x = np.sin(2 * np.pi * 50 * t)
+f = np.fft.rfftfreq(len(t), 1/1000)
+X = np.abs(np.fft.rfft(x))
+print(f[X.argmax()])</pre>
+<label data-ok="1"><input type="radio" name="b1q305"> 50.0<div class="expl">Un seul pic, à la fréquence du signal (50 Hz est un multiple de la résolution 1 Hz).</div></label>
+<label data-ok="0"><input type="radio" name="b1q305"> 0.0<div class="expl">Le continu est nul : un sinus a une moyenne nulle.</div></label>
+<label data-ok="0"><input type="radio" name="b1q305"> 100.0<div class="expl">Confusion avec $2f$ (harmoniques d'un signal non sinusoïdal).</div></label>
+<label data-ok="0"><input type="radio" name="b1q305"> 1000.0<div class="expl">C'est $f_e$.</div></label>
+<button onclick="corr('b1q305')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> <code>rfftfreq</code> donne les fréquences de 0 à $f_e/2$ ; <code>argmax</code> de l'amplitude repère la raie.</div></div>
+<div class="q" id="b1q306"><b>b1q306</b> <small>niveau 4 — Raisonnement mathématique — une réponse</small><p>Un signal $x[n]=3\sin(2\pi\,50\,n/f_e)$ avec $f_e=1000$ Hz et $N=200$ échantillons (50 Hz tombe sur la grille). Que vaut $\max|X_k|$ pour <code>X = np.fft.fft(x)</code> ?</p>
+<label data-ok="0"><input type="radio" name="b1q306"> 3<div class="expl">L'amplitude du signal n'est lue directement qu'après division par $N/2$.</div></label>
+<label data-ok="1"><input type="radio" name="b1q306"> 300<div class="expl">$|X_k|=AN/2=3\times200/2=300$ aux indices $\pm k$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q306"> 600<div class="expl">Oublie que la sinusoïde se répartit sur $+f$ et $-f$ (facteur 2).</div></label>
+<label data-ok="0"><input type="radio" name="b1q306"> 1.5<div class="expl">Confond avec $A/2$ sans le facteur $N$.</div></label>
+<button onclick="corr('b1q306')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Un sinus réel d'amplitude $A$ donne deux raies de module $AN/2$ ; le spectre calibré s'obtient par $2|X_k|/N$.</div></div>
+<div class="q" id="b1q307"><b>b1q307</b> <small>niveau 7 — Question difficile ou transversale — une réponse</small><p>Pour un signal réel $x$ de $N$ points, <code>X = np.fft.fft(x)</code>. Quelle relation est toujours vraie ?</p>
+<label data-ok="1"><input type="radio" name="b1q307"> $\sum_n|x_n|^2=\frac1N\sum_k|X_k|^2$ et $X_{N-k}=\overline{X_k}$<div class="expl">Parseval (avec la convention de <code>numpy</code>) et symétrie hermitienne d'un signal réel.</div></label>
+<label data-ok="0"><input type="radio" name="b1q307"> $\sum_n|x_n|^2=\sum_k|X_k|^2$ et $X_{N-k}=X_k$<div class="expl">Ni la normalisation ni la symétrie ne sont correctes ($X_{N-k}=X_k$ seulement pour un signal réel <b>pair</b>).</div></label>
+<label data-ok="0"><input type="radio" name="b1q307"> $\sum_n|x_n|^2=N\sum_k|X_k|^2$ et $X_{N-k}=-X_k$<div class="expl">Facteur $N$ inversé et symétrie impaire (propre aux signaux impairs).</div></label>
+<label data-ok="0"><input type="radio" name="b1q307"> $\sum_n|x_n|^2=\frac1{\sqrt N}\sum_k|X_k|^2$ et $X_{N-k}=\overline{X_k}$<div class="expl">La convention unitaire (<code>norm='ortho'</code>) donne $\sum|x|^2=\sum|X|^2$ ; ici la normalisation par $1/\sqrt N$ est fausse.</div></label>
+<button onclick="corr('b1q307')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> La symétrie hermitienne ($x$ réel) explique que l'on ne regarde que la moitié du spectre (<code>rfft</code>) ; Parseval relie énergie temporelle et spectrale.</div></div>
+<div class="q" id="b1q308"><b>b1q308</b> <small>niveau 6 — Débogage et identification d&#x27;erreurs — une réponse</small><p>Combien d'éléments contient <code>np.arange(1, 1.3, 0.1)</code> ?</p>
+<label data-ok="0"><input type="radio" name="b1q308"> 3<div class="expl">Attendu mathématiquement ($1,\,1{,}1,\,1{,}2$) mais pas ce que calcule Numpy.</div></label>
+<label data-ok="1"><input type="radio" name="b1q308"> 4<div class="expl"><code>arange</code> utilise $\lceil(1{,}3-1)/0{,}1\rceil$ ; en flottant le rapport vaut $3{,}0000000000000004$, le plafond est 4 : la borne exclue apparaît dans le résultat.</div></label>
+<label data-ok="0"><input type="radio" name="b1q308"> 2<div class="expl">Aucun raisonnement n'y conduit.</div></label>
+<label data-ok="0"><input type="radio" name="b1q308"> Une erreur<div class="expl">Aucune erreur.</div></label>
+<button onclick="corr('b1q308')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Avec des pas flottants, fixer plutôt le nombre de points (<code>linspace</code>, ou <code>np.arange(N)*Te</code>).</div></div>
+<div class="q" id="b1q713"><b>b1q713</b> <small>niveau 2 — Compréhension conceptuelle — une réponse</small><p>Pourquoi place-t-on un filtre passe-bas <b>avant</b> le convertisseur analogique-numérique plutôt que de filtrer <b>après</b> ?</p>
+<label data-ok="1"><input type="radio" name="b1q713"> Après l'échantillonnage, le repliement est irréversible : une fréquence repliée est indiscernable d'une fréquence réelle<div class="expl">À $f_e=1$ kHz, 700 Hz et 300 Hz donnent des échantillons identiques au signe près ; aucun traitement numérique ne peut les séparer.</div></label>
+<label data-ok="0"><input type="radio" name="b1q713"> Un filtre numérique est toujours moins précis qu'un filtre analogique<div class="expl">Faux : un filtre numérique est souvent plus précis et plus reproductible. Le problème est l'ordre des opérations, pas la qualité du filtre.</div></label>
+<label data-ok="0"><input type="radio" name="b1q713"> Le convertisseur ne peut pas mesurer les basses fréquences<div class="expl">Il les mesure sans difficulté : c'est le contenu <b>au-dessus</b> de $f_e/2$ qui pose problème.</div></label>
+<label data-ok="0"><input type="radio" name="b1q713"> Cela évite de dépasser la plage de tension du convertisseur<div class="expl">Rôle d'un atténuateur ou de l'étendue de mesure, pas du filtre passe-bas.</div></label>
+<button onclick="corr('b1q713')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Le filtre anti-repliement coupe au-dessus de $f_e/2$ avant que l'information ne soit confondue. C'est l'objet de la discussion sur <code>data_01</code> ($f_e=25$ kHz pour une porteuse de 2 kHz : marge de 6,25).</div></div>
+<div class="q" id="b1q714"><b>b1q714</b> <small>niveau 2 — Compréhension conceptuelle — plusieurs réponses</small><p>On veut <b>réduire</b> l'écart $\Delta f$ entre deux points consécutifs du spectre de la FFT. Quelles actions y parviennent ?</p>
+<label data-ok="1"><input type="checkbox" name="b1q714"> Enregistrer plus longtemps (à fréquence d'échantillonnage fixée)<div class="expl">$\Delta f=1/(NT_e)$ : doubler la durée divise $\Delta f$ par 2.</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q714"> Augmenter $f_e$ en gardant la même durée<div class="expl">À durée fixée, $N=f_eT$ augmente mais $\Delta f=1/T$ est inchangé : on ajoute des hautes fréquences, pas de finesse.</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q714"> Compléter le signal par des zéros (zero-padding) avant la FFT<div class="expl">Interpole le spectre (points plus rapprochés) sans améliorer la capacité à <b>séparer</b> deux raies voisines ; la résolution réelle reste $1/T$.</div></label>
+<label data-ok="0"><input type="checkbox" name="b1q714"> Choisir une fréquence d'échantillonnage qui divise la fréquence du signal<div class="expl">Aucun lien avec $\Delta f$.</div></label>
+<button onclick="corr('b1q714')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Distinguer <b>pas de grille</b> ($\Delta f=f_e/N$, modifiable par zero-padding) et <b>résolution</b> (largeur du lobe principal $\approx1/T$, fixée par la durée). Seule la durée améliore la seconde.</div></div>
+<div class="q" id="b1q804"><b>b1q804</b> <small>niveau 6 — Débogage et identification d&#x27;erreurs — une réponse</small><p>Un signal de 50 Hz est échantillonné à $f_e=1000$ Hz ($N=1000$ points). Le code ci-dessous affiche une fréquence de pic de $5\times10^{-5}$ Hz. Quelle est l'erreur ?</p>
+<pre>fe = 1000
+t = np.arange(1000) / fe
+x = np.sin(2 * np.pi * 50 * t)
+f = np.fft.rfftfreq(len(t), fe)          # &lt;-- ?
+X = np.abs(np.fft.rfft(x))
+print(f[X.argmax()])</pre>
+<label data-ok="1"><input type="radio" name="b1q804"> Le second argument de <code>rfftfreq</code> doit être $T_e=1/f_e$, pas $f_e$<div class="expl"><code>rfftfreq(n, d)</code> attend le <b>pas d'échantillonnage</b> $d=T_e$. Avec $d=1000$, les fréquences sont divisées par $f_e^2$ : $50/10^6=5\times10^{-5}$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q804"> Le signal est mal généré : il faut <code>np.sin(50 * t)</code><div class="expl">$\sin(2\pi\cdot50\,t)$ est correct pour une fréquence de 50 Hz.</div></label>
+<label data-ok="0"><input type="radio" name="b1q804"> Il faut utiliser <code>np.fft.fft</code> et non <code>rfft</code><div class="expl"><code>rfft</code> est adaptée au signal réel ; l'axe fréquentiel reste le problème.</div></label>
+<label data-ok="0"><input type="radio" name="b1q804"> Le nombre de points $N$ doit être une puissance de 2<div class="expl">Pas nécessaire : <code>numpy</code> accepte tout $N$.</div></label>
+<button onclick="corr('b1q804')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Toujours confronter la fréquence détectée à une valeur attendue (ici 50 Hz). Une valeur aberrante ($10^{-5}$) signale une erreur d'unité ou d'argument. Le même piège affecte <code>fftfreq</code>.</div></div>
+<div class="q" id="b1q805"><b>b1q805</b> <small>niveau 6 — Débogage et identification d&#x27;erreurs — une réponse</small><p><code>t = np.linspace(0, 1, 101)</code>. Un étudiant écrit <code>Te = (t[-1] - t[0]) / len(t)</code>. Quelle fréquence d'échantillonnage en déduit-il ?</p>
+<pre>t = np.linspace(0, 1, 101)
+Te = (t[-1] - t[0]) / len(t)
+fe = 1 / Te</pre>
+<label data-ok="0"><input type="radio" name="b1q805"> 100 Hz<div class="expl">Valeur exacte, mais pas celle du calcul fautif.</div></label>
+<label data-ok="1"><input type="radio" name="b1q805"> 101 Hz<div class="expl">Il divise par $N=101$ au lieu de $N-1=100$ intervalles : $T_e=1/101$, $f_e=101$ Hz (erreur de 1 %).</div></label>
+<label data-ok="0"><input type="radio" name="b1q805"> 99 Hz<div class="expl">Erreur en sens inverse.</div></label>
+<label data-ok="0"><input type="radio" name="b1q805"> 1 Hz<div class="expl">C'est $1/\text{durée}$.</div></label>
+<button onclick="corr('b1q805')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Le pas se calcule par <code>t[1] - t[0]</code> ou <code>np.mean(np.diff(t))</code>, qui ne dépendent pas d'un décompte de points. Cette erreur d'une unité décale aussi la résolution spectrale $1/(NT_e)$.</div></div>
+<h2>Algorithmes, complexité et débogage</h2>
+<div class="q" id="b1q401"><b>b1q401</b> <small>niveau 5 — Analyse de code Python — une réponse</small><p>Voici une recherche dichotomique <b>bugguée</b>. Que renvoie <code>binary_search([2, 3, 4, 10, 40], 0, 4, 10)</code> ?</p>
+<pre>def binary_search(arr, low, high, x):
+    if high &gt;= low:
+        mid = (high + low) // 2
+        if arr[mid] == x:
+            return mid
+        elif arr[mid] &gt; x:
+            return binary_search(arr, low, mid - 1, x)
+        else:
+            return binary_search(arr, 0, mid - 1, x)   # &lt;-- ?
+    return -1</pre>
+<label data-ok="0"><input type="radio" name="b1q401"> 3<div class="expl">C'est la réponse attendue d'une version correcte ; la version bugguée ne l'atteint jamais.</div></label>
+<label data-ok="1"><input type="radio" name="b1q401"> -1<div class="expl">$m=2$, $a[2]=4&lt;10$ : on devrait chercher à droite, mais l'appel <code>bs(a, 0, m-1, x)</code> cherche à gauche ; la zone $[0,1]$ ne contient pas 10 : $-1$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q401"> Une erreur de récursion infinie<div class="expl">La zone diminue toujours : la récursion s'arrête.</div></label>
+<label data-ok="0"><input type="radio" name="b1q401"> 4<div class="expl">Indice de 40, pas de 10.</div></label>
+<button onclick="corr('b1q401')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Bug silencieux : le programme répond $-1$ (valeur absente) pour une valeur présente. Si $a[m]&lt;x$, la cible est dans $[m+1,\text{hi}]$.</div></div>
+<div class="q" id="b1q402"><b>b1q402</b> <small>niveau 4 — Raisonnement mathématique — une réponse</small><p>Combien de comparaisons le tri à bulles (sans arrêt anticipé) effectue-t-il pour une liste de $n=100$ éléments ?</p>
+<label data-ok="0"><input type="radio" name="b1q402"> 100<div class="expl">Complexité linéaire : fausse pour deux boucles imbriquées.</div></label>
+<label data-ok="1"><input type="radio" name="b1q402"> 4950<div class="expl">$\sum_{i=0}^{98}(99-i)=n(n-1)/2=4950$, quelle que soit la liste.</div></label>
+<label data-ok="0"><input type="radio" name="b1q402"> 10000<div class="expl">$n^2$ : oublie que la borne de la boucle interne diminue.</div></label>
+<label data-ok="0"><input type="radio" name="b1q402"> 9900<div class="expl">$n(n-1)$ : oublie le facteur $1/2$.</div></label>
+<button onclick="corr('b1q402')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> $\sum_{i=0}^{n-2}(n-1-i)=n(n-1)/2=\Theta(n^2)$ comparaisons.</div></div>
+<div class="q" id="b1q403"><b>b1q403</b> <small>niveau 4 — Raisonnement mathématique — une réponse</small><p>Au pire, combien de comparaisons <code>arr[mid] == x</code> pour chercher dans une liste triée de 1000 éléments par dichotomie ?</p>
+<label data-ok="1"><input type="radio" name="b1q403"> 10<div class="expl">$\lfloor\log_2 1000\rfloor+1=9+1=10$ (la taille est au plus divisée par 2 à chaque étape).</div></label>
+<label data-ok="0"><input type="radio" name="b1q403"> 9<div class="expl">Oublie le $+1$ : $\lfloor\log_2n\rfloor$ est le nombre de divisions, pas de comparaisons.</div></label>
+<label data-ok="0"><input type="radio" name="b1q403"> 500<div class="expl">Un parcours qui divise par 2 une seule fois.</div></label>
+<label data-ok="0"><input type="radio" name="b1q403"> 1000<div class="expl">Recherche linéaire.</div></label>
+<button onclick="corr('b1q403')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Dichotomie : $O(\log n)$. Pour $n=10^6$ : 20 comparaisons.</div></div>
+<div class="q" id="b1q404"><b>b1q404</b> <small>niveau 6 — Débogage et identification d&#x27;erreurs — une réponse</small><p>Ce tri à bulles produit une liste triée <b>dans le mauvais ordre</b>. Que renvoie-t-il pour <code>[64, 34, 25, 12]</code> ?</p>
+<pre>def bubble_sort(v):
+    n = len(v)
+    for i in range(n):
+        for j in range(n - i - 1):
+            if v[j] &lt; v[j + 1]:
+                v[j], v[j + 1] = v[j + 1], v[j]
+    return v</pre>
+<label data-ok="0"><input type="radio" name="b1q404"> [12, 25, 34, 64]<div class="expl">C'est l'ordre croissant attendu : le code ne le produit pas.</div></label>
+<label data-ok="1"><input type="radio" name="b1q404"> [64, 34, 25, 12]<div class="expl">La comparaison <code>&lt;</code> échange les couples <b>croissants</b> : la liste, déjà décroissante, ne change pas ; sur une autre liste elle serait triée par ordre décroissant.</div></label>
+<label data-ok="0"><input type="radio" name="b1q404"> Une erreur d'indice<div class="expl">Les indices restent dans la plage <code>[0, n-1]</code>.</div></label>
+<label data-ok="0"><input type="radio" name="b1q404"> []<div class="expl">Le tri ne vide pas la liste.</div></label>
+<button onclick="corr('b1q404')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Pour trier par ordre croissant on échange quand <code>v[j] &gt; v[j+1]</code>. Test à écrire : comparer à <code>sorted</code>.</div></div>
+<div class="q" id="b1q715"><b>b1q715</b> <small>niveau 2 — Compréhension conceptuelle — une réponse</small><p>Un algorithme en $O(n^2)$ met 2 s pour $n=1000$. Quel temps attendre pour $n=2000$ ?</p>
+<label data-ok="1"><input type="radio" name="b1q715"> 4 s<div class="expl">$(2n)^2=4n^2$ : le temps est multiplié par $\approx4$ (mesuré sur le tri à bulles : $4950\to19\,900$ comparaisons pour $n$ de 100 à 200).</div></label>
+<label data-ok="0"><input type="radio" name="b1q715"> 2 s<div class="expl">Ce serait le cas d'un algorithme en $O(1)$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q715"> 4,4 s<div class="expl">Correspond à une croissance en $O(n\log n)$ : $\frac{2000\log2000}{1000\log1000}\approx2{,}2$ donc $2\times2{,}2$. Valeur proche de 4 mais d'un autre régime asymptotique.</div></label>
+<label data-ok="0"><input type="radio" name="b1q715"> 8 s<div class="expl">Correspond à $O(n^3)$.</div></label>
+<button onclick="corr('b1q715')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> $O(n)$ : $\times2$ ; $O(n\log n)$ : $\times2{,}1$ ; $O(n^2)$ : $\times4$ ; $O(n^3)$ : $\times8$. On compare des <b>rapports</b>, pas des durées absolues.</div></div>
+<h2>Moindres carrés et ajustement de modèles</h2>
+<div class="q" id="b1q501"><b>b1q501</b> <small>niveau 4 — Raisonnement mathématique — une réponse</small><p>Pour les points $(0,1),(1,3),(2,5),(3,7)$, que renvoie <code>np.polyfit(x, y, 1)</code> ?</p>
+<label data-ok="1"><input type="radio" name="b1q501"> [2. 1.]<div class="expl">Les points sont exactement sur $y=2x+1$ : pente 2, ordonnée 1 (la pente est renvoyée en premier).</div></label>
+<label data-ok="0"><input type="radio" name="b1q501"> [1. 2.]<div class="expl">Ordre inversé : <code>polyfit</code> renvoie les coefficients par degré décroissant.</div></label>
+<label data-ok="0"><input type="radio" name="b1q501"> [3. 0.]<div class="expl">Aucun calcul n'y conduit.</div></label>
+<label data-ok="0"><input type="radio" name="b1q501"> [2. 0.]<div class="expl">Oublie l'ordonnée à l'origine.</div></label>
+<button onclick="corr('b1q501')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Moindres carrés : $a=S_{xy}/S_{xx}=10/5=2$, $b=\bar y-a\bar x=4-3=1$.</div></div>
+<div class="q" id="b1q502"><b>b1q502</b> <small>niveau 7 — Question difficile ou transversale — une réponse</small><p>20 points $x_k=<code>linspace</code>(0,10,20)$, bruit gaussien d'écart-type $\sigma=1$ sur $y$. Quel est l'écart-type de la pente ajustée ? ($S_{xx}=\sum(x_k-\bar x)^2$)</p>
+<label data-ok="1"><input type="radio" name="b1q502"> $\approx0{,}074$<div class="expl">$\sigma/\sqrt{S_{xx}}=1/\sqrt{184{,}2}=0{,}0737$ (vérifié par simulation : $0{,}0735$).</div></label>
+<label data-ok="0"><input type="radio" name="b1q502"> $\approx0{,}22$<div class="expl">$\sigma/\sqrt n=0{,}22$ : oublie que la dispersion des $x$ ($S_{xx}$) intervient, pas le nombre de points seul.</div></label>
+<label data-ok="0"><input type="radio" name="b1q502"> $\approx1$<div class="expl">C'est l'écart-type du bruit sur chaque point, pas sur la pente.</div></label>
+<label data-ok="0"><input type="radio" name="b1q502"> $\approx0{,}0037$<div class="expl">Divise par $S_{xx}$ au lieu de $\sqrt{S_{xx}}$ : $1/184\times$ ... trop petit.</div></label>
+<button onclick="corr('b1q502')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> $\mathrm{Var}(a)=\sigma^2/S_{xx}$ : plus les $x$ sont dispersés, mieux la pente est connue ; doubler la plage des $x$ divise $\sigma_a$ par 2 (à nombre de points fixé).</div></div>
+<div class="q" id="b1q503"><b>b1q503</b> <small>niveau 6 — Débogage et identification d&#x27;erreurs — une réponse</small><p><code>def f(x, a, b, c=2): return a*x + b</code>. On appelle <code>popt, pcov = curve_fit(f, x, y)</code> sans <code>p0</code>. Combien de paramètres sont ajustés ?</p>
+<label data-ok="0"><input type="radio" name="b1q503"> 2<div class="expl">Suppose que <code>c</code>, ayant une valeur par défaut, est fixé.</div></label>
+<label data-ok="1"><input type="radio" name="b1q503"> 3<div class="expl"><code>curve_fit</code> déduit le nombre de paramètres de la <b>signature</b> : <code>a</code>, <code>b</code>, <code>c</code>. Ici <code>c</code> n'agit pas sur le résultat : la matrice de covariance est dégénérée.</div></label>
+<label data-ok="0"><input type="radio" name="b1q503"> 1<div class="expl">Aucune règle n'y conduit.</div></label>
+<label data-ok="0"><input type="radio" name="b1q503"> 4<div class="expl"><code>x</code> est la variable, pas un paramètre.</div></label>
+<button onclick="corr('b1q503')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Même piège que <code>rayon(z, w0, M2, lam=1.3e-6)</code> : $\lambda$ serait ajusté en plus de $M^2$ (redondants). Solution : garder la constante hors de la signature ou fournir <code>p0</code> de la bonne longueur.</div></div>
+<div class="q" id="b1q504"><b>b1q504</b> <small>niveau 4 — Raisonnement mathématique — une réponse</small><p>Pour $I(x)=\exp(-2x^2/w^2)$, que vaut $I(w)/I(0)$ ?</p>
+<label data-ok="1"><input type="radio" name="b1q504"> $e^{-2}\approx0{,}135$<div class="expl">$-2w^2/w^2=-2$ : c'est la définition du rayon à $1/e^2$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q504"> $e^{-1}\approx0{,}368$<div class="expl">Valeur pour $\exp(-x^2/w^2)$ (amplitude du champ) : confusion champ/intensité.</div></label>
+<label data-ok="0"><input type="radio" name="b1q504"> $0{,}5$<div class="expl">C'est la hauteur à mi-largeur, atteinte en $x=w\sqrt{\ln2/2}\approx0{,}59w$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q504"> $e^{-4}\approx0{,}018$<div class="expl">Valeur en $x=\sqrt2\,w$.</div></label>
+<button onclick="corr('b1q504')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Le facteur 2 de l'exposant vient du carré de l'amplitude $\exp(-x^2/w^2)$.</div></div>
+<div class="q" id="b1q505"><b>b1q505</b> <small>niveau 7 — Question difficile ou transversale — une réponse</small><p>Pour $I(x)=\exp(-2x^2/w^2)$, quelle est la largeur à mi-hauteur (FWHM) ?</p>
+<label data-ok="1"><input type="radio" name="b1q505"> $w\sqrt{2\ln2}\approx1{,}177\,w$<div class="expl">$I=1/2\iff2x^2/w^2=\ln2\iff x=w\sqrt{\ln2/2}$ ; la largeur totale est $2x=w\sqrt{2\ln2}$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q505"> $2w$<div class="expl">C'est le diamètre à $1/e^2$, pas à mi-hauteur.</div></label>
+<label data-ok="0"><input type="radio" name="b1q505"> $2w\sqrt{\ln2}\approx1{,}665\,w$<div class="expl">FWHM de $\exp(-x^2/w^2)$ (profil d'amplitude) : confusion champ/intensité.</div></label>
+<label data-ok="0"><input type="radio" name="b1q505"> $w/2$<div class="expl">Aucun raisonnement n'y conduit.</div></label>
+<button onclick="corr('b1q505')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Utile pour initialiser $p_0$ : $w_0=\mathrm{FWHM}/\sqrt{2\ln2}$.</div></div>
+<div class="q" id="b1q716"><b>b1q716</b> <small>niveau 2 — Compréhension conceptuelle — une réponse</small><p>On moyenne $N=100$ mesures indépendantes, chacune affectée d'un bruit d'écart-type $\sigma$. Quel est l'écart-type de la moyenne ?</p>
+<label data-ok="1"><input type="radio" name="b1q716"> $\sigma/10$<div class="expl">$\sigma/\sqrt N=\sigma/10$ (vérifié par simulation : $0{,}1\sigma$).</div></label>
+<label data-ok="0"><input type="radio" name="b1q716"> $\sigma/100$<div class="expl">Diviser par $N$ vaudrait pour un bruit totalement corrélé inversé ; pour un bruit indépendant, la réduction n'est que $\sqrt N$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q716"> $\sigma$<div class="expl">La moyenne réduit le bruit : conserver $\sigma$ serait vrai pour une erreur systématique commune à toutes les mesures.</div></label>
+<label data-ok="0"><input type="radio" name="b1q716"> $10\sigma$<div class="expl">La moyenne ne peut pas augmenter le bruit.</div></label>
+<button onclick="corr('b1q716')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Bruit aléatoire : $\sigma/\sqrt N$. Un <b>biais</b> (décalage de zéro, fond) n'est pas réduit par la moyenne.</div></div>
+<div class="q" id="b1q717"><b>b1q717</b> <small>niveau 2 — Compréhension conceptuelle — une réponse</small><p>Que minimise la droite des moindres carrés ordinaires ?</p>
+<label data-ok="1"><input type="radio" name="b1q717"> La somme des carrés des écarts verticaux $y_k-(ax_k+b)$<div class="expl">C'est la définition : $\chi^2=\sum_k(y_k-ax_k-b)^2$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q717"> La somme des valeurs absolues des écarts<div class="expl">C'est la régression $L^1$ (médiane), plus robuste aux points aberrants : sur un jeu avec un point aberrant, elle donne une autre droite, de somme d'écarts absolus <b>strictement plus faible</b>.</div></label>
+<label data-ok="0"><input type="radio" name="b1q717"> La plus grande distance entre un point et la droite<div class="expl">C'est la régression minimax (Tchebychev).</div></label>
+<label data-ok="0"><input type="radio" name="b1q717"> La somme des distances perpendiculaires à la droite<div class="expl">C'est la régression orthogonale (totale), qui suppose du bruit sur $x$ aussi.</div></label>
+<button onclick="corr('b1q717')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Les écarts sont mesurés <b>verticalement</b> (bruit sur $y$ seulement, $x$ exact) et <b>élevés au carré</b> : ce choix donne des équations normales linéaires et le meilleur estimateur linéaire sans biais (théorème de Gauss--Markov).</div></div>
+<h2>Questions transversales : modulation AM et faisceaux laser</h2>
+<div class="q" id="b1q003"><b>b1q003</b> <small>niveau 5 — Analyse de code Python — une réponse</small><p>Que peut-on dire de ce code ? (Le signal doit être une sinusoïde de fréquence 3000 Hz et d'amplitude 10.)</p>
+<pre>A = np.linspace(0, 1, 101)
+b = 3000
+C = 10
+d = C * np.sin(b * 2 * np.pi * A)</pre>
+<label data-ok="0"><input type="radio" name="b1q003"> Ce code ne s'exécute pas<div class="expl">Il s'exécute sans erreur : toutes les fonctions existent et les tailles sont compatibles.</div></label>
+<label data-ok="0"><input type="radio" name="b1q003"> Les noms des variables sont bien choisis<div class="expl">A, b, C, d ne disent rien (PEP 8 : noms explicites, en minuscules) ; <code>time</code>, <code>frequency</code>, <code>amplitude</code> seraient bien plus lisibles.</div></label>
+<label data-ok="1"><input type="radio" name="b1q003"> Ce code donne un résultat faux<div class="expl">Le vecteur temps a 101 points sur 1 s : $f_e=100$ Hz, très inférieure à $2\times3000$ Hz. Comme 3000 est multiple de $f_e$, tous les échantillons valent $\sin(60\pi k)=0$ : le signal est nul à $3\times10^{-11}$ près au lieu d'avoir pour amplitude 10.</div></label>
+<button onclick="corr('b1q003')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Le critère de Shannon ($f_e&gt;2f$) est violé : $f_e=100$ Hz pour un signal de 3000 Hz. Aucune erreur n'est signalée : c'est un <b>résultat faux silencieux</b>. Les noms de variables sont par ailleurs mal choisis.</div></div>
+<div class="q" id="b1q601"><b>b1q601</b> <small>niveau 4 — Raisonnement mathématique — une réponse</small><p>On module en amplitude une porteuse de 10 kHz par un signal de 1 kHz avec un indice $K=0{,}5$ : $s=(1+K\cos2\pi f_mt)\sin2\pi f_pt$. Où sont les raies ?</p>
+<label data-ok="1"><input type="radio" name="b1q601"> 9, 10 et 11 kHz<div class="expl">Porteuse en $f_p$, raies latérales en $f_p\pm f_m$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q601"> 1 et 10 kHz<div class="expl">Confond avec la somme de deux signaux ; la modulation n'ajoute pas de raie à $f_m$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q601"> 10, 20 et 30 kHz<div class="expl">Harmoniques de la porteuse : propres à une distorsion, pas à la modulation.</div></label>
+<label data-ok="0"><input type="radio" name="b1q601"> 10 kHz seulement<div class="expl">C'est le spectre d'une porteuse non modulée.</div></label>
+<button onclick="corr('b1q601')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> $\cos\omega_mt\sin\omega_pt=\tfrac12[\sin(\omega_p+\omega_m)t+\sin(\omega_p-\omega_m)t]$ : la modulation translate le spectre de la modulante autour de $\pm f_p$.</div></div>
+<div class="q" id="b1q602"><b>b1q602</b> <small>niveau 4 — Raisonnement mathématique — une réponse</small><p>Le spectre d'un signal AM montre une porteuse de 2 V et deux raies latérales de 0{,}5 V chacune. Quel est l'indice de modulation $m$ ?</p>
+<label data-ok="1"><input type="radio" name="b1q602"> 0{,}5<div class="expl">Chaque raie latérale vaut $mA_p/2$, d'où $m=2\times0{,}5/2=0{,}5$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q602"> 0{,}25<div class="expl">Rapport raie/porteuse, sans le facteur 2.</div></label>
+<label data-ok="0"><input type="radio" name="b1q602"> 0{,}125<div class="expl">Divise encore par 2 : oublie que les deux raies ont une amplitude égale à $mA_p/2$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q602"> 1<div class="expl">Surmodulation : l'amplitude des raies serait égale à celle de la porteuse divisée par 2 (1 V).</div></label>
+<button onclick="corr('b1q602')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> $m=2A_{\rm lat}/A_p$ ; $m&gt;1$ est une surmodulation (inversion de phase de l'enveloppe).</div></div>
+<div class="q" id="b1q603"><b>b1q603</b> <small>niveau 7 — Question difficile ou transversale — une réponse</small><p>On démodule $s(t)=m(t)\sin(\omega_pt)$ en le multipliant par $2\sin(\omega_pt+\varphi)$ puis en filtrant les hautes fréquences. Pour $\varphi=\pi/3$, par quel facteur le message est-il multiplié ?</p>
+<label data-ok="1"><input type="radio" name="b1q603"> $\cos(\pi/3)=0{,}5$<div class="expl">$s\cdot2\sin(\omega_pt+\varphi)=m[\cos\varphi-\cos(2\omega_pt+\varphi)]$ : le terme basse fréquence est $m\cos\varphi$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q603"> $\sin(\pi/3)\approx0{,}87$<div class="expl">Facteur de la voie en quadrature (mélange par $\cos$).</div></label>
+<label data-ok="0"><input type="radio" name="b1q603"> 1<div class="expl">Valable seulement si $\varphi=0$.</div></label>
+<label data-ok="0"><input type="radio" name="b1q603"> $0$<div class="expl">Valable pour $\varphi=\pi/2$ (quadrature) : le message disparaît.</div></label>
+<button onclick="corr('b1q603')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Une dérive $\varphi(t)=2\pi\,\Delta f\,t$ fait fluctuer le niveau comme $\cos\varphi(t)$ : sur <code>data_02</code>, $\Delta f=0{,}033$ Hz suffit à éteindre progressivement le signal.</div></div>
+<div class="q" id="b1q604"><b>b1q604</b> <small>niveau 7 — Question difficile ou transversale — une réponse</small><p>Une tache gaussienne centrée en $x=100$ sur un capteur de $N=200$ colonnes (centre du capteur : $99{,}5$) reçoit un fond uniforme non nul. Le barycentre en $x$ est alors :</p>
+<label data-ok="1"><input type="radio" name="b1q604"> tiré vers le centre du capteur (99,5)<div class="expl">$x'=(Sx_0+cN_px\,x_c)/(S+cN_{px})$ : le fond ajoute une moyenne pondérée vers le centre du capteur.</div></label>
+<label data-ok="0"><input type="radio" name="b1q604"> inchangé, car le fond est uniforme<div class="expl">Un fond uniforme n'a pas de raison d'être inoffensif : il ajoute un poids $c$ à chaque pixel, y compris loin du faisceau.</div></label>
+<label data-ok="0"><input type="radio" name="b1q604"> tiré vers les grandes valeurs de $x$<div class="expl">Le décalage dépend de la position relative du faisceau et du centre du capteur ; ici le centre est à gauche du faisceau.</div></label>
+<label data-ok="0"><input type="radio" name="b1q604"> décalé de $c\times N_{px}$ pixels<div class="expl">Dimensionnellement faux : le décalage est une moyenne pondérée, pas une somme.</div></label>
+<button onclick="corr('b1q604')">Corriger</button><div class="expl corrige" style="margin-left:0"><b>Corrigé.</b> Un fond de seulement 5 niveaux sur un faisceau de crête 171 a décalé de $8{,}1$ px le barycentre de <code>Profil1</code> ; sur <code>Profil5ini</code> (fond $\approx1{,}4$) l'erreur est de $47{,}6$ px.</div></div>
+<script>function corr(id){const q=document.getElementById(id);let all=true;
+q.querySelectorAll('label').forEach(l=>{const c=l.querySelector('input').checked,ok=l.dataset.ok==='1';
+l.classList.toggle('ok',ok);l.classList.toggle('ko',c&&!ok);if(c!==ok)all=false;l.querySelector('.expl').style.display='block'});
+q.querySelector('.corrige').style.display='block';
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([q])}</script></body></html>

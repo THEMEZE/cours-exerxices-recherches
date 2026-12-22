@@ -151,6 +151,16 @@
       "pdf": "td2_PhV111_corrige.pdf"
     },
     {
+      "name": "td2_PhV111_fiche",
+      "titre": "TD 2 -- Cinématique en coordonnées polaires (2D) et Cylindriques (3D) -- Détailles",
+      "matiere": "mecanique-de-point-ipsa",
+      "doc": "td2_cinematique_en_coordonnees_polaire_ou_cylindrique",
+      "kind": "fiche",
+      "state": "present_sans_empreinte",
+      "size": 891389,
+      "pdf": "td2_PhV111_fiche.pdf"
+    },
+    {
       "name": "td3_PhV111_enonces",
       "titre": "TD 3 -- Base de Frenet, rayon de courbure et accélérations tangentielle et normale -- Énoncé",
       "matiere": "mecanique-de-point-ipsa",
@@ -181,13 +191,23 @@
       "pdf": "td3_PhV111_corrige.pdf"
     },
     {
+      "name": "td3_PhV111_fiche",
+      "titre": "TD 3 -- Base de Frenet, rayon de courbure et accélérations tangentielle et normale -- Détailles",
+      "matiere": "mecanique-de-point-ipsa",
+      "doc": "td3_base_de_frenet",
+      "kind": "fiche",
+      "state": "present_sans_empreinte",
+      "size": 928590,
+      "pdf": "td3_PhV111_fiche.pdf"
+    },
+    {
       "name": "td4_PhV111_enonces",
       "titre": "TD 4 -- Loi de Newton -- Énoncé",
       "matiere": "mecanique-de-point-ipsa",
       "doc": "td4_loi_de_newton",
       "kind": "enonce",
       "state": "ok",
-      "size": 437727,
+      "size": 438013,
       "pdf": "td4_PhV111_enonces.pdf"
     },
     {
@@ -197,7 +217,7 @@
       "doc": "td4_loi_de_newton",
       "kind": "aides",
       "state": "ok",
-      "size": 627837,
+      "size": 627847,
       "pdf": "td4_PhV111_aides.pdf"
     },
     {
@@ -207,7 +227,7 @@
       "doc": "td4_loi_de_newton",
       "kind": "corrige",
       "state": "ok",
-      "size": 764752,
+      "size": 764768,
       "pdf": "td4_PhV111_corrige.pdf"
     },
     {
@@ -217,7 +237,7 @@
       "doc": "td4_loi_de_newton",
       "kind": "fiche",
       "state": "ok",
-      "size": 845251,
+      "size": 845264,
       "pdf": "td4_PhV111_fiche.pdf"
     },
     {
@@ -227,7 +247,7 @@
       "doc": "td5_nrj",
       "kind": "enonce",
       "state": "ok",
-      "size": 436894,
+      "size": 436919,
       "pdf": "td5_PhV111_enonces.pdf"
     },
     {
@@ -237,8 +257,28 @@
       "doc": "td5_nrj",
       "kind": "aides",
       "state": "ok",
-      "size": 648715,
+      "size": 648714,
       "pdf": "td5_PhV111_aides.pdf"
+    },
+    {
+      "name": "td5_PhV111_corrige",
+      "titre": "TD 5 -- Travail, énergie cinétique, énergie potentielle, énergie mécanique -- Corrigé",
+      "matiere": "mecanique-de-point-ipsa",
+      "doc": "td5_nrj",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 753330,
+      "pdf": "td5_PhV111_corrige.pdf"
+    },
+    {
+      "name": "td5_PhV111_fiche",
+      "titre": "TD 5 -- Travail, énergie cinétique, énergie potentielle, énergie mécanique -- Détailles",
+      "matiere": "mecanique-de-point-ipsa",
+      "doc": "td5_nrj",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 828182,
+      "pdf": "td5_PhV111_fiche.pdf"
     },
     {
       "name": "td6_PhV111_enonces",
@@ -247,7 +287,7 @@
       "doc": "td6_choc",
       "kind": "enonce",
       "state": "ok",
-      "size": 408579,
+      "size": 408355,
       "pdf": "td6_PhV111_enonces.pdf"
     },
     {
@@ -256,9 +296,29 @@
       "matiere": "mecanique-de-point-ipsa",
       "doc": "td6_choc",
       "kind": "aides",
-      "state": "perime",
-      "size": 585156,
+      "state": "ok",
+      "size": 584673,
       "pdf": "td6_PhV111_aides.pdf"
+    },
+    {
+      "name": "td6_PhV111_corrige",
+      "titre": "TD 6 -- Étude des chocs -- Corrigé",
+      "matiere": "mecanique-de-point-ipsa",
+      "doc": "td6_choc",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 692271,
+      "pdf": "td6_PhV111_corrige.pdf"
+    },
+    {
+      "name": "td6_PhV111_fiche",
+      "titre": "TD 6 -- Étude des chocs -- Détailles",
+      "matiere": "mecanique-de-point-ipsa",
+      "doc": "td6_choc",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 778149,
+      "pdf": "td6_PhV111_fiche.pdf"
     },
     {
       "name": "td7_PhV111_enonces",
@@ -267,7 +327,7 @@
       "doc": "td7_ref",
       "kind": "enonce",
       "state": "ok",
-      "size": 407466,
+      "size": 407497,
       "pdf": "td7_PhV111_enonces.pdf"
     },
     {
@@ -279,6 +339,26 @@
       "state": "ok",
       "size": 587260,
       "pdf": "td7_PhV111_aides.pdf"
+    },
+    {
+      "name": "td7_PhV111_corrige",
+      "titre": "TD 7 -- Composition du mouvement et changement de référentiels -- Corrigé",
+      "matiere": "mecanique-de-point-ipsa",
+      "doc": "td7_ref",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 680735,
+      "pdf": "td7_PhV111_corrige.pdf"
+    },
+    {
+      "name": "td7_PhV111_fiche",
+      "titre": "TD 7 -- Composition du mouvement et changement de référentiels -- Détailles",
+      "matiere": "mecanique-de-point-ipsa",
+      "doc": "td7_ref",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 746780,
+      "pdf": "td7_PhV111_fiche.pdf"
     },
     {
       "name": "projet1_PhV111_enonces",
@@ -447,7 +527,7 @@
       "doc": "td4_oscillateurs_couples",
       "kind": "enonce",
       "state": "ok",
-      "size": 653153,
+      "size": 653158,
       "pdf": "td4_PhV212_enonce.pdf"
     },
     {
@@ -457,7 +537,7 @@
       "doc": "td4_oscillateurs_couples",
       "kind": "aides",
       "state": "ok",
-      "size": 842869,
+      "size": 842880,
       "pdf": "td4_PhV212_aides.pdf"
     },
     {
@@ -467,8 +547,728 @@
       "doc": "td4_oscillateurs_couples",
       "kind": "corrige",
       "state": "ok",
-      "size": 1099878,
+      "size": 1250449,
       "pdf": "td4_PhV212_corrige.pdf"
+    },
+    {
+      "name": "bloc_intro_td01_ONIP1_enonce",
+      "titre": "Bloc 1 - TD 1 -- Intro — Prise en main de PyCharm, débogage et bonnes pratiques Python -- Énoncés",
+      "matiere": "onip-iogs",
+      "doc": "bloc_intro_td01_introduction",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 593784,
+      "pdf": "bloc_intro_td01_ONIP1_enonce.pdf"
+    },
+    {
+      "name": "bloc_intro_td01_ONIP1_aides",
+      "titre": "Bloc 1 - TD 1 -- Intro — Prise en main de PyCharm, débogage et bonnes pratiques Python -- Aides",
+      "matiere": "onip-iogs",
+      "doc": "bloc_intro_td01_introduction",
+      "kind": "aides",
+      "state": "ok",
+      "size": 691420,
+      "pdf": "bloc_intro_td01_ONIP1_aides.pdf"
+    },
+    {
+      "name": "bloc_intro_td01_ONIP1_corrige",
+      "titre": "Bloc 1 - TD 1 -- Intro — Prise en main de PyCharm, débogage et bonnes pratiques Python -- Corrigé",
+      "matiere": "onip-iogs",
+      "doc": "bloc_intro_td01_introduction",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 708428,
+      "pdf": "bloc_intro_td01_ONIP1_corrige.pdf"
+    },
+    {
+      "name": "bloc_intro_td01_ONIP1_fiche",
+      "titre": "Bloc 1 - TD 1 -- Intro — Prise en main de PyCharm, débogage et bonnes pratiques Python -- Fiche",
+      "matiere": "onip-iogs",
+      "doc": "bloc_intro_td01_introduction",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 735543,
+      "pdf": "bloc_intro_td01_ONIP1_fiche.pdf"
+    },
+    {
+      "name": "bloc_intro_td02_ONIP1_enonce",
+      "titre": "Bloc 1 - Séance 2 — Listes, fonctions, Numpy et matplotlib -- Énoncés",
+      "matiere": "onip-iogs",
+      "doc": "bloc_intro_td02_seance2",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 573587,
+      "pdf": "bloc_intro_td02_ONIP1_enonce.pdf"
+    },
+    {
+      "name": "bloc_intro_td02_ONIP1_aides",
+      "titre": "Bloc 1 - Séance 2 — Listes, fonctions, Numpy et matplotlibn -- Aides",
+      "matiere": "onip-iogs",
+      "doc": "bloc_intro_td02_seance2",
+      "kind": "aides",
+      "state": "ok",
+      "size": 668316,
+      "pdf": "bloc_intro_td02_ONIP1_aides.pdf"
+    },
+    {
+      "name": "bloc_intro_td02_ONIP1_corrige",
+      "titre": "Bloc 1 - Séance 2 — Listes, fonctions, Numpy et matplotlib -- Corrigé",
+      "matiere": "onip-iogs",
+      "doc": "bloc_intro_td02_seance2",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 694625,
+      "pdf": "bloc_intro_td02_ONIP1_corrige.pdf"
+    },
+    {
+      "name": "bloc_intro_td02_ONIP1_fiche",
+      "titre": "Bloc 1 - Séance 2 — Listes, fonctions, Numpy et matplotlib -- Fiche",
+      "matiere": "onip-iogs",
+      "doc": "bloc_intro_td02_seance2",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 728301,
+      "pdf": "bloc_intro_td02_ONIP1_fiche.pdf"
+    },
+    {
+      "name": "bloc_intro_td03_ONIP1_enonce",
+      "titre": "Bloc 1 - Séance 3 — FFT 1D/2D, meshgrid et tramage -- Énoncés",
+      "matiere": "onip-iogs",
+      "doc": "bloc_intro_td03_seance3",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 477068,
+      "pdf": "bloc_intro_td03_ONIP1_enonce.pdf"
+    },
+    {
+      "name": "bloc_intro_td03_ONIP1_aides",
+      "titre": "Bloc 1 - Séance 3 — FFT 1D/2D, meshgrid et tramage -- Aides",
+      "matiere": "onip-iogs",
+      "doc": "bloc_intro_td03_seance3",
+      "kind": "aides",
+      "state": "ok",
+      "size": 565288,
+      "pdf": "bloc_intro_td03_ONIP1_aides.pdf"
+    },
+    {
+      "name": "bloc_intro_td03_ONIP1_corrige",
+      "titre": "Bloc 1 - Séance 3 — FFT 1D/2D, meshgrid et tramage -- Corrigé",
+      "matiere": "onip-iogs",
+      "doc": "bloc_intro_td03_seance3",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 583526,
+      "pdf": "bloc_intro_td03_ONIP1_corrige.pdf"
+    },
+    {
+      "name": "bloc_intro_td03_ONIP1_fiche",
+      "titre": "Bloc 1 - Séance 3 — FFT 1D/2D, meshgrid et tramage -- Fiche",
+      "matiere": "onip-iogs",
+      "doc": "bloc_intro_td03_seance3",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 605891,
+      "pdf": "bloc_intro_td03_ONIP1_fiche.pdf"
+    },
+    {
+      "name": "bloc_am_td01_ONIP1_enonce",
+      "titre": "Bloc AM - Étape 1 — Lire des fichiers de données (CSV d'oscilloscope, binaire Base64) -- Énoncés",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td01_lecture_donnees",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 412424,
+      "pdf": "bloc_am_td01_ONIP1_enonce.pdf"
+    },
+    {
+      "name": "bloc_am_td01_ONIP1_aides",
+      "titre": "Bloc AM - Étape 1 — Lire des fichiers de données (CSV d'oscilloscope, binaire Base64) -- Aides",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td01_lecture_donnees",
+      "kind": "aides",
+      "state": "ok",
+      "size": 477533,
+      "pdf": "bloc_am_td01_ONIP1_aides.pdf"
+    },
+    {
+      "name": "bloc_am_td01_ONIP1_corrige",
+      "titre": "Bloc AM - Étape 1 — Lire des fichiers de données (CSV d'oscilloscope, binaire Base64) -- Corrigé",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td01_lecture_donnees",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 500075,
+      "pdf": "bloc_am_td01_ONIP1_corrige.pdf"
+    },
+    {
+      "name": "bloc_am_td01_ONIP1_fiche",
+      "titre": "Bloc AM - Étape 1 — Lire des fichiers de données (CSV d'oscilloscope, binaire Base64) -- Fiche",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td01_lecture_donnees",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 518981,
+      "pdf": "bloc_am_td01_ONIP1_fiche.pdf"
+    },
+    {
+      "name": "bloc_am_td02_ONIP1_enonce",
+      "titre": "Bloc AM - Étape 2 — Spectre d'un signal modulé en amplitude -- Énoncés",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td02_spectre_et_modulation",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 396844,
+      "pdf": "bloc_am_td02_ONIP1_enonce.pdf"
+    },
+    {
+      "name": "bloc_am_td02_ONIP1_aides",
+      "titre": "Bloc AM - Étape 2 — Spectre d'un signal modulé en amplitude -- Aides",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td02_spectre_et_modulation",
+      "kind": "aides",
+      "state": "ok",
+      "size": 437860,
+      "pdf": "bloc_am_td02_ONIP1_aides.pdf"
+    },
+    {
+      "name": "bloc_am_td02_ONIP1_corrige",
+      "titre": "Bloc AM - Étape 2 — Spectre d'un signal modulé en amplitude -- Corrigé",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td02_spectre_et_modulation",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 449089,
+      "pdf": "bloc_am_td02_ONIP1_corrige.pdf"
+    },
+    {
+      "name": "bloc_am_td02_ONIP1_fiche",
+      "titre": "Bloc AM - Étape 2 — Spectre d'un signal modulé en amplitude -- Fiche",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td02_spectre_et_modulation",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 475507,
+      "pdf": "bloc_am_td02_ONIP1_fiche.pdf"
+    },
+    {
+      "name": "bloc_am_td03_ONIP1_enonce",
+      "titre": "Bloc AM - Étape 3 — Démodulation d'un signal sonore -- Énoncés",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td03_demodulation",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 419764,
+      "pdf": "bloc_am_td03_ONIP1_enonce.pdf"
+    },
+    {
+      "name": "bloc_am_td03_ONIP1_aides",
+      "titre": "Bloc AM - Étape 3 — Démodulation d'un signal sonore -- Aides",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td03_demodulation",
+      "kind": "aides",
+      "state": "ok",
+      "size": 458758,
+      "pdf": "bloc_am_td03_ONIP1_aides.pdf"
+    },
+    {
+      "name": "bloc_am_td03_ONIP1_corrige",
+      "titre": "Bloc AM - Étape 3 — Démodulation d'un signal sonore -- Corrigé",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td03_demodulation",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 473539,
+      "pdf": "bloc_am_td03_ONIP1_corrige.pdf"
+    },
+    {
+      "name": "bloc_am_td03_ONIP1_fiche",
+      "titre": "Bloc AM - Étape 3 — Démodulation d'un signal sonore -- Fiche",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td03_demodulation",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 484848,
+      "pdf": "bloc_am_td03_ONIP1_fiche.pdf"
+    },
+    {
+      "name": "bloc_am_td04_ONIP1_enonce",
+      "titre": "Bloc AM - Étape 4 — Générer des signaux modulés ; multiplexage -- Énoncés",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td04_generation_et_multiplexage",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 417282,
+      "pdf": "bloc_am_td04_ONIP1_enonce.pdf"
+    },
+    {
+      "name": "bloc_am_td04_ONIP1_aides",
+      "titre": "Bloc AM - Étape 4 — Générer des signaux modulés ; multiplexage -- Aides",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td04_generation_et_multiplexage",
+      "kind": "aides",
+      "state": "ok",
+      "size": 469420,
+      "pdf": "bloc_am_td04_ONIP1_aides.pdf"
+    },
+    {
+      "name": "bloc_am_td04_ONIP1_corrige",
+      "titre": "Bloc AM - Étape 4 — Générer des signaux modulés ; multiplexage -- Corrigé",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td04_generation_et_multiplexage",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 496852,
+      "pdf": "bloc_am_td04_ONIP1_corrige.pdf"
+    },
+    {
+      "name": "bloc_am_td04_ONIP1_fiche",
+      "titre": "Bloc AM - Étape 4 — Générer des signaux modulés ; multiplexage -- Fiche",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_td04_generation_et_multiplexage",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 521319,
+      "pdf": "bloc_am_td04_ONIP1_fiche.pdf"
+    },
+    {
+      "name": "bloc_am_oral_ONIP1_enonce",
+      "titre": "Bloc AM - Évaluation orale — questions, réponses et barème sur 20 -- Énoncés",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_oral_evaluation",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 444628,
+      "pdf": "bloc_am_oral_ONIP1_enonce.pdf"
+    },
+    {
+      "name": "bloc_am_oral_ONIP1_aides",
+      "titre": "Bloc AM - Évaluation orale — questions, réponses et barème sur 20 -- Aides",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_oral_evaluation",
+      "kind": "aides",
+      "state": "ok",
+      "size": 507656,
+      "pdf": "bloc_am_oral_ONIP1_aides.pdf"
+    },
+    {
+      "name": "bloc_am_oral_ONIP1_corrige",
+      "titre": "Bloc AM - Évaluation orale — questions, réponses et barème sur 20 -- Corrigé",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_oral_evaluation",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 630355,
+      "pdf": "bloc_am_oral_ONIP1_corrige.pdf"
+    },
+    {
+      "name": "bloc_am_oral_ONIP1_fiche",
+      "titre": "Bloc AM - Évaluation orale — questions, réponses et barème sur 20 -- Fiche",
+      "matiere": "onip-iogs",
+      "doc": "bloc_am_oral_evaluation",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 647264,
+      "pdf": "bloc_am_oral_ONIP1_fiche.pdf"
+    },
+    {
+      "name": "bloc_laser_td01_ONIP1_enonce",
+      "titre": "Bloc Laser - Image seule — lecture, barycentre (Profil1.tif) -- Énoncés",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td01_image_seule",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 412810,
+      "pdf": "bloc_laser_td01_ONIP1_enonce.pdf"
+    },
+    {
+      "name": "bloc_laser_td01_ONIP1_aides",
+      "titre": "Bloc Laser - Image seule — lecture, barycentre (Profil1.tif) -- Aides",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td01_image_seule",
+      "kind": "aides",
+      "state": "ok",
+      "size": 460767,
+      "pdf": "bloc_laser_td01_ONIP1_aides.pdf"
+    },
+    {
+      "name": "bloc_laser_td01_ONIP1_corrige",
+      "titre": "Bloc Laser - Image seule — lecture, barycentre (Profil1.tif) -- Corrigé",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td01_image_seule",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 479616,
+      "pdf": "bloc_laser_td01_ONIP1_corrige.pdf"
+    },
+    {
+      "name": "bloc_laser_td01_ONIP1_fiche",
+      "titre": "Bloc Laser - Image seule — lecture, barycentre (Profil1.tif) -- Fiche",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td01_image_seule",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 500654,
+      "pdf": "bloc_laser_td01_ONIP1_fiche.pdf"
+    },
+    {
+      "name": "bloc_laser_td02_ONIP1_enonce",
+      "titre": "Bloc Laser - Image seule — profils, gaussienne, moindres carrés -- Énoncés",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td02_ajustement_gaussien",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 514063,
+      "pdf": "bloc_laser_td02_ONIP1_enonce.pdf"
+    },
+    {
+      "name": "bloc_laser_td02_ONIP1_aides",
+      "titre": "Bloc Laser - Image seule — profils, gaussienne, moindres carrés -- Aides",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td02_ajustement_gaussien",
+      "kind": "aides",
+      "state": "ok",
+      "size": 576805,
+      "pdf": "bloc_laser_td02_ONIP1_aides.pdf"
+    },
+    {
+      "name": "bloc_laser_td02_ONIP1_corrige",
+      "titre": "Bloc Laser - Image seule — profils, gaussienne, moindres carrés -- Corrigé",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td02_ajustement_gaussien",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 589706,
+      "pdf": "bloc_laser_td02_ONIP1_corrige.pdf"
+    },
+    {
+      "name": "bloc_laser_td02_ONIP1_fiche",
+      "titre": "Bloc Laser - Image seule — profils, gaussienne, moindres carrés -- Fiche",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td02_ajustement_gaussien",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 611225,
+      "pdf": "bloc_laser_td02_ONIP1_fiche.pdf"
+    },
+    {
+      "name": "bloc_laser_td03_ONIP1_enonce",
+      "titre": "Bloc Laser - Ensemble des 15 images — rayons $w(z)$ et facteur $M^2$ -- Énoncés",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td03_serie_et_facteur_M2",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 478468,
+      "pdf": "bloc_laser_td03_ONIP1_enonce.pdf"
+    },
+    {
+      "name": "bloc_laser_td03_ONIP1_aides",
+      "titre": "Bloc Laser - Ensemble des 15 images — rayons $w(z)$ et facteur $M^2$ -- Aides",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td03_serie_et_facteur_M2",
+      "kind": "aides",
+      "state": "ok",
+      "size": 538376,
+      "pdf": "bloc_laser_td03_ONIP1_aides.pdf"
+    },
+    {
+      "name": "bloc_laser_td03_ONIP1_corrige",
+      "titre": "Bloc Laser - Ensemble des 15 images — rayons $w(z)$ et facteur $M^2$ -- Corrigé",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td03_serie_et_facteur_M2",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 552883,
+      "pdf": "bloc_laser_td03_ONIP1_corrige.pdf"
+    },
+    {
+      "name": "bloc_laser_td03_ONIP1_fiche",
+      "titre": "Bloc Laser - Ensemble des 15 images — rayons $w(z)$ et facteur $M^2$ -- Fiche",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td03_serie_et_facteur_M2",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 569174,
+      "pdf": "bloc_laser_td03_ONIP1_fiche.pdf"
+    },
+    {
+      "name": "bloc_laser_td04_ONIP1_enonce",
+      "titre": "Bloc Laser - Analyse critique, $D4 \\sigma$, modes de Laguerre-Gauss -- Énoncés",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td04_analyse_critique_et_approfondissements",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 464030,
+      "pdf": "bloc_laser_td04_ONIP1_enonce.pdf"
+    },
+    {
+      "name": "bloc_laser_td04_ONIP1_aides",
+      "titre": "Bloc Laser - Bloc Laser - Analyse critique, $D4 \\sigma$, modes de Laguerre-Gauss -- Aides",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td04_analyse_critique_et_approfondissements",
+      "kind": "aides",
+      "state": "ok",
+      "size": 542029,
+      "pdf": "bloc_laser_td04_ONIP1_aides.pdf"
+    },
+    {
+      "name": "bloc_laser_td04_ONIP1_corrige",
+      "titre": "Bloc Laser - Bloc Laser - Analyse critique, $D4 \\sigma$, modes de Laguerre-Gauss -- Corrigé",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td04_analyse_critique_et_approfondissements",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 557917,
+      "pdf": "bloc_laser_td04_ONIP1_corrige.pdf"
+    },
+    {
+      "name": "bloc_laser_td04_ONIP1_fiche",
+      "titre": "Bloc Laser - Bloc Laser - Analyse critique, $D4 \\sigma$, modes de Laguerre-Gauss -- Fiche",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_td04_analyse_critique_et_approfondissements",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 594909,
+      "pdf": "bloc_laser_td04_ONIP1_fiche.pdf"
+    },
+    {
+      "name": "bloc_laser_oral_ONIP1_enonce",
+      "titre": "Bloc Laser - Évaluation orale — questions, réponses et barème sur 20 -- Énoncés",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_oral_evaluation",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 451567,
+      "pdf": "bloc_laser_oral_ONIP1_enonce.pdf"
+    },
+    {
+      "name": "bloc_laser_oral_ONIP1_aides",
+      "titre": "Bloc Laser - Évaluation orale — questions, réponses et barème sur 20 -- Aides",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_oral_evaluation",
+      "kind": "aides",
+      "state": "ok",
+      "size": 519247,
+      "pdf": "bloc_laser_oral_ONIP1_aides.pdf"
+    },
+    {
+      "name": "bloc_laser_oral_ONIP1_corrige",
+      "titre": "Bloc Laser - Évaluation orale — questions, réponses et barème sur 20 -- Corrigé",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_oral_evaluation",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 637203,
+      "pdf": "bloc_laser_oral_ONIP1_corrige.pdf"
+    },
+    {
+      "name": "bloc_laser_oral_ONIP1_fiche",
+      "titre": "Bloc Laser - Évaluation orale — questions, réponses et barème sur 20 -- Fiche",
+      "matiere": "onip-iogs",
+      "doc": "bloc_laser_oral_evaluation",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 654343,
+      "pdf": "bloc_laser_oral_ONIP1_fiche.pdf"
+    },
+    {
+      "name": "td01_Protis_enonce",
+      "titre": "Remise à niveau — Prise en main de Keil uVision, MBED-OS et de la Nucléo L476RG -- Énoncés",
+      "matiere": "protis-iogs",
+      "doc": "td01_prise_en_main_mbed",
+      "kind": "enonce",
+      "state": "perime",
+      "size": 534428,
+      "pdf": "td01_Protis_enonce.pdf"
+    },
+    {
+      "name": "td01_Protis_aides",
+      "titre": "Remise à niveau — Prise en main de Keil uVision, MBED-OS et de la Nucléo L476RG -- Aides",
+      "matiere": "protis-iogs",
+      "doc": "td01_prise_en_main_mbed",
+      "kind": "aides",
+      "state": "perime",
+      "size": 647791,
+      "pdf": "td01_Protis_aides.pdf"
+    },
+    {
+      "name": "td01_Protis_corrige",
+      "titre": "Remise à niveau — Prise en main de Keil uVision, MBED-OS et de la Nucléo L476RG -- Corrigé",
+      "matiere": "protis-iogs",
+      "doc": "td01_prise_en_main_mbed",
+      "kind": "corrige",
+      "state": "present_sans_empreinte",
+      "size": 602521,
+      "pdf": "td01_Protis_corrige.pdf"
+    },
+    {
+      "name": "td01_Protis_fiche",
+      "titre": "Remise à niveau — Prise en main de Keil uVision, MBED-OS et de la Nucléo L476RG -- Fiche",
+      "matiere": "protis-iogs",
+      "doc": "td01_prise_en_main_mbed",
+      "kind": "fiche",
+      "state": "perime",
+      "size": 696454,
+      "pdf": "td01_Protis_fiche.pdf"
+    },
+    {
+      "name": "td02_Protis_enonce",
+      "titre": "Phase 1-A — Systèmes embarqués et interruptions (mesures de temps à l'oscilloscope) -- Énoncés",
+      "matiere": "protis-iogs",
+      "doc": "td02_interruptions_et_mesure_de_temps",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 442995,
+      "pdf": "td02_Protis_enonce.pdf"
+    },
+    {
+      "name": "td02_Protis_aides",
+      "titre": "Phase 1-A — Systèmes embarqués et interruptions (mesures de temps à l'oscilloscope) -- Aides",
+      "matiere": "protis-iogs",
+      "doc": "td02_interruptions_et_mesure_de_temps",
+      "kind": "aides",
+      "state": "present_sans_empreinte",
+      "size": 545861,
+      "pdf": "td02_Protis_aides.pdf"
+    },
+    {
+      "name": "td02_Protis_corrige",
+      "titre": "Phase 1-A — Systèmes embarqués et interruptions (mesures de temps à l'oscilloscope) -- Corrigé",
+      "matiere": "protis-iogs",
+      "doc": "td02_interruptions_et_mesure_de_temps",
+      "kind": "corrige",
+      "state": "present_sans_empreinte",
+      "size": 577163,
+      "pdf": "td02_Protis_corrige.pdf"
+    },
+    {
+      "name": "td02_Protis_fiche",
+      "titre": "Phase 1-A — Systèmes embarqués et interruptions (mesures de temps à l'oscilloscope) -- Fiche",
+      "matiere": "protis-iogs",
+      "doc": "td02_interruptions_et_mesure_de_temps",
+      "kind": "fiche",
+      "state": "present_sans_empreinte",
+      "size": 595848,
+      "pdf": "td02_Protis_fiche.pdf"
+    },
+    {
+      "name": "td03_Protis_enonce",
+      "titre": "Phase 1-B — Traitement du signal embarqué (moyenne glissante, capteur analogique  -- Énoncés",
+      "matiere": "protis-iogs",
+      "doc": "td03_traitement_du_signal",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 402486,
+      "pdf": "td03_Protis_enonce.pdf"
+    },
+    {
+      "name": "td03_Protis_aides",
+      "titre": "Phase 1-B — Traitement du signal embarqué (moyenne glissante, capteur analogique -- Aides",
+      "matiere": "protis-iogs",
+      "doc": "td03_traitement_du_signal",
+      "kind": "aides",
+      "state": "ok",
+      "size": 524955,
+      "pdf": "td03_Protis_aides.pdf"
+    },
+    {
+      "name": "td03_Protis_corrige",
+      "titre": "Phase 1-B — Traitement du signal embarqué (moyenne glissante, capteur analogique -- Corrigé",
+      "matiere": "protis-iogs",
+      "doc": "td03_traitement_du_signal",
+      "kind": "corrige",
+      "state": "present_sans_empreinte",
+      "size": 529950,
+      "pdf": "td03_Protis_corrige.pdf"
+    },
+    {
+      "name": "td03_Protis_fiche",
+      "titre": "Phase 1-B — Traitement du signal embarqué (moyenne glissante, capteur analogique -- Fiche",
+      "matiere": "protis-iogs",
+      "doc": "td03_traitement_du_signal",
+      "kind": "fiche",
+      "state": "present_sans_empreinte",
+      "size": 551078,
+      "pdf": "td03_Protis_fiche.pdf"
+    },
+    {
+      "name": "td04_Protis_enonce",
+      "titre": "Phase 1-C — Pilotage d'un composant de puissance (moteur à courant continu ou bandeau de LEDs RGB) -- Énoncés",
+      "matiere": "protis-iogs",
+      "doc": "td04_pilotage_puissance",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 361687,
+      "pdf": "td04_Protis_enonce.pdf"
+    },
+    {
+      "name": "td04_Protis_aides",
+      "titre": "Phase 1-B — Traitement du signal embarqué (moyenne glissante, capteur analogique -- Aides",
+      "matiere": "protis-iogs",
+      "doc": "td04_pilotage_puissance",
+      "kind": "aides",
+      "state": "ok",
+      "size": 482156,
+      "pdf": "td04_Protis_aides.pdf"
+    },
+    {
+      "name": "td04_Protis_corrige",
+      "titre": "Phase 1-C — Pilotage d'un composant de puissance (moteur à courant continu ou bandeau de LEDs RGB) -- Corrigé",
+      "matiere": "protis-iogs",
+      "doc": "td04_pilotage_puissance",
+      "kind": "corrige",
+      "state": "ok",
+      "size": 494319,
+      "pdf": "td04_Protis_corrige.pdf"
+    },
+    {
+      "name": "td04_Protis_fiche",
+      "titre": "Phase 1-C — Pilotage d'un composant de puissance (moteur à courant continu ou bandeau de LEDs RGB) -- Fiche",
+      "matiere": "protis-iogs",
+      "doc": "td04_pilotage_puissance",
+      "kind": "fiche",
+      "state": "ok",
+      "size": 510781,
+      "pdf": "td04_Protis_fiche.pdf"
+    },
+    {
+      "name": "td05_Protis_enonce",
+      "titre": "Phase 1-D — Premier système : du capteur analogique au moteur -- Énoncés",
+      "matiere": "protis-iogs",
+      "doc": "td05_premier_systeme",
+      "kind": "enonce",
+      "state": "ok",
+      "size": 335881,
+      "pdf": "td05_Protis_enonce.pdf"
+    },
+    {
+      "name": "td05_Protis_aides",
+      "titre": "Phase 1-D — Premier système : du capteur analogique au moteur -- Aides",
+      "matiere": "protis-iogs",
+      "doc": "td05_premier_systeme",
+      "kind": "aides",
+      "state": "ok",
+      "size": 447144,
+      "pdf": "td05_Protis_aides.pdf"
+    },
+    {
+      "name": "td05_Protis_corrige",
+      "titre": "Phase 1-D — Premier système : du capteur analogique au moteur -- Corrigé",
+      "matiere": "protis-iogs",
+      "doc": "td05_premier_systeme",
+      "kind": "corrige",
+      "state": "present_sans_empreinte",
+      "size": 448960,
+      "pdf": "td05_Protis_corrige.pdf"
+    },
+    {
+      "name": "td05_Protis_fiche",
+      "titre": "Phase 1-D — Premier système : du capteur analogique au moteur -- Fiche",
+      "matiere": "protis-iogs",
+      "doc": "td05_premier_systeme",
+      "kind": "fiche",
+      "state": "perime",
+      "size": 473943,
+      "pdf": "td05_Protis_fiche.pdf"
     },
     {
       "name": "td1_ex1_coup_de_pouce",
@@ -571,8 +1371,51 @@
       "pdf": "recherche_intro_bethe.pdf"
     }
   ],
-  "a_venir": [],
+  "a_venir": [
+    {
+      "name": "annales_2026_Physique_Agreg",
+      "titre": "Étude d’écoulements tourbillonnaires en géophysique",
+      "matiere": "agregation-physique",
+      "doc": "2026_Physique",
+      "kind": "autre"
+    },
+    {
+      "name": "annales_2026_Chimie_Agreg",
+      "titre": "LES HOMOPHONES \\VƐʁ\\\n",
+      "matiere": "agregation-physique",
+      "doc": "2026_Chimie",
+      "kind": "autre"
+    },
+    {
+      "name": "annales_2026_Probleme_Agreg",
+      "titre": "Marée thermique atmosphérique\n",
+      "matiere": "agregation-physique",
+      "doc": "2026_Probleme",
+      "kind": "autre"
+    },
+    {
+      "name": "annales_2026_Physique_Chimie_Agreg_Docteur",
+      "titre": "Mesures avec des micro-oscillateurs mécaniques et L’azoture de sodium : de l’airbag à la chimie ≪ click ≫",
+      "matiere": "agregation-physique",
+      "doc": "2026_Physique_Chimie_Docteur",
+      "kind": "autre"
+    }
+  ],
   "fichiers": [
-    "Phv111_MP_Falcon9_Launch.xlsx"
+    "5N-ONIP-bloc1_sujet_1_fr.pdf",
+    "5N-ONIP-bloc1_sujet_1_fr_correction.pdf",
+    "Composition_de_chimie-Corrigé-2026.pdf",
+    "Composition_de_chimie—Sujet—2026.pdf",
+    "Composition_de_physique-Corrigé-2026.pdf",
+    "Composition_de_physique-chimie—Sujet—2026.pdf",
+    "Composition_de_physique—Sujet—2026.pdf",
+    "ONIP_Bloc_Intro.pdf",
+    "Partie_a_dominante_chimie-Corrige-2026.pdf",
+    "Partie_a_dominante_physique-Corrige-2026.pdf",
+    "Phv111_MP_Falcon9_Launch.xlsx",
+    "Problème_de_physique—Sujet—2026.pdf",
+    "S6_IntNum_TP_Intro_MBED_uvision.pdf",
+    "S8_ProTIS_TP_Intro_MBED_uvision.pdf",
+    "probleme-de-physique-Corrigé-2026.pdf"
   ]
 }

@@ -1,0 +1,12 @@
+id: onip-iogs
+nom: "Outils Numériques pour l'Ingénieur·e en Physique (ONIP)"
+niveau: [licence]
+description: >
+  TD de méthodes numériques (ONIP, 5N-028-SCI).
+quartz_namespace: physique/IOGS/iogs-onip
+sujets: [onip]
+
+theme:
+  titre_app: "Réveil d'ONIP"
+  sous_titre_app: "Outils numériques · IOGS"
+  logo: onde

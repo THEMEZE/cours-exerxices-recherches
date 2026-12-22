@@ -1,0 +1,6 @@
+# Versions avec lesquelles tous les scripts ont été testés (Python 3.12).
+# Python >= 3.9 requis (annotations list[float]).
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+pillow>=9.0

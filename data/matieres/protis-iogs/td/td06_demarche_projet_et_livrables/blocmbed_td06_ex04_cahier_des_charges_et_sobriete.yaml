@@ -1,0 +1,139 @@
+id: "blocmbed_td06_ex04"
+intitule: |
+  Préparer le projet : tirage au sort, cahier des charges et sobriété énergétique
+td: "blocmbed_td06"
+facultatif: false
+seance: 2
+cours_rattache:
+  - "protis.cahier_des_charges"
+  - "protis.sobriete"
+  - "protis.impact_environnemental"
+metadonnees:
+  duree_estimee: "60 min"
+  difficulte: 3
+  type_exercice: "Conception"
+  indispensable: true
+enonce_intro: |
+  En fin de phase 1 on tire au sort les éléments du prototype : un capteur
+  analogique, un capteur numérique, un actionneur (au minimum) et une
+  contrainte d'utilisation, et l'on constitue les équipes de quatre. Le
+  prototype doit répondre à des contraintes de sobriété énergétique et
+  technologique (robustesse, faible impact environnemental, optimisation des
+  ressources, alignement avec les besoins, ré-emploi). Cet exercice prépare le
+  rapport technique : décomposition en sous-fonctions, scénario d'usage, et
+  premier chiffrage de la consommation.
+accroche_point_cours_essentiel:
+  - duree_introduction: "3 min"
+    titre: "Faire plus avec moins"
+    question_d_accroche: |
+      Un capteur de température qui tourne sur batterie pendant un an : à quoi doit-il renoncer ? Et si l'on remplaçait la mesure continue par une mesure par minute ?
+    texte: |
+      {\bf La sobriété est une contrainte de conception} : on ne l'ajoute pas à la fin. Elle se chiffre (puissance, durée de fonctionnement, ressources) et se vérifie par une mesure.
+prerequis:
+  - titre: "Exercices de la phase 1"
+    texte: "Acquisition, traitement, commande par PWM."
+objectifs_pedagogiques_etudiants:
+  - titre: "Décomposer un système en sous-fonctions"
+    texte: "Grandeurs d'entrée et de sortie de chaque sous-fonction."
+  - titre: "Chiffrer une consommation"
+    texte: "$E=P\\,t$, courant moyen, autonomie."
+  - titre: "Écrire un scénario d'usage"
+    texte: "Acteur, contexte, déroulé, contrainte."
+objectifs_pedagogiques_enseignants:
+  - titre: "Rapport technique de la phase 4"
+    texte: |
+      Il contient : objectifs et démarche, scénario d'usage, objectif technique chiffré (consommation, recyclage, performances), décomposition en sous-fonctions avec grandeurs d'entrée/sortie, solution et résultats de test pour chaque sous-fonction, tests d'intégration, bilan et perspectives. C'est un document de partage, réutilisable par un autre groupe.
+  - titre: "Priorité du module"
+    texte: |
+      Les performances techniques du prototype ne sont pas le critère principal : la démarche, la documentation et l'analyse comptent davantage.
+point_cours:
+  - titre: "Éléments du prototype"
+    texte: |
+      \begin{verbatim}
+      Prototype = 1 capteur analogique + 1 capteur numerique + 1 actionneur (au minimum)
+                  + 1 contrainte d'utilisation (tiree au hasard)
+                  + contraintes de sobriete energetique / technologique
+      Criteres de sobriete : robustesse/fiabilite, faible impact environnemental,
+                             optimisation des ressources, alignement avec les besoins,
+                             re-emploi.
+      \end{verbatim}
+  - titre: "Décomposition en sous-fonctions (modèle)"
+    texte: |
+      \begin{verbatim}
+      FP : <fonction principale du prototype>
+       SF1 Acquerir G_analog   : entree = grandeur physique ; sortie = tension 0-3,3 V
+       SF2 Acquerir etat_num   : entree = etat logique ; sortie = niveau 0/1
+       SF3 Decider             : entrees = G_analog, etat_num ; sortie = consigne
+       SF4 Actionner           : entree = consigne ; sortie = effet physique
+       SF5 Alimenter / veille  : budget energetique
+       SF6 Communiquer/afficher (optionnel)
+      \end{verbatim}
+  - titre: "Budget énergétique"
+    texte: |
+      Courant moyen d'un système alternant mesure et veille, avec un rapport
+      cyclique d'activité $\alpha$ :
+      $$I_{\rm moy}=\alpha\,I_{\rm actif}+(1-\alpha)\,I_{\rm veille},\qquad
+      \text{autonomie}=\frac{C_{\rm batterie}}{I_{\rm moy}}.$$
+      Réduire $\alpha$ (mesurer moins souvent), couper les périphériques
+      inutilisés, ou choisir un mode basse consommation du microcontrôleur sont
+      les leviers principaux. Les courants réels se \emph{mesurent} (ampèremètre en série) ; les valeurs de la documentation donnent des ordres de grandeur.
+outils_informatiques:
+  - titre: "Mesurer une consommation"
+    texte: |
+      Insérer un ampèremètre (ou une résistance de mesure de faible valeur et un oscilloscope) dans l'alimentation ; mesurer en fonctionnement actif et en veille ; intégrer sur un cycle pour obtenir le courant moyen.
+validation_resultats:
+  - titre: "Contrôles"
+    texte: |
+      Chaque sous-fonction a des grandeurs d'entrée et de sortie chiffrées et un test de validation associé ; le budget énergétique est présenté avec ses hypothèses.
+interpretation_physique:
+  - titre: "Sobriété"
+    texte: |
+      Une mesure moins fréquente divise la consommation moyenne dans le rapport de $\alpha$ ; l'usage réel doit fixer la fréquence nécessaire, pas la capacité maximale de la carte.
+liens_autres_disciplines:
+  - discipline: "Développement durable"
+    texte: |
+      Fiabilité, ré-emploi et réparabilité réduisent l'impact autant que la consommation d'énergie.
+  - discipline: "Ingénierie système"
+    texte: "Du cahier des charges aux tests de validation."
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Cahier des charges sans valeurs"
+    texte: "« Faible consommation » sans objectif chiffré n'est pas vérifiable."
+  - titre: "Sous-fonctions non indépendantes"
+    texte: "Chaque sous-fonction doit être testable seule."
+  - titre: "Oublier l'usage"
+    texte: |
+      Un prototype qui répond au capteur tiré au sort mais pas au besoin ne répond pas à la contrainte d'utilisation.
+remarques_pedagogiques_conseils_animation:
+  - titre: "Raconter l'usage avant de choisir la technique"
+    texte: |
+      Chaque équipe raconte une utilisation en deux minutes avant toute décision technique.
+bilan:
+  - titre: "À retenir"
+    texte: |
+      Spécifier avec des valeurs, décomposer en sous-fonctions testables, chiffrer et mesurer la consommation : la démarche prime sur la performance.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Autonomie (valeurs fictives pour l'exercice)"
+    enonce: |
+      Un système consomme 20 mA pendant 10 ms puis 0,05 mA le reste de chaque seconde. Quel courant moyen ? Quelle autonomie avec une batterie de 1000 mAh ?
+    correction: |
+      $\alpha=0{,}01$ ; $I_{moy}=0{,}01\times20+0{,}99\times0{,}05\approx0{,}25$ mA ; autonomie $\approx1000/0{,}25=4000$ h, soit environ 167 jours. Ces valeurs sont fictives : mesurer le système réel.
+questions:
+  - id: "q1"
+    enonce: |
+      Pour le capteur analogique, le capteur numérique et l'actionneur tirés au sort, remplir la décomposition en sous-fonctions avec grandeurs d'entrée et de sortie.
+    coup_de_pouce: "Une sous-fonction par élément tiré, plus une fonction de décision."
+    correction: "Tableau complet."
+    solution:
+      - titre: "Modèle"
+        texte: |
+          Chaque ligne : sous-fonction, entrée, sortie, test de validation. Exemple : acquérir la température : entrée 0–50 °C, sortie 0–3,3 V ; test : trois points de référence.
+  - id: "q2"
+    enonce: |
+      Écrire un scénario d'usage (acteur, contexte, déroulé, contrainte d'utilisation) et estimer un budget énergétique avec hypothèses.
+    coup_de_pouce: "Partir de la contrainte d'utilisation tirée au sort."
+    correction: "Scénario puis chiffrage."
+    solution:
+      - titre: "Démarche"
+        texte: |
+          Le scénario fixe la fréquence de mesure nécessaire ; le budget la traduit en courant moyen et en autonomie, avec les hypothèses et la méthode de mesure à venir.

@@ -1,0 +1,821 @@
+id: bloc1_qcm_02_listes_fonctions
+intitule: Listes, boucles, fonctions et dictionnaires
+bloc: bloc1
+theme: listes_fonctions
+questions:
+- id: b1q009
+  niveau: 3
+  niveau_libelle: Application directe
+  type: unique
+  difficulte: 3
+  notion_evaluee: 'Opérations sur les listes : * et +, découpage'
+  prerequis: []
+  source: QCM officiel IOGS (PDF), QCM 31
+  enonce: Quel est le type de la variable \texttt{c} ?
+  code: |-
+    a = ['7', '8', '2', '0']
+    b = ['V', 'P', 'A', 'C']
+    c = (a * 2 + b * 2)[1:-1]
+  propositions:
+  - id: a
+    texte: Une chaîne de caractères
+    correcte: false
+    explication: Chaque élément est une chaîne, mais le conteneur est une liste.
+    verification: |-
+      a=['7','8','2','0'];b=['V','P','A','C'];c=(a*2+b*2)[1:-1]
+      RESULT = isinstance(c, str)
+  - id: b
+    texte: Une liste
+    correcte: true
+    explication: \texttt{*} et \texttt{+} répètent et concatènent des listes, le découpage \texttt{[1:-1]} renvoie une liste.
+    verification: |-
+      a=['7','8','2','0'];b=['V','P','A','C'];c=(a*2+b*2)[1:-1]
+      RESULT = isinstance(c, list)
+  - id: c
+    texte: Un entier
+    correcte: false
+    explication: Aucune opération ne produit un entier.
+    verification: |-
+      a=['7','8','2','0'];b=['V','P','A','C'];c=(a*2+b*2)[1:-1]
+      RESULT = isinstance(c, int)
+  corrige: Le corrigé d'origine affichait \texttt{a*3+b*3} par erreur ; avec \texttt{a*2+b*2} comme dans l'énoncé, le type reste \texttt{list}.
+- id: b1q010
+  niveau: 4
+  niveau_libelle: Raisonnement mathématique
+  type: unique
+  difficulte: 4
+  notion_evaluee: Longueur après découpage
+  prerequis:
+  - b1q009
+  source: QCM officiel IOGS (PDF), QCM 32
+  enonce: Quelle est la taille de la liste \texttt{c} ?
+  code: |-
+    a = ['7', '8', '2', '0']
+    b = ['V', 'P', 'A', 'C']
+    c = (a * 2 + b * 2)[1:-1]
+  propositions:
+  - id: a
+    texte: 1 élément
+    correcte: false
+    explication: Confusion avec une liste contenant elle-même une liste.
+    verification: |-
+      a=['7','8','2','0'];b=['V','P','A','C'];c=(a*2+b*2)[1:-1]
+      RESULT = (len(c)==1)
+  - id: b
+    texte: 16 éléments
+    correcte: false
+    explication: C'est la taille de \texttt{a*2+b*2} avant découpage ($8+8$) ; le découpage retire le premier et le dernier.
+    verification: |-
+      a=['7','8','2','0'];b=['V','P','A','C'];c=(a*2+b*2)[1:-1]
+      RESULT = (len(c)==16)
+  - id: c
+    texte: 14 éléments
+    correcte: true
+    explication: $8+8=16$ éléments, moins le premier et le dernier.
+    verification: |-
+      a=['7','8','2','0'];b=['V','P','A','C'];c=(a*2+b*2)[1:-1]
+      RESULT = (len(c)==14)
+  corrige: '\texttt{[1:-1]} retire le premier et le dernier élément : $16-2=14$.'
+- id: b1q011
+  niveau: 1
+  niveau_libelle: Connaissances fondamentales
+  type: unique
+  difficulte: 1
+  notion_evaluee: Longueur d'une liste
+  prerequis: []
+  source: QCM officiel IOGS (PDF), QCM 33
+  enonce: Comment obtenir la longueur de la liste \texttt{c} ?
+  propositions:
+  - id: a
+    texte: print(c.len())
+    correcte: false
+    explication: 'Les listes n''ont pas de méthode \texttt{len} : \texttt{AttributeError}.'
+    verification: |-
+      c=[1,2]
+      try:
+          c.len()
+          RESULT=True
+      except AttributeError:
+          RESULT=False
+  - id: b
+    texte: print(len(c))
+    correcte: true
+    explication: \texttt{len} est une fonction native qui prend l'objet en argument.
+    verification: |-
+      c=[1,2]
+      RESULT = (len(c)==2)
+  - id: c
+    texte: print(c.len)
+    correcte: false
+    explication: \texttt{c.len} n'existe pas non plus (\texttt{AttributeError}).
+    verification: |-
+      c=[1,2]
+      try:
+          c.len
+          RESULT=True
+      except AttributeError:
+          RESULT=False
+  corrige: 'Longueur d''un conteneur : \texttt{len(objet)}.'
+- id: b1q012
+  niveau: 3
+  niveau_libelle: Application directe
+  type: multiple
+  difficulte: 3
+  notion_evaluee: Ajout d'un élément à une liste
+  prerequis:
+  - b1q011
+  source: QCM officiel IOGS (PDF), QCM 34 (4\up{e} proposition ajoutée)
+  enonce: \texttt{a = ['7', '8', '2', '0']}. Quelles instructions ajoutent un nouvel élément \texttt{'7'} après le dernier de la liste ?
+  propositions:
+  - id: a
+    texte: a.append('7')
+    correcte: true
+    explication: \texttt{append} modifie la liste en place.
+    verification: |-
+      a=['7','8','2','0'];a.append('7')
+      RESULT = (a==['7','8','2','0','7'])
+  - id: b
+    texte: a[4] = '7'
+    correcte: false
+    explication: '\texttt{IndexError} : on ne peut affecter qu''un indice existant (0 à 3).'
+    verification: |-
+      a=['7','8','2','0']
+      try:
+          a[4]='7'
+          RESULT=True
+      except IndexError:
+          RESULT=False
+  - id: c
+    texte: a = a + '7'
+    correcte: false
+    explication: '\texttt{TypeError} : on ne concatène pas une liste et une chaîne.'
+    verification: |-
+      a=['7','8','2','0']
+      try:
+          a=a+'7'
+          RESULT=True
+      except TypeError:
+          RESULT=False
+  - id: d
+    texte: a = a + ['7']
+    correcte: true
+    explication: 'Concaténation de deux listes : crée une {\bf nouvelle} liste (l''objet initial n''est pas modifié).'
+    verification: |-
+      a=['7','8','2','0'];a=a+['7']
+      RESULT = (a==['7','8','2','0','7'])
+  corrige: 'Pour ajouter : \texttt{append}, ou concaténer deux {\bf listes}. Le corrigé d''origine ne retenait que \texttt{append}, alors que \texttt{a = a + [''7'']} est aussi correct.'
+- id: b1q013
+  niveau: 3
+  niveau_libelle: Application directe
+  type: unique
+  difficulte: 3
+  notion_evaluee: Boucle for et range
+  prerequis: []
+  source: QCM officiel IOGS (PDF), QCM 35
+  enonce: Quelle suite de nombres affiche ce code ?
+  code: |-
+    for k in range(3):
+        print(k)
+  propositions:
+  - id: a
+    texte: 0 1 2 3
+    correcte: false
+    explication: '\texttt{range(n)} s''arrête à $n-1$ : la borne est exclue.'
+    verification: RESULT = (list(range(3))==[0,1,2,3])
+  - id: b
+    texte: 0 1 2
+    correcte: true
+    explication: \texttt{range(3)} produit 0, 1, 2.
+    verification: RESULT = (list(range(3))==[0,1,2])
+  - id: c
+    texte: Aucune
+    correcte: false
+    explication: La boucle s'exécute 3 fois.
+    verification: RESULT = (len(list(range(3)))==0)
+  corrige: '\texttt{range(3)} : trois valeurs, de 0 à 2.'
+- id: b1q014
+  niveau: 3
+  niveau_libelle: Application directe
+  type: unique
+  difficulte: 3
+  notion_evaluee: range avec pas
+  prerequis:
+  - b1q013
+  source: QCM officiel IOGS (PDF), QCM 36
+  enonce: Quelle suite affiche ce code ?
+  code: |-
+    for k in range(1, 10, 3):
+        print(k)
+  propositions:
+  - id: a
+    texte: 1 4 7 10
+    correcte: false
+    explication: La borne 10 est exclue.
+    verification: RESULT = (list(range(1,10,3))==[1,4,7,10])
+  - id: b
+    texte: 1 2 3 4 5 6 7 8 9
+    correcte: false
+    explication: Ignore le pas de 3.
+    verification: RESULT = (list(range(1,10,3))==list(range(1,10)))
+  - id: c
+    texte: 1 4 7
+    correcte: true
+    explication: 'On part de 1, on ajoute 3 tant que la valeur est $<10$ : 1, 4, 7 (le suivant, 10, est exclu).'
+    verification: RESULT = (list(range(1,10,3))==[1,4,7])
+  corrige: '\texttt{range(début, fin, pas)} : $1,4,7$ ; la borne de fin est exclue.'
+- id: b1q015
+  niveau: 5
+  niveau_libelle: Analyse de code Python
+  type: multiple
+  difficulte: 4
+  notion_evaluee: 'Appels de fonction : arguments et types'
+  prerequis:
+  - b1q004
+  source: 'QCM officiel IOGS (PDF), QCM 41 (question reformulée : « sans erreur » au lieu de « correctement »)'
+  enonce: Quels appels s'exécutent {\bf sans erreur} ?
+  code: |-
+    def mystere(a, b):
+        return 4 * (a + b)
+  propositions:
+  - id: a
+    texte: mystere(2, 5)
+    correcte: true
+    explication: 'Deux arguments numériques : renvoie $4(2+5)=28$.'
+    verification: |-
+      def mystere(a,b):
+          return 4*(a+b)
+      RESULT = (mystere(2,5)==28)
+  - id: b
+    texte: print(mystere('2', '4'))
+    correcte: true
+    explication: 'Les chaînes se concatènent (''24'') puis sont répétées 4 fois : ''24242424''. L''appel s''exécute ; seul le {\bf sens} est inattendu. Le corrigé d''origine le classait faux : c''est ambigu.'
+    verification: |-
+      def mystere(a,b):
+          return 4*(a+b)
+      RESULT = (mystere('2','4')=='24242424')
+  - id: c
+    texte: mystere()
+    correcte: false
+    explication: '\texttt{TypeError} : deux arguments obligatoires, aucun fourni.'
+    verification: |-
+      def mystere(a,b):
+          return 4*(a+b)
+      try:
+          mystere()
+          RESULT=True
+      except TypeError:
+          RESULT=False
+  corrige: 'Python n''impose pas de type aux arguments : une fonction écrite pour des nombres s''exécute aussi sur des chaînes, avec un résultat sans rapport. Ce type d''erreur est silencieux. Seul \texttt{mystere()}, avec des arguments manquants, lève une exception.'
+- id: b1q016
+  niveau: 4
+  niveau_libelle: Raisonnement mathématique
+  type: multiple
+  difficulte: 4
+  notion_evaluee: Qualité d'une fonction
+  prerequis:
+  - b1q007
+  source: QCM officiel IOGS (PDF), QCM 42 (numérotée 41 dans le PDF ; propositions reformulées)
+  enonce: Une fonction doit renvoyer \texttt{True} si l'entier \texttt{n} est pair et \texttt{False} s'il est impair. Quelles remarques sont fondées ?
+  code: |-
+    def f(n):
+        if n % 2 == 0:
+            return True
+        else:
+            return False
+  propositions:
+  - id: a
+    texte: Le nom \texttt{f} n'est pas explicite
+    correcte: true
+    explication: Un nom comme \texttt{est\_pair} documente l'intention (PEP 8).
+  - id: b
+    texte: Il manque une documentation (docstring)
+    correcte: true
+    explication: Une docstring précise l'argument, la valeur renvoyée et des exemples.
+  - id: c
+    texte: Le corps se réduit à \texttt{return n \% 2 == 0}, de façon équivalente
+    correcte: true
+    explication: '\texttt{n \% 2 == 0} est déjà un booléen : le \texttt{if/else} est redondant.'
+    verification: |-
+      def f(n):
+          if n%2==0:
+              return True
+          else:
+              return False
+      def g(n):
+          return n%2==0
+      RESULT = all(f(n)==g(n) for n in range(-50,51))
+  - id: d
+    texte: La fonction donne un résultat faux pour les entiers négatifs
+    correcte: false
+    explication: 'En Python, $-3\%2=1$ : le reste est toujours dans $[0,2[$ ; la fonction est correcte pour tous les entiers.'
+    verification: |-
+      def f(n):
+          if n%2==0:
+              return True
+          else:
+              return False
+      RESULT = all(f(n)==(n%2==0) for n in range(-10,11)) is False
+  corrige: 'Les trois premières remarques portent sur la lisibilité et la concision, pas sur la justesse. La dernière est un {\bf piège} : en C, $-3\%2=-1$, mais en Python le reste a le signe du diviseur. Le PDF d''origine jugeait « le corps est mal écrit » : formulation subjective, remplacée ici par une propriété vérifiable (équivalence).'
+- id: b1q017
+  niveau: 3
+  niveau_libelle: Application directe
+  type: unique
+  difficulte: 3
+  notion_evaluee: Dictionnaires
+  prerequis: []
+  source: QCM officiel IOGS (PDF), QCM 51
+  enonce: Que vaut la variable \texttt{c} ?
+  code: |-
+    d1 = {'x': 'w', 'k': 's', 'j': 'k', 'r': 'u'}
+    d2 = {'k': 'n', 'u': 'y', 's': 'f', 'w': 'g'}
+    c = d2[d1['r']]
+  propositions:
+  - id: a
+    texte: '''g'''
+    correcte: false
+    explication: '\texttt{d1[''r'']} vaut ''u'' et non ''w'' : on lit la valeur associée à la clef ''r''.'
+    verification: |-
+      d1={'x':'w','k':'s','j':'k','r':'u'};d2={'k':'n','u':'y','s':'f','w':'g'};c=d2[d1['r']]
+      RESULT = (c=='g')
+  - id: b
+    texte: '''r'''
+    correcte: false
+    explication: '''r'' est la clef utilisée dans \texttt{d1}, pas une valeur de \texttt{d2}.'
+    verification: |-
+      d1={'x':'w','k':'s','j':'k','r':'u'};d2={'k':'n','u':'y','s':'f','w':'g'};c=d2[d1['r']]
+      RESULT = (c=='r')
+  - id: c
+    texte: '''y'''
+    correcte: true
+    explication: \texttt{d1['r']} $=$ 'u', puis \texttt{d2['u']} $=$ 'y'.
+    verification: |-
+      d1={'x':'w','k':'s','j':'k','r':'u'};d2={'k':'n','u':'y','s':'f','w':'g'};c=d2[d1['r']]
+      RESULT = (c=='y')
+  corrige: 'Évaluer de l''intérieur vers l''extérieur : \texttt{d1[''r'']} puis \texttt{d2[...]}.'
+- id: b1q103
+  niveau: 5
+  niveau_libelle: Analyse de code Python
+  type: multiple
+  difficulte: 4
+  notion_evaluee: Alias et copie de listes
+  prerequis:
+  - b1q012
+  source: Nouvelle question
+  enonce: Après \texttt{a = [1, 2, 3]}, \texttt{b = a}, \texttt{b.append(4)}, \texttt{c = a.copy()}, quelles expressions valent \texttt{True} ?
+  propositions:
+  - id: a
+    texte: a is b
+    correcte: true
+    explication: '\texttt{b = a} ne copie pas : \texttt{b} et \texttt{a} sont deux noms du {\bf même} objet.'
+    verification: |-
+      a=[1,2,3];b=a;b.append(4);c=a.copy()
+      RESULT = (a is b)
+  - id: b
+    texte: len(a) == 4
+    correcte: true
+    explication: L'ajout via \texttt{b} modifie l'objet partagé.
+    verification: |-
+      a=[1,2,3];b=a;b.append(4);c=a.copy()
+      RESULT = (len(a)==4)
+  - id: c
+    texte: a is c
+    correcte: false
+    explication: \texttt{copy()} crée un nouvel objet.
+    verification: |-
+      a=[1,2,3];b=a;b.append(4);c=a.copy()
+      RESULT = (a is c)
+  - id: d
+    texte: a == c
+    correcte: true
+    explication: 'Même contenu (copie faite après l''ajout) : l''égalité de valeur est vraie bien que les objets diffèrent.'
+    verification: |-
+      a=[1,2,3];b=a;b.append(4);c=a.copy()
+      RESULT = (a==c)
+  corrige: 'Distinguer {\bf identité} (\texttt{is}) et {\bf égalité} (\texttt{==}). Cette confusion cause des effets de bord : c''est le défaut de \texttt{y += noise} appliqué à un tableau partagé dans l''exercice de régression.'
+- id: b1q104
+  niveau: 6
+  niveau_libelle: Débogage et identification d'erreurs
+  type: unique
+  difficulte: 4
+  notion_evaluee: Argument par défaut mutable
+  prerequis:
+  - b1q103
+  source: Nouvelle question
+  enonce: Qu'affiche ce code ?
+  code: |-
+    def add(x, l=[]):
+        l.append(x)
+        return l
+
+    add(1)
+    print(add(2))
+  propositions:
+  - id: a
+    texte: '[2]'
+    correcte: false
+    explication: 'Suppose que la liste par défaut est recréée à chaque appel : ce n''est pas le cas.'
+    verification: |-
+      def add(x, l=[]):
+          l.append(x)
+          return l
+      add(1)
+      RESULT = (add(2)==[2])
+  - id: b
+    texte: '[1, 2]'
+    correcte: true
+    explication: 'La valeur par défaut est évaluée {\bf une seule fois}, à la définition : la même liste sert à tous les appels.'
+    verification: |-
+      def add(x, l=[]):
+          l.append(x)
+          return l
+      add(1)
+      RESULT = (add(2)==[1,2])
+  - id: c
+    texte: Une erreur
+    correcte: false
+    explication: Syntaxe valide.
+  - id: d
+    texte: '[1]'
+    correcte: false
+    explication: Ne tient pas compte du second appel.
+    verification: |-
+      def add(x, l=[]):
+          l.append(x)
+          return l
+      add(1)
+      RESULT = (add(2)==[1])
+  corrige: 'Remède classique : \texttt{def add(x, l=None): if l is None: l = []}. Piège rencontré dans l''exercice « générer un signal » (valeur par défaut \texttt{[]}).'
+- id: b1q702
+  niveau: 1
+  niveau_libelle: Connaissances fondamentales
+  type: unique
+  difficulte: 1
+  notion_evaluee: Indexation à partir de 0
+  prerequis: []
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Avec \texttt{a = [10, 20, 30]}, que vaut \texttt{a[1]} ?
+  propositions:
+  - id: a
+    texte: '10'
+    correcte: false
+    explication: 'C''est \texttt{a[0]} : l''indexation commence à 0, pas à 1.'
+    verification: |-
+      a=[10,20,30]
+      RESULT = (a[1]==10)
+  - id: b
+    texte: '20'
+    correcte: true
+    explication: L'indice 1 désigne le deuxième élément.
+    verification: |-
+      a=[10,20,30]
+      RESULT = (a[1]==20)
+  - id: c
+    texte: '30'
+    correcte: false
+    explication: C'est \texttt{a[2]} ou \texttt{a[-1]}.
+    verification: |-
+      a=[10,20,30]
+      RESULT = (a[1]==30)
+  - id: d
+    texte: Une erreur d'indice
+    correcte: false
+    explication: 'Les indices valides sont 0, 1 et 2 : \texttt{a[1]} existe.'
+    verification: |-
+      a=[10,20,30]
+      try:
+          a[1]
+          RESULT = False
+      except IndexError:
+          RESULT = True
+  corrige: Un indice $i$ désigne le $(i+1)$-ième élément. Cette convention est à l'origine de l'erreur d'une unité entre $N$ points et $N-1$ intervalles.
+- id: b1q707
+  niveau: 1
+  niveau_libelle: Connaissances fondamentales
+  type: unique
+  difficulte: 1
+  notion_evaluee: Type tuple
+  prerequis: []
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Quel est le type de \texttt{(1, 2)} ?
+  propositions:
+  - id: a
+    texte: list
+    correcte: false
+    explication: Une liste s'écrit entre crochets.
+    verification: RESULT = (type((1,2)) is list)
+  - id: b
+    texte: tuple
+    correcte: true
+    explication: 'Les parenthèses avec virgule définissent un tuple : séquence {\bf immuable}.'
+    verification: RESULT = (type((1,2)) is tuple)
+  - id: c
+    texte: set
+    correcte: false
+    explication: Un ensemble s'écrit entre accolades.
+    verification: RESULT = (type((1,2)) is set)
+  - id: d
+    texte: dict
+    correcte: false
+    explication: 'Un dictionnaire associe des clefs à des valeurs avec \texttt{\{clef: valeur\}}.'
+    verification: RESULT = (type((1,2)) is dict)
+  corrige: \texttt{[...]} liste, \texttt{(...)} tuple, \texttt{\{...\}} dictionnaire ou ensemble.
+- id: b1q711
+  niveau: 2
+  niveau_libelle: Compréhension conceptuelle
+  type: multiple
+  difficulte: 2
+  notion_evaluee: Objets immuables
+  prerequis:
+  - b1q707
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Quels objets sont {\bf immuables} (on ne peut pas modifier un élément en place) ?
+  propositions:
+  - id: a
+    texte: Une chaîne de caractères
+    correcte: true
+    explication: \texttt{s[0] = 'x'} lève une \texttt{TypeError}.
+    verification: |-
+      s='abc'
+      try:
+          s[0]='x'
+          RESULT = False
+      except TypeError:
+          RESULT = True
+  - id: b
+    texte: Un tuple
+    correcte: true
+    explication: 'Même comportement : \texttt{t[0] = ...} est impossible.'
+    verification: |-
+      t=(1,2)
+      try:
+          t[0]=9
+          RESULT = False
+      except TypeError:
+          RESULT = True
+  - id: c
+    texte: Une liste
+    correcte: false
+    explication: 'Les listes sont modifiables : c''est la source des effets de bord par alias.'
+    verification: |-
+      l=[1,2]
+      try:
+          l[0]=9
+          RESULT = False
+      except TypeError:
+          RESULT = True
+  - id: d
+    texte: Un dictionnaire
+    correcte: false
+    explication: 'On peut modifier ou ajouter une valeur : \texttt{d[''k''] = v}.'
+    verification: |-
+      d={'a':1}
+      try:
+          d['a']=2
+          RESULT = False
+      except TypeError:
+          RESULT = True
+  corrige: 'Immuables : \texttt{int}, \texttt{float}, \texttt{str}, \texttt{tuple}. Modifiables : \texttt{list}, \texttt{dict}, \texttt{set}, \texttt{ndarray}. Un argument par défaut doit être immuable (voir QCM sur \texttt{l=[]}).'
+- id: b1q801
+  niveau: 6
+  niveau_libelle: Débogage et identification d'erreurs
+  type: unique
+  difficulte: 5
+  notion_evaluee: Modifier une liste pendant qu'on la parcourt
+  prerequis:
+  - b1q103
+  source: Nouvelle question (extension niveau 6)
+  enonce: On veut supprimer les nombres pairs de \texttt{l = [2, 4, 6, 1]}. Que contient \texttt{l} après ce code ?
+  code: |-
+    l = [2, 4, 6, 1]
+    for x in l:
+        if x % 2 == 0:
+            l.remove(x)
+    print(l)
+  propositions:
+  - id: a
+    texte: '[1]'
+    correcte: false
+    explication: 'Résultat attendu, mais pas celui obtenu : l''itérateur avance par {\bf indice} pendant que la liste raccourcit.'
+    verification: |-
+      l=[2,4,6,1]
+      for x in l:
+          if x%2==0:
+              l.remove(x)
+      RESULT = (l==[1])
+  - id: b
+    texte: '[4, 1]'
+    correcte: true
+    explication: 'Après suppression de 2, la liste devient [4, 6, 1] et l''itérateur passe à l''indice 1 : il {\bf saute} le 4. Il supprime ensuite 6 ; 4 reste.'
+    verification: |-
+      l=[2,4,6,1]
+      for x in l:
+          if x%2==0:
+              l.remove(x)
+      RESULT = (l==[4,1])
+  - id: c
+    texte: Une erreur d'indice
+    correcte: false
+    explication: 'Aucune exception n''est levée : le bug est silencieux.'
+    verification: |-
+      l=[2,4,6,1]
+      try:
+          for x in l:
+              if x%2==0:
+                  l.remove(x)
+          RESULT = False
+      except IndexError:
+          RESULT = True
+  - id: d
+    texte: '[2, 4, 6, 1]'
+    correcte: false
+    explication: La liste est bien modifiée.
+    verification: |-
+      l=[2,4,6,1]
+      for x in l:
+          if x%2==0:
+              l.remove(x)
+      RESULT = (l==[2,4,6,1])
+  corrige: 'Ne jamais modifier une liste qu''on parcourt. Remèdes : \texttt{l = [x for x in l if x \% 2 != 0]} ou parcourir une copie (\texttt{for x in l.copy()}).'
+- id: b1q802
+  niveau: 6
+  niveau_libelle: Débogage et identification d'erreurs
+  type: unique
+  difficulte: 4
+  notion_evaluee: Masquer une fonction native
+  prerequis:
+  - b1q011
+  source: Nouvelle question (extension niveau 6)
+  enonce: Après \texttt{sum = 0} (pour accumuler un total), que provoque l'appel \texttt{sum([1, 2, 3])} ?
+  code: |-
+    sum = 0
+    for v in [1, 2, 3]:
+        sum += v
+    print(sum([1, 2, 3]))
+  propositions:
+  - id: a
+    texte: '6'
+    correcte: false
+    explication: 'La fonction native \texttt{sum} n''est plus accessible sous ce nom : la variable l''a {\bf remplacée}.'
+    verification: |-
+      sum=0
+      try:
+          r=sum([1,2,3])
+          RESULT = (r==6)
+      except TypeError:
+          RESULT = False
+  - id: b
+    texte: 'Une \texttt{TypeError} : ''int'' object is not callable'
+    correcte: true
+    explication: \texttt{sum} désigne maintenant l'entier 0 ; on ne peut pas appeler un entier.
+    verification: |-
+      sum=0
+      try:
+          sum([1,2,3])
+          RESULT = False
+      except TypeError:
+          RESULT = True
+  - id: c
+    texte: Une \texttt{NameError}
+    correcte: false
+    explication: 'Le nom existe (il vaut 0) : l''erreur est de type.'
+    verification: |-
+      sum=0
+      try:
+          sum([1,2,3])
+          RESULT = False
+      except NameError:
+          RESULT = True
+      except TypeError:
+          RESULT = False
+  - id: d
+    texte: '0'
+    correcte: false
+    explication: Python n'ignore pas l'appel.
+    verification: |-
+      sum=0
+      try:
+          r=sum([1,2,3])
+          RESULT = (r==0)
+      except TypeError:
+          RESULT = False
+  corrige: 'Ne pas nommer une variable \texttt{sum}, \texttt{max}, \texttt{min}, \texttt{list}, \texttt{id}, \texttt{input}... : utiliser \texttt{total}, \texttt{valeur\_max}. C''est un défaut de lisibilité sanctionné par PEP 8 et par l''IDE.'
+- id: b1q803
+  niveau: 6
+  niveau_libelle: Débogage et identification d'erreurs
+  type: unique
+  difficulte: 4
+  notion_evaluee: Fonction sans return
+  prerequis:
+  - b1q015
+  source: Nouvelle question (extension niveau 6)
+  enonce: '\texttt{def carre(x): print(x * x)}. Que provoque \texttt{y = carre(3) + 1} ?'
+  code: |-
+    def carre(x):
+        print(x * x)
+
+    y = carre(3) + 1
+  propositions:
+  - id: a
+    texte: y vaut 10
+    correcte: false
+    explication: La fonction affiche 9 mais ne {\bf renvoie} rien.
+    verification: |-
+      def carre(x):
+          print(x*x)
+      import io,contextlib
+      with contextlib.redirect_stdout(io.StringIO()):
+          try:
+              y=carre(3)+1
+              RESULT = (y==10)
+          except TypeError:
+              RESULT = False
+  - id: b
+    texte: 'Une \texttt{TypeError} : None + int'
+    correcte: true
+    explication: Sans \texttt{return}, la fonction renvoie \texttt{None} ; \texttt{None + 1} est impossible.
+    verification: |-
+      def carre(x):
+          print(x*x)
+      import io,contextlib
+      with contextlib.redirect_stdout(io.StringIO()):
+          try:
+              carre(3)+1
+              RESULT = False
+          except TypeError:
+              RESULT = True
+  - id: c
+    texte: y vaut 1
+    correcte: false
+    explication: \texttt{None} n'est pas converti en 0.
+    verification: |-
+      def carre(x):
+          print(x*x)
+      import io,contextlib
+      with contextlib.redirect_stdout(io.StringIO()):
+          try:
+              y=carre(3)+1
+              RESULT = (y==1)
+          except TypeError:
+              RESULT = False
+  - id: d
+    texte: Une \texttt{SyntaxError}
+    correcte: false
+    explication: La syntaxe est valide.
+  corrige: \texttt{print} {\bf affiche} une valeur, \texttt{return} la {\bf renvoie} à l'appelant. Confusion fréquente chez les débutants qui testent la fonction à l'écran.
+- id: b1q807
+  niveau: 6
+  niveau_libelle: Débogage et identification d'erreurs
+  type: unique
+  difficulte: 4
+  notion_evaluee: Erreur d'indice au dernier tour
+  prerequis:
+  - b1q013
+  source: Nouvelle question (extension niveau 6)
+  enonce: Ce code doit sommer les éléments de \texttt{a = [1, 2, 3]}. Que provoque-t-il ?
+  code: |-
+    a = [1, 2, 3]
+    total = 0
+    for i in range(len(a)):
+        total += a[i + 1]
+  propositions:
+  - id: a
+    texte: '6'
+    correcte: false
+    explication: Le calcul serait correct sans l'indice \texttt{i + 1}.
+    verification: |-
+      a=[1,2,3];t=0
+      try:
+          for i in range(len(a)):
+              t+=a[i+1]
+          RESULT = (t==6)
+      except IndexError:
+          RESULT = False
+  - id: b
+    texte: '5'
+    correcte: false
+    explication: 'Somme de 2 et 3 seulement : l''exécution n''arrive pas à son terme.'
+    verification: |-
+      a=[1,2,3];t=0
+      try:
+          for i in range(len(a)):
+              t+=a[i+1]
+          RESULT = (t==5)
+      except IndexError:
+          RESULT = False
+  - id: c
+    texte: Une \texttt{IndexError} au dernier tour de boucle
+    correcte: true
+    explication: Pour $i=2$, \texttt{a[3]} n'existe pas (indices 0 à 2).
+    verification: |-
+      a=[1,2,3];t=0
+      try:
+          for i in range(len(a)):
+              t+=a[i+1]
+          RESULT = False
+      except IndexError:
+          RESULT = True
+  - id: d
+    texte: Une \texttt{NameError}
+    correcte: false
+    explication: Toutes les variables sont définies.
+  corrige: 'Erreur « de clôture » classique : vérifier la plage de l''indice au premier et au dernier tour (valeurs aux bornes). Mieux : \texttt{for v in a:}.'

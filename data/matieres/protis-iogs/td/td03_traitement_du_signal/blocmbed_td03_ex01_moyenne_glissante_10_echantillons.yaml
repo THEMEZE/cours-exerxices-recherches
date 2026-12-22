@@ -1,0 +1,306 @@
+id: blocmbed_td03_ex01
+intitule: |
+  Moyenne glissante sur 10 échantillons : acquisition, filtrage et restitution analogique
+td: blocmbed_td03
+facultatif: false
+seance: 2
+cours_rattache:
+  - mbed.ticker
+  - mbed.conversion_numerique_analogique
+  - mbed.filtrage_numerique
+  - mbed.caracterisation_systeme
+
+metadonnees:
+  duree_estimee: "90 min"
+  difficulte: 3
+  type_exercice: "Conception, test et caractérisation d'un traitement numérique embarqué"
+  indispensable: true
+
+enonce_intro: |
+  À partir du code d'échantillonnage à \texttt{Ticker} de l'exercice précédent,
+  réaliser un dispositif embarqué qui calcule la \emph{moyenne glissante de
+  10 échantillons} d'un signal analogique appliqué à \texttt{E1} et restitue
+  le résultat sous forme analogique sur la sortie \texttt{S1} (convertisseur
+  numérique-analogique). Il faut décrire le fonctionnement, documenter le
+  code, rédiger le protocole de test permettant de valider le système
+  (réponses fréquentielle, indicielle et impulsionnelle) et analyser
+  brièvement les résultats.
+
+accroche_point_cours_essentiel:
+- duree_introduction: 4 min
+  titre: Lisser sans condensateur
+  question_d_accroche: "Un signal analogique bruité peut être lissé par un filtre RC. Comment obtenir un effet comparable avec seulement un microcontrôleur, sans ajouter de composant ?"
+  texte: '{\bf Un filtre peut être un simple calcul} : remplacer chaque échantillon par la moyenne des $N$ derniers atténue les variations rapides, et la fréquence de coupure se règle en changeant $N$ ou $f_e$ — sans toucher au matériel.'
+
+prerequis:
+  - titre: "Échantillonnage à fréquence fixe"
+    texte: |
+      \texttt{Ticker}, \texttt{AnalogIn}, durée d'une routine d'interruption
+      (exercice précédent).
+  - titre: "Sortie analogique"
+    texte: |
+      \texttt{AnalogOut} (DAC 12 bits) ; \texttt{write()} prend une valeur
+      normalisée dans $[0\,;1]$.
+
+objectifs_pedagogiques_etudiants:
+  - titre: "Réaliser un traitement numérique simple sur un signal"
+    texte: |
+      Écrire un filtre à moyenne glissante utilisant un tampon circulaire
+      et l'exécuter à fréquence fixe.
+  - titre: "Caractériser un système"
+    texte: |
+      Mesurer sa réponse en fréquence, sa réponse indicielle et sa réponse
+      impulsionnelle, et les comparer à la théorie.
+
+objectifs_pedagogiques_enseignants:
+  - titre: "Conflit de broches avec le gabarit"
+    texte: |
+      Dans les codes gabarits, \texttt{S1} (\texttt{PA\_4}) est une
+      \texttt{DigitalOut} servant à la mesure de temps. Ici \texttt{PA\_4}
+      doit devenir un \texttt{AnalogOut}. Les marqueurs temporels
+      devront être déplacés sur une autre broche libre (par exemple
+      \texttt{PA\_5} pour \texttt{S2}, en se rappelant que la LED1 de la
+      Nucléo y est reliée). C'est un exemple concret d'affectation de
+      broches à documenter dans l'en-tête.
+  - titre: "Couplages de la carte TUNIS"
+    texte: |
+      D'après le schéma, entrées et sorties BNC de la carte sont couplées
+      par des condensateurs de $1\,\mu$F : seule la partie variable du
+      signal est transmise, et la valeur moyenne en entrée est ramenée à
+      $1{,}65$ V. Une réponse indicielle avec un créneau de très basse
+      fréquence (< 20 Hz) sera donc déformée par le couplage et non par le
+      filtre numérique : utiliser un créneau de fréquence assez élevée
+      devant $3$ Hz. À vérifier sur la carte.
+
+point_cours:
+  - titre: "Moyenne glissante"
+    texte: |
+      La sortie à l'instant $n$ est la moyenne des $N$ dernières entrées :
+      $$y[n]=\frac{1}{N}\sum_{k=0}^{N-1}x[n-k].$$
+      Équation de récurrence équivalente, qui évite de resommer à chaque
+      échantillon :
+      $$y[n]=y[n-1]+\frac{x[n]-x[n-N]}{N}.$$
+  - titre: "Réponses théoriques ($N=10$)"
+    texte: |
+      \begin{itemize}
+        \item \textbf{Impulsionnelle} : $N$ échantillons égaux à $1/N=0{,}1$,
+          puis des zéros.
+        \item \textbf{Indicielle} : rampe linéaire sur $N$ échantillons
+          (durée $NT_e$), puis palier à la valeur finale.
+        \item \textbf{Fréquentielle} :
+          $$|H(f)|=\left|\frac{\sin(\pi N f/f_e)}{N\sin(\pi f/f_e)}\right|.$$
+          Annulations aux fréquences $f=k\,f_e/N$ ; fréquence de coupure
+          à $-3$ dB $f_c\approx0{,}445\,f_e/N$ ; retard de groupe
+          $(N-1)T_e/2=4{,}5\,T_e$.
+      \end{itemize}
+      Pour $f_e=1$ kHz et $N=10$ : première annulation à $100$ Hz,
+      $f_c\approx44$ Hz, retard $4{,}5$ ms.
+  - titre: "Code de principe (tampon circulaire)"
+    texte: |
+      \begin{verbatim}
+      #include "mbed.h"
+
+      #define N 10                       // taille de la fenetre
+
+      AnalogIn  inE1(PA_0);              // entree E1
+      AnalogOut outS1(PA_4);             // sortie analogique S1 (DAC1)
+      DigitalOut marker(PA_5);           // marqueur de duree (S2)
+
+      Ticker tik;
+
+      float buffer[N] = {0};             // tampon circulaire
+      int   idx = 0;                     // indice d'ecriture
+      float sum = 0;                     // somme courante
+
+      void sampling() {
+          marker = 1;
+          float x = inE1.read();         // nouvel echantillon [0 ; 1]
+          sum += x - buffer[idx];        // met a jour la somme
+          buffer[idx] = x;
+          idx = (idx + 1) % N;
+          outS1.write(sum / N);          // moyenne vers le DAC
+          marker = 0;
+      }
+
+      int main() {
+          tik.attach(&sampling, 1ms);    // f_e = 1 kHz
+          while (true) { wait_us(10); }
+      }
+      \end{verbatim}
+
+outils_informatiques:
+  - titre: "Protocole de test"
+    texte: |
+      \begin{enumerate}
+        \item \textbf{Réglages} : $f_e=1$ kHz ; entrée sur \texttt{E1}
+          depuis un GBF (amplitude $\leq 1$ V crête-crête, offset $1{,}65$
+          V pour une entrée directe sur la broche) ; la voie 1 de
+          l'oscilloscope sur l'entrée, la voie 2 sur \texttt{S1}.
+        \item \textbf{Réponse en fréquence} : sinusoïdes de $10$ Hz à
+          $400$ Hz (au moins 10 fréquences, plus resserrées autour de
+          $f_c$ et des annulations) ; relever le rapport des amplitudes
+          crête-crête et le déphasage ; tracer $|H|$ en dB en fonction de
+          $f$ (échelle log) et comparer à la formule.
+        \item \textbf{Réponse indicielle} : créneau de fréquence faible
+          devant $f_e/N$ (par exemple $20$ Hz) ; mesurer le temps de
+          montée $0$–$100\,\%$ et comparer à $NT_e$.
+        \item \textbf{Réponse impulsionnelle} : impulsion de durée $T_e$ ;
+          vérifier la forme en palier de largeur $NT_e$ et de hauteur
+          $1/N$ de l'amplitude d'entrée.
+        \item \textbf{Temps de calcul} : mesurer la largeur du marqueur
+          pour vérifier $t_{\rm routine}\ll T_e$.
+      \end{enumerate}
+
+difficultes_numeriques:
+  - titre: "Initialisation du tampon"
+    texte: |
+      Au démarrage, le tampon vaut zéro : les $N-1$ premières sorties sont
+      faussées (régime transitoire). Les ignorer dans les mesures ou
+      pré-remplir le tampon avec la première valeur lue.
+  - titre: "Dérive de la somme courante"
+    texte: |
+      La mise à jour $\text{sum}\mathrel{+}=x-\text{buffer}[i]$ accumule
+      les erreurs d'arrondi des flottants sur de très longues durées ;
+      pour un fonctionnement prolongé, recalculer périodiquement la somme
+      complète (ou utiliser des entiers).
+
+validation_resultats:
+  - titre: "Contrôles"
+    texte: |
+      Un signal continu en entrée doit ressortir identique, au quantum près
+      ($0{,}8$ mV), après $N$ échantillons ; une sinusoïde à $f_e/N$ doit
+      être éteinte (première annulation). Le gain à très basse fréquence
+      vaut $1$ ; le retard entre entrée et sortie vaut environ
+      $4{,}5T_e$ pour $N=10$.
+
+interpretation_physique:
+  - titre: "Compromis lissage / retard"
+    texte: |
+      Augmenter $N$ diminue la fréquence de coupure ($\propto f_e/N$) donc
+      lisse davantage, mais augmente le retard de groupe ($(N-1)T_e/2$) :
+      un capteur mesuré avec un filtre trop long réagit tardivement.
+  - titre: "Effet du couplage de la carte"
+    texte: |
+      Le couplage capacitif de la carte TUNIS se comporte comme un filtre
+      passe-haut de fréquence de coupure de l'ordre de $3$ Hz :
+      la réponse en fréquence mesurée est celle de l'ensemble, filtre
+      numérique $\times$ filtres analogiques d'entrée et de sortie.
+
+liens_autres_disciplines:
+  - discipline: "Traitement du signal"
+    texte: |
+      La moyenne glissante est un filtre RIF (réponse impulsionnelle
+      finie) dont le gabarit est un sinus cardinal périodique
+      (noyau de Dirichlet).
+  - discipline: "Métrologie"
+    texte: |
+      Moyenner $N$ mesures indépendantes diminue l'écart-type du bruit
+      blanc d'un facteur $\sqrt N$ (soit $\approx3{,}2$ pour $N=10$).
+
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Oublier de décaler le signal d'entrée"
+    texte: |
+      Un GBF bipolaire écrête ou détériore l'entrée de la Nucléo. Vérifier
+      à l'oscilloscope que la tension reste dans $[0\,;3{,}3]$ V
+      \emph{avant} de brancher.
+  - titre: "Conflit sur PA\\_4"
+    texte: |
+      Garder le \texttt{DigitalOut outS1(PA\_4)} du gabarit en plus de
+      \texttt{AnalogOut outS1(PA\_4)} : la même broche déclarée deux fois
+      produit un comportement incohérent.
+  - titre: "Fréquence d'échantillonnage non vérifiée"
+    texte: |
+      Tester la réponse en fréquence en supposant $f_e=1$ kHz sans l'avoir
+      mesurée : une erreur sur $f_e$ décale toute la courbe.
+  - titre: "Mauvais type de variable"
+    texte: |
+      Calculer la moyenne avec des entiers : la division entière tronque
+      et fausse le résultat. Utiliser des \texttt{float}.
+
+remarques_pedagogiques_conseils_animation:
+  - titre: "Prédire la courbe avant de mesurer"
+    texte: |
+      Faire tracer par chaque binôme la courbe $|H|$ théorique pour
+      $N=10$, avec $f_e=1$ kHz, avant les mesures : annulations à $100$,
+      $200$, $300$ Hz.
+
+bilan:
+  - titre: "À retenir"
+    texte: |
+      Une moyenne glissante se programme avec un tampon circulaire et se
+      caractérise comme tout système : réponses indicielle,
+      impulsionnelle et fréquentielle ; son compromis lissage / retard se
+      règle par $N$ et $f_e$.
+
+exercices_approfondissement:
+  - niveau: licence
+    titre: "Fréquence de coupure et choix de N"
+    enonce: "Avec $f_e=2$ kHz, quelle valeur de $N$ donne une fréquence de coupure à $-3$ dB voisine de $50$ Hz ? Quel est alors le retard de groupe ?"
+    correction: "$f_c\\approx0{,}445f_e/N$ donne $N\\approx0{,}445\\times2000/50\\approx17{,}8$, donc $N=18$ ou $N=17$ (le $N$ entier le plus proche). Retard de groupe $(N-1)T_e/2=(17)\\times0{,}5\\text{ ms}/2\\approx4{,}25$ ms pour $N=18$."
+  - niveau: licence
+    titre: "Moyenne glissante exponentielle"
+    enonce: "Remplacer la moyenne glissante par le filtre récursif $y[n]=\\alpha x[n]+(1-\\alpha)y[n-1]$. Quel est l'avantage en mémoire ? Quelle valeur de $\\alpha$ donne une constante de temps de $10T_e$ ?"
+    correction: "Un seul échantillon à mémoriser (la valeur précédente de $y$) au lieu de $N$. La constante de temps vaut $\\tau\\approx T_e/\\alpha$ pour $\\alpha\\ll1$ : $\\alpha\\approx0{,}1$."
+
+questions:
+  - id: q1
+    enonce: |
+      Écrire le programme réalisant la moyenne glissante de 10
+      échantillons de \texttt{E1}, restituée sur \texttt{S1}. Décrire son
+      fonctionnement par un organigramme ou un chronogramme et le
+      documenter.
+    coup_de_pouce: |
+      Garder en mémoire les 10 derniers échantillons dans un tableau
+      parcouru circulairement, et la somme courante pour éviter de tout
+      recalculer.
+    correction: "Voir le code de principe : tampon circulaire + somme courante dans la routine du Ticker."
+    solution:
+      - titre: "Fonctionnement"
+        texte: |
+          À chaque échéance du \texttt{Ticker} : lecture de $x$ ;
+          soustraction de la plus ancienne valeur et ajout de la nouvelle
+          dans la somme ; avance de l'indice circulaire ; écriture de
+          $\text{somme}/N$ sur le DAC. La boucle principale est vide.
+          Chronogramme : une impulsion du marqueur toutes les $T_e$ ; la
+          sortie varie par paliers de durée $T_e$.
+  - id: q2
+    enonce: |
+      Rédiger le protocole de test permettant de valider le système
+      (réponses en fréquence, indicielle et impulsionnelle).
+    coup_de_pouce: |
+      Pour chaque test : signal d'entrée, grandeur à mesurer, valeur
+      théorique attendue et critère de validation.
+    correction: "Tableau protocole : entrée, mesure, valeur attendue, critère."
+    solution:
+      - titre: "Protocole sous forme de tableau"
+        texte: |
+          \begin{center}
+          \begin{tabular}{lll}
+          \hline
+          Test & Mesure & Attendu ($N=10$, $f_e=1$ kHz) \\
+          \hline
+          Fréquentiel & $|H|$ à 10 fréquences & $f_c\approx44$ Hz ; annulations à 100, 200, 300 Hz \\
+          Indiciel & temps de montée & $NT_e=10$ ms \\
+          Impulsionnel & hauteur et largeur du palier & $1/N$ et $NT_e$ \\
+          Temps de calcul & largeur du marqueur & $\ll T_e=1$ ms \\
+          \hline
+          \end{tabular}
+          \end{center}
+  - id: q3
+    enonce: |
+      Rédiger une analyse succincte des résultats : écarts à la théorie
+      et causes possibles.
+    coup_de_pouce: |
+      Penser au couplage capacitif de la carte, à la quantification, à la
+      précision réelle de $f_e$ et au retard dû au DAC.
+    correction: "Écarts liés aux couplages, à la précision de f_e et à la quantification."
+    solution:
+      - titre: "Éléments d'analyse"
+        texte: |
+          Comparer $f_c$ mesurée et théorique ; si elle est inférieure à la
+          théorie, suspecter une $f_e$ réellement plus basse (vérifier la
+          période de \texttt{S1} ou du marqueur). Un gain inférieur à 1 en
+          basse fréquence trahit le filtre passe-haut de la carte. Les
+          pics secondaires de $|H|$ au-delà de la première annulation sont
+          caractéristiques de la moyenne glissante (lobes secondaires
+          à $-13$ dB environ).

@@ -1,0 +1,74 @@
+id: bloclaser_oral_ex05
+intitule: Questions de niveau ENS / X (bonus, hors barème)
+td: bloclaser_oral
+facultatif: true
+seance: 4
+cours_rattache:
+- onip.faisceaux_gaussiens
+- onip.moindres_carres
+metadonnees:
+  duree_estimee: 15
+  difficulte: 5
+  type_exercice: évaluation orale de projet
+  indispensable: false
+enonce_intro: 'Pour départager les très bons binômes. Aucune n''est exigible : l''énoncé ne les demande pas. Valoriser le raisonnement, même incomplet.'
+accroche_point_cours_essentiel:
+- duree_introduction: 1 min
+  titre: Aller au fond
+  question_d_accroche: Pourquoi la gaussienne est-elle le meilleur faisceau possible ?
+  texte: '{\bf Parce qu''elle sature l''inégalité d''incertitude} entre position et fréquence spatiale.'
+prerequis:
+- titre: Outils
+  texte: Transformée de Fourier, algèbre linéaire, probabilités.
+objectifs_pedagogiques_etudiants:
+- titre: Démontrer
+  texte: Passer de la recette à la justification.
+objectifs_pedagogiques_enseignants:
+- titre: Doser
+  texte: Une seule question par binôme, avec relances.
+point_cours: []
+liens_autres_disciplines:
+- discipline: Physique théorique
+  texte: Analogie exacte entre équation paraxiale et équation de Schrödinger libre.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Bonus et barème
+  texte: Ne pas retirer de points pour une question hors programme.
+bilan:
+- titre: À retenir
+  texte: Les moments d'ordre 2 donnent une définition du M² valable pour tout faisceau.
+questions:
+- id: X1
+  enonce: '[Bonus] Montrer que, pour tout faisceau paraxial, $\sigma_x^2(z)$ est un polynôme du second degré en $z$. En déduire que $M^2\ge1$.'
+  coup_de_pouce: En espace libre, chaque composante $k_x$ se propage à la pente $k_x/k_0$.
+  correction: $\sigma_x^2(z)=\sigma_x^2(0)+2(z/k_0)\,C+(z/k_0)^2\sigma_k^2$ ; $\sigma_x^2\sigma_k^2-C^2\ge1/4$.
+  solution:
+  - titre: Démonstration
+    texte: 'Propagation : $x(z)=x+zk_x/k_0$ au sens des opérateurs ; on prend la variance, $C$ étant la covariance symétrisée. L''inégalité de Robertson--Schrödinger avec $[x,k_x]=i$ donne la borne ; d''où $M^2=2\sqrt{\sigma_x^2\sigma_k^2-C^2}\ge1$, égalité pour la gaussienne.'
+- id: X2
+  enonce: '[Bonus] Pourquoi les moindres carrés ? Dans quel cas faut-il pondérer ?'
+  coup_de_pouce: Supposer un bruit gaussien indépendant sur chaque point.
+  correction: Maximum de vraisemblance pour un bruit gaussien ; pondérer par $1/\sigma_k^2$ si la variance change.
+  solution:
+  - titre: Démonstration
+    texte: 'La vraisemblance est proportionnelle à $\exp(-\frac12\sum_k r_k^2/\sigma_k^2)$ : la maximiser revient à minimiser $\chi^2$ pondéré. Ici l''erreur sur $w$ croît avec $w$.'
+- id: X3
+  enonce: '[Bonus] Écrire une itération de Gauss--Newton. D''où vient \texttt{pcov} ?'
+  coup_de_pouce: Linéariser le modèle autour du paramètre courant.
+  correction: $\delta p=(J^TJ)^{-1}J^Tr$ ; $C=s^2(J^TJ)^{-1}$.
+  solution:
+  - titre: Détail
+    texte: $r=y-f(p)$, $J=\partial f/\partial p$, $s^2=\chi^2/(n-p)$. Levenberg--Marquardt ajoute un amortissement $\mu D$ à $J^TJ$. Si deux colonnes de $J$ sont presque colinéaires (ici $w_0$ et $M^2$), la matrice est mal conditionnée.
+- id: X4
+  enonce: '[Bonus] Linéariser le problème $w(z)$ : peut-on se passer de \texttt{curve\_fit} ?'
+  coup_de_pouce: Regarder $w^2(z)$.
+  correction: '$w^2(z)=c_0+c_1z+c_2z^2$ : régression linéaire, sans \texttt{p0}.'
+  solution:
+  - titre: Détail
+    texte: '$z_0=-c_1/(2c_2)$, $w_0^2=c_0-c_1^2/(4c_2)$, $\theta^2=c_2$. Piège mesuré : sans pondération, l''axe $x$ donne $w_0^2<0$.'
+- id: X5
+  enonce: '[Bonus] Matrice de covariance de l''image : lien avec les axes de l''ellipse ? Quel est le $M^2$ d''un mode LG$_p^l$ ?'
+  coup_de_pouce: Diagonaliser une matrice symétrique ; penser à l'analyse en composantes principales.
+  correction: 'Vecteurs propres : axes ; diamètres $4\sqrt{\lambda_\pm}$ ; $M^2=2p+|l|+1$.'
+  solution:
+  - titre: Détail
+    texte: 'Angle : $\tan2\theta=2\sigma_{xy}/(\sigma_{xx}-\sigma_{yy})$. Pour un mode LG : $\langle r^2\rangle=(w^2/2)(2p+|l|+1)$.'

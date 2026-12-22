@@ -1,0 +1,122 @@
+id: "blocmbed_td06_ex02"
+intitule: |
+  Alimenter le « tableau des astuces et bonnes pratiques » et présenter une astuce à l'oral
+td: "blocmbed_td06"
+facultatif: false
+seance: 1
+cours_rattache:
+  - "protis.astuces"
+  - "protis.communication"
+metadonnees:
+  duree_estimee: "20 min par séance"
+  difficulte: 1
+  type_exercice: "Capitalisation collective"
+  indispensable: true
+enonce_intro: |
+  À la fin de chaque séance de la phase 1, chaque binôme ajoute au moins un
+  élément au « tableau des astuces et bonnes pratiques » commun à la promotion.
+  À la fin de la séance 1, chaque binôme présente une astuce à l'oral. Cet
+  exercice apprend à formuler un savoir-faire de façon réutilisable par les
+  autres.
+accroche_point_cours_essentiel:
+  - duree_introduction: "3 min"
+    titre: "Ce que j'aurais aimé savoir ce matin"
+    question_d_accroche: |
+      Quelle information auriez-vous voulu avoir avant de perdre 30 minutes sur un problème ?
+    texte: |
+      {\bf Une astuce bien formulée fait gagner du temps à toute la promotion} : elle décrit le symptôme, la cause, la solution et la preuve que ça marche.
+prerequis:
+  - titre: "Avoir rencontré un problème"
+    texte: "Une difficulté résolue pendant la séance."
+objectifs_pedagogiques_etudiants:
+  - titre: "Formuler une astuce réutilisable"
+    texte: "Contexte, symptôme, cause, remède, preuve."
+  - titre: "Présenter en 1 à 2 minutes"
+    texte: "Dire l'essentiel, montrer une trace."
+objectifs_pedagogiques_enseignants:
+  - titre: "Vérifier avant publication"
+    texte: |
+      Contrôler que l'astuce est exacte avant de l'ajouter au tableau commun : une astuce fausse se propage.
+  - titre: "Exemples pour amorcer"
+    texte: |
+      Si la salle hésite, projeter les exemples du cours (rebonds, couplage des entrées de la carte, marqueur de temps).
+point_cours:
+  - titre: "Structure d'une entrée du tableau"
+    texte: |
+      \begin{verbatim}
+      Titre       : court et cherchable
+      Contexte    : materiel, logiciel, version (ex. Mbed OS 6.17, Keil uVision)
+      Symptome    : ce qu'on observe
+      Cause       : ce qui l'explique (verifiee)
+      Astuce      : ce qu'il faut faire
+      Preuve      : mesure, capture, extrait de code
+      Limites     : quand l'astuce ne s'applique pas
+      Auteurs/date
+      \end{verbatim}
+  - titre: "Exemples d'astuces issues de la phase 1"
+    texte: |
+      \begin{itemize}
+        \item \textbf{Console muette} : vérifier que la vitesse (bauds) du terminal est celle du projet, puis appuyer sur Reset.
+        \item \textbf{Mesurer une instruction} : encadrer par une sortie à 1/0 et lire la largeur d'impulsion à l'oscilloscope.
+        \item \textbf{Valeur analogique toujours 0} : le résultat de \texttt{read()} est un \texttt{float} ; ne pas le ranger dans un \texttt{int}.
+        \item \textbf{Entrée BNC de la carte TUNIS} : couplage capacitif, une tension continue ne passe pas.
+        \item \textbf{Fichier \texttt{.bin} qui disparaît} : normal, c'est le téléversement.
+      \end{itemize}
+outils_informatiques:
+  - titre: "Format de l'oral"
+    texte: |
+      1 à 2 minutes : problème, cause, astuce, une trace à l'écran. Pas de diapositive obligatoire.
+validation_resultats:
+  - titre: "Contrôles"
+    texte: |
+      Une astuce est valide si un autre binôme peut l'appliquer sans vous poser de question.
+interpretation_physique:
+  - titre: "Pratique d'ingénieur"
+    texte: |
+      Les bases de connaissances d'équipe (wiki, retours d'expérience) reposent sur le même principe.
+liens_autres_disciplines:
+  - discipline: "Gestion de projet"
+    texte: "Capitalisation des retours d'expérience."
+  - discipline: "Communication"
+    texte: "Formuler un problème technique en peu de mots."
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Astuce vague"
+    texte: |
+      « Attention au câblage » n'apprend rien : préciser quoi, pourquoi, comment vérifier.
+  - titre: "Cause non vérifiée"
+    texte: "Ne pas publier une explication supposée."
+  - titre: "Doublons"
+    texte: "Lire le tableau avant d'ajouter."
+remarques_pedagogiques_conseils_animation:
+  - titre: "Tour de table de fin de séance"
+    texte: |
+      Chaque binôme lit son astuce en 1 minute ; la promotion peut compléter ou corriger.
+bilan:
+  - titre: "À retenir"
+    texte: |
+      Symptôme, cause vérifiée, astuce, preuve : une astuce est un petit protocole réutilisable.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Réécrire une astuce"
+    enonce: |
+      Réécrire « le programme ne marchait pas, j'ai redémarré » sous forme d'astuce exploitable.
+    correction: |
+      « Après téléversement, la LED ne clignote pas : appuyer sur Reset, puis au besoin débrancher/rebrancher l'USB. Cause : le programme ne démarre pas toujours à la fin du transfert. Preuve : le clignotement démarre après Reset. »
+questions:
+  - id: "q1"
+    enonce: |
+      Choisir une difficulté rencontrée en séance et la transformer en entrée du tableau.
+    coup_de_pouce: "Utiliser la structure titre/contexte/symptôme/cause/astuce/preuve."
+    correction: "Entrée complète et vérifiée."
+    solution:
+      - titre: "Entrée type"
+        texte: |
+          Exemple : titre « Compteur qui augmente de plus de 1 par appui » ; contexte : interruption sur le bouton ; symptôme : sauts du compteur ; cause : rebonds du contact, vérifiés à l'oscilloscope ; astuce : ignorer les fronts pendant 20 à 50 ms ; preuve : capture du bouton.
+  - id: "q2"
+    enonce: "Préparer une présentation orale d'une minute de cette astuce."
+    coup_de_pouce: "Une phrase pour le problème, une pour l'astuce, une trace."
+    correction: "Plan en trois temps."
+    solution:
+      - titre: "Plan"
+        texte: |
+          Problème (symptôme), explication (cause), solution (astuce) avec la capture ou l'extrait de code qui le prouve.

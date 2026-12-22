@@ -1,0 +1,646 @@
+# =============================================================================
+# FICHE D'ENCADREMENT DE TD - Méthodes numériques / Semestre 5 / Institut d'Optique
+# =============================================================================
+# Bloc : INTRO  (d'autres blocs suivront : dupliquer la structure "bloc" ci-dessous)
+#
+# Convention de nommage des fichiers fournis :
+#   - fichier "xxx0.py"  -> version ORIGINALE (donnée aux étudiants, avec défauts/bugs)
+#   - fichier "xxx.py"   -> version MODIFIÉE (corrigée / améliorée)
+#
+# ATTENTION : je n'ai que l'énoncé de l'exercice 1 (création de projet PyCharm).
+# Les exercices 2 à 6 ci-dessous sont DÉDUITS des fichiers .py fournis :
+# les numéros et titres sont à ajuster selon l'énoncé réel.
+#
+# Structure d'un exercice :
+#   - objectif / notions / durée
+#   - deroulement_attendu : ce que l'étudiant doit faire
+#   - points_de_vigilance : ce que l'encadrant doit surveiller
+#   - erreurs_frequentes  : erreurs classiques + diagnostic + remède
+#   - questions_a_poser   : questions socratiques pour faire réfléchir
+#   - remarques_encadrant : conseils de posture pédagogique
+# Pour les exercices de code : analyse_original (bugs) et analyse_modifie (qualité).
+# =============================================================================
+
+metadata:
+  cours: "Méthodes numériques"
+  semestre: 5
+  etablissement: "Institut d'Optique Graduate School (IOGS) / Université Paris-Saclay"
+  bloc: "Intro"
+  seance: 1
+  theme_seance: "Prise en main de l'IDE PyCharm : projet, interpréteur, exécution, débogage"
+  langue_du_code_fourni: "Docstrings et commentaires en français, identifiants en anglais"
+  version_fiche: "1.0"
+
+bloc:
+  nom: "Intro"
+  objectifs_du_bloc:
+    - "Savoir créer, configurer et exécuter un projet Python dans PyCharm."
+    - "Savoir lire un message d'erreur (traceback) et localiser un bug."
+    - "Utiliser le débogueur (points d'arrêt, pas à pas, inspection de variables)."
+    - "Identifier les mauvaises pratiques de programmation et les corriger."
+    - "Adopter des conventions : nommage explicite, docstrings, typage, PEP 8."
+  fil_rouge_pedagogique: >-
+    Les fichiers originaux (suffixe 0) contiennent volontairement des défauts
+    (logique inversée, import manquant, mutation involontaire de données, mauvais
+    échantillonnage). L'étudiant doit d'abord observer le symptôme, ensuite
+    formuler une hypothèse, enfin utiliser le débogueur pour la vérifier, plutôt
+    que corriger "au hasard".
+  prerequis_etudiants:
+    - "Notions de base de Python (variables, fonctions, boucles, listes)."
+    - "PyCharm installé (version Professional via licence étudiante Paris-Saclay, ou Community)."
+    - "Un interpréteur Python 3 disponible (Anaconda ou installation système)."
+  materiel_a_verifier_avant_la_seance:
+    - "PyCharm se lance sur les postes de la salle."
+    - "Un interpréteur Python 3 est détecté (sinon prévoir le chemin vers Anaconda)."
+    - "Les paquets numpy, matplotlib et scikit-learn sont installés (nécessaires aux exercices 3 et 5)."
+    - "Accès disque en écriture pour le dossier du projet (éviter les lecteurs réseau lents)."
+
+  exercices:
+
+    # =========================================================================
+    # EXERCICE 1 - Création d'un projet sous PyCharm  (énoncé fourni)
+    # =========================================================================
+    - id: "ex1"
+      titre: "Création d'un projet sous PyCharm"
+      notions: "Preparing Python - Work Flow | PyCharm IDE"
+      type: "prise en main de l'outil"
+      duree_estimee_min: 20
+      objectif: >-
+        Obtenir un projet PyCharm fonctionnel, associé à un interpréteur Python 3,
+        contenant un fichier main.py qui s'exécute sans erreur.
+
+      deroulement_attendu:
+        - "Lancer PyCharm puis File > New Project (ou bouton New Project)."
+        - "Renseigner Location : dossier du projet (un dossier dédié, vide)."
+        - "Interpréteur : choisir 'Previously configured' s'il existe déjà."
+        - "Sinon : Add Interpreter > Add Local Interpreter > System Interpreter, puis choisir un Python 3 (ex. distribution Anaconda 3)."
+        - "Cocher 'Create a main.py welcome script' puis cliquer sur Create."
+        - "Exécuter main.py (flèche verte ou Maj+F10) et constater l'affichage dans la console Run."
+
+      resultat_attendu: >-
+        Projet ouvert, interpréteur affiché en bas à droite de la fenêtre
+        (ex. 'Python 3.x'), fichier main.py exécuté et sortie visible dans l'onglet Run.
+
+      points_de_vigilance:
+        - "Le libellé des menus change selon la version de PyCharm (2024.x / 2025.x). Par exemple 'Add Interpreter' peut s'appeler 'Add New Interpreter' ou 'Python Interpreter'. Le principe reste identique : ne pas laisser les étudiants bloqués sur un mot."
+        - "Le chemin de Location ne doit idéalement pas contenir d'espaces, d'accents, ni se trouver dans OneDrive ou sur un lecteur réseau (lenteur, verrouillage de fichiers, problèmes d'indexation)."
+        - "Vérifier que chaque étudiant sait où se trouve son projet sur le disque (utile pour la suite des séances et pour rendre les fichiers)."
+        - "Ne pas laisser un étudiant créer un environnement virtuel s'il n'a pas compris pourquoi : l'énoncé annonce que les VENV viendront plus tard pour des projets plus complexes."
+        - "Vérifier la licence : la version Professional est gratuite avec l'adresse universitaire Paris-Saclay. La version Community n'inclut pas la gestion des notebooks Jupyter."
+
+      erreurs_frequentes:
+        - symptome: "Bandeau 'No Python interpreter configured for the project'"
+          cause: "Aucun interpréteur sélectionné à la création, ou projet ouvert depuis un dossier existant."
+          remede: "File > Settings > Project > Python Interpreter > Add Interpreter, puis sélectionner un Python 3."
+        - symptome: "Le System Interpreter ne liste aucune version"
+          cause: "Python ou Anaconda installé pour un autre utilisateur, ou non installé."
+          remede: "Chercher manuellement l'exécutable (python.exe ou dossier Anaconda). Si rien n'est installé, le signaler avant de perdre du temps."
+        - symptome: "ModuleNotFoundError: No module named 'numpy'"
+          cause: "Le paquet n'est pas installé dans l'interpréteur sélectionné (souvent un autre Python que celui où l'étudiant a fait pip install)."
+          remede: "Utiliser la fenêtre Python Packages de PyCharm ou 'python -m pip install numpy matplotlib scikit-learn' avec l'interpréteur du projet."
+        - symptome: "main.py ne s'exécute pas ou la console reste vide"
+          cause: "Mauvaise configuration d'exécution (Run Configuration) ou fichier non enregistré."
+          remede: "Clic droit sur le fichier > Run 'main'. Vérifier la configuration en haut à droite."
+        - symptome: "Le projet se crée dans le mauvais dossier (dossier imbriqué)"
+          cause: "L'étudiant a saisi un chemin déjà existant et PyCharm ajoute un sous-dossier."
+          remede: "Faire vérifier l'arborescence dans le panneau Project."
+
+      questions_a_poser:
+        - "Où PyCharm va-t-il chercher les bibliothèques quand vous écrivez 'import numpy' ?"
+        - "Quelle est la différence entre le projet PyCharm et l'interpréteur Python ?"
+        - "Que se passerait-il si deux projets avaient besoin de deux versions différentes d'une même bibliothèque ?"
+
+      remarques_encadrant: >-
+        C'est un exercice de mise en route : les incidents techniques sont
+        normaux et ne doivent pas être perçus comme un échec. Le but est que tout
+        le monde ait un environnement fonctionnel avant de passer aux exercices
+        de code. Circuler dans la salle dans les 10 premières minutes, car les
+        problèmes d'interpréteur bloquent tout le reste de la séance. Profitez de
+        cet exercice pour montrer les raccourcis utiles : Maj+F10 (exécuter),
+        Maj+F9 (déboguer), Ctrl+F8 (point d'arrêt), Alt+Entrée (correction
+        rapide), Ctrl+Alt+L (reformater le code).
+
+    # =========================================================================
+    # EXERCICE 2 - Recherche dichotomique (binary_search)   [numéro à confirmer]
+    # =========================================================================
+    - id: "ex2"
+      titre: "Recherche dichotomique récursive"
+      fichiers:
+        original: "binary_search0.py"
+        modifie: "binary_search.py"
+      type: "débogage + amélioration de la qualité du code"
+      duree_estimee_min: 25
+      notions_python: ["récursivité", "indices", "conditions", "docstring", "annotations de type"]
+      objectif: >-
+        Faire trouver à l'étudiant pourquoi une recherche dichotomique renvoie
+        -1 alors que la valeur est présente, le faire corriger avec le débogueur
+        puis lui faire améliorer la lisibilité du code.
+
+      sortie_attendue_apres_correction: "10 est présent à l'indice 3."
+      sortie_observee_original: "10 is not present in list  (résultat FAUX : 10 est bien à l'indice 3)"
+
+      analyse_original:
+        bug_principal:
+          localisation: "binary_search0.py, lignes des deux appels récursifs (branches elif et else)"
+          description: >-
+            Les deux branches sont inversées. Si arr[mid] < x, la cible est
+            dans la partie DROITE (indices mid+1 à high), mais le code cherche
+            à gauche (low à mid-1). L'inverse pour le else.
+          trace_avec_donnees: |
+            arr = [2, 3, 4, 10, 40], x = 10
+            appel 1 : low=0, high=4, mid=2, arr[2]=4 < 10 -> appelle (0, 1)   [devrait être (3, 4)]
+            appel 2 : low=0, high=1, mid=0, arr[0]=2 < 10 -> appelle (0, -1)
+            appel 3 : high < low -> renvoie -1
+          correctif: "Dans la branche arr[mid] < x : binary_search(arr, mid + 1, high, x) ; dans le else : binary_search(arr, low, mid - 1, x)."
+        defauts_de_lisibilite:
+          - "Noms courts et peu explicites : arr, low, high, x, mid."
+          - "Aucune docstring, aucun commentaire, aucune annotation de type."
+          - "Code exécuté au niveau module, sans garde 'if __name__ == \"__main__\"'."
+          - "Prérequis non documenté : la liste doit être TRIÉE, sinon le résultat est invalide sans erreur."
+
+      analyse_modifie:
+        correct: true
+        points_forts:
+          - "Logique corrigée : branche droite pour arr[mid] < target, branche gauche sinon."
+          - "Noms explicites (sorted_values, lower_index, upper_index, target, middle_index)."
+          - "Docstring au format numpydoc avec Parameters et Returns, précisant la valeur -1."
+          - "Annotations de type (list[int], int)."
+          - "Commentaires expliquant le raisonnement (liste triée => cible à droite/gauche)."
+        points_a_ameliorer:
+          - "Les variables globales sorted_values et target portent le même nom que le paramètre sorted_values de la fonction : PyCharm signale un 'shadowing' (masquage de nom). Bon prétexte pour parler de portée des variables."
+          - "Pas de garde 'if __name__ == \"__main__\"' : si le fichier est importé, la recherche s'exécute et affiche un résultat."
+          - "Pas de tests sur d'autres cas : valeur absente, première/dernière valeur, liste vide, liste à un élément."
+          - "Version récursive : limite de récursion en théorie (log2(n) reste très faible, donc sans risque en pratique). Une version itérative serait une bonne extension."
+          - "Mélange de langues : commentaires et messages en français, mais dans bubble_sort.py le print est en anglais ('Sorted list'). Uniformiser."
+        remarque_pedagogique: >-
+          Le calcul (lower + upper) // 2 est sûr en Python (entiers de taille
+          arbitraire). Dans des langages comme C ou Java, il peut déborder :
+          bon complément culturel, mais pas indispensable.
+
+      demarche_de_debogage_conseillee:
+        - "1. Exécuter le code original et constater le message 'not present' alors que 10 est dans la liste."
+        - "2. Poser un point d'arrêt sur la ligne 'mid = ...' (Ctrl+F8), lancer le débogueur (Maj+F9)."
+        - "3. Observer low, high, mid et arr[mid] à chaque appel dans le panneau Variables/Frames."
+        - "4. Faire remarquer que arr[mid]=4 < 10 mais que la recherche continue vers la gauche."
+        - "5. Faire formuler la règle : liste triée croissante, plus petit que la cible => chercher à droite."
+        - "6. Corriger, relancer, valider avec plusieurs cas de test."
+
+      erreurs_frequentes:
+        - symptome: "L'étudiant change la comparaison (< en >) au lieu d'inverser les appels"
+          consequence: "Le code renvoie un résultat correct sur cet exemple par chance, mais le sens de la logique reste faux."
+          remede: "Faire tester avec la valeur 2, la valeur 40 et une valeur absente comme 5."
+        - symptome: "L'étudiant trie la liste ou ajoute des print partout sans comprendre"
+          remede: "Reprendre avec le débogueur et l'arbre des appels récursifs sur papier."
+        - symptome: "Confusion entre les paramètres lower_index/upper_index et les valeurs de la liste"
+          remede: "Dessiner la liste avec ses indices 0 à 4 et surligner la zone de recherche à chaque appel."
+
+      cas_de_test_suggeres:
+        - {liste: "[2, 3, 4, 10, 40]", cible: 10, attendu: 3}
+        - {liste: "[2, 3, 4, 10, 40]", cible: 2, attendu: 0}
+        - {liste: "[2, 3, 4, 10, 40]", cible: 40, attendu: 4}
+        - {liste: "[2, 3, 4, 10, 40]", cible: 5, attendu: -1}
+        - {liste: "[]", cible: 1, attendu: -1}
+        - {liste: "[7]", cible: 7, attendu: 0}
+
+      questions_a_poser:
+        - "Pourquoi la liste doit-elle être triée pour que l'algorithme fonctionne ?"
+        - "Combien de comparaisons au maximum pour une liste de 1 000 000 d'éléments ? (environ 20)"
+        - "Quel est le rôle du cas de base 'upper_index < lower_index' ?"
+        - "Que se passe-t-il si la liste contient des doublons ? Quel indice est renvoyé ?"
+
+      remarques_encadrant: >-
+        Ne pas donner la solution immédiatement. Le bug est un classique : la
+        structure du code est bonne, mais les branches sont inversées. Insistez
+        sur le fait que le programme ne plante pas et affiche pourtant un résultat
+        faux : c'est le type de bug le plus dangereux. Encouragez à écrire des
+        cas de test avant de corriger.
+
+    # =========================================================================
+    # EXERCICE 3 - Tri à bulles (bubble_sort)   [numéro à confirmer]
+    # =========================================================================
+    - id: "ex3"
+      titre: "Tri à bulles"
+      fichiers:
+        original: "bubble_sort0.py"
+        modifie: "bubble_sort.py"
+      type: "débogage + amélioration de la qualité du code"
+      duree_estimee_min: 25
+      notions_python: ["boucles imbriquées", "échange de valeurs", "mutation de liste", "effets de bord"]
+      objectif: >-
+        Faire trouver pourquoi la liste est triée dans le mauvais ordre et
+        sensibiliser à la mutation en place des listes.
+
+      sortie_attendue_apres_correction: "Sorted list: [11, 12, 22, 25, 34, 64, 90]"
+      sortie_observee_original: "Sorted list: [90, 64, 34, 25, 22, 12, 11]  (ordre DÉCROISSANT)"
+
+      analyse_original:
+        bug_principal:
+          localisation: "bubble_sort0.py : condition 'if arr[j] < arr[j + 1]'"
+          description: >-
+            Le signe de comparaison est inversé : on échange quand l'élément de
+            gauche est plus PETIT, ce qui produit un tri décroissant. Le
+            commentaire '# Expected output: [11, 12, ..., 90]' dans le fichier
+            contredit la sortie réelle, ce qui sert d'indice pour l'étudiant.
+          correctif: "Remplacer '<' par '>'."
+        defauts_de_lisibilite:
+          - "Noms peu explicites : arr, n, i, j."
+          - "Aucune docstring, aucune annotation de type."
+          - "Aucun commentaire sur le rôle des deux boucles ni sur le 'n - i - 1'."
+
+      analyse_modifie:
+        correct: true
+        points_forts:
+          - "Comparaison correcte '>' : tri croissant."
+          - "Noms explicites (values, number_of_values, pass_number, index)."
+          - "Commentaires expliquant l'invariant : après chaque passage, le plus grand élément non placé est en fin de liste."
+          - "Docstring avec Parameters/Returns et annotation list[int] -> list[int]."
+        points_a_ameliorer:
+          - "Mutation en place : la fonction modifie la liste reçue ET la renvoie. La docstring dit 'Trie une liste...' et 'Returns list', ce qui laisse croire à une nouvelle liste. Conséquence dans le script : unsorted_values et sorted_values désignent le MÊME objet, donc unsorted_values est aussi triée après l'appel (aliasing). Solutions : travailler sur une copie (values.copy()) ou documenter clairement que la liste est modifiée en place et ne rien renvoyer, comme list.sort()."
+          - "Pas d'arrêt anticipé : si aucun échange n'a lieu pendant une passe, la liste est déjà triée. Ajouter un booléen 'swapped' améliore le cas favorable (O(n) au lieu de O(n²))."
+          - "Message affiché en anglais ('Sorted list:') alors que le reste est en français."
+          - "Le nom sorted_values pour le résultat est trompeur si la fonction modifie l'entrée."
+          - "Pas de garde 'if __name__ == \"__main__\"'."
+          - "Complexité en O(n²) non mentionnée. Comparer avec sorted() ou list.sort() (Timsort, O(n log n)) serait pédagogique."
+
+      demarche_de_debogage_conseillee:
+        - "1. Exécuter et comparer la sortie avec le commentaire 'Expected output'."
+        - "2. Mettre un point d'arrêt dans la boucle interne et suivre la liste après chaque échange."
+        - "3. Demander à l'étudiant : 'Quel élément remonte en fin de liste à la fin de la première passe ?' (attendu : 90, le plus grand ; dans l'original c'est 11, le plus petit, qui est envoyé à la fin)."
+        - "4. Faire corriger le sens de la comparaison et vérifier."
+        - "5. Poser le problème de l'aliasing : afficher unsorted_values après l'appel."
+
+      erreurs_frequentes:
+        - symptome: "L'étudiant inverse la liste avec .reverse() ou [::-1] pour 'corriger'"
+          remede: "Cela masque le bug sans le corriger. Demander de corriger l'algorithme lui-même."
+        - symptome: "Remplacement de '<' par '<=' ou '>='"
+          consequence: "Le résultat reste faux (>=) ou perd la stabilité du tri (échanges inutiles d'éléments égaux)."
+          remede: "Tester avec des doublons, par exemple [3, 1, 3, 2]."
+        - symptome: "Confusion sur la borne 'n - i - 1'"
+          remede: "Faire dessiner l'état de la liste après chaque passe : la fin de liste est déjà triée, inutile de la reparcourir. Le '-1' évite de sortir de la liste avec j + 1."
+
+      cas_de_test_suggeres:
+        - {liste: "[64, 34, 25, 12, 22, 11, 90]", attendu: "[11, 12, 22, 25, 34, 64, 90]"}
+        - {liste: "[]", attendu: "[]"}
+        - {liste: "[1]", attendu: "[1]"}
+        - {liste: "[3, 1, 3, 2]", attendu: "[1, 2, 3, 3]"}
+        - {liste: "[5, 4, 3, 2, 1]", attendu: "[1, 2, 3, 4, 5]", commentaire: "pire cas"}
+        - {liste: "[1, 2, 3, 4, 5]", attendu: "[1, 2, 3, 4, 5]", commentaire: "déjà triée, cas favorable"}
+
+      questions_a_poser:
+        - "Pourquoi la fonction peut-elle modifier la liste sans que l'on ait besoin de la renvoyer ?"
+        - "Que vaut unsorted_values après l'appel ? Pourquoi ?"
+        - "Combien de comparaisons fait cet algorithme sur une liste de n éléments ?"
+        - "Comment savoir qu'on peut arrêter avant la fin des passes ?"
+
+      remarques_encadrant: >-
+        Le bug est simple à trouver, mais c'est l'occasion d'aborder un sujet
+        plus subtil : la mutation des objets Python passés en argument. C'est
+        une source de bugs fréquente qui réapparaît dans l'exercice sur la
+        régression linéaire. Ne pas trop insister sur l'algorithme lui-même
+        (pas efficace, surtout pédagogique).
+
+    # =========================================================================
+    # EXERCICE 4 - Premier script : signal sinusoïdal (first_try)   [numéro à confirmer]
+    # =========================================================================
+    - id: "ex4"
+      titre: "Génération et affichage d'un signal sinusoïdal (mauvaises pratiques)"
+      fichiers:
+        original: "first_try0.py"
+        modifie: "first_try.py"
+      type: "premier exemple scientifique + refactoring"
+      duree_estimee_min: 35
+      notions_python: ["import", "numpy", "matplotlib", "fonctions", "docstring", "échantillonnage", "constantes"]
+      objectif: >-
+        À partir d'un code volontairement mal écrit (l'en-tête du fichier
+        l'annonce : 'This code shows bad programming behaviors'), faire
+        identifier les défauts de programmation ET l'erreur physique de
+        l'échantillonnage.
+
+      sortie_observee_original: |
+        Le script affiche d'abord 101 valeurs puis plante :
+        NameError: name 'plt' is not defined  (ligne plt.figure())
+      sortie_attendue_apres_correction: |
+        Amplitude : 20
+        Fréquence : 850 Hz
+        Nombre de points : 10001
+        + une figure montrant environ 8,5 périodes de sinusoïde sur 10 ms.
+
+      analyse_original:
+        bugs:
+          - id: "B1"
+            titre: "Import manquant de matplotlib"
+            description: "'plt' est utilisé mais 'import matplotlib.pyplot as plt' est absent : NameError. Noter que le print(r1) s'exécute AVANT l'erreur, donc l'étudiant voit 101 valeurs puis le plantage."
+            correctif: "Ajouter 'import matplotlib.pyplot as plt' et, si besoin, installer le paquet."
+          - id: "B2"
+            titre: "Échantillonnage physiquement absurde (le plus important pédagogiquement)"
+            description: >-
+              time = linspace(0, 50, 101) donne un pas de 0,5 s, donc une fréquence
+              d'échantillonnage de 2 Hz, pour un signal de 850 Hz. Le critère de
+              Nyquist-Shannon (fe > 2 x f = 1700 Hz) est massivement violé.
+              La courbe tracée est un artefact (repliement de spectre / aliasing) et
+              ne ressemble en rien à une sinusoïde de 850 Hz.
+            verification_effectuee: >-
+              Avec pi exact, tous les échantillons tombent (à 1e-9 près) sur des
+              multiples de la période : le signal vaudrait ~0 partout. C'est
+              uniquement l'approximation 3.14 qui produit un signal non nul
+              d'amplitude 20 (voir B3) : deux erreurs qui se combinent pour
+              fabriquer une courbe qui a l'air plausible.
+            correctif: "Choisir une fenêtre temporelle courte (0 à 10 ms) et beaucoup de points : linspace(0, 0.01, 10001) donne un pas de 1 microseconde, soit fe = 1 MHz."
+          - id: "B3"
+            titre: "Approximation 3.14 de pi"
+            description: "L'utilisation de 3.14 introduit une erreur relative d'environ 5e-4 sur la phase, qui devient énorme quand 2 pi f t est grand."
+            correctif: "Utiliser np.pi."
+        defauts_de_programmation:
+          - "Noms de fonction et variables non explicites : fonctionA, a, b, c, a1, b1, c1, r1. Impossible de savoir que c est le temps ou b la fréquence."
+          - "Alias 'nu' au lieu de la convention 'np' pour numpy."
+          - "Pas de docstring, pas d'annotation de type, pas d'unités."
+          - "print(r1) sur 101 valeurs : peu informatif."
+          - "Aucun libellé d'axe, titre ou grille sur la figure."
+          - "Absence de constante nommée : 2*3.14 est une valeur magique."
+
+      analyse_modifie:
+        correct: true
+        points_forts:
+          - "Import de numpy (alias np), numpy.typing et matplotlib.pyplot : complet."
+          - "Fonction generate_sine_signal avec noms explicites, docstring, annotations npt.NDArray[np.float64]."
+          - "np.pi à la place de 3.14."
+          - "Échantillonnage cohérent : 10001 points de 0 à 10 ms, soit 8,5 périodes visibles et un pas de 1 microseconde."
+          - "Code exécutable protégé par 'if __name__ == \"__main__\"'."
+          - "Affichage des paramètres (amplitude, fréquence, nombre de points) et figure avec axes libellés, titre et grille."
+        points_a_ameliorer:
+          - "Résidu : la ligne 'numpy_matplotlib = \"\"\"python -m pip install numpy matplotlib\"\"\"' est une chaîne inutilisée placée au milieu du code. Elle sert visiblement d'aide-mémoire pour l'installation. À remplacer par un commentaire ou un fichier requirements.txt (le mentionner : c'est un bon moment pour introduire cette notion)."
+          - "L'en-tête d'origine (auteur, date de création, mention du caractère volontairement mauvais du code) a été supprimé : conserver l'attribution des auteurs du sujet si le fichier est redistribué."
+          - "L'en-tête '# -*- coding: utf-8 -*-' est superflu en Python 3 mais inoffensif."
+          - "Les paramètres physiques (amplitude, frequency, durée, nombre de points) pourraient être calculés à partir de la fréquence d'échantillonnage : par exemple fe = 100 * f puis N = fe * durée, pour que l'étudiant relie le nombre de points à la physique."
+          - "La fréquence est passée sans unité dans le code : les noms frequency_hz et time_s sont une bonne pratique en physique."
+          - "Mélange de langues : docstring de module en anglais, docstrings de fonctions en français."
+          - "Le nom de variable 'time' est raisonnable ici, mais entrerait en conflit avec le module standard 'time' si celui-ci était importé."
+
+      demarche_de_debogage_conseillee:
+        - "1. Exécuter l'original : lire le traceback, repérer 'NameError' et la ligne concernée."
+        - "2. Corriger l'import puis relancer : constater que la courbe est bizarre."
+        - "3. Faire calculer le pas de temps : time[1] - time[0] = 0.5 s. Demander : 'Combien de points par période pour un signal de 850 Hz ?' (période = 1,18 ms, donc 0,002 point par période)."
+        - "4. Faire tester np.pi à la place de 3.14 et observer que le signal devient quasi nul : cela illustre bien qu'on avait deux erreurs qui se compensaient visuellement."
+        - "5. Corriger la fenêtre temporelle et le nombre de points."
+        - "6. Refactorer (noms, docstring) et valider visuellement le nombre de périodes."
+
+      erreurs_frequentes:
+        - symptome: "Corriger seulement l'import et considérer que c'est fini"
+          remede: "Demander : 'Cette courbe est-elle celle d'une sinusoïde à 850 Hz ? Combien de périodes voyez-vous ?'"
+        - symptome: "Augmenter le nombre de points sans changer la durée (linspace(0, 50, 100001))"
+          consequence: "Le pas devient 0,5 ms : fe = 2 kHz, à peine supérieur à Nyquist (1,7 kHz) : la courbe reste très déformée."
+          remede: "Faire comprendre que ce qui compte est le pas d'échantillonnage, pas seulement le nombre de points."
+        - symptome: "Inversion des arguments (frequency, time) dans l'appel de la fonction"
+          remede: "Utiliser des arguments nommés : generate_sine_signal(amplitude=..., frequency=..., time=...)."
+        - symptome: "Fenêtre matplotlib qui n'apparaît pas ou se ferme immédiatement"
+          cause: "Backend matplotlib non interactif, ou plt.show() absent."
+          remede: "Vérifier plt.show() et, dans PyCharm, la case 'Show plots in tool window' (SciView) dans Settings."
+
+      cas_de_test_suggeres:
+        - "amplitude=20, frequency=850, durée 10 ms : environ 8,5 périodes."
+        - "Vérifier que le maximum du signal est proche de 20."
+        - "Doubler la fréquence et vérifier que le nombre de périodes double."
+
+      questions_a_poser:
+        - "Quelle est la période du signal ? Combien de périodes voulez-vous voir ?"
+        - "Quelle fréquence d'échantillonnage minimale faut-il ? Quelle valeur prendre en pratique ? (Nyquist : > 2f, en pratique 10 à 100 échantillons par période.)"
+        - "Que se passe-t-il quand on sous-échantillonne ? Avez-vous déjà vu ce phénomène (roues de voiture au cinéma) ?"
+        - "Pourquoi est-il préférable de nommer une variable 'frequency' plutôt que 'b' ?"
+        - "Pourquoi utiliser np.pi plutôt que 3.14 ?"
+
+      remarques_encadrant: >-
+        C'est l'exercice le plus riche du bloc : il mêle bug Python (import),
+        bug de physique (aliasing) et mauvaises pratiques. Attention à ne pas
+        s'arrêter à l'erreur visible (NameError) : la vraie leçon est que le
+        code, une fois corrigé côté syntaxe, produit encore un résultat faux
+        mais d'apparence plausible. Les étudiants de l'Institut d'Optique ont
+        déjà des bases en traitement du signal : s'appuyer dessus.
+
+    # =========================================================================
+    # EXERCICE 5 - Régression linéaire et bruit (linear_regression_and_noise)   [numéro à confirmer]
+    # =========================================================================
+    - id: "ex5"
+      titre: "Régression linéaire sur données bruitées"
+      fichiers:
+        original: "linear_regression_and_noise0.py"
+        modifie: "linear_regression_and_noise.py"
+      type: "débogage avancé + refactoring"
+      duree_estimee_min: 40
+      notions_python: ["numpy", "matplotlib (figure/axes)", "scikit-learn", "mutation en place", "portée des variables", "reproductibilité"]
+      objectif: >-
+        Comprendre pourquoi les graphiques ne montrent pas ce qui est annoncé
+        (points bruités absents, bruit qui s'accumule) et corriger deux bugs
+        subtils liés à la modification de tableaux.
+
+      sortie_attendue_apres_correction: >-
+        Une figure de 6 sous-graphiques (2 x 3) : à chaque niveau de bruit, un
+        nuage de points bruités autour de la droite y = 2,5x - 4,2 et une droite
+        de régression dont l'équation affichée s'écarte d'autant plus des vraies
+        valeurs (2,5 et -4,2) que le bruit est fort.
+      sortie_observee_original: >-
+        7 figures séparées. Sur chacune, les 'points bruités' sont EXACTEMENT
+        sur la droite de régression (ce ne sont pas les données, mais les
+        prédictions). La droite est parfaite quel que soit le bruit.
+
+      analyse_original:
+        bugs:
+          - id: "B1"
+            titre: "Réaffectation de y avant le tracé : les points affichés sont les prédictions"
+            localisation: "Ligne 'y = model.predict(x_reshaped)' puis plt.scatter(x, y, ...) et plt.plot(x, y, ...)"
+            description: >-
+              La variable locale y (données bruitées) est écrasée par les
+              prédictions du modèle. Ensuite, scatter(x, y) et plot(x, y) tracent
+              la MÊME chose : points et droite se superposent parfaitement, alors
+              que la légende annonce 'Noisy data'. Le graphique est trompeur.
+            correctif: "Conserver les données bruitées dans une variable distincte (y_noisy) et stocker les prédictions dans y_predicted."
+          - id: "B2"
+            titre: "Modification en place de la variable globale y : le bruit s'accumule d'un appel à l'autre"
+            localisation: "Ligne 'y += noise'"
+            description: >-
+              Avec un tableau numpy, '+=' modifie l'objet en place (contrairement
+              à 'y = y + noise' qui crée un nouvel objet). Le tableau global y
+              est donc modifié à chaque appel de la fonction. Le niveau de bruit
+              réel du n-ième graphique est la somme de tous les bruits précédents
+              (en écart-type : racine de la somme des carrés). Avec les niveaux
+              [0.5, 1, 2, 3, 5, 7, 10], le dernier graphique porte un bruit
+              cumulé théorique d'environ 13,7 alors que le titre affiche 10.
+            verification_effectuee: "Simulé : écart-type du bruit cumulé observé d'environ 11 (aléatoire), théorique 13,7."
+            correctif: "Ne pas modifier l'argument : y_noisy = y + noise."
+          - id: "B3"
+            titre: "Effets de bord dus aux variables globales"
+            description: "Comme la fonction reçoit y par référence, elle modifie la donnée de l'appelant. C'est la même famille de problème que l'aliasing dans le tri à bulles."
+        defauts_de_conception:
+          - "Une figure par niveau de bruit (7 fenêtres) : comparaison difficile. Utiliser plt.subplots et une grille."
+          - "Le formatage '.format()' est ancien : préférer les f-strings."
+          - "Pas de docstring ni d'annotation de type."
+          - "Commentaire final tronqué ('y = 2.5 * x - 4.2  #')."
+          - "La fonction gère à la fois calcul (bruit, régression) et affichage : responsabilités mélangées."
+
+      analyse_modifie:
+        correct: true
+        points_forts:
+          - "y_noisy = y + noise : le tableau d'origine n'est plus modifié (bug B2 corrigé)."
+          - "Variables distinctes y_noisy et y_predicted (bug B1 corrigé) : nuage de points et droite se distinguent."
+          - "Utilisation d'un axe passé en paramètre (ax) : la fonction se compose avec plt.subplots, très bonne pratique matplotlib."
+          - "Grille 2 x 3 avec axes.ravel() : comparaison immédiate des niveaux de bruit."
+          - "Docstring complète avec Parameters."
+          - "np.random.seed(0) pour la reproductibilité."
+          - "Le niveau 10 a été retiré (7 niveaux -> 6) pour remplir la grille 2 x 3 : choix à valider, mais cohérent avec la mise en page."
+        points_a_ameliorer:
+          - "Annotations de type absentes, contrairement aux autres fichiers modifiés (binary_search, bubble_sort, first_try) : incohérence de style."
+          - "np.random.seed(0) est l'ancienne API. Préférer rng = np.random.default_rng(0) puis rng.normal(...), recommandée par numpy et qui évite l'état global."
+          - "Comparaison de niveaux de bruit biaisée : chaque niveau tire un nouvel aléa. Une meilleure démarche est de tirer un bruit normalisé UNE fois, puis de le multiplier par noise_level, pour que seule l'amplitude change entre les graphiques."
+          - "Le titre et la légende répètent 'Bruit = ...' : redondant."
+          - "Le script principal n'est pas protégé par 'if __name__ == \"__main__\"'."
+          - "Les variables globales x et y ont les mêmes noms que les paramètres de la fonction (shadowing, sans conséquence ici)."
+          - "L'équation affichée n'est pas comparée aux vraies valeurs (2,5 et -4,2). Ajouter cette comparaison (erreur sur la pente et l'ordonnée à l'origine) ou le coefficient R² donnerait un vrai sens quantitatif à l'exercice."
+          - "scikit-learn est une dépendance lourde pour une simple droite : np.polyfit(x, y_noisy, 1) donne le même résultat. À mentionner comme alternative."
+          - "Dépendance à documenter : scikit-learn (à mettre dans requirements.txt)."
+
+      demarche_de_debogage_conseillee:
+        - "1. Exécuter l'original : constater que les points sont sur la droite. Demander : 'Avec du bruit à 7, est-ce plausible ?'"
+        - "2. Poser un point d'arrêt juste après 'y = model.predict(...)' et inspecter y : ce sont des valeurs parfaitement alignées."
+        - "3. Faire identifier la réaffectation de y et la corriger avec des noms distincts."
+        - "4. Inspecter y dans la console de débogage AVANT et APRÈS chaque appel de la fonction : constater que le tableau global évolue (id(y) identique, valeurs qui changent)."
+        - "5. Remplacer 'y += noise' par 'y_noisy = y + noise' et confirmer que y global reste inchangé."
+        - "6. Passer à plt.subplots pour comparer les niveaux de bruit."
+
+      erreurs_frequentes:
+        - symptome: "Correction du bug B1 uniquement"
+          consequence: "Les points sont désormais bruités, mais le bruit s'accumule encore. C'est difficile à voir à l'oeil nu."
+          remede: "Demander de vérifier que y n'a pas changé après l'appel (np.allclose(y, 2.5*x - 4.2))."
+        - symptome: "Remplacer 'y += noise' par 'y = y + noise' sans renommer"
+          consequence: "Le bug B2 disparaît (nouvel objet local) mais B1 reste possible et la lisibilité est faible."
+          remede: "Introduire le nom y_noisy."
+        - symptome: "Confusion entre '+=' et '= +' pour les listes et les tableaux numpy"
+          remede: "Faire une petite démonstration : a = np.zeros(3); b = a; b += 1; print(a)."
+        - symptome: "Erreur sur reshape(-1, 1)"
+          cause: "scikit-learn attend des données X de forme (n_échantillons, n_caractéristiques)."
+          remede: "Faire afficher x.shape avant et après le reshape."
+        - symptome: "ImportError sur sklearn"
+          cause: "Le paquet s'installe sous le nom 'scikit-learn' (pip install scikit-learn) mais s'importe sous 'sklearn'."
+
+      cas_de_test_suggeres:
+        - "Bruit nul : la droite de régression doit retrouver exactement pente 2,5 et ordonnée -4,2."
+        - "Vérifier que y global est inchangé après un appel de la fonction."
+        - "Augmenter fortement le nombre de points (20 -> 2000) : les coefficients estimés se rapprochent des vraies valeurs même avec beaucoup de bruit."
+
+      questions_a_poser:
+        - "Pourquoi les points bruités coïncident-ils avec la droite dans le graphique original ?"
+        - "Le bruit du dernier graphique est-il réellement de 10 ? Comment le vérifier ?"
+        - "Quelle différence y a-t-il entre 'y += noise' et 'y = y + noise' pour un tableau numpy ?"
+        - "Comment évoluent pente et ordonnée estimées avec le niveau de bruit ? Comment l'incertitude dépend-elle du nombre de points ?"
+        - "Pourquoi fixer une graine aléatoire (seed) ? Quand est-ce utile, quand est-ce trompeur ?"
+
+      remarques_encadrant: >-
+        C'est l'exercice le plus difficile du bloc : les deux bugs sont subtils
+        et ne produisent aucune erreur d'exécution. Le premier saute aux yeux
+        (les points sont sur la droite), le second est invisible sans inspecter
+        les variables : c'est l'occasion idéale pour valoriser le débogueur.
+        Laisser les étudiants chercher au moins 10 minutes avant de donner des
+        indices. Le prolongement scientifique (biais/variance de l'estimation
+        en fonction du bruit) fait le lien avec les futurs cours de traitement
+        de données.
+
+    # =========================================================================
+    # EXERCICE 6 - Somme des éléments d'une liste (sum_list_elements)   [numéro à confirmer]
+    # =========================================================================
+    - id: "ex6"
+      titre: "Somme des éléments d'une liste"
+      fichiers:
+        original: "sum_list_elements0.py"
+        modifie: "(non fourni : aucune version modifiée transmise)"
+      type: "débogage"
+      duree_estimee_min: 15
+      notions_python: ["slicing", "boucle for", "range(len(...))", "fonction sum()"]
+      objectif: "Trouver pourquoi la somme affichée est 10 au lieu de 15, avec le débogueur."
+
+      sortie_attendue_apres_correction: "Sum of elements = 15"
+      sortie_observee_original: "Sum of elements = 10"
+
+      analyse_original:
+        bug_principal:
+          localisation: "Appel : sum_list_elements(sample_list[:-1])"
+          description: >-
+            La fonction est correcte. Le bug est dans l'APPEL : le slice [:-1]
+            retire le dernier élément (5), donc on somme [1, 2, 3, 4] = 10. Le
+            commentaire du fichier ('Expected output: 15') contredit la sortie.
+          correctif: "Appeler la fonction avec sample_list."
+        remarque_de_style:
+          - "La boucle 'for i in range(len(my_list))' avec indexation est non idiomatique. Version pythonique : 'for value in my_list: total += value', ou simplement 'sum(my_list)'."
+          - "Aucune docstring ni annotation de type."
+          - "Le nom my_list est peu informatif (values, numbers...)."
+
+      demarche_de_debogage_conseillee:
+        - "1. Poser un point d'arrêt à l'intérieur de la fonction et regarder la valeur de my_list dans le panneau Variables : [1, 2, 3, 4]."
+        - "2. Remonter dans la pile d'appels (Frames) jusqu'à l'appel pour voir que l'argument est sample_list[:-1]."
+        - "3. Insister : le bug n'est pas dans la fonction testée mais dans son utilisation."
+
+      erreurs_frequentes:
+        - symptome: "L'étudiant modifie le corps de la fonction (range(len(my_list) + 1), etc.)"
+          consequence: "Provoque un IndexError ou fausse la fonction."
+          remede: "Faire vérifier la fonction seule avec un appel direct sur [1, 2, 3, 4, 5]."
+
+      questions_a_poser:
+        - "Où peut se situer un bug : dans la fonction ou dans son appel ? Comment le savoir ?"
+        - "Que fait [:-1] ? Que renverraient [1:] et [::-1] ?"
+        - "Comment réécrire la fonction en une ligne ?"
+
+      remarques_encadrant: >-
+        Exercice court, utile comme échauffement au débogueur : il montre
+        qu'un programme peut contenir une fonction juste et une erreur dans
+        l'appel. Comme il n'y a pas de version modifiée dans les fichiers
+        transmis, m'envoyer votre version corrigée si vous voulez que je
+        complète la partie 'analyse_modifie'.
+
+  # ===========================================================================
+  # SYNTHÈSE DU BLOC
+  # ===========================================================================
+  synthese_du_bloc:
+    recapitulatif_des_bugs:
+      - {exercice: "ex2", fichier: "binary_search0.py", type_de_bug: "logique inversée (branches gauche/droite)", visible: "résultat faux sans erreur"}
+      - {exercice: "ex3", fichier: "bubble_sort0.py", type_de_bug: "opérateur de comparaison inversé", visible: "ordre décroissant"}
+      - {exercice: "ex4", fichier: "first_try0.py", type_de_bug: "import manquant + échantillonnage incorrect + approximation de pi", visible: "NameError, puis courbe fausse"}
+      - {exercice: "ex5", fichier: "linear_regression_and_noise0.py", type_de_bug: "réaffectation de variable + modification en place", visible: "graphique trompeur, bruit cumulé invisible"}
+      - {exercice: "ex6", fichier: "sum_list_elements0.py", type_de_bug: "mauvais argument à l'appel (slice)", visible: "10 au lieu de 15"}
+    fil_conducteur:
+      - "Un programme qui ne plante pas peut quand même être faux : toujours comparer avec un résultat attendu."
+      - "Le débogueur (point d'arrêt, inspection de variables, pile d'appels) est plus efficace que les print."
+      - "Les noms explicites, les docstrings et les annotations de type facilitent la détection des bugs."
+      - "Mutation en place et effets de bord : sujet transversal (tri à bulles, régression)."
+      - "Le code doit être validé aussi sur le plan physique/scientifique (échantillonnage, ordre de grandeur), pas seulement sur le plan syntaxique."
+    checklist_fin_de_seance:
+      - "Chaque étudiant a un projet PyCharm fonctionnel avec un interpréteur valide."
+      - "Chaque étudiant sait poser un point d'arrêt et lire les variables."
+      - "Les paquets numpy, matplotlib et scikit-learn sont installés dans l'interpréteur du projet."
+      - "Les étudiants savent expliquer la différence entre erreur d'exécution et erreur de logique."
+    incohérences_de_style_a_signaler_ou_harmoniser:
+      - "Langue : docstrings en français, mais certains messages (Sorted list:) et l'en-tête de first_try.py en anglais."
+      - "Annotations de type présentes dans binary_search, bubble_sort et first_try, absentes dans linear_regression_and_noise."
+      - "Garde 'if __name__ == \"__main__\"' présente uniquement dans first_try.py."
+      - "Chaîne 'numpy_matplotlib' résiduelle dans first_try.py."
+
+    prolongements_possibles:
+      - "Ajouter des tests unitaires (pytest ou assert) pour binary_search et bubble_sort."
+      - "Introduire requirements.txt et les environnements virtuels (annoncés dans l'énoncé pour plus tard)."
+      - "Comparer les temps d'exécution du tri à bulles et de sorted() avec time.perf_counter."
+      - "Tracer la FFT du signal de first_try pour visualiser l'aliasing."
+      - "Étudier l'erreur d'estimation de la pente en fonction du bruit et du nombre de points."
+
+# =============================================================================
+# MODÈLE POUR LES PROCHAINS BLOCS (à dupliquer)
+# =============================================================================
+# bloc:
+#   nom: "..."
+#   objectifs_du_bloc: []
+#   exercices:
+#     - id: "exN"
+#       titre: ""
+#       fichiers: {original: "", modifie: ""}
+#       objectif: ""
+#       analyse_original: {bug_principal: {}, defauts_de_lisibilite: []}
+#       analyse_modifie: {points_forts: [], points_a_ameliorer: []}
+#       demarche_de_debogage_conseillee: []
+#       erreurs_frequentes: []
+#       questions_a_poser: []
+#       remarques_encadrant: ""

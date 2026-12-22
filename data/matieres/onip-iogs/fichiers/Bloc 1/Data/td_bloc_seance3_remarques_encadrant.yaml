@@ -1,0 +1,267 @@
+# =============================================================================
+# FICHE D'ENCADREMENT DE TD - Outils Numériques pour l'Ingénieur·e en Physique
+# =============================================================================
+# Bloc : SÉANCE 3 (FFT 1D, meshgrid, tramage 2D, FFT2D)
+# Sujet source : 5N-ONIP-bloc1_sujet_1_fr.pdf (LEnsE / IOGS), sections
+# "Séance 3" reproduites intégralement dans les champs 'enonce' ci-dessous.
+#
+# Comme pour la séance 2, il n'y a pas de fichier de départ fourni : chaque
+# exercice est une création. Le champ 'fichier_correction' pointe vers le
+# script Python que j'ai écrit et testé.
+# =============================================================================
+
+metadata:
+  cours: "Outils Numériques pour l'Ingénieur·e en Physique (ONIP)"
+  code_cours: "5N-028-SCI / ONIP-1"
+  etablissement: "Institut d'Optique Graduate School (IOGS) / Université Paris-Saclay"
+  bloc: "Séance 3"
+  seance: 3
+  theme_seance: "Transformée de Fourier 1D et 2D, meshgrid, tramage 2D"
+  source_sujet: "https://lense.institutoptique.fr/ressources/Annee1/ONIP/onip_b1_python/5N-ONIP-bloc1_sujet_1_fr.pdf"
+  version_fiche: "1.0"
+
+bloc:
+  nom: "Séance 3"
+  objectifs_du_bloc:
+    - "Calculer et interpréter la FFT d'un signal 1D (module, parties réelle/imaginaire, fftshift, axe des fréquences)."
+    - "Comprendre l'intérêt de meshgrid pour générer des matrices 2D sans boucle explicite."
+    - "Générer une trame 2D sinusoïdale orientée selon un angle quelconque."
+    - "Calculer et interpréter une FFT 2D."
+  prerequis_etudiants:
+    - "Séance 2 validée : vecteurs Numpy, fonctions, matplotlib, notion de vectorisation."
+    - "Notion de sinusoïde, période, fréquence, critère de Nyquist (vues en séances 1 et 2)."
+
+  exercices:
+
+    # =========================================================================
+    # EXERCICE 1 - Transformée de Fourier
+    # =========================================================================
+    - id: "s3ex1"
+      titre: "Transformée de Fourier"
+      notions: "Functions | Numpy Basics - Using Vectors | Matplotlib Basics - Scientist figure | FFT - Calculate the FFT of a signal"
+      fichier_correction: "seance3/ex1_fft.py"
+      duree_estimee_min: 45
+      enonce: |
+        1. Créer une fonction générant une sinusoïde (amplitude, fréquence,
+           vecteur temps en paramètres).
+        2. Générer un signal sinusoïdal de fréquence 200 Hz, période
+           d'échantillonnage 300 µs, sur un intervalle de temps de 0.1 s.
+        3. Afficher ce signal.
+        4. Calculer la TF discrète du signal (algorithme FFT).
+        5. Afficher le résultat (parties réelle et imaginaire). Titre,
+           axes, légende. Préciser le rôle de np.fft.fftshift().
+        6. Reconstruire l'axe des fréquences.
+        7. Afficher le module de la TF discrète. Est-ce le résultat voulu ?
+
+      solution_resumee:
+        - "generate_sine_signal(amplitude, frequency, time_vector) = amplitude * np.sin(2*pi*frequency*time_vector)"
+        - "time_vector = np.arange(0, 0.1, 300e-6) -> N=334 points (vérifié à l'exécution ; peut varier de 1 point selon les arrondis flottants)."
+        - "TF = np.fft.fft(signal) ; np.fft.fftshift(TF) recentre la fréquence nulle au milieu du tableau (par défaut, fft renvoie d'abord les fréquences positives croissantes puis les négatives croissantes, le zéro étant donc en tout début de tableau)."
+        - "freq_axis = np.fft.fftshift(np.fft.fftfreq(N, d=Te)) : DOIT recevoir exactement le même fftshift que TF pour rester aligné."
+        - "Module de la TF : deux pics symétriques détectés à environ ±200 Hz (pic exact mesuré à l'exécution : -199.6 Hz, à la résolution fréquentielle près de 1/durée = 10 Hz)."
+
+      points_de_vigilance:
+        - "fftshift doit être appliqué IDENTIQUEMENT à TF et à l'axe des fréquences (fftfreq), sinon les deux courbes ne sont plus alignées indice par indice."
+        - "La résolution fréquentielle du spectre est 1/durée (ici 10 Hz), PAS liée au nombre de points ni à Te seul : un point de confusion fréquent chez les étudiants."
+        - "Un signal réel (non complexe) a toujours un spectre symétrique par rapport à 0 Hz : les DEUX pics (+200 Hz et -200 Hz) sont le résultat normal et attendu, pas une erreur."
+        - "L'amplitude de la TF brute est proportionnelle à N (nombre de points), pas directement comparable à l'amplitude du signal temporel sans normalisation (division par N, hors programme strict de cet exercice mais bonne remarque de niveau supérieur)."
+
+      erreurs_frequentes:
+        - symptome: "Appliquer fftshift à TF mais pas à freq_axis (ou l'inverse)"
+          consequence: "Le pic semble apparaître à une fréquence incorrecte sur le graphique."
+          remede: "Vérifier explicitement que les deux fftshift sont bien présents, l'un à côté de l'autre dans le code."
+        - symptome: "Ne pas comprendre pourquoi il y a 2 pics au lieu d'1"
+          remede: "Rappeler la symétrie hermitienne du spectre d'un signal réel : TF(-f) = conjugué(TF(f))."
+        - symptome: "np.arange(0, duration, Te) génère un nombre de points 'bizarre' (333 ou 334 au lieu d'une valeur ronde)"
+          remede: "Expliquer que c'est un effet d'arrondi flottant sur la borne supérieure de arange, sans conséquence sur le raisonnement physique."
+
+      questions_a_poser:
+        - "Pourquoi y a-t-il deux pics symétriques et non un seul ?"
+        - "Que devient le spectre si on augmente la durée du signal sans changer Te ? Et si on diminue Te sans changer la durée ?"
+        - "Pourquoi np.fft.fftfreq a-t-il besoin de Te et pas seulement de N ?"
+
+      remarques_encadrant: >-
+        Exercice charnière du bloc 1 : la FFT sera réutilisée telle quelle en
+        2D dans l'exercice 3. Bien faire manipuler fftshift ET l'axe des
+        fréquences ensemble, car c'est le point le plus souvent source
+        d'erreur silencieuse (le graphique s'affiche sans erreur Python, mais
+        avec un axe décalé).
+
+    # =========================================================================
+    # EXERCICE 2 - Génération de matrices 2D et utilisation d'un meshgrid
+    # =========================================================================
+    - id: "s3ex2"
+      titre: "Génération de matrices 2D et utilisation d'un meshgrid"
+      notions: "Meshgrid and matrix calculation | Execution Time"
+      fichier_correction: "seance3/ex2_meshgrid.py"
+      duree_estimee_min: 30
+      enonce: |
+        1. Générer une matrice 2D de taille 200 par 100 avec np.ones().
+        2. Avec une double boucle, générer une matrice 2D (largeur 200,
+           hauteur 100 ; x de 0 à 199 pas 1 ; y de 0 à 99 pas 1) dont les
+           valeurs décrivent une sinusoïde de période 10 dans le sens
+           vertical.
+        3. Visualiser avec plt.imshow().
+        4. Mesurer le temps d'exécution de cette fonction.
+        5. Générer cette même matrice avec un meshgrid.
+        6. Visualiser avec plt.imshow().
+        7. Mesurer et comparer le temps d'exécution. Conclusion ?
+
+      solution_resumee:
+        - "Convention : largeur (200) = nombre de colonnes = x ; hauteur (100) = nombre de lignes = y. La matrice a donc pour .shape (100, 200), soit (hauteur, largeur) - ordre inversé par rapport à l'énoncé oral 'largeur x hauteur'."
+        - "Double boucle : matrice[y,x] = sin(2*pi*y/10) pour y dans range(100), x dans range(200)."
+        - "Meshgrid : X, Y = np.meshgrid(np.arange(200), np.arange(100)) ; matrice = np.sin(2*pi*Y/10)."
+        - "Vérifié à l'exécution : les deux matrices sont identiques (np.allclose -> True)."
+        - "Temps mesurés (une exécution, ordre de grandeur) : double boucle ≈0.0027s, meshgrid ≈0.0006s, soit environ x4 plus rapide (le facteur croît fortement avec la taille de la matrice)."
+
+      points_de_vigilance:
+        - "La confusion (largeur, hauteur) vs (lignes, colonnes) est LE point le plus piégeux : une matrice de '200 par 100' (largeur x hauteur, comme énoncé) a un .shape Numpy de (100, 200) - c'est l'inverse de l'ordre énoncé à l'oral. À illustrer avec un dessin."
+        - "La sinusoïde doit dépendre de Y (variation verticale), pas de X : une inversion X/Y donne des bandes verticales au lieu d'horizontales, sans provoquer d'erreur Python (bug silencieux, uniquement visible sur le graphique)."
+        - "Le gain de temps meshgrid vs boucle est nettement plus flagrant sur de grandes matrices : le facteur observé sur 200x100 (~x4) est déjà notable mais reste modeste comparé à ce qu'on obtiendrait sur une matrice 2000x1000."
+
+      erreurs_frequentes:
+        - symptome: "Inverser X et Y dans le calcul final (sin(2*pi*X/10) au lieu de Y)"
+          consequence: "Bandes verticales au lieu d'horizontales, sans erreur Python."
+          remede: "Comparer visuellement avec l'exemple donné dans le sujet ; faire vérifier np.allclose entre la version boucle et la version meshgrid."
+        - symptome: "Confondre (largeur, hauteur) et (shape[0], shape[1])"
+          remede: "Toujours vérifier .shape explicitement après création et le comparer à ce qui est attendu."
+
+      questions_a_poser:
+        - "Que contiennent exactement X et Y renvoyés par np.meshgrid ? Que vaudrait X[0,0], X[0,1], Y[0,0], Y[1,0] ?"
+        - "Pourquoi X n'est-il jamais utilisé dans le calcul final ? Dans quel cas en aurait-on besoin ?"
+        - "Le facteur d'accélération serait-il le même avec une matrice 10 fois plus grande dans chaque dimension ?"
+
+      remarques_encadrant: >-
+        Ce résultat (meshgrid >> double boucle) prolonge directement la
+        comparaison liste/Numpy de la séance 2 (exercice 3), mais en 2D où
+        l'écart devient encore plus flagrant. C'est la brique indispensable
+        à l'exercice 3 (tramage) : ne pas avancer si la notion de meshgrid
+        n'est pas comprise par la majorité de la salle.
+
+    # =========================================================================
+    # EXERCICE 3 - Génération de matrices 2D - Tramage
+    # =========================================================================
+    - id: "s3ex3"
+      titre: "Génération de matrices 2D - Tramage"
+      notions: "Functions | Numpy Basics - Using Vectors | Meshgrid and matrix calculation | FFT2D"
+      fichier_correction: "seance3/ex3_tramage.py"
+      duree_estimee_min: 35
+      enonce: |
+        1. Réaliser une fonction qui génère une trame 2D sinusoïdale de
+           taille M par N, de pas spatial step, selon un angle alpha.
+        2. Tester cette fonction : trame de 200 par 100, pas de 10.1,
+           angle de 35°.
+        3. Utiliser np.fft.fftshift sur la matrice générée.
+        4. Faire la TF en 2D de la trame et afficher le résultat.
+
+      solution_resumee:
+        - "generate_grating(M, N, step, alpha_deg) : projection = X*cos(alpha) + Y*sin(alpha) (projection de chaque point sur la direction des franges) ; trame = cos(2*pi*projection/step)."
+        - "Même convention M=largeur, N=hauteur que l'exercice 2 : trame.shape = (N, M) = (100, 200)."
+        - "Question 3 : fftshift appliqué DIRECTEMENT sur l'image spatiale (pas encore une TF) pour observer que c'est une simple permutation de quadrants (haut-gauche <-> bas-droite, etc.), indépendante de la signification physique du tableau."
+        - "Question 4 : TF2D = np.fft.fft2(trame) ; np.fft.fftshift(TF2D) pour recentrer ; affichage de log1p(module) pour ne pas écraser les pics latéraux par la composante centrale (fréquence nulle)."
+        - "Résultat attendu : deux pics symétriques par rapport au centre, alignés perpendiculairement aux franges, à une distance du centre inversement proportionnelle au pas spatial."
+
+      points_de_vigilance:
+        - "Le calcul de 'projection' (produit scalaire avec le vecteur directeur (cos alpha, sin alpha)) est le cœur mathématique de l'exercice : si blocage, partir des cas simples alpha=0 (franges verticales) et alpha=90° (franges horizontales) avant de généraliser."
+        - "np.fft.fft2 attend un tableau 2D : une erreur de shape (tableau 1D par erreur) ne lève pas toujours une exception explicite, donc vérifier trame.shape avant l'appel."
+        - "L'affichage en log1p(module) est un choix de présentation (pour ne pas écraser les pics par la composante continue), pas une étape imposée par l'énoncé : le signaler comme tel."
+
+      erreurs_frequentes:
+        - symptome: "Confusion (M, N) = (largeur, hauteur) vs (lignes, colonnes), comme à l'exercice 2"
+          consequence: "Image avec les axes inversés, sans erreur Python."
+          remede: "Comparer avec l'exemple visuel fourni dans le sujet (page 'exemple d'une trame sinusoïdale en 2D')."
+        - symptome: "Oublier fftshift avant d'afficher le module de la TF2D"
+          consequence: "Les pics apparaissent dans les coins de l'image au lieu d'être centrés, rendant le résultat difficile à interpréter."
+          remede: "Toujours enchaîner fft2 puis fftshift avant tout affichage de spectre 2D."
+
+      questions_a_poser:
+        - "Si l'on double le pas spatial step, que devient la distance des pics de la TF2D au centre ?"
+        - "Pourquoi les pics de la TF2D sont-ils des taches étalées et non des points parfaits ?"
+        - "Que se passerait-il avec alpha=0° puis alpha=90° ? Vérifier que les franges sont bien verticales puis horizontales."
+
+      remarques_encadrant: >-
+        Dernier exercice du bloc obligatoire : il boucle la boucle entre FFT
+        1D (exercice 1) et meshgrid (exercice 2). Si le temps manque, il est
+        possible de s'arrêter après la question 2 (génération et affichage
+        de la trame) et de traiter les questions 3-4 (FFT2D) en fin de
+        séance suivante plutôt que de bâcler.
+
+  # ===========================================================================
+  # EXERCICES SUPPLÉMENTAIRES DE FIN DE BLOC ("Si vous vous ennuyez...")
+  # ===========================================================================
+  exercices_supplementaires_fin_de_bloc:
+    consigne_pour_les_etudiants: >-
+      Le sujet propose lui-même cette liste pour les étudiants ayant terminé
+      les exercices 1 à 3 en avance. Toutes les figures s'appuient sur le
+      même principe : construire une grille de coordonnées centrée avec
+      meshgrid, puis appliquer une fonction mathématique à cette grille.
+      Voir seance3/ex4_bonus_mires_meshgrid.py pour une proposition de
+      correction complète, testée et illustrée (une fonction par figure).
+    exercices:
+      - id: "s3bonus1"
+        titre: "Disque"
+        difficulte: 1
+        enonce: "Image binaire valant 1 à l'intérieur d'un disque de rayon donné centré sur l'image, 0 à l'extérieur."
+        formule_utilisee: "R = sqrt(X² + Y²) (grille centrée) ; résultat = (R <= rayon)."
+      - id: "s3bonus2"
+        titre: "Anneaux"
+        difficulte: 1
+        enonce: "Anneaux concentriques : motif sinusoïdal en fonction du rayon."
+        formule_utilisee: "cos(2*pi*R/periode), avec R = sqrt(X² + Y²)."
+      - id: "s3bonus3"
+        titre: "Damier"
+        difficulte: 1
+        enonce: "Damier (échiquier) de cases carrées."
+        formule_utilisee: "((x // taille_case + y // taille_case) % 2), grille NON centrée (coordonnées de pixels brutes)."
+      - id: "s3bonus4"
+        titre: "Mire radiale rectangulaire"
+        difficulte: 2
+        enonce: "Secteurs angulaires alternant deux valeurs (type mire USAF utilisée en optique pour tester la résolution d'un système d'imagerie)."
+        formule_utilisee: "theta = arctan2(Y, X) ; secteur = floor((theta+pi)/(2*pi)*nb_secteurs) ; résultat = secteur % 2."
+      - id: "s3bonus5"
+        titre: "Mire radiale sinusoïdale"
+        difficulte: 2
+        enonce: "Variante continue de la mire radiale : sinusoïde en fonction de l'angle."
+        formule_utilisee: "cos(nb_periodes * theta)."
+      - id: "s3bonus6"
+        titre: "Gaussienne 2D"
+        difficulte: 1
+        enonce: "Gaussienne 2D centrée, d'écart-type sigma."
+        formule_utilisee: "exp(-(X²+Y²)/(2*sigma²))."
+      - id: "s3bonus7"
+        titre: "Spirale"
+        difficulte: 3
+        enonce: "Motif sinusoïdal dont la phase dépend à la fois de l'angle et du rayon, ce qui tord les anneaux en spirale."
+        formule_utilisee: "cos(nb_branches*theta - 2*pi*R/pas_radial)."
+      - id: "s3bonus8"
+        titre: "Étoile"
+        difficulte: 3
+        enonce: "Étoile à N branches : le rayon du contour varie périodiquement avec l'angle (comme un engrenage) ; intérieur du contour colorié en 1."
+        formule_utilisee: "rayon_contour = rayon_moyen + amplitude*cos(nb_branches*theta) ; résultat = (R <= rayon_contour)."
+    points_de_vigilance_communs:
+      - "np.arctan2(Y, X), pas np.arctan(Y/X) : arctan2 gère les 4 cadrans et le cas X=0 sans division par zéro ni ambiguïté à 180°."
+      - "Toutes les figures à symétrie centrale (disque, anneaux, mires radiales, gaussienne, spirale, étoile) utilisent une grille centrée en 0 (x = np.arange(M) - M/2, idem pour y) : c'est le point commun le plus important à faire ressortir. Le damier est la seule exception (coordonnées de pixels brutes)."
+      - "Cet exercice est volontairement ouvert : il n'y a pas une seule formule correcte par figure (spirale et étoile en particulier acceptent plusieurs définitions raisonnables). Valoriser toute solution produisant visuellement la figure demandée."
+    questions_a_poser:
+      - "Pourquoi arctan2(Y,X) plutôt que arctan(Y/X) ?"
+      - "Comment passer de la mire radiale rectangulaire à la sinusoïdale (quel changement dans la formule) ?"
+      - "Comment rendre le contour de l'étoile plus pointu sans changer le nombre de branches ?"
+
+  # ===========================================================================
+  # SYNTHÈSE DU BLOC
+  # ===========================================================================
+  synthese_du_bloc:
+    fil_conducteur:
+      - "fftshift doit toujours être appliqué de façon cohérente entre le signal/spectre et son axe des fréquences associé, en 1D comme en 2D."
+      - "La résolution fréquentielle d'un spectre dépend de la DURÉE totale du signal analysé (1/durée), pas du nombre de points seul."
+      - "Un signal réel a un spectre symétrique : deux pics, pas un seul, pour une sinusoïde pure."
+      - "meshgrid généralise à 2D le gain de vectorisation Numpy déjà observé en 1D à la séance 2 : à privilégier systématiquement face à une double boucle Python."
+      - "La convention (largeur, hauteur) vs (lignes, colonnes) est une source d'erreur transversale à tout le bloc (exercices 2 et 3) : la traiter comme un point de vigilance permanent plutôt que ponctuel."
+    checklist_fin_de_seance:
+      - "Chaque étudiant sait expliquer le rôle de fftshift, en 1D et en 2D."
+      - "Chaque étudiant a comparé le temps d'exécution boucle vs meshgrid et sait l'expliquer."
+      - "Chaque étudiant a généré et affiché une trame 2D orientée, et visualisé sa TF2D."
+    prolongements_possibles:
+      - "Relier la FFT2D de la trame à des applications réelles : moiré, réseaux de diffraction, tests de résolution optique (mires USAF, écho avec les exercices bonus)."
+      - "Proposer, pour les plus avancés, un filtrage fréquentiel simple (mettre à zéro certaines fréquences de la TF2D puis TF2D inverse) pour visualiser l'effet sur l'image reconstruite."
+      - "Faire le lien explicite avec le bug d'échantillonnage de first_try.py (séance 1) : la résolution fréquentielle et le critère de Nyquist reviennent ici sous une forme 2D."

@@ -1,0 +1,13 @@
+id: blocam_td04
+titre: Étape 4 — Générer des signaux modulés ; multiplexage
+chapitre_cours: Bloc AM — Modulation d'amplitude / ONIP, Semestre 5
+seance: 4
+niveau_public:
+- ecole_ingenieur
+- S5
+exercices_ordre:
+- blocam_td04_ex01_generation_signaux_modules
+- blocam_td04_ex02_multiplex_data03
+bloc: blocam
+titre_bloc: Bloc AM — Modulation d'amplitude
+numero_td_dans_bloc: 4

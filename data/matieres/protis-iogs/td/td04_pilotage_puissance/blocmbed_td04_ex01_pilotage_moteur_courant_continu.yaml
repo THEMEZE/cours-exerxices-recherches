@@ -1,0 +1,301 @@
+id: blocmbed_td04_ex01
+intitule: |
+  Pilotage en vitesse d'un moteur à courant continu par pont en H (Pololu 4843, encodeur en quadrature)
+td: blocmbed_td04
+facultatif: false
+seance: 3
+cours_rattache:
+  - mbed.pwm
+  - mbed.pont_en_h
+  - mbed.encodeur_incremental
+  - mbed.interruptions_externes
+
+metadonnees:
+  duree_estimee: "120 min"
+  difficulte: 4
+  type_exercice: "Câblage, programmation et caractérisation d'un étage de puissance"
+  indispensable: false
+
+enonce_intro: |
+  On veut piloter un moteur à courant continu en vitesse, dans les deux
+  sens, avec le pont en H de la carte TUNIS. La vitesse est imposée par une
+  tension analogique (entrée \texttt{E1} par exemple) ; le sens est choisi
+  par le bouton-poussoir de la carte Nucléo. Il faut câbler le moteur,
+  écrire le programme de pilotage, tester le système, afficher et
+  commenter les signaux A et B de l'encodeur (recopiés sur les sorties
+  BNC \texttt{S1} et \texttt{S2}) et réaliser le schéma fonctionnel du
+  dispositif. Cet exercice est à traiter à la place de celui sur le bandeau
+  de LEDs RGB selon l'élément de puissance attribué.
+
+accroche_point_cours_essentiel:
+- duree_introduction: 4 min
+  titre: Pourquoi ne pas brancher le moteur sur la carte ?
+  question_d_accroche: "Une broche de la Nucléo délivre quelques milliampères sous $3{,}3$ V. Un moteur 12 V consomme des centaines de milliampères au démarrage. Comment commander l'un avec l'autre ?"
+  texte: '{\bf Un étage de puissance adapte tension et courant} : la carte ne fournit que de l''information (signaux logiques) ; le pont en H, alimenté par une source séparée, commute le courant du moteur. Piloter par {\bf PWM} permet de régler la puissance moyenne sans perte linéaire.'
+
+prerequis:
+  - titre: "Sorties PWM"
+    texte: |
+      \texttt{PwmOut}, période et rapport cyclique (TP de prise en main).
+  - titre: "Interruptions externes"
+    texte: |
+      \texttt{InterruptIn} sur fronts montants et descendants, pour lire
+      l'encodeur.
+
+objectifs_pedagogiques_etudiants:
+  - titre: "Piloter la vitesse d'un moteur par PWM"
+    texte: |
+      Faire correspondre la tension de consigne au rapport cyclique et
+      le sens de rotation à celle des deux entrées du pont qui reçoit la PWM.
+  - titre: "Utiliser un étage de puissance"
+    texte: |
+      Comprendre le rôle du pont en H, de l'alimentation séparée et de
+      la masse commune.
+  - titre: "Exploiter un encodeur en quadrature"
+    texte: |
+      Observer les signaux A et B, déterminer le sens et la vitesse.
+
+objectifs_pedagogiques_enseignants:
+  - titre: "Sécurité et alimentation"
+    texte: |
+      Alimentation maximale du moteur : $12$ V, à brancher sur le
+      connecteur d'alimentation de la carte (alimentation de laboratoire à
+      limitation de courant). Mettre l'alimentation hors tension pour
+      tout câblage.
+  - titre: "Points à vérifier sur la carte avant la séance"
+    texte: |
+      (1) D'après le schéma de la carte, les entrées \texttt{E1}/\texttt{E2}
+      sont couplées par un condensateur : une tension continue appliquée au
+      BNC est bloquée. Pour une consigne continue de vitesse, utiliser un
+      potentiomètre branché directement sur \texttt{A0}. (2) La tension
+      d'alimentation de l'encodeur et les niveaux de ses sorties sont à
+      confronter aux entrées $3{,}3$ V de la Nucléo : sujet et
+      documentation Pololu indiquent des plages d'alimentation
+      différentes. Vérifier le câblage fourni par le connecteur de la carte.
+
+point_cours:
+  - titre: "Affectation des broches (carte TUNIS)"
+    texte: |
+      \begin{center}
+      \begin{tabular}{lll}
+      \hline
+      Fonction & Repère & Broche Nucléo \\
+      \hline
+      PWM entrée 1 du pont & PWM1 & \texttt{PB\_6} / D10 \\
+      PWM entrée 2 du pont & PWM2 & \texttt{PC\_7} / D9 \\
+      Défaut du pont & EF & \texttt{PA\_7} / D11 \\
+      Encodeur voie A & SA & \texttt{PB\_8} / D15 \\
+      Encodeur voie B & SB & \texttt{PB\_9} / D14 \\
+      Consigne de vitesse & E1 & \texttt{PA\_0} / A0 \\
+      Recopie voies A, B & S1, S2 & \texttt{PA\_4}, \texttt{PA\_5} \\
+      \hline
+      \end{tabular}
+      \end{center}
+  - titre: "Principe du pont en H"
+    texte: |
+      Le pont est commandé par deux entrées logiques (\texttt{IN1},
+      \texttt{IN2}, ici \texttt{PWM1} et \texttt{PWM2}). En appliquant une
+      PWM sur une entrée et en maintenant l'autre à $0$, le moteur tourne
+      dans un sens avec une tension moyenne proportionnelle au rapport
+      cyclique ; en échangeant les rôles, il tourne dans l'autre sens. La
+      table de vérité exacte (freinage, roue libre, défaut) se lit dans la
+      documentation du circuit de la carte (TLE5205-2).
+  - titre: "Encodeur en quadrature"
+    texte: |
+      Deux voies A et B décalées d'un quart de période : sur un front
+      de A, le niveau de B indique le sens. Résolution selon le mode de
+      comptage : $4\times$ (fronts montants et descendants des deux
+      voies), $2\times$ ou $1\times$.
+      Avec le rapport de réduction $20{,}4$ et $48$ comptes par tour de
+      moteur en comptage $4\times$ (valeur à confirmer dans la
+      documentation Pololu) :
+      $$N_{\rm tour}=48\times20{,}4\approx979$$
+      comptes par tour de l'arbre de sortie, soit une résolution
+      angulaire de $360/979\approx0{,}37^\circ$.
+  - titre: "Code de principe"
+    texte: |
+      \begin{verbatim}
+      #include "mbed.h"
+
+      PwmOut      pwm1(PB_6);          // entree IN1 du pont
+      PwmOut      pwm2(PC_7);          // entree IN2 du pont
+      AnalogIn    inE1(PA_0);          // consigne de vitesse
+      InterruptIn inBP(PC_13);         // bouton : sens de rotation
+      InterruptIn encA(PB_8);          // voie A de l'encodeur
+      DigitalIn   encB(PB_9);          // voie B
+      DigitalOut  outS1(PA_4);         // recopie voie A
+      DigitalOut  outS2(PA_5);         // recopie voie B
+      Ticker      tik;
+
+      volatile bool  sens = true;      // true : sens 1
+      volatile long  comptes = 0;      // position de l'encodeur
+
+      void change_sens() { sens = !sens; }
+
+      void isr_enc() {                 // front de A (montant ou descendant)
+          outS1 = encA;  outS2 = encB;
+          if (encA == encB) comptes++; else comptes--;
+      }
+
+      void commande() {                // toutes les 20 ms
+          float rc = inE1.read();      // rapport cyclique 0..1
+          if (sens) { pwm2.write(0.0f); pwm1.write(rc); }
+          else      { pwm1.write(0.0f); pwm2.write(rc); }
+      }
+
+      int main() {
+          pwm1.period_us(50);          // 20 kHz
+          pwm2.period_us(50);
+          inBP.fall(&change_sens);
+          encA.rise(&isr_enc);
+          encA.fall(&isr_enc);
+          tik.attach(&commande, 20ms);
+          while (true) { wait_us(10); }
+      }
+      \end{verbatim}
+      Le sens de comptage dépend du câblage : inverser le test
+      \texttt{encA == encB} si le signe est opposé au sens physique. Un
+      changement de sens à pleine vitesse est brutal : ajouter une
+      rampe ou un temps d'arrêt (voir approfondissement).
+
+outils_informatiques:
+  - titre: "Mesurer la vitesse"
+    texte: |
+      Compter les variations de \texttt{comptes} sur $\Delta t=100$ ms
+      (par le \texttt{Ticker}) :
+      $$\omega=\frac{2\pi\,\Delta\text{comptes}}{N_{\rm tour}\,\Delta t}
+      \ \text{(rad/s)},\qquad
+      n=\frac{60\,\Delta\text{comptes}}{N_{\rm tour}\,\Delta t}\ \text{(tr/min)}.$$
+  - titre: "Observation des signaux A et B"
+    texte: |
+      Brancher \texttt{S1} et \texttt{S2} (recopie des voies) sur
+      l'oscilloscope, déclencher sur \texttt{S1}. Mesurer la période
+      des signaux (reliée à la vitesse), le déphasage de $90^\circ$
+      entre voies et son signe selon le sens de rotation.
+
+validation_resultats:
+  - titre: "Contrôles"
+    texte: |
+      Consigne nulle $\Rightarrow$ moteur à l'arrêt ; consigne maximale
+      $\Rightarrow$ vitesse maximale ; appui sur le bouton $\Rightarrow$
+      sens inversé et déphasage A/B inversé à l'oscilloscope. À vitesse
+      stationnaire, la vitesse calculée ne varie que de quelques pourcents
+      d'une mesure à l'autre. Un tour complet de l'arbre de sortie doit
+      correspondre à environ $979$ comptes (à vérifier en marquant
+      l'arbre).
+
+interpretation_physique:
+  - titre: "Pourquoi la PWM règle la vitesse"
+    texte: |
+      L'inductance du moteur filtre la tension découpée : le courant moyen
+      est proportionnel à la tension moyenne $\alpha V_{\rm alim}$ où
+      $\alpha$ est le rapport cyclique. La fréquence de découpage est
+      choisie assez haute pour que le courant soit lisse et inaudible
+      (quelques kilohertz à $20$ kHz), assez basse pour limiter les pertes
+      de commutation.
+
+liens_autres_disciplines:
+  - discipline: "Électronique de puissance"
+    texte: |
+      Le pont en H est un hacheur quatre quadrants ; la masse commune
+      entre la partie logique et l'alimentation de puissance est
+      indispensable à la référence des signaux de commande.
+  - discipline: "Automatique"
+    texte: |
+      Cet exercice est une \emph{commande en boucle ouverte} ; l'encodeur
+      permet de fermer la boucle (asservissement de vitesse ou de
+      position) dans la suite du projet.
+
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Moteur qui ne démarre pas à faible rapport cyclique"
+    texte: |
+      Les frottements secs imposent un seuil de tension : le moteur ne
+      tourne qu'à partir d'un rapport cyclique minimal (zone morte).
+  - titre: "Alimentation de puissance non commune avec la logique"
+    texte: |
+      Sans masse commune, les signaux de commande n'ont pas de référence.
+  - titre: "Inversion brutale du sens"
+    texte: |
+      Fait appel à un courant de crête élevé et peut faire déclencher la
+      limitation de l'alimentation ou le défaut (\texttt{EF}) du pont.
+  - titre: "Comptage faussé"
+    texte: |
+      Les routines d'interruption de l'encodeur doivent rester très
+      courtes ; ne pas y mettre de \texttt{printf}. Une variable partagée
+      est \texttt{volatile}.
+
+remarques_pedagogiques_conseils_animation:
+  - titre: "Valider par étapes"
+    texte: |
+      (1) Moteur seul, rapport cyclique fixe ; (2) ajout de la consigne
+      \texttt{E1} ; (3) ajout du bouton ; (4) ajout de l'encodeur. Un
+      binôme qui câble tout d'un coup ne sait pas localiser le défaut.
+
+bilan:
+  - titre: "À retenir"
+    texte: |
+      La carte commande, le pont en H alimente : la vitesse se règle par
+      le rapport cyclique, le sens par l'entrée du pont qui reçoit la PWM ;
+      l'encodeur en quadrature donne le sens et la vitesse par comptage.
+
+exercices_approfondissement:
+  - niveau: licence
+    titre: "Vitesse et fréquence des signaux A et B"
+    enonce: "L'arbre de sortie tourne à $60$ tr/min. (1) Combien de périodes de la voie A par seconde (en supposant $12$ périodes par tour de moteur) ? (2) Quelle fréquence maximale de fronts la routine d'interruption doit-elle traiter ?"
+    correction: "(1) Vitesse du moteur $=60\\times20{,}4=1224$ tr/min soit $20{,}4$ tr/s ; fréquence de A $=12\\times20{,}4\\approx245$ Hz. (2) Comptage $4\\times$ : $4\\times245\\approx979$ fronts par seconde, soit une routine à exécuter environ une fois par ms ; largement dans les capacités du microcontrôleur."
+  - niveau: licence
+    titre: "Rampe d'accélération"
+    enonce: "Proposer une modification de la routine \\texttt{commande()} limitant la variation du rapport cyclique à $0{,}05$ par appel. Pourquoi est-ce utile lors d'un changement de sens ?"
+    correction: "On mémorise le rapport cyclique appliqué $rc_{\\rm appl}$ et on le rapproche de la consigne de $0{,}05$ au plus par appel. Cela limite le courant d'appel et le couple brutal, et évite de déclencher la protection de l'alimentation."
+
+questions:
+  - id: q1
+    enonce: |
+      Câbler le moteur sur la carte TUNIS (alimentation, pont en H,
+      encodeur) et dessiner le schéma fonctionnel du dispositif.
+    coup_de_pouce: |
+      Blocs : consigne, bouton, microcontrôleur, pont en H, moteur,
+      encodeur, alimentation de puissance.
+    correction: "Schéma : consigne/bouton → Nucléo → PWM1/PWM2 → pont en H (12 V) → moteur → encodeur → SA/SB → Nucléo."
+    solution:
+      - titre: "Schéma fonctionnel"
+        texte: |
+          \begin{verbatim}
+          E1 (consigne) --\
+                           >--> Nucleo --PWM1/PWM2--> Pont en H --> Moteur
+          Bouton (sens) --/      ^                     ^   (12 V)     |
+                                 |                     |              v
+                                 +------ SA, SB <------+--- Encodeur -+
+          \end{verbatim}
+          Les fils d'alimentation du moteur sont repérés par les couleurs
+          rouge et noir de la documentation, les voies A et B de
+          l'encodeur par les fils jaune et blanc.
+  - id: q2
+    enonce: |
+      Réaliser le programme de pilotage (vitesse par \texttt{E1}, sens par
+      le bouton) puis tester le système et rédiger un rapport de test.
+    coup_de_pouce: |
+      Une PWM sur l'entrée correspondant au sens choisi et $0$ sur
+      l'autre.
+    correction: "Voir code de principe ; le rapport indique les essais, résultats et écarts."
+    solution:
+      - titre: "Rapport de test"
+        texte: |
+          Pour chaque essai : consigne, sens, vitesse mesurée
+          (tr/min) ; tracer la vitesse en fonction du rapport cyclique ;
+          repérer la zone morte et la saturation. Commenter la linéarité.
+  - id: q3
+    enonce: |
+      Afficher et commenter les signaux A et B de l'encodeur pour les
+      deux sens de rotation.
+    coup_de_pouce: |
+      Sur un front montant de A, quel est le niveau de B dans chaque
+      sens ?
+    correction: "Les voies sont déphasées de 90° ; l'ordre des fronts s'inverse avec le sens."
+    solution:
+      - titre: "Commentaire"
+        texte: |
+          Dans un sens, B est à l'état haut sur le front montant de A ;
+          dans l'autre sens, B est à l'état bas. La période mesurée donne
+          la vitesse : $f_A=12\times n_{\rm sortie}\times20{,}4/60$
+          pour $n_{\rm sortie}$ en tr/min.

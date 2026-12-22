@@ -1,0 +1,77 @@
+id: bloclaser_oral_ex00
+intitule: 'Guide de l''examinateur : déroulé, grille sur 20, aide-mémoire des valeurs'
+td: bloclaser_oral
+facultatif: false
+seance: 4
+cours_rattache:
+- onip.faisceaux_gaussiens
+- onip.moindres_carres
+metadonnees:
+  duree_estimee: 10
+  difficulte: 1
+  type_exercice: évaluation orale de projet
+  indispensable: true
+enonce_intro: '{\bf Document réservé à l''enseignant.} Déroulé annoncé aux élèves : 10 min de préparation, puis 15 min réparties à titre indicatif en 5 min de présentation, 5 min de questions et 5 min de retours et d''échanges (voir la fiche « Retours et échanges »). Les diapositives sont facultatives. Barème : physique 5, programmation 6, graphiques 4, projet 5. Les points entre crochets dans chaque partie totalisent le barème ; on ne pose pas tout, on choisit un parcours.'
+accroche_point_cours_essentiel:
+- duree_introduction: 2 min
+  titre: Ce que l'on cherche à savoir
+  question_d_accroche: Les élèves ont-ils compris la physique et leur propre programme ?
+  texte: '{\bf Trois preuves :} expliquer une ligne choisie par l''examinateur, prévoir l''effet d''une modification avant de l''exécuter, critiquer un résultat.'
+prerequis:
+- titre: Préparation
+  texte: Avoir sous la main \texttt{Profil1.tif}, \texttt{data.csv} et le tableau des valeurs ci-dessous.
+objectifs_pedagogiques_etudiants:
+- titre: Pour l'élève
+  texte: Justifier ses choix, donner des valeurs avec unités, reconnaître les limites de ses résultats.
+objectifs_pedagogiques_enseignants:
+- titre: Vérifier l'appropriation
+  texte: Ne pas demander « qu'avez-vous fait ? » mais « montre-moi la ligne qui \ldots » puis « que se passe-t-il si je la change ? ».
+point_cours: []
+liens_autres_disciplines:
+- discipline: Métrologie
+  texte: Une valeur sans unité ni incertitude n'est pas un résultat.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Juger sur le seul style du code
+  texte: Un code très soigné n'est pas une preuve de copie. Seules les réponses et les modifications en direct permettent de conclure.
+- titre: Un seul élève répond
+  texte: En binôme, poser au moins une question de code à chacun.
+bilan:
+- titre: Règle de notation
+  texte: Note commune sur les graphiques et les résultats ; note individuelle modulée sur la physique, la programmation et la discussion.
+questions:
+- id: D1
+  enonce: Parcours express A (5 min de questions).
+  coup_de_pouce: Une question par minute ; enchaîner si la réponse est acquise.
+  correction: PH3 (M²), PR2 (barycentre), PR4 (curve\_fit), PR6-a (retirer p0), PJ3 (critique).
+  solution:
+  - titre: Détail
+    texte: 'PH3 : 1 min 30. PR2 : 1 min. PR4 et PR6-a : 1 min 30. PJ3 : 1 min. Les graphiques se notent pendant la présentation.'
+- id: D2
+  enonce: Parcours express B (pour le binôme suivant, afin d'éviter la fuite des questions).
+  coup_de_pouce: Mêmes compétences, autres questions.
+  correction: PH2 (w(z)), PR3 (coupes), PR4 (curve\_fit), PR6-b (fond ajouté), PJ4 (améliorations).
+  solution:
+  - titre: Détail
+    texte: Même durée et même difficulté que le parcours A.
+- id: D3
+  enonce: 'Grille d''appropriation : comment savoir s''ils ont fait le travail eux-mêmes ?'
+  coup_de_pouce: Choisir une ligne au hasard dans leur code.
+  correction: 'Acquis : explique, prévoit, corrige. Douteux : récite. Non acquis : ne sait pas ce que contient une variable.'
+  solution:
+  - titre: Signes favorables
+    texte: Dit la forme et le type d'une variable ; retrouve vite la ligne demandée ; raconte une erreur rencontrée et comment elle a été corrigée ; les deux membres du binôme sont cohérents.
+  - titre: Signes d'alerte
+    texte: Ne sait pas expliquer \texttt{pcov}, \texttt{meshgrid}, \texttt{assert} ou un \texttt{try} présent dans son propre code ; vocabulaire très au-dessus des explications orales ; chiffres annoncés différents de ceux que le code affiche.
+  - titre: Conduite à tenir
+    texte: Demander une petite modification en direct (PR6). La note repose sur ce que l'élève montre, pas sur un soupçon.
+- id: D4
+  enonce: 'Aide-mémoire : valeurs de référence obtenues avec les codes fournis.'
+  coup_de_pouce: Comparer les chiffres annoncés par les élèves.
+  correction: 'Profil1 : barycentre $(240{,}9;\,265{,}1)$ px ; $w_x=328{,}5\ \mu$m ; $w_y=334{,}9\ \mu$m. Série ($z_0=0$) : $M^2_x=1{,}25$, $M^2_y=1{,}29$.'
+  solution:
+  - titre: Ajustement de l'énoncé, col fixé en z = 0
+    texte: '$x$ : $w_0=73\pm14\ \mu$m, $M^2=1{,}25\pm0{,}23$. $y$ : $w_0=73\pm19\ \mu$m, $M^2=1{,}29\pm0{,}33$.'
+  - titre: Position du col libre (amélioration)
+    texte: '$x$ : $w_0=80\ \mu$m, $M^2=1{,}33$, $z_0=-2{,}8$ mm. $y$ : $w_0=82\ \mu$m, $M^2=1{,}40$, $z_0=-4{,}7$ mm. Avec pondération : $M^2\approx1{,}39$ et $1{,}41$.'
+  - titre: Diagnostic des résultats faux
+    texte: '$M^2\approx0{,}62$ : facteur 2 oublié dans la gaussienne. $M^2\approx1{,}7$ : largeur à mi-hauteur prise pour $w$. $M^2\approx5$ : diamètre au lieu du rayon. $M^2\approx0{,}00125$ : $z$ resté en mm. $M^2=1{,}000$ exactement : rayons restés en pixels, l''ajustement n''a pas bougé. Barycentre $(266{,}1;\,241{,}9)$ : formule de l''énoncé recopiée telle quelle.'

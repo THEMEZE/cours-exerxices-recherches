@@ -1,0 +1,19 @@
+id: blocam_oral
+titre: Évaluation orale — questions, réponses et barème sur 20
+chapitre_cours: Bloc AM — Modulation d'amplitude / ONIP, Semestre 5
+seance: 4
+niveau_public:
+- ecole_ingenieur
+- S5
+exercices_ordre:
+- blocam_oral_ex00_guide_et_grille
+- blocam_oral_ex07_grille_de_notation
+- blocam_oral_ex06_retours_et_echanges
+- blocam_oral_ex01_physique
+- blocam_oral_ex02_programmation
+- blocam_oral_ex03_graphiques
+- blocam_oral_ex04_projet_critique_ameliorations
+- blocam_oral_ex05_niveau_ens_x
+bloc: blocam
+titre_bloc: Bloc AM — Modulation d'amplitude
+numero_td_dans_bloc: 5

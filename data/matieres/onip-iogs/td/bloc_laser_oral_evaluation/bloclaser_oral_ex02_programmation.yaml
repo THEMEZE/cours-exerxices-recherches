@@ -1,0 +1,128 @@
+id: bloclaser_oral_ex02
+intitule: Programme et méthodes numériques (6 points)
+td: bloclaser_oral
+facultatif: false
+seance: 4
+cours_rattache:
+- onip.faisceaux_gaussiens
+- onip.moindres_carres
+metadonnees:
+  duree_estimee: 8
+  difficulte: 3
+  type_exercice: évaluation orale de projet
+  indispensable: true
+enonce_intro: 'Questions à poser {\bf sur le code des élèves}, ouvert à l''écran (total 6 points). Les extraits donnés ici viennent des codes de référence : leurs noms de variables peuvent différer.'
+accroche_point_cours_essentiel:
+- duree_introduction: 1 min
+  titre: Lire son propre code
+  question_d_accroche: Pouvez-vous dire ce que contient cette variable ?
+  texte: '{\bf Forme, type, unité :} les trois informations à exiger pour tout tableau.'
+prerequis:
+- titre: Numpy
+  texte: Indexation, slicing, meshgrid.
+- titre: SciPy
+  texte: \texttt{curve\_fit}.
+objectifs_pedagogiques_etudiants:
+- titre: Expliquer et modifier
+  texte: Retrouver une ligne, l'expliquer, prévoir l'effet d'un changement.
+objectifs_pedagogiques_enseignants:
+- titre: Interroger chacun
+  texte: Alterner les questions entre les deux membres du binôme.
+- titre: Modification en direct
+  texte: Faire travailler sur une copie du script.
+point_cours: []
+liens_autres_disciplines:
+- discipline: Informatique
+  texte: Validation par test, réutilisabilité, lisibilité.
+remarques_pedagogiques_ecueils_classiques:
+- titre: image[x, y]
+  texte: Numpy indexe \texttt{image[ligne, colonne]}, donc \texttt{image[y, x]}.
+- titre: Entiers non signés
+  texte: 'Les fichiers sont en \texttt{uint16} : \texttt{image - 5} donne $65535$ là où l''image vaut 4 de moins que zéro. Convertir en \texttt{float}.'
+- titre: p0 oublié
+  texte: Sur les profils, l'ajustement sans \texttt{p0} échoue ou renvoie une solution absurde.
+- titre: Plusieurs boucles
+  texte: L'énoncé autorise {\bf une seule} boucle \texttt{for} pour la série.
+bilan:
+- titre: À retenir
+  texte: Un programme est validé par un test sur des données de paramètres connus, pas seulement parce qu'il s'exécute.
+questions:
+- id: PR1
+  enonce: '[N1, 1 pt] Que font les lignes de lecture de \texttt{data.csv} fournies ? Quels sont le type et la forme d''une image lue ?'
+  coup_de_pouce: Que contient \texttt{z} après la boucle ? En quelle unité ?
+  correction: 'Deux tableaux : 15 positions en mm et 15 noms de fichiers. Image $500\times500$, ici \texttt{uint16}.'
+  solution:
+  - titre: Réponse détaillée
+    texte: '\texttt{csv.reader} découpe chaque ligne en chaînes ; \texttt{float(row[0])} convertit la position, de $-51$ à $106$ mm. \texttt{np.append} recrée un tableau à chaque tour : acceptable pour 15 lignes, une liste puis \texttt{np.array} est préférable.'
+  - titre: Piège
+    texte: 'L''énoncé annonce 8 bits, mais le fichier est un conteneur 16 bits : le vérifier avec \texttt{image.dtype}.'
+  - titre: Notation
+    texte: '0,5 : contenu et unité ; 0,5 : forme et type de l''image.'
+- id: PR2
+  enonce: '[N1, 1 pt] Montrer le calcul du barycentre. Quel tableau contient les indices de colonne ? Avez-vous vérifié la formule de l''énoncé ?'
+  coup_de_pouce: Que vaut \texttt{X[0, 3]} après \texttt{meshgrid} ?
+  correction: \texttt{X[i,j]=j} (colonne), \texttt{Y[i,j]=i} (ligne) ; la formule de l'annexe échange $x$ et $y$.
+  solution:
+  - titre: Code attendu
+    texte: |-
+      \begin{verbatim}
+      X, Y = np.meshgrid(np.arange(nx), np.arange(ny))
+      x_bary = (X * image).sum() / image.sum()
+      y_bary = (Y * image).sum() / image.sum()
+      \end{verbatim}
+  - titre: Piège de l'énoncé
+    texte: L'annexe pondère par $i$, indice de ligne, et l'appelle $x$, avec des indices à partir de 1. Sur \texttt{Profil1} elle donne $(266{,}06;\,241{,}89)$ au lieu de $(240{,}89;\,265{,}06)$. Valoriser fortement les élèves qui l'ont détecté en traçant les droites.
+  - titre: Notation
+    texte: '0,5 : explication du calcul ; 0,5 : axes corrects et contrôle graphique.'
+- id: PR3
+  enonce: '[N1, 0,5 pt] Comment extrayez-vous les deux coupes ? Laquelle donne $\omega_x$ ?'
+  coup_de_pouce: '\texttt{image[iy, :]} : qu''est-ce qui varie ?'
+  correction: \texttt{image[iy, :]} (ligne, fonction de $x$) donne $w_x$ ; \texttt{image[:, ix]} donne $w_y$.
+  solution:
+  - titre: Piège
+    texte: 'Indices échangés : les coupes culminent à $132$ et $130$ au lieu de $171$, et les rayons trouvés valent environ $347$ et $342\ \mu$m. L''erreur est discrète.'
+  - titre: Notation
+    texte: 0,5 si la ligne est expliquée ; 0 si l'élève ne sait pas quel indice varie.
+- id: PR4
+  enonce: '[N2, 1,5 pt] Que minimise \texttt{curve\_fit} ? Quels sont ses arguments et ses sorties ? Comment avez-vous choisi \texttt{p0} ?'
+  coup_de_pouce: Écrire $\chi^2$. Que se passe-t-il si tous les paramètres partent de 1 ?
+  correction: Somme des carrés des écarts ; renvoie \texttt{popt} et \texttt{pcov} ; \texttt{p0} déduit des données.
+  solution:
+  - titre: Méthode numérique
+    texte: '$\chi^2(p)=\sum_k[y_k-f(x_k,p)]^2$. Modèle non linéaire : algorithme itératif de Levenberg--Marquardt, entre descente de gradient et Gauss--Newton. Il converge vers un minimum local, proche du départ.'
+  - titre: Signature
+    texte: 'La variable vient en premier : \texttt{gauss(x, A, B, x0, w)}. $A$ fond, $B$ hauteur, $x_0$ centre, $w$ rayon.'
+  - titre: Initialisation
+    texte: $A=\min$, $B=\max-\min$, $x_0$ = position du maximum, $w=\mathrm{FWHM}/1{,}18$.
+  - titre: Incertitudes
+    texte: '\texttt{np.sqrt(np.diag(pcov))} : incertitude statistique seulement. $w$ n''intervient que par $w^2$ : prendre \texttt{abs(w)}.'
+  - titre: Notation
+    texte: '0,5 : critère ; 0,5 : p0 justifié ; 0,5 : lecture de popt et pcov.'
+- id: PR5
+  enonce: '[N2, 1 pt] Comment traitez-vous les 15 images ? Quelles fonctions avez-vous écrites et comment les avez-vous testées ?'
+  coup_de_pouce: Que faudrait-il changer pour 100 images ?
+  correction: Une boucle unique sur les noms, des fonctions réutilisables, un test sur cas connu.
+  solution:
+  - titre: Attendu
+    texte: Fonctions \texttt{barycentre}, \texttt{gauss}, \texttt{rayon} avec docstring ; tableaux \texttt{wx}, \texttt{wy} remplis dans la boucle ; conversion en mètres faite une seule fois.
+  - titre: Test
+    texte: Créer une gaussienne de paramètres connus, ajouter du bruit, vérifier que l'ajustement les retrouve.
+  - titre: Piège
+    texte: 'Écrire \texttt{rayon(z, w0, M2, lam)} sans \texttt{p0} : \texttt{curve\_fit} ajuste aussi $\lambda$, parfaitement corrélée à $M^2$.'
+  - titre: Notation
+    texte: '0,5 : structure ; 0,5 : validation.'
+- id: PR6
+  enonce: '[N3, 1 pt] Épreuve en direct (une au choix) : prévoir le résultat, puis exécuter.'
+  coup_de_pouce: Exiger la prévision {\bf avant} l'exécution.
+  correction: L'élève annonce le sens de l'effet, fait la modification et interprète.
+  solution:
+  - titre: a) Retirer p0 du fit gaussien
+    texte: 'En pixels sur \texttt{Profil1} : $w\approx-109$ px avec un centre à 65 px au lieu de 241 ; en mètres, la coupe $y$ lève \texttt{RuntimeError}.'
+  - titre: b) Ajouter 20 à toute l'image
+    texte: Le barycentre passe à $(247{,}5;\,253{,}1)$ ; $w_x$ reste $328{,}5\ \mu$m car le paramètre $A$ absorbe le fond.
+  - titre: c) Supprimer le facteur 2 dans gauss
+    texte: $w_x$ tombe à $232\ \mu$m, soit divisé par $\sqrt2$ ; la courbe ajustée reste identique.
+  - titre: d) Donner z en mm à l'ajustement w(z)
+    texte: $M^2$ devient $0{,}00125$.
+  - titre: Notation
+    texte: '0,5 : modification réussie ; 0,5 : prévision ou interprétation correcte.'

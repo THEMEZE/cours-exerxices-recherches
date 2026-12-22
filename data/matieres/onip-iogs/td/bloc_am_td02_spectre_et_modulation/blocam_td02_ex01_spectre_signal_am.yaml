@@ -1,0 +1,122 @@
+id: blocam_td02_ex01
+intitule: Spectre d'un signal modulé en amplitude et indice de modulation
+td: blocam_td02
+facultatif: false
+seance: 2
+cours_rattache:
+- onip.fft
+- onip.modulation_amplitude
+metadonnees:
+  duree_estimee: 70 min
+  difficulte: 3
+  type_exercice: traitement de données instrumentales
+  indispensable: true
+enonce_intro: On exploite \texttt{data\_01.csv}, lu à l'exercice précédent. Le GBF produit $s(t)=(1+K\,m(t))\,A_p\sin(2\pi f_pt)$. À partir du spectre, déterminer la fréquence de la porteuse, celle de la modulante et l'{\bf indice de modulation}, puis le confirmer par une seconde méthode indépendante.
+accroche_point_cours_essentiel:
+- duree_introduction: 5 min
+  titre: Lire un spectre comme un technicien de l'émission
+  question_d_accroche: Sur le spectre, trois raies. Laquelle contient l'information ? Laquelle ne sert qu'à transporter ?
+  texte: '{\bf L''information est dans les raies latérales, la porteuse ne fait que « porter ».} La hauteur relative des raies latérales mesure la profondeur de modulation : $m_{\rm idx}=2A_{\rm lat}/A_p$.'
+prerequis:
+- titre: FFT
+  texte: \texttt{np.fft.fft}, \texttt{fftfreq}, résolution $1/(NT_e)$, amplitude de raie $\propto N$ (Bloc 1, séance 3).
+- titre: Moindres carrés
+  texte: Régression linéaire (Bloc 1, séance 1).
+objectifs_pedagogiques_etudiants:
+- titre: Spectre calibré
+  texte: Normaliser la FFT pour lire directement l'amplitude des raies en volts.
+- titre: Deux méthodes, un résultat
+  texte: Obtenir $m$ par le spectre et par l'enveloppe, et expliquer un éventuel désaccord.
+objectifs_pedagogiques_enseignants:
+- titre: Le piège de l'enveloppe
+  texte: 'La méthode « lire $V_{\max}$ et $V_{\min}$ sur le graphe » est classique mais fragile : avec bruit et quantification de $0{,}04$ V, elle sous- ou sur-estime $m$ de 10 à 15 \%. Le script présente volontairement trois estimations de l''enveloppe pour que les étudiants voient la différence entre une méthode correcte et une méthode biaisée.'
+point_cours:
+- titre: Spectre d'un signal AM
+  texte: 'Pour $m(t)=\cos(2\pi f_mt)$ : $s(t)=A_p\sin(\omega_pt)+\dfrac{KA_p}{2}\big[\sin((\omega_p+\omega_m)t)+\sin((\omega_p-\omega_m)t)\big]$. Trois raies : $f_p$ (amplitude $A_p$) et $f_p\pm f_m$ (amplitude $KA_p/2$ chacune).'
+- titre: Indice de modulation
+  texte: '$m_{\rm idx}=2A_{\rm lat}/A_p$ (spectre) $=(E_{\max}-E_{\min})/(E_{\max}+E_{\min})$ (enveloppe). Si $m_{\rm idx}>1$ : surmodulation, l''enveloppe change de signe et un détecteur d''enveloppe est faux.'
+- titre: Échantillonnage cohérent
+  texte: 'Si la fenêtre contient un nombre {\bf entier} de périodes de chaque composante, chaque raie tombe exactement sur un point de la grille de la FFT et il n''y a pas de fuite. Ici $f_p/\Delta f=320{,}00$ et $f_m/\Delta f=64{,}01$ : c''est le cas.'
+outils_mathematiques:
+- titre: Produit de sinusoïdes
+  texte: '$\sin a\,\cos b=\tfrac12[\sin(a+b)+\sin(a-b)]$ : multiplier la porteuse par la modulante {\bf translate} le spectre de la modulante autour de $\pm f_p$.'
+- titre: Ajustement linéaire d'une enveloppe sinusoïdale
+  texte: '$E(t)=a_0+a_1\cos\omega_mt+b_1\sin\omega_mt$ est linéaire en $(a_0,a_1,b_1)$ : moindres carrés \texttt{np.linalg.lstsq}. Alors $A_p=a_0$ et $m_{\rm idx}=\sqrt{a_1^2+b_1^2}/a_0$.'
+outils_informatiques:
+- titre: Spectre calibré
+  texte: |-
+    \begin{verbatim}
+    spectrum = np.fft.rfft(x * w)
+    amp = np.abs(spectrum) / (w.sum() / 2)    # amplitude d'une sinusoide
+    amp[0] /= 2                               # continu : pas de facteur 2
+    f = np.fft.rfftfreq(N, 1 / fe)
+    \end{verbatim}
+    Le facteur $2/N$ vient de ce qu'une sinusoïde réelle se répartit sur $+f$ et $-f$ (amplitude $AN/2$ chacune). La composante continue ($k=0$) n'a pas de partenaire symétrique.
+algorithmes:
+- titre: Interpolation parabolique d'un pic
+  texte: 'Si le pic n''est pas exactement sur un point de la grille, on ajuste une parabole sur le logarithme de l''amplitude aux points $k-1,k,k+1$ : $\delta=\tfrac12\dfrac{a-c}{a-2b+c}$, position $f_k+\delta\Delta f$. Cela améliore la précision de position d''un facteur $\sim10$ par rapport à $\Delta f$.'
+difficultes_numeriques:
+- titre: Les extrema sont biaisés
+  texte: Le minimum et le maximum d'un signal bruité sont toujours biaisés vers l'extérieur. Avec une enveloppe I/Q, $E_{\max}=0{,}770$ V et $E_{\min}=0{,}226$ V donnent $m=0{,}546$ ({\bf +9 \%}). Le maximum de blocs de 25 points donne $0{,}429$ ($-14\,\%$) car l'enveloppe varie pendant le bloc. Seul l'ajustement moyenne le bruit.
+validation_resultats:
+- titre: Contrôles
+  texte: '(i) $f_p=2000{,}0$ Hz, $f_m=400{,}0$ Hz ; (ii) $A_p=0{,}4978$ V, raies latérales $0{,}1249$ et $0{,}1247$ V (égales : modulation symétrique) ; (iii) $m_{\rm idx}=0{,}501$ par le spectre et $0{,}501$ par l''ajustement de l''enveloppe, soit $0{,}1\,\%$ d''écart ; (iv) la composante continue ($0{,}0142$ V) est le décalage de zéro de l''instrument.'
+interpretation_physique:
+- titre: Un indice de 0,50
+  texte: 'L''amplitude de la porteuse oscille entre $A_p(1-m)=0{,}25$ V et $A_p(1+m)=0{,}75$ V. L''indice trouvé correspond à une modulation de profondeur 50 \% (la valeur affichée sur un GBF) sans avoir été donné par l''énoncé : c''est une {\bf mesure}.'
+liens_autres_disciplines:
+- discipline: Radiodiffusion
+  texte: La radio AM utilise exactement ce schéma (porteuse en kHz ou MHz, voix de bande passante $\sim5$ kHz).
+- discipline: Optique
+  texte: 'La modulation d''intensité d''un laser par une onde sinusoïdale produit les mêmes raies latérales : c''est la base de la détection hétérodyne.'
+remarques_pedagogiques_ecueils_classiques:
+- titre: Oublier la normalisation
+  texte: '\texttt{np.abs(np.fft.fft(x))} donne $AN/2=0{,}4978\times4000/2=995{,}6$ pour la porteuse et non $0{,}4978$ V : le spectre doit être divisé par $N/2$.'
+- titre: Lire $m$ sur le graphe temporel
+  texte: Faire constater que $V_{\max}=0{,}80$ V et $V_{\min}$ à lire sont difficiles à estimer à l'œil sur 4000 points quantifiés.
+- titre: Confondre $f_p\pm f_m$ avec $f_m$
+  texte: Les raies sont à $1600$ et $2400$ Hz, la modulante est à $(2400-1600)/2=400$ Hz.
+remarques_pedagogiques_conseils_animation:
+- titre: Demander la prédiction
+  texte: Avant de calculer la FFT, faire prédire aux binômes le nombre et les positions des raies d'un signal $(1+K\cos\omega_mt)\sin\omega_pt$.
+bilan:
+- titre: À retenir
+  texte: Le spectre d'un signal AM contient la porteuse et deux bandes latérales ; l'indice de modulation se lit sur leur rapport d'amplitude, $m_{\rm idx}=2A_{\rm lat}/A_p$ ; toute estimation par extrema est biaisée en présence de bruit.
+exercices_approfondissement:
+- niveau: master
+  titre: Bruit de quantification et SNR de data\_01
+  enonce: On ajuste par moindres carrés le modèle {continu + trois sinusoïdes à $2000$, $1600$ et $2400$ Hz} sur \texttt{data\_01}. (1) Que vaut l'écart-type du résidu ? (2) Comparer au bruit de quantification théorique $q/\sqrt{12}$ avec $q=0{,}04$ V. (3) Le résidu est-il un bruit blanc ? (4) En déduire le rapport signal sur bruit.
+  correction: '(1) Résidu rms $=0{,}0254$ V. (2) $q/\sqrt{12}=0{,}0115$ V : le résidu est $2{,}2$ fois plus grand ; la quantification seule n''explique donc pas le bruit : il y a du bruit analogique additionnel de rms $\sqrt{0{,}0254^2-0{,}0115^2}=0{,}0226$ V. (3) L''autocorrélation du résidu au décalage 1 vaut $0{,}03$ : proche de zéro, compatible avec un bruit blanc. (4) La puissance du signal ajusté vaut $0{,}3733^2$ V$^2$ (rms $0{,}3733$ V) : $\mathrm{SNR}=20\log_{10}(0{,}3733/0{,}0254)=23{,}4$ dB. {\bf Réserve} : l''hypothèse d''erreur de quantification uniforme et indépendante du signal est valide quand le signal balaie de nombreux niveaux ; ici 39 niveaux seulement, l''approximation est acceptable mais pas parfaite.'
+- niveau: master
+  titre: Fuite spectrale si la fenêtre n'est pas cohérente
+  enonce: Si l'oscilloscope avait enregistré 4032 points au lieu de 4000 (durée $0{,}16128$ s), que deviendrait l'amplitude lue pour la porteuse ? Quel remède ?
+  correction: 'La fenêtre contiendrait $f_pNT_e=2000\times0{,}16128=322{,}56$ périodes : la porteuse tombe à $0{,}44$ bin de l''entier le plus proche. Simulation sur une sinusoïde d''amplitude $0{,}5$ V : la raie lue vaut $0{,}71\times0{,}5$ en fenêtre rectangulaire (perte de $29\,\%$) et $0{,}881\times0{,}5$ en fenêtre de Hann (perte de $12\,\%$) ; l''énergie perdue est répartie sur les raies voisines (fuite spectrale). Remèdes : choisir une durée contenant un nombre entier de périodes quand on le peut ; sinon fenêtre de Hann avec normalisation par $\sum w/2$, et interpolation parabolique du pic (position et amplitude). Compromis : Hann élargit le lobe principal (résolution).'
+questions:
+- id: Q1
+  enonce: Calculer le spectre d'amplitude de \texttt{data\_01} (calibré en volts) et l'afficher entre 0 et 4 kHz avec des axes légendés.
+  coup_de_pouce: '\texttt{np.fft.rfft} pour un signal réel. Pour lire directement l''amplitude, diviser par $N/2$ (sauf la composante continue). L''axe des fréquences : \texttt{np.fft.rfftfreq(N, Te)}.'
+  correction: Trois raies à $2000$, $1600$ et $2400$ Hz de $0{,}498$, $0{,}125$ et $0{,}125$ V ; résolution $6{,}25$ Hz.
+  solution:
+  - titre: Lecture
+    texte: 'La porteuse est la plus grande raie hors continu. Les deux raies latérales sont symétriques de part et d''autre : $2000\pm400$ Hz, donc $f_m=400$ Hz. Pas d''autre raie notable : le fond est à moins de $0{,}005$ V (bruit).'
+- id: Q2
+  enonce: Déterminer l'indice de modulation à partir du spectre.
+  coup_de_pouce: Exprimer l'amplitude d'une raie latérale en fonction de $K$ et $A_p$ en développant $(1+K\cos\omega_mt)\sin\omega_pt$.
+  correction: $m_{\rm idx}=2\times\tfrac12(0{,}1249+0{,}1247)/0{,}4978=0{,}501$.
+  solution:
+  - titre: Démonstration
+    texte: '$\cos\omega_mt\sin\omega_pt=\tfrac12[\sin(\omega_p+\omega_m)t+\sin(\omega_p-\omega_m)t]$ donc chaque raie latérale vaut $KA_p/2$ et $m_{\rm idx}=2A_{\rm lat}/A_p$. Application numérique avec la moyenne des deux raies : $0{,}501$. {\bf Précision} : les amplitudes sont lues à $\pm0{,}003$ V près (plancher de bruit), soit $\Delta m/m\approx2\,\%$.'
+- id: Q3
+  enonce: Retrouver $m_{\rm idx}$ par l'enveloppe temporelle. Comparer au résultat du spectre et expliquer les écarts éventuels.
+  coup_de_pouce: 'Trois approches : (a) maximum par bloc ; (b) module de $I+jQ$ après démodulation ; (c) ajustement de $E(t)$ sur $1,\cos,\sin$ à $f_m$. Lesquelles sont biaisées par le bruit ?'
+  correction: (a) $0{,}429$ ; (b) $0{,}546$ (extrema) ; (c) $0{,}501$ (ajustement).
+  solution:
+  - titre: Interprétation des écarts
+    texte: '(a) Sur un bloc de 25 points (1 ms) l''enveloppe varie ; le maximum retient le bord haut du bloc, donc surestime le minimum de l''enveloppe : $m$ sous-estimé de 14 \%. (b) Les extrema d''une enveloppe bruitée sont biaisés vers l''extérieur ($E_{\max}$ trop grand, $E_{\min}$ trop petit) : $m$ surestimé de 9 \%. (c) L''ajustement par moindres carrés utilise les 3500 points de l''enveloppe et moyenne le bruit : $m=0{,}501$, soit $0{,}1\,\%$ du résultat spectral. {\bf Leçon} : pour estimer un paramètre, ajuster un modèle plutôt que lire des extrema.'
+- id: Q4
+  enonce: Vérifier que la fenêtre d'observation contient un nombre entier de périodes de la porteuse et de la modulante. Quelle conséquence sur le spectre ?
+  coup_de_pouce: Calculer $f_p/\Delta f$ et $f_m/\Delta f$.
+  correction: '$f_p/\Delta f=320{,}00$ ; $f_m/\Delta f=64{,}01$ : entiers aux arrondis près.'
+  solution:
+  - titre: Conséquence
+    texte: 'Chaque raie est une raie fine unique de la FFT : les amplitudes lues sont exactes et il n''y a pas de fuite vers les bins voisins ; on mesure d''ailleurs des voisins à $0{,}004$ V (niveau de bruit). Si ce n''était pas le cas, on perdrait jusqu''à 36 \% de l''amplitude en fenêtre rectangulaire.'

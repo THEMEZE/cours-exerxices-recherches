@@ -1,0 +1,81 @@
+id: blocam_oral_ex03
+intitule: 'Graphiques : points de contrôle et questions (4 points)'
+td: blocam_oral
+facultatif: false
+seance: 4
+cours_rattache:
+- onip.modulation_am
+- onip.fft
+metadonnees:
+  duree_estimee: 4
+  difficulte: 2
+  type_exercice: évaluation orale de projet
+  indispensable: true
+enonce_intro: Signal temporel, spectres, démodulation et forme générale (total 4 points).
+accroche_point_cours_essentiel:
+- duree_introduction: 1 min
+  titre: Choisir l'échelle
+  question_d_accroche: Voit-on quelque chose en traçant 4000 points d'un coup ?
+  texte: '{\bf Non :} il faut un zoom pour la porteuse et l''enveloppe.'
+prerequis:
+- titre: Matplotlib
+  texte: \texttt{plot}, \texttt{subplot}, \texttt{semilogy}.
+objectifs_pedagogiques_etudiants:
+- titre: Choisir une représentation
+  texte: Temps ou fréquence, linéaire ou logarithmique.
+objectifs_pedagogiques_enseignants:
+- titre: Faire lire
+  texte: Demander de pointer la porteuse et le message sur la figure.
+point_cours: []
+liens_autres_disciplines:
+- discipline: Communication scientifique
+  texte: Choisir l'échelle est déjà interpréter.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Axe en indices
+  texte: Tracer contre l'indice au lieu du temps ou de la fréquence.
+- titre: Module oublié
+  texte: Tracer un tableau complexe n'affiche que la partie réelle.
+- titre: Trop de points
+  texte: Le tracé complet produit un aplat et un moiré qui ne disent rien.
+bilan:
+- titre: À retenir
+  texte: Chaque figure répond à une question précise.
+questions:
+- id: GR1
+  enonce: '[N1, 0,75 pt] Signal temporel de \texttt{data\_01} : que doit-on voir ?'
+  coup_de_pouce: Combien de périodes de porteuse par période de modulante ?
+  correction: 'Zoom de quelques ms : 5 périodes de porteuse (0,5 ms) par période de modulante (2,5 ms).'
+  solution:
+  - titre: À contrôler
+    texte: Temps en ms, tension en V, titre ; zoom lisible.
+  - titre: Notation
+    texte: '0,25 : axes ; 0,5 : zoom commenté.'
+- id: GR4
+  enonce: '[N1, 0,75 pt] Lisibilité d''ensemble.'
+  coup_de_pouce: La figure se comprend-elle seule ?
+  correction: Titres, légendes, polices lisibles, pas de courbes superposées illisibles.
+  solution:
+  - titre: Notation
+    texte: 0,75 si tout est lisible ; retirer 0,25 par défaut majeur.
+- id: GR2
+  enonce: '[N2, 1,5 pt] Spectres avant et après multiplication par la porteuse : identifier chaque raie.'
+  coup_de_pouce: Où part la raie à 2000 Hz ?
+  correction: 'Avant : 1600, 2000, 2400 Hz. Après : continu, 400 Hz, puis 3600, 4000, 4400 Hz.'
+  solution:
+  - titre: À contrôler
+    texte: Axe en Hz, amplitude en V, plage utile ; raies annotées. L'échelle logarithmique montre le plancher de bruit vers $10^{-3}$ V.
+  - titre: Piège
+    texte: 'Raie continue de $0{,}014$ V dans le signal brut : décalage de l''appareil, pas la porteuse.'
+  - titre: Notation
+    texte: '0,5 : axes ; 0,5 : raies avant ; 0,5 : raies après.'
+- id: GR3
+  enonce: '[N2, 1 pt] \texttt{data\_02} et \texttt{data\_03} : comment montrez-vous que la démodulation a réussi ?'
+  coup_de_pouce: Comparer les spectres avant et après.
+  correction: Spectre ramené en bande de base ; pour \texttt{data\_03}, trois bandes identifiées à 12, 24, 36 kHz.
+  solution:
+  - titre: À contrôler
+    texte: Pour \texttt{data\_03}, échelle logarithmique utile et un tracé par canal avec légende. Un fichier son écouté complète la figure.
+  - titre: Lecture critique
+    texte: 'Amplitudes en unités entières : l''axe doit dire « u.a. » et non « V ».'
+  - titre: Notation
+    texte: '0,5 : figure ; 0,5 : interprétation.'

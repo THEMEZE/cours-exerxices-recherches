@@ -1,0 +1,86 @@
+id: "blocmbed_td03"
+titre: |
+  Phase 1-B — Traitement du signal embarqué (moyenne glissante, capteur analogique)
+chapitre_cours: "Bloc MBED — Systèmes embarqués / ProTIS, Semestre 8"
+seance: 2
+niveau_public:
+  - "ecole_ingenieur"
+  - "S8"
+exercices_ordre:
+  - "blocmbed_td03_ex01_moyenne_glissante_10_echantillons"
+  - "blocmbed_td03_ex02_capteur_analogique_moyenne_N_points"
+bloc: "blocmbed"
+titre_bloc: "Bloc MBED — Systèmes embarqués sur Nucléo / STM32"
+numero_td_dans_bloc: 3
+accroche_point_cours_essentiel:
+  - duree_introduction: "5 min"
+    titre: "Le filtre est un calcul"
+    question_d_accroche: |
+      Un signal est bruité : faut-il ajouter un composant ? Que change un nombre de points $N$ choisi dans le code ?
+    texte: |
+      {\bf Un traitement numérique se règle sans toucher au matériel} : $N$ et $f_e$ fixent le lissage et le retard. On le valide comme tout système : réponses fréquentielle, indicielle, impulsionnelle.
+prerequis:
+  - titre: "Ticker, AnalogIn, AnalogOut"
+    texte: "Exercices de la phase 1-A."
+  - titre: "Notions de filtrage"
+    texte: "Réponse en fréquence, fréquence de coupure, retard."
+objectifs_pedagogiques_etudiants:
+  - titre: "Programmer un filtre à moyenne glissante"
+    texte: "Tampon circulaire et somme courante."
+  - titre: "Caractériser un système"
+    texte: "Protocole de test, comparaison à la théorie."
+  - titre: "Mesurer une grandeur physique"
+    texte: "Étalonnage, moyennage, répétabilité."
+point_cours:
+  - titre: "Moyenne glissante"
+    texte: |
+      $y[n]=\frac1N\sum x[n-k]$ ; $f_c\approx0{,}445f_e/N$ ; annulations en $kf_e/N$ ; retard $(N-1)T_e/2$.
+  - titre: "Moyennage"
+    texte: |
+      Bruit blanc : $\sigma_{\bar V}=\sigma/\sqrt N$ ; mise à jour tous les $NT_e$.
+  - titre: "Conflit de broches"
+    texte: |
+      \texttt{PA\_4} est un DAC sur la carte TUNIS : déplacer les marqueurs de temps.
+outils_informatiques:
+  - titre: "Équipement"
+    texte: "GBF, oscilloscope deux voies, capteur tiré au sort, TeraTerm."
+validation_resultats:
+  - titre: "Critères"
+    texte: |
+      Courbe $|H|$ mesurée proche de la théorie ($f_c\approx44$ Hz pour $N=10$, $f_e=1$ kHz) ; réponse indicielle en rampe de durée $NT_e$ ; gain d'écart-type proche de $\sqrt N$.
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Régime transitoire"
+    texte: "Les $N-1$ premières sorties sont fausses."
+  - titre: "Division entière"
+    texte: "Utiliser des \\texttt{float}."
+  - titre: "Couplage de la carte"
+    texte: "Il déforme les essais à très basse fréquence."
+bilan:
+  - titre: "À retenir du TP"
+    texte: |
+      Tampon circulaire, compromis lissage/retard, protocole de caractérisation en trois réponses, mesure validée par étalonnage.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Filtre récursif"
+    enonce: |
+      Comparer en mémoire et en retard la moyenne glissante et le filtre $y[n]=\alpha x[n]+(1-\alpha)y[n-1]$.
+    correction: |
+      Le récursif ne mémorise qu'un échantillon ; sa constante de temps est $\approx T_e/\alpha$ ; sa réponse impulsionnelle est infinie.
+questions:
+  - id: "q1"
+    enonce: |
+      Quelle est la réponse impulsionnelle d'une moyenne glissante sur $N=10$ points ?
+    coup_de_pouce: "Que renvoie le filtre quand un seul échantillon vaut $1$ ?"
+    correction: "$10$ échantillons égaux à $0{,}1$."
+    solution:
+      - titre: "Réponse"
+        texte: |
+          L'impulsion reste dans la fenêtre pendant $N$ échantillons, d'où $N$ valeurs de $1/N$ puis des zéros.
+  - id: "q2"
+    enonce: "Comment choisir $N$ pour un capteur donné ?"
+    coup_de_pouce: "Comparer bruit observé et vitesse de variation de la grandeur."
+    correction: "Le plus petit $N$ qui ramène le bruit sous la résolution voulue."
+    solution:
+      - titre: "Méthode"
+        texte: |
+          On utilise $\sigma/\sqrt N$ et on vérifie que le temps de réponse reste inférieur à la dynamique du phénomène.

@@ -1,0 +1,124 @@
+id: "blocmbed_td06_ex01"
+intitule: "Tenir un journal de bord / cahier de laboratoire en binôme"
+td: "blocmbed_td06"
+facultatif: false
+seance: 1
+cours_rattache:
+  - "protis.journal_de_bord"
+  - "protis.demarche_projet"
+metadonnees:
+  duree_estimee: "20 min (en continu)"
+  difficulte: 1
+  type_exercice: "Démarche projet"
+  indispensable: true
+enonce_intro: |
+  Pendant les deux séances de prise en main technique, chaque binôme tient un
+  cahier de laboratoire (ou journal de bord) dont il choisit le format. C'est un
+  outil \emph{interne} au binôme puis à l'équipe : il contient la trame
+  chronologique des expériences et tests, les protocoles de mesure et de
+  réglage avec les codes écrits, et les résultats appuyés par des mesures et
+  relevés précis. Il sert de base au bilan individuel et aux phases suivantes.
+accroche_point_cours_essentiel:
+  - duree_introduction: "3 min"
+    titre: "Retrouver ce qu'on a fait il y a trois semaines"
+    question_d_accroche: |
+      Dans trois semaines, vous voudrez réutiliser le réglage de l'oscilloscope qui a marché aujourd'hui. Qu'aurez-vous noté pour le retrouver ?
+    texte: |
+      {\bf Un résultat sans protocole n'est pas reproductible} : le journal de bord garde la trace de ce qui a été fait, comment, avec quel résultat, et pourquoi on a changé de direction.
+prerequis:
+  - titre: "Exercices de prise en main MBED"
+    texte: "Au moins l'un des exercices de la phase 1 à documenter."
+objectifs_pedagogiques_etudiants:
+  - titre: "Rédiger une trace exploitable"
+    texte: |
+      Date, objectif, protocole, mesure, résultat, conclusion, lien vers le code.
+  - titre: "Choisir un format adapté"
+    texte: |
+      Papier, carnet numérique, dépôt de fichiers : le format est libre, la rigueur non.
+objectifs_pedagogiques_enseignants:
+  - titre: "Ne pas imposer de format"
+    texte: |
+      Le format est au choix du binôme ; vérifier le contenu (chronologie, protocoles, codes, résultats chiffrés) plutôt que la forme. Passer dans les binômes en milieu de séance pour lire une page au hasard.
+point_cours:
+  - titre: "Contenu attendu"
+    texte: |
+      \begin{itemize}
+        \item \textbf{Trame chronologique} des expériences et tests réalisés ;
+        \item \textbf{Protocoles} de mesure et de réglage utilisés, et \textbf{codes}
+          écrits au cours de la séance ;
+        \item \textbf{Résultats} appuyés par des mesures et relevés précis
+          (valeurs avec unités, copies d'écran d'oscilloscope, extraits de console).
+      \end{itemize}
+  - titre: "Modèle d'entrée de journal"
+    texte: |
+      \begin{verbatim}
+      Date / heure      : 2026-xx-xx 14h35
+      Objectif          : mesurer la duree du printf dans l'ISR (TP02 ex01)
+      Materiel/Reglages : Nucleo + TUNIS ; sonde x10 sur S2 ; trigger front montant
+                          voie 2 ; base de temps 5 ms/div ; console 9600 bauds
+      Protocole         : 1) charger interrupt_template.cpp  2) 10 appuis
+                          3) mesure auto "largeur +" sur S2
+      Resultat          : 10 mesures entre ... et ... ms (copie d'ecran : fig_12.png)
+      Analyse           : ordre de grandeur coherent avec 25 caracteres a 9600 bauds
+      Probleme / suite  : compteur qui saute -> rebonds ? a verifier a l'oscillo
+      Code              : lien vers le fichier + version
+      \end{verbatim}
+outils_informatiques:
+  - titre: "Bonnes habitudes"
+    texte: |
+      Noter les valeurs \emph{avant} de les interpréter ; nommer les fichiers de capture avec la date ; noter aussi les échecs et leur cause.
+validation_resultats:
+  - titre: "Contrôles"
+    texte: |
+      Une personne extérieure au binôme doit pouvoir refaire une mesure à partir de la seule entrée de journal correspondante.
+interpretation_physique:
+  - titre: "Reproductibilité"
+    texte: |
+      Un journal permet de distinguer une propriété du système d'un artefact de la mesure (réglage de sonde, câble, bruit).
+liens_autres_disciplines:
+  - discipline: "Métrologie"
+    texte: |
+      Un résultat se donne avec son unité, ses conditions et son incertitude.
+  - discipline: "Gestion de projet"
+    texte: |
+      Le journal alimente l'espace de travail collaboratif des phases 2 et 3.
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Journal rédigé à la fin"
+    texte: "Souvenirs approximatifs, valeurs inventées : noter au fil de l'eau."
+  - titre: "Résultats sans conditions"
+    texte: "Une valeur sans réglage associé est inexploitable."
+  - titre: "Seul le succès est noté"
+    texte: "Les échecs et leurs causes sont l'essentiel du savoir acquis."
+remarques_pedagogiques_conseils_animation:
+  - titre: "Une entrée modèle en début de séance"
+    texte: |
+      Faire écrire collectivement la première entrée (la compilation du projet de base).
+bilan:
+  - titre: "À retenir"
+    texte: |
+      Chronologie, protocole, code, résultat chiffré : le journal est l'outil interne qui rend le travail reproductible.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Qualité d'une trace"
+    enonce: "Réécrire l'entrée « la LED marche » pour la rendre exploitable."
+    correction: |
+      Il faut préciser le montage, la broche, le code et ce qui est observé (période mesurée) : « LED sur D10 via 220 ohms, programme td01_ex02, période 2,00 s mesurée à l'oscilloscope ».
+questions:
+  - id: "q1"
+    enonce: |
+      Rédiger l'entrée de journal correspondant à votre premier test de compilation et de téléversement.
+    coup_de_pouce: "Reprendre le modèle d'entrée."
+    correction: "Date, objectif, matériel, protocole, résultat, suite."
+    solution:
+      - titre: "Entrée rédigée"
+        texte: |
+          Une entrée complète indique la version du projet de base utilisée, les étapes suivies, l'observation (LED, console) et les éventuels problèmes (Reset nécessaire, USB rebranché).
+  - id: "q2"
+    enonce: |
+      Quelles informations manque-t-il dans une capture d'oscilloscope collée sans légende ?
+    coup_de_pouce: "Penser aux réglages et au signal visualisé."
+    correction: "Voie, calibre, base de temps, signal et condition de mesure."
+    solution:
+      - titre: "Réponse"
+        texte: |
+          Sans voie, calibres, base de temps, point de test et condition (programme, valeur imposée), la capture ne permet ni de refaire la mesure ni de la comparer.

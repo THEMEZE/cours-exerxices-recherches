@@ -1,0 +1,124 @@
+id: "blocmbed_td01_ex05"
+intitule: |
+  Sorties modulées en largeur d'impulsion (PWM) : variation de luminosité d'une LED
+td: "blocmbed_td01"
+facultatif: true
+seance: 1
+cours_rattache:
+  - "mbed.pwm"
+  - "mbed.interruptions_externes"
+metadonnees:
+  duree_estimee: "30 min"
+  difficulte: 3
+  type_exercice: "Test de code fourni et programmation"
+  indispensable: true
+enonce_intro: |
+  On teste \texttt{pwm\_fade.cpp} (exemple du LEnsE), on visualise à
+  l'oscilloscope le signal appliqué à la LED, on explique le principe de
+  fonctionnement, puis on réalise un programme qui règle la luminosité d'une
+  LED sur \texttt{D7} avec deux boutons-poussoirs sur \texttt{D10} et
+  \texttt{D11} (augmenter / diminuer), uniquement par interruptions.
+accroche_point_cours_essentiel:
+  - duree_introduction: "3 min"
+    titre: "Dimmer sans diviser la tension"
+    question_d_accroche: |
+      Comment faire varier la luminosité d'une LED à partir d'une sortie qui ne vaut que $0$ ou $3{,}3$ V ?
+    texte: |
+      {\bf En allumant et éteignant très vite} : une PWM est un signal rectangulaire de période fixe $T$ et de rapport cyclique $RC=t_h/T$ réglable. L'œil moyenne : la luminosité perçue suit le rapport cyclique.
+prerequis:
+  - titre: "Interruptions externes"
+    texte: "Exercice précédent."
+objectifs_pedagogiques_etudiants:
+  - titre: "Générer une PWM"
+    texte: "\\texttt{PwmOut}, \\texttt{period()}, \\texttt{write()}."
+  - titre: "Relier rapport cyclique et valeur moyenne"
+    texte: "$\\bar V=RC\\times V_{DD}$."
+objectifs_pedagogiques_enseignants:
+  - titre: "Broches compatibles"
+    texte: |
+      Toutes les broches ne génèrent pas de PWM : choisir une broche portant la mention PWM sur le brochage de la carte (par exemple \texttt{PA\_7}).
+point_cours:
+  - titre: "PWM"
+    texte: |
+      Signal rectangulaire de fréquence $1/T$ fixe, de rapport cyclique
+      $RC=t_h/T\in[0\,;1]$. Valeur moyenne $\bar V=RC\times3{,}3$ V.
+      Exemple : $T=10$ ms (100 Hz), $RC=0{,}4$ : $t_h=4$ ms.
+      \begin{verbatim}
+      PwmOut ma_mli(PA_7);
+      ma_mli.period(0.01);        // F = 100 Hz
+      ma_mli.write(0.4);          // RC = 40 %
+      \end{verbatim}
+  - titre: "Programme demandé"
+    texte: |
+      \begin{verbatim}
+      #include "mbed.h"
+      PwmOut      led(D7);
+      InterruptIn swPlus(D10), swMoins(D11);
+      volatile float rc = 0.5f;
+
+      void plus_ISR()  { if (rc < 0.95f) rc += 0.05f; led.write(rc); }
+      void moins_ISR() { if (rc > 0.05f) rc -= 0.05f; led.write(rc); }
+
+      int main() {
+          led.period_us(1000);     // 1 kHz : pas de scintillement
+          led.write(rc);
+          swPlus.fall(&plus_ISR);
+          swMoins.fall(&moins_ISR);
+          while (true) { }
+      }
+      \end{verbatim}
+outils_informatiques:
+  - titre: "Oscilloscope"
+    texte: |
+      Mesurer la période, le temps haut et la valeur moyenne (mesure automatique) du signal sur la LED.
+validation_resultats:
+  - titre: "Contrôles"
+    texte: |
+      Le rapport cyclique mesuré correspond à la valeur écrite ; la valeur moyenne vaut $RC\times3{,}3$ V ; la fréquence est celle programmée.
+interpretation_physique:
+  - titre: "Perception"
+    texte: |
+      À fréquence suffisante (au-dessus de quelques dizaines de hertz), l'œil ne voit pas le clignotement ; la luminosité perçue augmente avec le rapport cyclique.
+liens_autres_disciplines:
+  - discipline: "Électronique"
+    texte: |
+      Une PWM filtrée par un passe-bas RC donne une tension continue proportionnelle au rapport cyclique (convertisseur numérique-analogique rudimentaire).
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Fréquence trop basse"
+    texte: "Scintillement visible sous $\\approx50$ Hz."
+  - titre: "Bornes du rapport cyclique"
+    texte: "Dépasser $1$ ou passer sous $0$ : borner la valeur."
+  - titre: "Broche sans PWM"
+    texte: "Aucun signal généré : choisir une broche PWM."
+remarques_pedagogiques_conseils_animation:
+  - titre: "Faire prédire la valeur moyenne"
+    texte: "Demander la tension moyenne avant la mesure."
+bilan:
+  - titre: "À retenir"
+    texte: |
+      $RC=t_h/T$ ; valeur moyenne $=RC\times V_{DD}$ ; la PWM règle une puissance moyenne avec des sorties tout-ou-rien.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Valeur moyenne"
+    enonce: |
+      Pour $RC=0{,}25$ sur $3{,}3$ V, quelle valeur moyenne ? Quel $t_h$ pour $T=2$ ms ?
+    correction: "$0{,}25\\times3{,}3=0{,}825$ V ; $t_h=0{,}5$ ms."
+questions:
+  - id: "q1"
+    enonce: |
+      Tester \texttt{pwm\_fade.cpp}, visualiser le signal sur la LED et expliquer le principe de fonctionnement.
+    coup_de_pouce: "Observer l'évolution du rapport cyclique au cours du temps."
+    correction: |
+      Le rapport cyclique varie progressivement : la luminosité moyenne aussi.
+    solution:
+      - titre: "Principe"
+        texte: |
+          Le programme fait varier progressivement le rapport cyclique d'une PWM de fréquence constante ; à l'oscilloscope on voit la largeur des impulsions évoluer et la valeur moyenne suivre. L'œil ne perçoit que la moyenne.
+  - id: "q2"
+    enonce: "Réaliser le programme de réglage de luminosité par deux boutons."
+    coup_de_pouce: "Borner le rapport cyclique entre 0 et 1."
+    correction: "Voir le programme demandé."
+    solution:
+      - titre: "Programme"
+        texte: |
+          Chaque bouton ajuste le rapport cyclique d'un pas de $0{,}05$ dans sa routine d'interruption.

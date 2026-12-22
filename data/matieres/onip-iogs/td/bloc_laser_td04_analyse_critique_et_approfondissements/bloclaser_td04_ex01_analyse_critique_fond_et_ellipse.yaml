@@ -1,0 +1,84 @@
+id: bloclaser_td04_ex01
+intitule: 'Analyse critique : fond non nul et faisceau elliptique incliné'
+td: bloclaser_td04
+facultatif: false
+seance: 4
+cours_rattache:
+- onip.images_numpy
+- onip.faisceaux_gaussiens
+metadonnees:
+  duree_estimee: 80 min
+  difficulte: 4
+  type_exercice: traitement de données instrumentales
+  indispensable: true
+enonce_intro: 'Deux questions d''analyse critique : (1) que se passe-t-il quand le fond des images n''est pas nul ? (2) que se passe-t-il quand le faisceau est elliptique avec des axes différents de $x$ et $y$ ? On les traite sur des cas {\bf mesurés} et sur un cas synthétique de paramètres connus.'
+accroche_point_cours_essentiel:
+- duree_introduction: 4 min
+  titre: Mesurer correctement ou mesurer vite ?
+  question_d_accroche: Une caméra renvoie $1{,}4$ niveau de bruit de fond sur tout le capteur. Sur un faisceau de crête $170$, est-ce négligeable ?
+  texte: '{\bf Pas pour le barycentre.} Un fond de $5$ niveaux sur un faisceau de crête $171$ déplace le barycentre de $8$ px ; de $20$ niveaux, de $13{,}7$ px : le défaut croît avec la surface du capteur, pas avec l''intensité du faisceau.'
+prerequis:
+- titre: TD01 à TD03
+  texte: Barycentre, coupes, ajustement.
+- titre: Algèbre linéaire
+  texte: Matrice de covariance, valeurs propres.
+objectifs_pedagogiques_etudiants:
+- titre: Prévoir avant de mesurer
+  texte: Établir l'effet d'un fond sur le barycentre et sur l'ajustement, puis le vérifier.
+- titre: Comprendre un biais d'orientation
+  texte: Calculer la largeur d'une coupe d'une ellipse inclinée et la comparer aux axes principaux.
+objectifs_pedagogiques_enseignants:
+- titre: Cas réel à exploiter
+  texte: '\texttt{Profil5ini.tif} et \texttt{Profil5.tif} montrent le même faisceau avec des fonds différents (fond $\approx1{,}4$ partout pour l''original). Le barycentre passe de $278{,}2$ (biaisé) à $327{,}9$, alors que le centre robuste (zone $\ge50\,\%$ du maximum) vaut $325{,}8$ pour les deux. Conséquence sur la mesure : avec la colonne du barycentre biaisé ($x=278$), l''ajustement vertical donne $w_y=617{,}7\ \mu$m au lieu de $128{,}5\ \mu$m ({\bf facteur 4,8}). À la différence de $w_y$, $w_x$ reste stable ($136{,}8$ contre $137{,}3\ \mu$m) grâce au paramètre $A$.'
+point_cours:
+- titre: Fond et moyennes
+  texte: 'Un fond $c$ ajoute $c$ à chaque pixel : le barycentre est tiré vers le centre de l''image avec un poids $cN/(S+cN)$. Un ajustement avec un paramètre de fond $A$ n''est pas affecté ($A$ absorbe $c$).'
+- titre: Ellipse inclinée
+  texte: Pour $I\propto\exp\!\big(-2(x'^2/a^2+y'^2/b^2)\big)$ avec $(x',y')$ tournés de $\theta$ par rapport à $(x,y)$, la coupe par le centre le long de $x$ est une gaussienne de rayon $w_x=\big(\cos^2\theta/a^2+\sin^2\theta/b^2\big)^{-1/2}$, ni $a$ ni $b$ ; de même pour $y$ en échangeant $\cos$ et $\sin$.
+outils_mathematiques:
+- titre: Largeur d'une coupe d'ellipse
+  texte: 'Dans le repère tourné, $2(x''^2/a^2+y''^2/b^2)$ avec $x''=x\cos\theta+y\sin\theta$, $y''=-x\sin\theta+y\cos\theta$. Sur la droite $y=0$ : $x''=x\cos\theta$, $y''=-x\sin\theta$ et l''exposant vaut $-2x^2(\cos^2\theta/a^2+\sin^2\theta/b^2)$ ; d''où $w_x^{-2}=\cos^2\theta/a^2+\sin^2\theta/b^2$. Vérifié numériquement : $a=60$ px, $b=90$ px, $\theta=30^\circ$ : $w_x=64{,}66$ px et $w_y=78{,}56$ px (ajustement et formule identiques à $10^{-2}$ px).'
+- titre: Tenseur de covariance
+  texte: 'La matrice $\Sigma=\begin{pmatrix}\sigma_{xx}&\sigma_{xy}\\\sigma_{xy}&\sigma_{yy}\end{pmatrix}$ des moments centrés d''ordre 2 est symétrique réelle : ses valeurs propres $\sigma_{\pm}^2$ sont les variances le long des axes principaux, dont l''angle vérifie $\tan2\theta=2\sigma_{xy}/(\sigma_{xx}-\sigma_{yy})$.'
+validation_resultats:
+- titre: Mesures
+  texte: '(i) Fond constant sur \texttt{Profil1} : offset $0$, $5$, $20$ $\to$ barycentre $(240{,}89;\,265{,}06)$, $(244{,}81;\,257{,}97)$, $(247{,}52;\,253{,}08)$ ; modèle $x''=(Sx+cN\,249{,}5)/(S+cN)$ : $244{,}81$ et $247{,}52$ (accord à $0{,}01$ px) ; $w_x$ ajusté inchangé ($328{,}54\ \mu$m), $A=0{,}95\to5{,}95\to20{,}95$. (ii) Ellipse synthétique $a=60$, $b=90$, $\theta=30^\circ$ : largeurs de coupes $64{,}66$ et $78{,}56$ px, rayons principaux retrouvés $90{,}00$ et $60{,}00$ px par les moments, angle $-60{,}0^\circ$ (axe long à $120^\circ$ modulo $180^\circ$).'
+interpretation_physique:
+- titre: Ce qu'il faut répondre
+  texte: '(1) Un fond non nul {\bf décale le barycentre vers le centre de l''image} ; si les coupes sont prises à ce faux barycentre, elles peuvent traverser le faisceau loin de son sommet et fausser $w$ (jusqu''à $\times4{,}8$ ici). Remèdes : soustraire le fond (moyenne d''une zone sans faisceau), ou localiser le centre par le maximum de l''image lissée, ou ajuster la position de la coupe. (2) Les coupes selon $x$ et $y$ ne donnent ni le grand axe ni le petit axe ; l''ellipticité est {\bf sous-estimée} et $w_x$, $w_y$ mélangent les deux axes. Remède : calculer les moments d''ordre 2 et diagonaliser (D4$\sigma$) ou ajuster une gaussienne 2D inclinée.'
+liens_autres_disciplines:
+- discipline: Métrologie
+  texte: 'Le biais de fond est un exemple d''erreur systématique : il ne diminue pas avec le nombre de mesures.'
+- discipline: Algèbre linéaire
+  texte: Les axes d'une ellipse sont les vecteurs propres de la matrice de covariance.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Croire que $A$ règle tout
+  texte: Le paramètre $A$ protège l'ajustement du fond mais pas le choix de la coupe, qui dépend du barycentre.
+- titre: Confondre largeur de coupe et rayon principal
+  texte: 'Pour $\theta=30^\circ$, $a=60$ et $b=90$ px, la coupe en $x$ donne $64{,}7$ px, la coupe en $y$ $78{,}6$ px : l''ellipticité apparente est $0{,}82$ au lieu de $0{,}67$.'
+remarques_pedagogiques_conseils_animation:
+- titre: Produire l'ellipse eux-mêmes
+  texte: Faire générer une ellipse inclinée avec \texttt{meshgrid}, tracer les coupes et vérifier la formule ; l'étudiant comprend ainsi le biais avant de le chercher dans les données.
+bilan:
+- titre: À retenir
+  texte: Un fond décale le barycentre ; l'ajustement avec $A$ y est insensible mais pas le choix de la coupe ; une ellipse inclinée fausse les rayons $w_x$ et $w_y$ ; la matrice de covariance et ses vecteurs propres donnent les axes.
+exercices_approfondissement:
+- niveau: licence
+  titre: Prévoir l'ellipticité apparente
+  enonce: Une ellipse de rayons $a=60$ et $b=90$ px est inclinée de $\theta=30^\circ$. (1) Calculer $w_x$ et $w_y$ des coupes par le centre. (2) Quelle est l'ellipticité apparente $w_x/w_y$ ? (3) Pour quel angle $w_x=w_y$ ?
+  correction: '(1) $w_x=(\cos^230^\circ/60^2+\sin^230^\circ/90^2)^{-1/2}=(0{,}75/3600+0{,}25/8100)^{-1/2}=(2{,}0833\times10^{-4}+3{,}0864\times10^{-5})^{-1/2}=64{,}66$ px ; $w_y=(\sin^230^\circ/60^2+\cos^230^\circ/90^2)^{-1/2}=(6{,}944\times10^{-5}+9{,}259\times10^{-5})^{-1/2}=78{,}56$ px. (2) $64{,}66/78{,}56=0{,}823$ pour une ellipticité réelle $a/b=0{,}667$ : sous-estimation de l''écart à la symétrie circulaire. (3) $w_x=w_y\iff\cos^2\theta/a^2+\sin^2\theta/b^2=\sin^2\theta/a^2+\cos^2\theta/b^2\iff(\cos^2\theta-\sin^2\theta)(1/a^2-1/b^2)=0\iff\theta=45^\circ$ : à $45^\circ$ les coupes en $x$ et $y$ sont identiques et le faisceau paraît circulaire alors qu''il ne l''est pas.'
+questions:
+- id: C1
+  enonce: Que pourrait-il se passer lorsque le fond des images n'est globalement pas égal à zéro ?
+  coup_de_pouce: Ajouter un fond constant à \texttt{Profil1}. Que devient le barycentre ? l'ajustement ? Comparer \texttt{Profil5ini.tif} et \texttt{Profil5.tif}.
+  correction: Le barycentre est tiré vers le centre de l'image ; $A$ absorbe le fond dans l'ajustement mais la coupe peut être mal placée.
+  solution:
+  - titre: Résultat chiffré
+    texte: 'Fond $5$ : barycentre déplacé de $8{,}1$ px ; fond $20$ : de $13{,}7$ px ; $w_x$ ajusté inchangé. Sur \texttt{Profil5ini} : barycentre $(278{,}2;\,259{,}6)$ contre centre robuste $(325{,}8;\,258{,}8)$, soit $47{,}6$ px d''écart ; coupe verticale à $x=278$ : $w_y=617{,}7\ \mu$m ; à $x=326$ : $128{,}5\ \mu$m. Ces mesures sont reproductibles avec \texttt{laser\_04\_critique\_et\_d4sigma.py}.'
+- id: C2
+  enonce: Le faisceau est légèrement elliptique avec des axes non alignés sur $x$ et $y$. Quelle influence ? Comment améliorer la méthode ?
+  coup_de_pouce: Que vaut la largeur d'une coupe selon $x$ d'une ellipse inclinée ? Comment trouver les axes sans les connaître ?
+  correction: 'Les coupes mélangent les axes : $w_x^{-2}=\cos^2\theta/a^2+\sin^2\theta/b^2$. Améliorer : moments d''ordre 2 et diagonalisation (D4$\sigma$) ou gaussienne 2D inclinée.'
+  solution:
+  - titre: Application
+    texte: 'Sur la série, l''ellipticité mesurée par D4$\sigma$ est de $0{,}89$ à $0{,}97$ (voir exercice suivant) ; l''effet sur $M^2$ est donc de quelques pour cent, mais il fait varier $w_x$ et $w_y$ de façon corrélée avec l''angle, qui varie fortement d''une image à l''autre ($-34{,}5^\circ$ à $z=0$, $+75{,}8^\circ$ à $z=10$ mm, $+68{,}8^\circ$ à $z=44$ mm) : il est mal défini parce que l''ellipticité est proche de 1.'

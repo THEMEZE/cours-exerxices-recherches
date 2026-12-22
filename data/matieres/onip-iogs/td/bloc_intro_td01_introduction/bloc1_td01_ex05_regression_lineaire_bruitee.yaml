@@ -1,0 +1,283 @@
+id: bloc1_td01_ex05
+intitule: "Régression linéaire bruitée et effets de bord"
+td: bloc1_td01
+facultatif: false
+seance: 1
+cours_rattache:
+  - intro.regression_lineaire
+  - intro.mutation_et_aliasing
+  - intro.matplotlib_sous_figures
+
+metadonnees:
+  duree_estimee: "30 min"
+  difficulte: 2
+  type_exercice: "Débogage + amélioration de la qualité du code"
+  indispensable: true
+
+enonce_intro: |
+  On fournit \texttt{linear\_regression\_and\_noise.py}, qui ajoute du
+  bruit à des données idéales, effectue une régression linéaire avec
+  scikit-learn, puis affiche le résultat pour sept niveaux de bruit
+  croissants. Le script ne plante pas, mais son graphique est trompeur :
+  le bruit affiché semble s'accumuler d'un niveau à l'autre.
+
+prerequis:
+  - titre: "Régression linéaire avec scikit-learn"
+    texte: |
+      \texttt{sklearn.linear\_model.LinearRegression} ajuste une droite
+      $y = ax + b$ au sens des moindres carrés à partir de données
+      \texttt{x} (mises en forme en colonne avec
+      \texttt{x.reshape(-1, 1)}) et \texttt{y}. Les attributs
+      \texttt{model.coef\_[0]} et \texttt{model.intercept\_} donnent
+      respectivement la pente et l'ordonnée à l'origine estimées.
+
+objectifs_pedagogiques_etudiants:
+  - titre: "Repérer un effet de bord discret"
+    texte: |
+      Comprendre pourquoi \texttt{y += noise} modifie un tableau
+      \texttt{y} partagé entre plusieurs appels de fonction, et pourquoi
+      cela fausse la comparaison entre niveaux de bruit successifs.
+  - titre: "Distinguer données et prédiction"
+    texte: |
+      Ne pas confondre les données bruitées affichées et les valeurs
+      prédites par le modèle de régression.
+
+objectifs_pedagogiques_enseignants:
+  - titre: "Un effet de bord plus subtil que le tri à bulles"
+    texte: |
+      Contrairement à \texttt{bubble\_sort} (\texttt{bloc1\_td01\_ex03}), où la
+      mutation en place était le résultat recherché, ici elle est un
+      \emph{bug} : \texttt{y} désigne les données idéales, partagées entre
+      tous les appels de la boucle sur les niveaux de bruit, et
+      \texttt{y += noise} l'altère de façon cumulative et invisible.
+
+point_cours:
+  - titre: "Code original fourni (extrait)"
+    texte: |
+      \begin{verbatim}
+      def plot_linear_regression_with_noise(x, y, noise_level):
+          # Add noise to the y data
+          noise = np.random.normal(0, noise_level, y.shape)
+          y += noise                      # <-- mutation en place de y !
+
+          x_reshaped = x.reshape(-1, 1)
+          model = LinearRegression()
+          model.fit(x_reshaped, y)
+
+          y = model.predict(x_reshaped)   # <-- y devient la PREDICTION
+
+          slope = model.coef_[0]
+          intercept = model.intercept_
+
+          plt.figure()
+          plt.scatter(x, y, color='blue', label='Noisy data ...')  # trace la prediction, pas le bruit !
+          plt.plot(x, y, color='red', linewidth=2, label='Linear regression')
+          ...
+
+      x = np.linspace(0, 10, 20)
+      y = 2.5 * x - 4.2
+
+      noise_levels = [0.5, 1, 2, 3, 5, 7, 10]
+      for noise_level in noise_levels:
+          plot_linear_regression_with_noise(x, y, noise_level)
+      \end{verbatim}
+  - titre: "Deux bugs liés à la même variable y"
+    texte: |
+      \begin{itemize}[label=$\bullet$]
+        \item \texttt{y += noise} modifie \texttt{y} \emph{en place}. Comme
+          \texttt{y} est défini une seule fois avant la boucle et
+          réutilisé à chaque appel, le bruit s'accumule d'un niveau de
+          bruit au suivant : le niveau de bruit affiché au 7\up{e} appel
+          contient en réalité la somme des sept bruits successifs.
+        \item Ensuite, \texttt{y = model.predict(x\_reshaped)}
+          \textbf{réaffecte} \texttt{y} à la prédiction du modèle : le
+          \texttt{plt.scatter(x, y, ...)} sensé afficher les « données
+          bruitées » affiche en fait la droite de régression elle-même,
+          rendue comme un nuage de points confondu avec la droite tracée
+          juste après.
+      \end{itemize}
+  - titre: "Code corrigé et documenté (extrait)"
+    texte: |
+      \begin{verbatim}
+      def plot_linear_regression_with_noise(x, y, noise_level, ax):
+          """Ajoute du bruit, effectue une regression, affiche le resultat."""
+
+          # Bruit genere a chaque appel, jamais reassigne dans y directement.
+          noise = np.random.normal(0, noise_level, y.shape)
+          y_noisy = y + noise             # nouvelle variable, y reste intact
+
+          x_reshaped = x.reshape(-1, 1)
+          model = LinearRegression()
+          model.fit(x_reshaped, y_noisy)
+
+          y_predicted = model.predict(x_reshaped)   # nom distinct de y_noisy
+
+          slope = model.coef_[0]
+          intercept = model.intercept_
+
+          ax.scatter(x, y_noisy, label=f"Bruit = {noise_level}")
+          ax.plot(x, y_predicted, linewidth=2, label="Regression")
+          ...
+
+      np.random.seed(0)
+      x = np.linspace(0, 10, 20)
+      y = 2.5 * x - 4.2          # jamais modifie ensuite
+
+      fig, axes = plt.subplots(2, 3, figsize=(12, 7))
+      axes = axes.ravel()
+      for ax, noise_level in zip(axes, noise_levels):
+          plot_linear_regression_with_noise(x, y, noise_level, ax)
+      \end{verbatim}
+      Amélioration supplémentaire : chaque niveau de bruit est affiché sur
+      un sous-graphique dédié (\texttt{plt.subplots(2, 3)}) plutôt que sur
+      sept figures séparées — plus lisible pour comparer les sept cas.
+
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Confondre += et une nouvelle affectation"
+    texte: |
+      \texttt{y += noise} n'est pas équivalent, pour un tableau Numpy, à
+      \texttt{y = y + noise} du point de vue des effets de bord : les deux
+      calculent la même valeur, mais \texttt{y += noise} modifie l'objet
+      \texttt{y} existant en place (si \texttt{y} est un \texttt{ndarray}),
+      alors qu'une variable \texttt{y\_noisy = y + noise} crée un nouvel
+      objet et laisse \texttt{y} intact.
+  - titre: "Ne pas remarquer l'accumulation du bruit"
+    texte: |
+      Le script original ne plante pas et produit sept figures d'aspect
+      plausible : l'accumulation du bruit n'est visible qu'en comparant
+      soigneusement les niveaux affichés à l'écran (par ex. le nuage de
+      points du niveau « 0.5 » ne doit contenir que le bruit de ce
+      niveau, pas la somme de tous les niveaux précédents).
+
+bilan:
+  - titre: "Isoler les données d'entrée des résultats calculés"
+    texte: |
+      Ne jamais réutiliser le même nom de variable pour désigner
+      successivement une donnée d'entrée puis un résultat calculé à partir
+      d'elle (ici \texttt{y}, tour à tour données idéales, données
+      bruitées, puis prédiction) : cela rend les effets de bord invisibles
+      à la lecture du code.
+
+aller_plus_loin:
+  - niveau: ecole_ingenieur
+    titre: "Étude d'incertitude par répétition"
+    texte: |
+      Pour un niveau de bruit donné, répéter $N$ fois la régression
+      (nouvelles données bruitées à chaque fois) et calculer la moyenne et
+      l'écart-type de la pente estimée. Présenter le résultat pour les six
+      niveaux de bruit sous forme de tableau — une première approche,
+      sans la nommer, d'une étude d'incertitude par répétition de type
+      Monte-Carlo.
+
+accroche_point_cours_essentiel:
+- duree_introduction: 4 min
+  titre: La droite ajustée dit-elle la vérité ?
+  question_d_accroche: On mesure 20 points $y=2{,}5x-4{,}2$ perturbés par un bruit d'écart-type $\sigma$. Si on refait l'expérience, la pente ajustée sera-t-elle la même ? De combien fluctue-t-elle ?
+  texte: '{\bf Un ajustement est lui-même une grandeur aléatoire.} Avec des abscisses exactes et un bruit centré indépendant d''écart-type $\sigma$, la pente estimée est non biaisée et son écart-type vaut $\sigma/\sqrt{S_{xx}}$ : pour ce jeu de points, $S_{xx}\approx184{,}2$, donc $\sigma_a\approx0{,}0737\,\sigma$.'
+outils_mathematiques:
+- titre: Moindres carrés ordinaires
+  texte: |-
+    On minimise $S(a,b)=\sum_i (y_i-ax_i-b)^2$. Annuler les dérivées partielles donne les équations normales, de solution
+    $$a=\frac{S_{xy}}{S_{xx}},\qquad b=\bar y-a\bar x,\qquad S_{xx}=\sum_i(x_i-\bar x)^2,\quad S_{xy}=\sum_i(x_i-\bar x)(y_i-\bar y).$$
+    Sous les hypothèses (bruit centré, indépendant, de variance $\sigma^2$, abscisses exactes) : $\mathrm{Var}(a)=\sigma^2/S_{xx}$ et $\mathrm{Var}(b)=\sigma^2\big(\tfrac1n+\tfrac{\bar x^2}{S_{xx}}\big)$.
+outils_informatiques:
+- titre: Pièges de copie et de bruit
+  texte: '\texttt{y += noise} modifie le tableau {\bf en place} : si \texttt{y} est défini hors de la fonction, chaque appel y accumule du bruit. Préférer \texttt{y\_noisy = y + noise}. Le tirage \texttt{np.random.seed(0)} fixe la reproductibilité mais, tiré séquentiellement, le bruit n''est pas le même en {\bf forme} d''un niveau à l''autre : pour comparer des niveaux, tirer un seul vecteur gaussien standard et le multiplier par $\sigma$.'
+validation_resultats:
+- titre: Contrôles de l'ajustement
+  texte: '(i) Les formules fermées donnent les mêmes $a,b$ que \texttt{LinearRegression} et \texttt{np.polyfit} (à $10^{-12}$ près) ; (ii) l''écart-type des résidus est proche de $\sigma$ (au facteur $\sqrt{(n-2)/n}$ près) ; (iii) \texttt{np.array\_equal(y, y\_avant)} après l''appel : les données ne sont pas modifiées.'
+interpretation_physique:
+- titre: Lecture de la pente et de l'ordonnée
+  texte: 'La pente $a=2{,}5$ est la sensibilité du système (unité de $y$ par unité de $x$), l''ordonnée $b=-4{,}2$ le décalage (offset). L''ordonnée est {\bf moins bien connue} que la pente quand $\bar x\ne0$ : $\sigma_b>\sigma_a$ car l''extrapolation vers $x=0$ amplifie l''incertitude ; ici $\sigma_b\approx0{,}431\,\sigma$ et $\sigma_a\approx0{,}0737\,\sigma$ (voir approfondissement).'
+liens_autres_disciplines:
+- discipline: Métrologie et physique expérimentale
+  texte: 'Étalonnage d''un capteur : la pente est la sensibilité, l''ordonnée l''offset ; l''incertitude de la droite d''étalonnage se propage sur toute mesure ultérieure.'
+- discipline: Statistiques
+  texte: Le théorème de Gauss–Markov garantit que les moindres carrés sont le meilleur estimateur linéaire non biaisé sous ces hypothèses.
+exercices_approfondissement:
+- niveau: master
+  titre: Vérification Monte-Carlo de $\sigma_a=\sigma/\sqrt{S_{xx}}$
+  enonce: Pour $x=\texttt{linspace}(0,10,20)$ et $y=2{,}5x-4{,}2+\mathcal N(0,\sigma^2)$, (1) calculer $S_{xx}$ ; (2) donner $\sigma_a$ et $\sigma_b$ théoriques pour $\sigma=2$ ; (3) simuler $20\,000$ tirages avec \texttt{np.polyfit} et comparer les écarts-types ; (4) la pente est-elle biaisée ?
+  correction: '(1) $S_{xx}=184{,}21$, donc $\sqrt{S_{xx}}=13{,}572$. (2) $\sigma_a=2/13{,}572=0{,}1474$ ; $\sigma_b=2\sqrt{1/20+5^2/184{,}21}=0{,}862$ (car $\bar x=5$). (3) Sur $20\,000$ tirages, on mesure $\mathrm{std}(a)=0{,}1476$ et $\mathrm{std}(b)=0{,}8623$ : accord à moins de $0{,}2\,\%$. Sur les six niveaux de bruit de l''exercice, l''écart relatif ne dépasse jamais $1\,\%$. (4) $\langle a\rangle=2{,}5014$ pour $\sigma=2$ ($2{,}4998$ à $2{,}5014$ selon $\sigma$) : compatible avec $2{,}5$ à l''erreur statistique ($\sigma_a/\sqrt{20000}\approx0{,}001$) ; l''estimateur est non biaisé. {\bf Remarque} : $\sigma_a\propto\sigma$ : doubler le bruit double l''incertitude sur la pente ; comme $S_{xx}\propto n$, diviser $\sigma_a$ par 2 à $\sigma$ fixé exige environ 4 fois plus de points.'
+- niveau: master
+  titre: '[Niveau ENS / X] Théorème de Gauss--Markov : les moindres carrés sont de variance minimale'
+  enonce: 'Modèle $y=J\theta+\varepsilon$ ($J\in\mathbb R^{n\times p}$ de rang $p$, $\mathbb E\varepsilon=0$, $\mathrm{Cov}(\varepsilon)=\sigma^2I$). (1) Établir $\hat\theta=(J^{\!\top}J)^{-1}J^{\!\top}y$ et $\mathrm{Cov}(\hat\theta)=\sigma^2(J^{\!\top}J)^{-1}$. (2) Soit $\tilde\theta=Cy$ un estimateur linéaire sans biais quel que soit $\theta$ : montrer que $\mathrm{Cov}(\tilde\theta)-\mathrm{Cov}(\hat\theta)$ est semi-définie positive. (3) Cas de la droite $y=ax+b$ : exprimer l''excès de variance sur la pente. (4) Calculer la variance de l''estimateur « deux points ». (5) Que dire hors des hypothèses ?'
+  correction: |-
+    {\bf (1)} $\chi^2(\theta)=\|y-J\theta\|^2$ est une forme quadratique strictement convexe ($J$ de rang $p$) ; son gradient $-2J^{\!\top}(y-J\theta)$ s'annule en $\hat\theta=(J^{\!\top}J)^{-1}J^{\!\top}y=C_0y$. Comme $\hat\theta=\theta+C_0\varepsilon$ : $\mathrm{Cov}(\hat\theta)=C_0\sigma^2C_0^{\!\top}=\sigma^2(J^{\!\top}J)^{-1}$.
+
+    {\bf (2)} Sans biais pour tout $\theta$ : $\mathbb E\tilde\theta=CJ\theta=\theta\ \forall\theta\iff CJ=I$. Posons $D=C-C_0$ ; alors $DJ=CJ-C_0J=I-I=0$. Ensuite $\mathrm{Cov}(\tilde\theta)=\sigma^2CC^{\!\top}=\sigma^2\big(C_0C_0^{\!\top}+C_0D^{\!\top}+DC_0^{\!\top}+DD^{\!\top}\big)$, et $C_0D^{\!\top}=(J^{\!\top}J)^{-1}J^{\!\top}D^{\!\top}=(J^{\!\top}J)^{-1}(DJ)^{\!\top}=0$ ; de même $DC_0^{\!\top}=0$. Donc $\mathrm{Cov}(\tilde\theta)=\mathrm{Cov}(\hat\theta)+\sigma^2DD^{\!\top}$ avec $DD^{\!\top}\succeq0$ : pour toute combinaison linéaire $u^{\!\top}\theta$, $\mathrm{Var}(u^{\!\top}\tilde\theta)\ge\mathrm{Var}(u^{\!\top}\hat\theta)$, avec égalité pour tout $u$ si et seulement si $D=0$ : les moindres carrés sont l'unique meilleur estimateur linéaire sans biais (BLUE).
+
+    {\bf (3)} Pour la pente, $\tilde a=\sum c_iy_i$ est sans biais ssi $\sum c_i=0$ et $\sum c_ix_i=1$. Les moindres carrés correspondent à $c^0_i=(x_i-\bar x)/S_{xx}$, de variance $\sigma^2\sum(c_i^0)^2=\sigma^2/S_{xx}$. Pour $d=c-c^0$ (orthogonal aux vecteurs $\mathbf 1$ et $x$ donc à $c^0$) : $\sum c_i^2=1/S_{xx}+\|d\|^2$, c'est-à-dire $\mathrm{Var}(\tilde a)=\sigma^2(1/S_{xx}+\|d\|^2)$. Vérifié sur trois estimateurs aléatoires de la classe : $\sum c_i^2-1/S_{xx}=13{,}9679,\ 9{,}4969,\ 18{,}7638=\|d\|^2$ (identité exacte).
+
+    {\bf (4)} L'estimateur $(y_{20}-y_1)/(x_{20}-x_1)$ est dans la classe ($c_{20}=-c_1=1/10$) : variance $2\sigma^2/10^2=0{,}0200\,\sigma^2$ (simulation : $0{,}02001$) contre $\sigma^2/S_{xx}=0{,}00543\,\sigma^2$ pour les moindres carrés (simulation : $0{,}00543$) : rapport $3{,}68$.
+
+    {\bf (5)} (i) Le résultat ne dit rien des estimateurs {\bf biaisés} : une régularisation (ridge) peut réduire l'erreur quadratique moyenne. (ii) Si le bruit est gaussien, les moindres carrés sont aussi le maximum de vraisemblance et atteignent la borne de Cramér--Rao : ils sont optimaux parmi {\bf tous} les estimateurs sans biais, pas seulement les linéaires. (iii) Si la variance dépend des points (cas des rayons $w_i$ du Bloc Laser, d'erreur relative constante) ou si les bruits sont corrélés, il faut pondérer par $\Sigma^{-1}$ (moindres carrés généralisés) ; l'estimateur non pondéré reste sans biais mais n'est plus de variance minimale. (iv) Si les abscisses sont bruitées, le modèle n'est plus celui-là (biais d'atténuation).
+
+questions:
+  - id: q1
+    enonce: |
+      Exécuter \texttt{linear\_regression\_and\_noise.py}. Comparer
+      visuellement l'allure du nuage de points affiché pour le niveau de
+      bruit « 0.5 » et celui affiché pour le niveau « 10 ». Que
+      remarquez-vous d'anormal si l'on observe successivement toutes les
+      figures produites ?
+    coup_de_pouce: |
+      La variable \texttt{y} est-elle réinitialisée à chaque appel de la
+      fonction, ou réutilisée telle qu'elle a été laissée par l'appel
+      précédent ?
+    correction: "Le bruit affiché à chaque niveau contient en réalité la somme de tous les bruits précédents."
+    solution:
+      - titre: "Diagnostic de l'accumulation"
+        texte: |
+          La ligne \texttt{y += noise} modifie \texttt{y} en place. Comme
+          la même variable \texttt{y}, définie une seule fois avant la
+          boucle, est passée à chaque appel de
+          \texttt{plot\_linear\_regression\_with\_noise}, chaque appel
+          ajoute son propre bruit à un \texttt{y} déjà modifié par les
+          appels précédents : le bruit s'accumule d'un niveau au suivant,
+          au lieu de repartir des données idéales à chaque fois.
+  - id: q2
+    enonce: |
+      Le graphique légendé « Noisy data » affiche-t-il vraiment les
+      données bruitées, ou autre chose ? Justifier en suivant la
+      succession des affectations à la variable \texttt{y} dans la
+      fonction.
+    coup_de_pouce: |
+      Repérez toutes les lignes où \texttt{y} apparaît à gauche du signe
+      \texttt{=} (ou de \texttt{+=}) à l'intérieur de la fonction.
+    correction: "y est réaffecté à model.predict(...) avant le tracé : le scatter affiche la prédiction, pas le bruit."
+    solution:
+      - titre: "Traçage des affectations"
+        texte: |
+          Dans la fonction originale, \texttt{y} désigne successivement :
+          (1) les données idéales bruitées (après \texttt{y += noise}),
+          puis (2) les valeurs prédites par le modèle (après
+          \texttt{y = model.predict(x\_reshaped)}). Le
+          \texttt{plt.scatter(x, y, ..., label='Noisy data ...')} est
+          exécuté \emph{après} cette seconde affectation : il affiche donc
+          la prédiction du modèle, superposée avec la droite de régression
+          elle-même tracée juste après — le nuage « bruité » légendé n'a
+          en réalité plus rien de bruité.
+  - id: q3
+    enonce: |
+      Corriger les deux problèmes en introduisant des noms de variables
+      distincts pour les données idéales, les données bruitées et la
+      prédiction du modèle. Vérifier que chaque sous-figure ne contient
+      plus que le bruit correspondant à son propre niveau.
+    coup_de_pouce: |
+      Une seule règle suffit : ne jamais réaffecter (ni modifier en place)
+      une variable qui doit encore servir de référence pour les appels
+      suivants.
+    correction: 
+      Introduire \texttt{y\_noisy = y + noise et y\_predicted = model.predict(...)} sans jamais modifier y.
+    solution:
+      - titre: "Correction"
+        texte: |
+          En remplaçant \texttt{y += noise} par
+          \texttt{y\_noisy = y + noise} (nouvelle variable, \texttt{y}
+          inchangé) et \texttt{y = model.predict(...)} par
+          \texttt{y\_predicted = model.predict(...)}, chaque appel repart
+          bien des données idéales d'origine : les sept sous-figures
+          affichent alors chacune un bruit indépendant, cohérent avec son
+          propre niveau, et un nuage de points réellement bruité distinct
+          de la droite de régression.

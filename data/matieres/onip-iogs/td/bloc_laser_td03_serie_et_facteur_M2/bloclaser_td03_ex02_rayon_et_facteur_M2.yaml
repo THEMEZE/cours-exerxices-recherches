@@ -1,0 +1,111 @@
+id: bloclaser_td03_ex02
+intitule: La fonction rayon $w(z)$ et le facteur $M^2$ par moindres carrés
+td: bloclaser_td03
+facultatif: false
+seance: 3
+cours_rattache:
+- onip.faisceaux_gaussiens
+- onip.moindres_carres
+metadonnees:
+  duree_estimee: 100 min
+  difficulte: 4
+  type_exercice: traitement de données instrumentales
+  indispensable: true
+enonce_intro: 'On ajuste $w(z)=w_0\sqrt{1+\big(zM^2\lambda/(\pi w_0^2)\big)^2}$ sur les mesures de $w_x$ et $w_y$ avec $\lambda=1{,}3\ \mu$m, pour déterminer $w_0$ et $M^2$ dans chaque direction. On s''intéresse aussi à la fiabilité du résultat : corrélation des paramètres, position du col, pondération.'
+accroche_point_cours_essentiel:
+- duree_introduction: 5 min
+  titre: Un laser « parfait » diverge-t-il ?
+  question_d_accroche: Un faisceau laser de $0{,}5$ mm de diamètre au départ semble parfaitement parallèle. Que devient sa taille après $100$ mm ? Après $10$ m ?
+  texte: '{\bf La diffraction impose une divergence minimale $\theta=\lambda/(\pi w_0)$.} Pour $w_0=80\ \mu$m et $\lambda=1{,}3\ \mu$m : $5{,}2$ mrad, soit $\sim520\ \mu$m de plus de rayon par $100$ mm ; $M^2$ mesure de combien le faisceau réel diverge davantage.'
+prerequis:
+- titre: Exercices précédents
+  texte: Série de rayons, \texttt{curve\_fit}.
+- titre: Optique ondulatoire
+  texte: Faisceau gaussien, longueur de Rayleigh.
+objectifs_pedagogiques_etudiants:
+- titre: Écrire et tester le modèle
+  texte: Définir \texttt{rayon(z, w0, M2)} avec exactement deux paramètres ajustables.
+- titre: Interpréter $M^2$
+  texte: Relier $M^2$, la divergence $\theta=M^2\lambda/(\pi w_0)$ et la longueur de Rayleigh.
+- titre: Juger la qualité d'un ajustement
+  texte: Lire résidus, corrélations et incertitudes ; identifier un défaut de modèle.
+objectifs_pedagogiques_enseignants:
+- titre: Le résultat n'est pas unique
+  texte: 'Le sujet ne fournit pas de valeur de référence. Résultats {\bf calculés ici} (voir validation) : $M^2\approx1{,}25$--$1{,}29$ si le col est supposé en $z=0$ ; $1{,}33$--$1{,}40$ avec le col libre ; $1{,}39\pm0{,}05$ ($x$) et $1{,}41\pm0{,}05$ ($y$) en col libre pondéré. Accepter toute valeur justifiée entre $1{,}2$ et $1{,}5$ ; ce qui compte est l''{\bf incertitude annoncée} et la discussion de ses limites. L''énoncé suppose implicitement que le col est en $z=0$ ; \texttt{data.csv} dit seulement que $z$ est « par rapport au plan du waist ».'
+point_cours:
+- titre: Faisceau gaussien idéal
+  texte: $w(z)=w_0\sqrt{1+(z/z_R)^2}$ avec $z_R=\pi w_0^2/\lambda$ (longueur de Rayleigh) ; en champ lointain, $w\to\theta z$ avec $\theta=\lambda/(\pi w_0)$. {\bf Admis ici} (le calcul part de l'équation de Helmholtz paraxiale dont $\psi\propto\exp(-r^2/w^2)$ est solution).
+- titre: Facteur $M^2$
+  texte: 'Un faisceau réel se propage comme un faisceau gaussien de mêmes $w_0$ et $z_0$ mais de divergence multipliée par $M^2$ : $\theta=M^2\lambda/(\pi w_0)$, $z_R=\pi w_0^2/(M^2\lambda)$. On a toujours $M^2\ge1$ ; $M^2=1$ pour un mode gaussien pur. Le produit $w_0\theta=M^2\lambda/\pi$ est le « paramètre de qualité » (produit taille-divergence).'
+- titre: Hyperbole ou parabole
+  texte: '$w^2(z)=w_0^2+\theta^2(z-z_0)^2$ : $w^2$ est un {\bf polynôme du second degré} en $z$. Les trois coefficients $(c_0,c_1,c_2)$ de $w^2=c_0+c_1z+c_2z^2$ donnent $z_0=-c_1/(2c_2)$, $w_0^2=c_0-c_1^2/(4c_2)$, $\theta^2=c_2$ et $M^2=\pi w_0\theta/\lambda$.'
+outils_mathematiques:
+- titre: Corrélation des paramètres
+  texte: 'Pour $|z|\gg z_R$, $w\approx\theta|z|=M^2\lambda|z|/(\pi w_0)$ : seule la combinaison $M^2/w_0$ est déterminée par le champ lointain ; $w_0$ et $M^2$ ne sont séparés que par les points proches du col. Avec peu de points près du col, $w_0$ et $M^2$ sont {\bf quasi parfaitement corrélés} : coefficient de corrélation mesuré $0{,}997$, incertitudes $\pm14\ \mu$m sur $w_0$ et $\pm0{,}23$ sur $M^2$ alors que $\theta=7{,}05\pm0{,}11$ mrad est connu à $1{,}6\,\%$.'
+- titre: Propagation de l'incertitude
+  texte: 'Pour $\theta=M^2\lambda/(\pi w_0)$ : $\big(\sigma_\theta/\theta\big)^2=(\sigma_M/M)^2+(\sigma_{w_0}/w_0)^2-2\,\mathrm{cov}(w_0,M)/(w_0M)$. La covariance {\bf positive} annule presque les deux premiers termes : il faut la prendre en compte (\texttt{pcov}), sinon on surestime $\sigma_\theta$ de plus d''un ordre de grandeur.'
+- titre: Pondération
+  texte: 'Si l''erreur relative sur $w$ est à peu près constante, $\sigma(w^2)=2w\,\sigma_w\propto w^2$ : en moindres carrés linéaires sur $w^2$, chaque équation doit être divisée par $w_i^2$ (poids $1/w^4$). Sans pondération, les grandes valeurs de $z$ dominent.'
+outils_informatiques:
+- titre: Deux paramètres, pas trois
+  texte: |-
+    \begin{verbatim}
+    def rayon(z, w0, M2):                       # lambda est une constante du module
+        return w0 * np.sqrt(1 + (z * M2 * LAMBDA / (np.pi * w0**2))**2)
+    popt, pcov = curve_fit(rayon, z, w, p0=[w.min(), 1.0])
+    \end{verbatim}
+    {\bf Piège} : écrire \texttt{def rayon(z, w0, M2, lam)} avec une valeur par défaut pour \texttt{lam} fait que \texttt{curve\_fit} sans \texttt{p0} compte {\bf trois} paramètres (il inspecte la signature) et ajuste aussi $\lambda$, strictement redondant avec $M^2$ ($M^2\lambda$ est le seul produit qui apparaît) : le résultat est dégénéré. Toujours passer $p_0$ ou garder $\lambda$ hors de la signature.
+algorithmes:
+- titre: Ajustement non linéaire et forme close
+  texte: 'Trois façons de déterminer $(w_0,M^2)$ : (i) \texttt{curve\_fit} sur $w(z)$ ; (ii) \texttt{curve\_fit} avec le col $z_0$ libre ; (iii) régression {\bf linéaire} de $w^2$ sur $(1,z,z^2)$, sans valeur de départ ni itération. Les résultats de (ii) et (iii) pondérés concordent à moins de $1\,\%$ sur $M^2$ ($1{,}390$ contre $1{,}381$ en $x$ ; $1{,}410$ contre $1{,}397$ en $y$).'
+difficultes_numeriques:
+- titre: Linéarisation non pondérée
+  texte: 'La régression sur $w^2$ sans pondération donne $w_0^2=-9{,}2\times10^{-10}$ m$^2<0$ (impossible) pour l''axe $x$ : les points à grand $z$ ($w^2\sim6\times10^{-7}$) écrasent le col ($w_0^2\sim7\times10^{-9}$), rapport $\sim100$. Pondérer par $1/w^2$ corrige le défaut.'
+validation_resultats:
+- titre: Résultats mesurés
+  texte: '\begin{tabular}{lcc}Méthode & axe $x$ & axe $y$\\ \hline col en $z=0$ (énoncé) : $w_0$ ($\mu$m) & $73{,}3\pm13{,}7$ & $72{,}7\pm19{,}3$\\ \quad $M^2$ & $1{,}248\pm0{,}228$ & $1{,}292\pm0{,}334$\\ \quad résidu rms ($\mu$m) & $19{,}9$ & $27{,}5$\\ col libre : $M^2$ & $1{,}328\pm0{,}146$ & $1{,}401\pm0{,}099$\\ \quad $z_0$ (mm) & $-2{,}79\pm0{,}72$ & $-4{,}67\pm0{,}48$\\ col libre pondéré : $w_0$ ($\mu$m) & $85{,}4\pm2{,}9$ & $82{,}9\pm2{,}9$\\ \quad $M^2$ & $1{,}390\pm0{,}045$ & $1{,}410\pm0{,}047$\\ \quad $z_0$ (mm) & $-2{,}76\pm0{,}47$ & $-4{,}81\pm0{,}45$\\ \end{tabular} Test sur données synthétiques ($w_0=80\ \mu$m, $M^2=1{,}30$, bruit $1\,\%$) : retrouvés $80{,}9\ \mu$m et $1{,}31$. Le $\chi^2$ réduit du modèle pondéré à $1\,\%$ vaut $19{,}9$ : la dispersion réelle est $\approx4{,}5\,\%$ de $w$, ce qui justifie la mise à l''échelle des incertitudes.'
+interpretation_physique:
+- titre: Lecture physique
+  texte: '$M^2\approx1{,}4$ : le faisceau diverge environ $40\,\%$ plus qu''un faisceau gaussien de même col ; la divergence mesurée est $\theta\approx7$ mrad ; la longueur de Rayleigh vaut $z_R=\pi w_0^2/(M^2\lambda)\approx10$ mm. {\bf Les cols de $x$ et de $y$ ne sont pas au même $z$} ($-2{,}76\pm0{,}47$ et $-4{,}81\pm0{,}45$ mm : écart de $2{,}05$ mm, soit environ $3\sigma$) : indice d''un léger astigmatisme, à confirmer par une mesure dédiée.'
+liens_autres_disciplines:
+- discipline: Lasers et optique
+  texte: $M^2$ est le paramètre de qualité de faisceau normalisé (ISO 11146) ; un laser à fibre ou diode fortement multimode a $M^2\gg1$.
+- discipline: Statistiques
+  texte: Le $\chi^2$ réduit proche de 1 valide à la fois le modèle et les erreurs annoncées ; $\chi^2_{\rm red}\gg1$ indique des erreurs sous-estimées ou un défaut de modèle.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Annoncer $M^2=1{,}25$ sans incertitude
+  texte: 'Avec $\pm0{,}23$ et une corrélation de $0{,}997$, la valeur est compatible avec $1{,}0$ à $1{,}1\sigma$ : on ne peut pas affirmer que le faisceau n''est pas parfait.'
+- titre: Oublier de convertir z
+  texte: '$z$ en mm dans le calcul de $zM^2\lambda/(\pi w_0^2)$ avec $\lambda$ et $w_0$ en mètres : erreur d''un facteur 1000 sur $M^2$.'
+- titre: Se contenter de $\sigma_{\rm stat}$
+  texte: 'Les erreurs statistiques de $w$ (0,07 à 3,3 $\mu$m) sont très inférieures à la dispersion réelle ($\sim4{,}5\,\%$, soit $4$ à $35\ \mu$m) : un ajustement pondéré par ces seules erreurs sous-estime fortement l''incertitude.'
+remarques_pedagogiques_conseils_animation:
+- titre: Question-test
+  texte: '« Si je vous dis $M^2=1{,}25\pm0{,}23$, le faisceau est-il gaussien ? » Réponse attendue : on ne peut pas trancher avec ces données ; il faut des points près du col ou une position de col libre.'
+bilan:
+- titre: À retenir
+  texte: $M^2$ se déduit de $w(z)$ par moindres carrés ; $w_0$ et $M^2$ sont très corrélés si peu de points sont près du col ; la position du col doit être un paramètre libre ; toute valeur de $M^2$ s'accompagne d'une incertitude et d'une discussion du modèle.
+exercices_approfondissement:
+- niveau: master
+  titre: Régression quadratique pondérée en forme close
+  enonce: On pose $W_i=w_i^2$ et on ajuste $W=c_0+c_1z+c_2z^2$ par moindres carrés pondérés (lignes divisées par $W_i$). (1) Exprimer $z_0$, $w_0$, $\theta$ et $M^2$. (2) Pourquoi la régression est-elle linéaire en $c$ ? (3) Appliquer aux deux axes et comparer à \texttt{curve\_fit}.
+  correction: '(1) $w^2=w_0^2+\theta^2(z-z_0)^2=(w_0^2+\theta^2z_0^2)-2\theta^2z_0\,z+\theta^2z^2$, donc $c_2=\theta^2$, $c_1=-2\theta^2z_0$, $c_0=w_0^2+\theta^2z_0^2$ ; $z_0=-c_1/(2c_2)$, $w_0^2=c_0-c_1^2/(4c_2)$, $M^2=\pi w_0\theta/\lambda$. (2) $W$ est une combinaison linéaire des fonctions de base $1,z,z^2$ : les équations normales $J^{\!\top}J\,c=J^{\!\top}W$ donnent $c$ en une résolution de système $3\times3$, sans valeur de départ ni itération. (3) Axe $x$ : $w_0=85{,}1\ \mu$m, $M^2=1{,}381$, $z_0=-2{,}74$ mm, $\theta=6{,}72$ mrad. Axe $y$ : $82{,}2\ \mu$m, $1{,}397$, $-4{,}78$ mm, $7{,}03$ mrad. \texttt{curve\_fit} pondéré : $1{,}390$, $1{,}410$ : écart $\le0{,}9\,\%$. {\bf Précaution} : cette concordance suppose le même modèle d''erreur ($\sigma_w\propto w$) ; le résultat de la régression sur $w^2$ sans pondération est faux (voir difficultés numériques).'
+- niveau: master
+  titre: Pourquoi $w_0$ et $M^2$ sont presque indissociables
+  enonce: 'Montrer que si toutes les mesures sont telles que $|z-z_0|\gg z_R$, $w_0$ et $M^2$ ne peuvent pas être déterminés séparément. Quantifier avec les données : $\theta=7{,}05\pm0{,}11$ mrad en $x$ (col en 0), $w_0=73\pm14\ \mu$m, $M^2=1{,}25\pm0{,}23$.'
+  correction: 'Pour $|z|\gg z_R$ : $w\approx\theta|z|$ ne dépend que de $\theta=M^2\lambda/(\pi w_0)$ ; toute paire $(w_0,M^2)$ avec le même rapport $M^2/w_0$ donne la même courbe : une direction de $\chi^2$ presque plate dans l''espace $(w_0,M^2)$, d''où une corrélation de $0{,}997$. Seules les mesures proches du col ($|z|\lesssim z_R\approx10$ mm : 3 points sur 15, à $z=-10$, $0$ et $+10$ mm) lèvent partiellement la dégénérescence. L''incertitude propagée sur $\theta$ avec la covariance vaut $0{,}11$ mrad ($1{,}6\,\%$) alors que celles de $w_0$ ($19\,\%$) et de $M^2$ ($18\,\%$) sont de l''ordre de $20\,\%$ : l''information est dans le {\bf produit} $M^2/w_0$, pas dans chacun. Remède expérimental : ajouter des points à $|z|\lesssim z_R$ ou mesurer directement $w_0$ avec un système d''imagerie.'
+questions:
+- id: E3
+  enonce: Écrire la fonction \texttt{rayon(z, w0, M2)} et la tracer pour plusieurs valeurs de $M^2$.
+  coup_de_pouce: Que vaut $w$ en $z=0$ ? et pour $z\to\infty$ ? Quelle est l'influence de $M^2$ sur la pente asymptotique ?
+  correction: $w(0)=w_0$ ; pente asymptotique $\theta=M^2\lambda/(\pi w_0)$ ; $M^2=1$ donne le minimum de divergence.
+  solution:
+  - titre: Tests
+    texte: 'Pour $w_0=80\ \mu$m et $M^2=1{,}3$ : $z_R=\pi w_0^2/(M^2\lambda)=11{,}9$ mm et $w(z_R)=\sqrt2\,w_0=113{,}1\ \mu$m. À $z=106$ mm : $w=0{,}717$ mm. Vérification de $w(z_R)=\sqrt2w_0$ par \texttt{assert} (écart $<10^{-12}$).'
+- id: E4
+  enonce: Déterminer $w_0$ et $M^2$ dans les deux directions avec \texttt{curve\_fit} ($\lambda=1{,}3\ \mu$m). Valider le résultat.
+  coup_de_pouce: Quels $p_0$ pour $w_0$ et $M^2$ ? $w_0\approx\min(w)$, $M^2\approx1$. Que vaut le résidu ? Les points s'alignent-ils sur la courbe ?
+  correction: 'Col fixé en $z=0$ : $M^2=1{,}25\pm0{,}23$ ($x$) et $1{,}29\pm0{,}33$ ($y$) ; avec col libre pondéré : $1{,}39\pm0{,}05$ et $1{,}41\pm0{,}05$.'
+  solution:
+  - titre: Discussion
+    texte: 'Le modèle de l''énoncé (col en $z=0$) laisse un résidu rms de $19{,}9$ ($x$) et $27{,}5\ \mu$m ($y$), très supérieur aux erreurs statistiques : le modèle est {\bf incomplet}. Avec le col libre, le résidu tombe à $13{,}1$ et $8{,}7\ \mu$m et $M^2$ augmente de $\sim0{,}1$. Réponse recommandée aux étudiants : annoncer les deux, avec leurs incertitudes, et indiquer que le résultat dépend de la position du col.'

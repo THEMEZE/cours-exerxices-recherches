@@ -1,0 +1,19 @@
+id: bloclaser_oral
+titre: Évaluation orale — questions, réponses et barème sur 20
+chapitre_cours: Bloc Laser — Faisceaux laser et facteur M² / ONIP, Semestre 5
+seance: 4
+niveau_public:
+- ecole_ingenieur
+- S5
+exercices_ordre:
+- bloclaser_oral_ex00_guide_et_grille
+- bloclaser_oral_ex07_grille_de_notation
+- bloclaser_oral_ex06_retours_et_echanges
+- bloclaser_oral_ex01_physique
+- bloclaser_oral_ex02_programmation
+- bloclaser_oral_ex03_graphiques
+- bloclaser_oral_ex04_projet_critique_ameliorations
+- bloclaser_oral_ex05_niveau_ens_x
+bloc: bloclaser
+titre_bloc: Bloc Laser — Caractérisation de faisceaux laser
+numero_td_dans_bloc: 5

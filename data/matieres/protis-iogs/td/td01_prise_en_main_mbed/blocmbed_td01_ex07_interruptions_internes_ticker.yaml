@@ -1,0 +1,151 @@
+id: "blocmbed_td01_ex07"
+intitule: "Interruptions sur événements internes : le \\texttt{Ticker}"
+td: "blocmbed_td01"
+facultatif: true
+seance: 1
+cours_rattache:
+  - "mbed.ticker"
+  - "mbed.interruptions_internes"
+metadonnees:
+  duree_estimee: "30 min"
+  difficulte: 3
+  type_exercice: "Test de code fourni et programmation"
+  indispensable: true
+enonce_intro: |
+  On teste \texttt{interrupt\_on\_ticker.cpp} (exemple du LEnsE), on explique
+  son fonctionnement en traçant des chronogrammes, puis on active ou
+  désactive l'action périodique par un bouton-poussoir, uniquement par
+  interruptions.
+accroche_point_cours_essentiel:
+  - duree_introduction: "3 min"
+    titre: "Le métronome du microcontrôleur"
+    question_d_accroche: |
+      Comment exécuter une action exactement toutes les $0{,}5$ s sans que la boucle principale ait besoin de compter le temps ?
+    texte: |
+      {\bf Le \texttt{Ticker} est un temporisateur matériel} : il déclenche une interruption à intervalle régulier, indépendamment de la boucle principale.
+prerequis:
+  - titre: "Interruptions externes"
+    texte: "Exercice précédent."
+objectifs_pedagogiques_etudiants:
+  - titre: "Programmer une action périodique"
+    texte: "Déclarer un \\texttt{Ticker}, lui attacher une routine et une période."
+  - titre: "Tracer un chronogramme"
+    texte: "Représenter événements, routine et sorties dans le temps."
+objectifs_pedagogiques_enseignants:
+  - titre: "Syntaxe de la période"
+    texte: |
+      Le sujet de remise à niveau utilise une durée en secondes (flottant) ; les versions récentes de MBED-OS 6 préfèrent une durée typée (par exemple \texttt{500ms}, comme dans les gabarits ProTIS). Les deux écritures sont à connaître.
+point_cours:
+  - titre: "Mise en œuvre"
+    texte: |
+      \begin{verbatim}
+      Ticker tik;                       // hors de toute fonction
+      DigitalOut led1(D10);
+
+      void tik_ISR(void) {
+          bool led_state = led1;
+          led1 = !led_state;
+      }
+
+      int main() {
+          tik.attach(&tik_ISR, 500ms);  // ou 0.5 (secondes) selon la version
+          while (true) { }
+      }
+      \end{verbatim}
+      La LED change d'état toutes les $0{,}5$ s : période de clignotement
+      $1$ s.
+  - titre: "Programme demandé (activer/désactiver)"
+    texte: |
+      \begin{verbatim}
+      #include "mbed.h"
+      Ticker      tik;
+      InterruptIn sw(D7);
+      DigitalOut  led(D10);
+      volatile bool actif = false;
+
+      void tik_ISR()  { led = !led; }
+      void sw_ISR()   {
+          actif = !actif;
+          if (actif) tik.attach(&tik_ISR, 500ms);
+          else       tik.detach();
+      }
+
+      int main() {
+          sw.fall(&sw_ISR);
+          while (true) { }
+      }
+      \end{verbatim}
+  - titre: "Variante recommandée : drapeau levé par le Ticker"
+    texte: |
+      Même principe pour le \texttt{Ticker} : la routine ne fait que lever un
+      drapeau (ou accumuler une mesure) ; l'affichage est fait dans \texttt{main}.
+      \begin{verbatim}
+      Ticker horloge;
+      volatile bool evenement = false;
+
+      void tick() { evenement = true; }
+
+      int main() {
+          horloge.attach(&tick, 500ms);     // toutes les 0,5 s
+          while (true) {
+              if (evenement) {
+                  evenement = false;
+                  /* traitement : lecture ADC, calcul, affichage... */
+              }
+              thread_sleep_for(10);
+          }
+      }
+      \end{verbatim}
+      Condition : la durée du traitement doit rester inférieure à la période du
+      \texttt{Ticker}, sinon des événements sont fusionnés (le drapeau est déjà levé).
+outils_informatiques:
+  - titre: "Aller plus loin"
+    texte: |
+      Un code d'extension (\texttt{interrupt\_on\_ticker\_bonus.cpp}) est proposé sur le site du LEnsE ; il n'est pas reproduit ici et sera étudié sur le sujet en ligne.
+validation_resultats:
+  - titre: "Contrôles"
+    texte: |
+      La LED clignote à $1$ Hz quand le ticker est actif et reste figée après un nouvel appui sur le bouton.
+interpretation_physique:
+  - titre: "Fréquence d'événement"
+    texte: "Une période de $0{,}5$ s donne une fréquence d'appel de $2$ Hz."
+liens_autres_disciplines:
+  - discipline: "Temps réel"
+    texte: "Une tâche périodique doit terminer avant l'échéance suivante."
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Période trop courte"
+    texte: "Routine plus longue que la période : le système décroche."
+  - titre: "Oublier \\texttt{detach}"
+    texte: "La routine continue d'être appelée."
+remarques_pedagogiques_conseils_animation:
+  - titre: "Faire tracer le chronogramme avant de coder"
+    texte: "Ticker, bouton, LED sur la même échelle de temps."
+bilan:
+  - titre: "À retenir"
+    texte: |
+      \texttt{Ticker.attach(routine, période)} exécute la routine à intervalle régulier ; \texttt{detach()} l'arrête.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Chronogramme"
+    enonce: |
+      Le ticker est actif ; la LED démarre éteinte. Donner l'état de la LED à $t=0{,}5$ s, $1$ s, $1{,}5$ s.
+    correction: |
+      À $0{,}5$ s : allumée ; à $1$ s : éteinte ; à $1{,}5$ s : allumée (elle bascule à chaque appel).
+questions:
+  - id: "q1"
+    enonce: |
+      Tester et expliquer \texttt{interrupt\_on\_ticker.cpp} en traçant les chronogrammes.
+    coup_de_pouce: "Tracer sur un même axe le ticker et l'état de la LED."
+    correction: "La LED bascule toutes les 0,5 s."
+    solution:
+      - titre: "Explication"
+        texte: |
+          Le ticker appelle \texttt{tik\_ISR()} toutes les $0{,}5$ s ; elle inverse la LED ; la boucle principale n'intervient pas.
+  - id: "q2"
+    enonce: |
+      Activer ou désactiver l'action périodique par un bouton, uniquement par interruptions.
+    coup_de_pouce: "Utiliser \\texttt{attach} et \\texttt{detach}."
+    correction: "Voir le programme demandé."
+    solution:
+      - titre: "Programme"
+        texte: "Le bouton bascule un drapeau et attache ou détache le ticker."

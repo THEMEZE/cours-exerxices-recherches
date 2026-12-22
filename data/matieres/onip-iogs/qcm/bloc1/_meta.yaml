@@ -1,0 +1,20 @@
+id: bloc1_qcm
+titre: Banque de QCM — Bloc 1 (Python scientifique)
+bloc: bloc1
+fichiers:
+- bloc1_qcm_01_syntaxe_typage
+- bloc1_qcm_02_listes_fonctions
+- bloc1_qcm_03_numpy_tableaux
+- bloc1_qcm_04_signal_fft
+- bloc1_qcm_05_algorithmes
+- bloc1_qcm_06_ajustement
+- bloc1_qcm_07_physique_transversal
+niveaux:
+  1: Connaissances fondamentales
+  2: Compréhension conceptuelle
+  3: Application directe
+  4: Raisonnement mathématique
+  5: Analyse de code Python
+  6: Débogage et identification d'erreurs
+  7: Question difficile ou transversale
+format: chaque proposition peut contenir un champ 'verification' (code Python définissant RESULT) rejoué par outils/qcm_tool.py check

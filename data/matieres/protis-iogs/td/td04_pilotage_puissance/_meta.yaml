@@ -1,0 +1,85 @@
+id: "blocmbed_td04"
+titre: |
+  Phase 1-C — Pilotage d'un composant de puissance (moteur à courant continu ou bandeau de LEDs RGB)
+chapitre_cours: "Bloc MBED — Systèmes embarqués / ProTIS, Semestre 8"
+seance: 3
+niveau_public:
+  - "ecole_ingenieur"
+  - "S8"
+exercices_ordre:
+  - "blocmbed_td04_ex01_pilotage_moteur_courant_continu"
+  - "blocmbed_td04_ex02_pilotage_bandeau_leds_rgb"
+bloc: "blocmbed"
+titre_bloc: "Bloc MBED — Systèmes embarqués sur Nucléo / STM32"
+numero_td_dans_bloc: 4
+accroche_point_cours_essentiel:
+  - duree_introduction: "5 min"
+    titre: "La carte pense, l'étage de puissance agit"
+    question_d_accroche: |
+      Une broche donne quelques mA sous $3{,}3$ V ; un moteur ou un bandeau demande des centaines de mA sous $12$ V. Comment les relier ?
+    texte: |
+      {\bf Un étage de puissance adapte tension et courant} : pont en H pour le moteur, MOSFET pour le bandeau ; la PWM règle la puissance moyenne.
+prerequis:
+  - titre: "PWM et interruptions"
+    texte: "Exercices de la phase 1."
+  - titre: "Notions d'électronique de puissance"
+    texte: "Alimentation séparée, masse commune, MOSFET en commutation."
+objectifs_pedagogiques_etudiants:
+  - titre: "Câbler et piloter un composant de puissance"
+    texte: "Choisir C1 (moteur) ou C2 (bandeau)."
+  - titre: "Comprendre le rôle de l'étage de puissance"
+    texte: "Adaptation de niveau et amplification de courant."
+  - titre: "Rédiger un rapport de test et un schéma fonctionnel"
+    texte: "Essais, résultats, écarts."
+point_cours:
+  - titre: "Moteur"
+    texte: |
+      PWM sur une entrée du pont, l'autre à $0$ ; sens par échange ; encodeur en quadrature : $\omega=2\pi\Delta c/(N_{\rm tour}\Delta t)$.
+  - titre: "Bandeau"
+    texte: |
+      $I=P/U\approx0{,}58$ A/m à pleine puissance ; MOSFET commandé en tension ; $R_{GS}$ vers la masse.
+  - titre: "Règles communes"
+    texte: "Masse commune, alimentation limitée en courant, câblage hors tension."
+outils_informatiques:
+  - titre: "Équipement"
+    texte: |
+      Alimentation de laboratoire limitée en courant, oscilloscope (sonde adaptée à $12$ V), moteur Pololu ou bandeau RGB, MOSFET IRL540.
+validation_resultats:
+  - titre: "Critères"
+    texte: |
+      Consigne nulle = arrêt ou extinction ; consigne maximale = pleine vitesse ou intensité ; signaux A/B ou grille/drain observés et commentés ; schéma fonctionnel complet.
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Masses non reliées"
+    texte: "Pas de référence de commande."
+  - titre: "Charge branchée sur la Nucléo"
+    texte: "Destruction de la broche."
+  - titre: "Changement de sens brutal"
+    texte: "Appel de courant, défaut du pont."
+bilan:
+  - titre: "À retenir du TP"
+    texte: |
+      La carte commande, l'étage de puissance alimente ; la PWM règle la puissance moyenne ; une mesure (encodeur, courant) permet de valider.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Fréquence PWM"
+    enonce: "Quels critères pour choisir la fréquence de découpage d'un moteur ?"
+    correction: |
+      Inaudible ($\gtrsim20$ kHz), courant lissé par l'inductance, pertes de commutation limitées, capacité de grille des MOSFET.
+questions:
+  - id: "q1"
+    enonce: |
+      Pourquoi ne peut-on pas brancher le moteur directement sur une broche de la Nucléo ?
+    coup_de_pouce: "Comparer tension et courant."
+    correction: "Tension et courant insuffisants."
+    solution:
+      - titre: "Explication"
+        texte: |
+          Broche : $3{,}3$ V, quelques mA ; moteur : jusqu'à $12$ V, courant bien supérieur, avec des pointes au démarrage.
+  - id: "q2"
+    enonce: "Comment l'encodeur donne-t-il le sens de rotation ?"
+    coup_de_pouce: "Regarder B sur un front de A."
+    correction: "Le niveau de B sur un front de A change avec le sens."
+    solution:
+      - titre: "Principe"
+        texte: |
+          Les voies sont déphasées de $90^\circ$ ; l'ordre des fronts s'inverse quand le sens s'inverse.

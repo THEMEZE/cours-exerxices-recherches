@@ -1,0 +1,147 @@
+id: "blocmbed_td01_ex01"
+intitule: |
+  Tester un premier programme : projet Keil uVision, compilation et téléversement (Blinky)
+td: "blocmbed_td01"
+facultatif: true
+seance: 1
+cours_rattache:
+  - "mbed.environnement_keil"
+  - "mbed.structure_programme_embarque"
+metadonnees:
+  duree_estimee: "30 min"
+  difficulte: 1
+  type_exercice: "Prise en main de l'outil"
+  indispensable: true
+enonce_intro: |
+  On part du projet de base \texttt{hello-L476RG} (archive pré-compilée du
+  site du LEnsE), qui fait clignoter la LED \texttt{LD2} de la carte
+  Nucléo et affiche un message sur la console série. Il faut ouvrir le
+  projet dans Keil uVision, le compiler, téléverser le binaire sur la carte
+  et identifier la structure d'un programme embarqué : une initialisation
+  puis une boucle infinie.
+accroche_point_cours_essentiel:
+  - duree_introduction: "3 min"
+    titre: "Un programme qui ne termine jamais"
+    question_d_accroche: |
+      Sur un ordinateur, un programme s'arrête quand il a fini. Que fait un microcontrôleur lorsqu'il a terminé de lire ses entrées et de mettre à jour ses sorties ?
+    texte: |
+      {\bf Un programme embarqué ne se termine pas} : après une initialisation exécutée une fois, une boucle infinie lit les entrées, calcule et met à jour les sorties. Toute interruption vient s'insérer dans ce cycle.
+prerequis:
+  - titre: "Lecture de code C/C++"
+    texte: |
+      Variables, fonctions, \texttt{\#include}, \texttt{printf} (fiche « notions de C » de la remise à niveau).
+objectifs_pedagogiques_etudiants:
+  - titre: "Compiler et téléverser"
+    texte: |
+      Ouvrir le projet \texttt{*.uvprojx}, compiler, copier le fichier \texttt{*.bin} sur le disque amovible vu par l'ordinateur.
+  - titre: "Reconnaître la structure d'un programme embarqué"
+    texte: "Distinguer initialisation, boucle infinie et routines d'interruption."
+objectifs_pedagogiques_enseignants:
+  - titre: "Éviter les blocages de début de séance"
+    texte: |
+      La première compilation est longue (toutes les bibliothèques sont compilées). Prévenir les étudiants pour qu'ils ne relancent pas la compilation. Penser à l'appui sur Reset et au débranchement/rebranchement du câble USB si le programme ne démarre pas.
+point_cours:
+  - titre: "Programme de base"
+    texte: |
+      \begin{verbatim}
+      #include "mbed.h"
+
+      #define WAIT_TIME_MS 500
+      DigitalOut led_ld2(LED1);          // LED1 = LED LD2 de la Nucleo
+
+      int main()
+      {
+          printf("Hello L476RG - LEnsE !! \r\n");
+
+          while (1)
+          {
+              led_ld2 = !led_ld2;        // inverse l'etat de la LED
+              thread_sleep_for(WAIT_TIME_MS);
+          }
+      }
+      \end{verbatim}
+  - titre: "Structure du code"
+    texte: |
+      \begin{itemize}
+        \item \textbf{Initialisation} : exécutée une fois à la mise sous tension
+          ou à l'appui sur Reset (bouton noir) : déclarations des entrées/sorties,
+          premier \texttt{printf}.
+        \item \textbf{Boucle infinie} : lire les entrées, calculer, mettre à
+          jour les sorties.
+        \item \textbf{Routines d'interruption} (optionnelles) : exécutées sur
+          événement (voir exercices suivants).
+      \end{itemize}
+  - titre: "Du code au binaire"
+    texte: |
+      La compilation vérifie la syntaxe et produit un fichier binaire
+      \texttt{*.bin}. La carte Nucléo est vue comme un support de stockage
+      amovible : déposer le \texttt{.bin} dessus le fait automatiquement
+      téléverser dans le microcontrôleur (le fichier disparaît du support, une LED clignote
+      près du port USB).
+outils_informatiques:
+  - titre: "Procédure"
+    texte: |
+      \begin{enumerate}
+        \item Décompresser l'archive du projet de base dans un répertoire
+          de travail.
+        \item Double-cliquer sur le fichier \texttt{*.uvprojx} (Keil uVision
+          s'ouvre) ; le code est dans \texttt{main.cpp}.
+        \item Compiler (deuxième icône de la barre d'action).
+        \item Copier le \texttt{*.bin} (dans le répertoire du projet) sur le
+          disque de la Nucléo.
+        \item Si rien ne se passe : bouton Reset, puis débrancher/rebrancher l'USB.
+      \end{enumerate}
+      Repartir du projet de base pour chaque nouveau programme.
+validation_resultats:
+  - titre: "Contrôles"
+    texte: |
+      La LED LD2 change d'état toutes les $500$ ms (période de clignotement $1$ s) et le message s'affiche sur la console série au démarrage.
+interpretation_physique:
+  - titre: "Temps et fréquence"
+    texte: |
+      Une LED qui change d'état toutes les $500$ ms clignote à $1$ Hz : un cycle complet (allumée puis éteinte) dure $1$ s. Pour \texttt{WAIT\_TIME\_MS}$=250$, la fréquence vaut $2$ Hz.
+liens_autres_disciplines:
+  - discipline: "Informatique"
+    texte: |
+      Compilation croisée : le code est compilé sur un PC pour une architecture différente (ARM Cortex-M) et exécuté sur la carte.
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Fichier \\texttt{.bin} qui n'apparaît pas"
+    texte: |
+      Le fichier disparaît automatiquement après le transfert ; c'est normal. Vérifier le clignotement de la LED USB de la carte.
+  - titre: "Compilation interrompue"
+    texte: |
+      La première compilation est longue : attendre la fin avant de conclure à un blocage.
+remarques_pedagogiques_conseils_animation:
+  - titre: "Laisser le temps d'installation"
+    texte: "Cette étape sert à dépanner les postes ; ne pas la raccourcir."
+bilan:
+  - titre: "À retenir"
+    texte: |
+      Un programme embarqué = initialisation + boucle infinie (+ interruptions) ; compiler produit un \texttt{.bin} déposé sur la carte.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Fréquence de clignotement"
+    enonce: |
+      Modifier le programme pour que la LED clignote à $5$ Hz. Quelle valeur donner à \texttt{WAIT\_TIME\_MS} ?
+    correction: |
+      Une période de $200$ ms correspond à $100$ ms par état : \texttt{WAIT\_TIME\_MS}$=100$.
+questions:
+  - id: "q1"
+    enonce: |
+      Compiler le projet de base, le téléverser et décrire ce que l'on observe (carte et console série).
+    coup_de_pouce: |
+      Chercher la LED nommée LD2 sur la carte et ouvrir un terminal série configuré pour le port de la Nucléo.
+    correction: "La LED LD2 clignote à 1 Hz ; le message d'accueil s'affiche."
+    solution:
+      - titre: "Observation"
+        texte: |
+          La LED \texttt{LD2} (\texttt{LED1}) s'allume et s'éteint toutes les $500$ ms ; le message \texttt{Hello L476RG - LEnsE !!} est visible sur la console.
+  - id: "q2"
+    enonce: |
+      Identifier dans le code l'initialisation et la boucle infinie. Que fait \texttt{thread\_sleep\_for} ?
+    coup_de_pouce: "L'initialisation est avant le \\texttt{while}."
+    correction: "\\texttt{thread\\_sleep\\_for(500)} suspend l'exécution 500 ms."
+    solution:
+      - titre: "Structure"
+        texte: |
+          Initialisation : déclaration de \texttt{led\_ld2} et premier \texttt{printf}. Boucle infinie : le \texttt{while(1)} inverse la LED puis attend $500$ ms. \texttt{thread\_sleep\_for} met le programme en attente pendant la durée donnée en millisecondes, sans exécuter d'autre tâche utile ici.

@@ -1,0 +1,285 @@
+id: bloc1_td03_ex01
+intitule: "Transformée de Fourier discrète (FFT) d'un signal sinusoïdal"
+td: bloc1_td03
+facultatif: false
+seance: 3
+cours_rattache:
+  - onip.fft_1d
+  - onip.fftshift
+  - onip.resolution_frequentielle
+
+metadonnees:
+  duree_estimee: "45 min"
+  difficulte: 3
+  type_exercice: "Application longue, exercice charnière du bloc"
+  indispensable: true
+
+enonce_intro: |
+  1. Créer une fonction générant une sinusoïde (amplitude, fréquence,
+     vecteur temps en paramètres). \\
+  2. Générer un signal sinusoïdal de fréquence 200 Hz, période
+     d'échantillonnage 300 µs, sur un intervalle de temps de 0.1 s. \\
+  3. Afficher ce signal. \\
+  4. Calculer la TF discrète du signal (algorithme FFT). \\
+  5. Afficher le résultat (parties réelle et imaginaire). Titre, axes,
+     légende. Préciser le rôle de \texttt{np.fft.fftshift()}. \\
+  6. Reconstruire l'axe des fréquences. \\
+  7. Afficher le module de la TF discrète. Est-ce le résultat voulu ?
+
+prerequis:
+  - titre: "FFT et ordre naturel des fréquences"
+    texte: |
+      \texttt{np.fft.fft} calcule la Transformée de Fourier Discrète via
+      l'algorithme FFT (rapide, $O(N\log N)$), un résultat de $N$ nombres
+      complexes. Par défaut, l'ordre de sortie place d'abord les
+      fréquences \emph{positives} croissantes, puis les fréquences
+      \emph{négatives} croissantes : la fréquence nulle est donc en tout
+      début de tableau, pas au centre.
+  - titre: "Symétrie hermitienne d'un signal réel"
+    texte: |
+      Le spectre d'un signal réel (non complexe) vérifie
+      $\mathrm{TF}(-f) = \overline{\mathrm{TF}(f)}$ : il est toujours
+      symétrique par rapport à 0 Hz. Deux pics symétriques pour une
+      sinusoïde pure sont donc normaux et attendus, pas une erreur.
+
+objectifs_pedagogiques_etudiants:
+  - titre: "Manipuler fftshift et l'axe des fréquences ensemble"
+    texte: |
+      Comprendre que \texttt{fftshift} doit être appliqué IDENTIQUEMENT à
+      la TF et à l'axe des fréquences (\texttt{fftfreq}), sinon les deux
+      courbes ne sont plus alignées indice par indice.
+  - titre: "Relier résolution fréquentielle et durée du signal"
+    texte: |
+      Retenir que la résolution fréquentielle du spectre vaut
+      $\Delta f=1/(NT_e)$, c'est-à-dire l'inverse de la durée {\bf effectivement
+      échantillonnée} ($NT_e$, qui peut différer légèrement de la durée
+      demandée : ici $N=334$ donne $NT_e=0{,}1002$ s et $\Delta f=9{,}98$ Hz),
+      indépendamment du nombre de points ou de $T_e$ pris séparément.
+
+objectifs_pedagogiques_enseignants:
+  - titre: "Exercice charnière du bloc 1"
+    texte: |
+      La FFT sera réutilisée telle quelle en 2D dans \texttt{bloc1\_td03\_ex03}.
+      Bien faire manipuler \texttt{fftshift} ET l'axe des fréquences
+      ensemble : c'est le point le plus souvent source d'erreur
+      silencieuse (le graphique s'affiche sans erreur Python, mais avec un
+      axe décalé).
+
+point_cours:
+  - titre: "Génération du signal et FFT (extrait commenté)"
+    texte: |
+      \begin{verbatim}
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      def generate_sine_signal(amplitude, frequency, time_vector):
+          """Genere un signal sinusoidal."""
+          return amplitude * np.sin(2 * np.pi * frequency * time_vector)
+
+      frequency = 200          # Hz
+      Te = 300e-6              # 300 microsecondes
+      duration = 0.1           # s
+      amplitude = 3
+
+      # np.arange(0, duration, Te) : N decoule de Te et duration, cohérent
+      # avec l'enonce qui donne Te et la duree plutot qu'un nombre de points.
+      time_vector = np.arange(0, duration, Te)
+      N = len(time_vector)   # ~334 points (a l'arrondi flottant pres)
+
+      signal = generate_sine_signal(amplitude, frequency, time_vector)
+
+      # np.fft.fft calcule la TFD via l'algorithme FFT : resultat COMPLEXE,
+      # de meme taille N que le signal d'entree.
+      TF = np.fft.fft(signal)
+      \end{verbatim}
+  - titre: "fftshift et reconstruction de l'axe des fréquences"
+    texte: |
+      \begin{verbatim}
+      # fftshift replace la frequence nulle au CENTRE du tableau, et les
+      # frequences dans l'ordre croissant de gauche a droite : un simple
+      # rearrangement d'affichage, qui ne change ni les valeurs ni leur
+      # interpretation physique.
+      TF_shifted = np.fft.fftshift(TF)
+
+      # fftfreq(N, Te) donne le vecteur des frequences correspondant a
+      # CHAQUE case du resultat de fft, dans le MEME ordre naturel : il
+      # faut donc lui appliquer EXACTEMENT le meme fftshift que TF.
+      freq_axis = np.fft.fftfreq(N, d=Te)
+      freq_axis_shifted = np.fft.fftshift(freq_axis)
+
+      plt.figure()
+      plt.plot(freq_axis_shifted, np.real(TF_shifted), label="Partie reelle")
+      plt.plot(freq_axis_shifted, np.imag(TF_shifted), label="Partie imaginaire")
+      plt.xlabel("Frequence (Hz)"); plt.ylabel("Amplitude de la TF")
+      plt.legend(); plt.grid(); plt.show()
+      \end{verbatim}
+  - titre: "Module de la TF et interprétation"
+    texte: |
+      \begin{verbatim}
+      module_TF = np.abs(TF_shifted)
+
+      plt.figure()
+      plt.plot(freq_axis_shifted, module_TF)
+      plt.xlim(-1000, 1000)   # zoom pour bien voir les deux pics
+      plt.xlabel("Frequence (Hz)"); plt.ylabel("Module de la TF")
+      plt.grid(); plt.show()
+
+      # pic cherché sur les fréquences POSITIVES (argmax sur tout l'axe
+      # peut renvoyer -f : le spectre d'un signal réel est symétrique)
+      positive = freq_axis_shifted > 0
+      pic = freq_axis_shifted[positive][np.argmax(module_TF[positive])]
+      df = 1 / (N * Te)      # résolution réelle : 1/(N Te), pas 1/duration
+      print(f"Frequence du plus grand pic detecte : {pic:.1f} Hz")
+      print(f"Resolution frequentielle 1/(N Te) : {df:.2f} Hz")
+      \end{verbatim}
+      Résultat observé : deux pics symétriques détectés à environ
+      $\pm 200$ Hz (pic exact mesuré : $199{,}6$ Hz, indice 20 ; la
+      résolution vaut $1/(NT_e)=9{,}98$ Hz, et $200$ Hz correspondrait à
+      l'indice $20{,}04$).
+
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "fftshift appliqué à un seul des deux tableaux"
+    texte: |
+      Appliquer \texttt{fftshift} à \texttt{TF} mais pas à
+      \texttt{freq\_axis} (ou l'inverse) : le pic semble alors apparaître à
+      une fréquence incorrecte sur le graphique. Vérifier explicitement
+      que les deux \texttt{fftshift} sont bien présents, l'un à côté de
+      l'autre dans le code.
+  - titre: "Ne pas comprendre pourquoi il y a deux pics"
+    texte: |
+      Rappeler la symétrie hermitienne du spectre d'un signal réel :
+      $\mathrm{TF}(-f) = \overline{\mathrm{TF}(f)}$.
+  - titre: "Nombre de points 'bizarre'"
+    texte: |
+      \texttt{np.arange(0, duration, Te)} génère parfois 333 ou 334 points
+      au lieu d'une valeur ronde : effet d'arrondi flottant sur la borne
+      supérieure de \texttt{arange}, sans conséquence sur le raisonnement
+      physique.
+
+bilan:
+  - titre: "Ce qu'il faut retenir"
+    texte: |
+      Un signal réel a un spectre symétrique : deux pics, pas un seul,
+      pour une sinusoïde pure. La résolution fréquentielle d'un spectre
+      dépend de la \textbf{durée totale} du signal analysé ($1/\text{durée}$),
+      pas du nombre de points seul. \texttt{fftshift} doit toujours être
+      appliqué de façon cohérente entre le spectre et son axe des
+      fréquences associé.
+
+aller_plus_loin:
+  - niveau: ecole_ingenieur
+    titre: "Normalisation de l'amplitude"
+    texte: |
+      L'amplitude de la TF brute est proportionnelle à $N$ (nombre de
+      points), pas directement comparable à l'amplitude du signal temporel
+      sans normalisation (division par $N$, et facteur 2 sauf pour la
+      composante continue).
+  - niveau: ecole_ingenieur
+    titre: "Effet de la durée et de Te sur le spectre"
+    texte: |
+      Que devient le spectre si l'on augmente la durée du signal sans
+      changer $T_e$ ? Et si l'on diminue $T_e$ sans changer la durée ?
+
+accroche_point_cours_essentiel:
+- duree_introduction: 5 min
+  titre: De quelle fréquence est fait ce signal ?
+  question_d_accroche: On vous donne 334 échantillons d'un signal à 3333 Hz. Comment trouver sa fréquence, et avec quelle précision ?
+  texte: '{\bf La FFT décompose le signal sur des exponentielles de fréquences $f_k=k/(NT_e)$.} La résolution est $\Delta f=1/(NT_e)$, inverse de la durée {\bf effectivement} échantillonnée : ici $N=334$ donne $\Delta f=9{,}98$ Hz et non $10$ Hz.'
+outils_mathematiques:
+- titre: Transformée de Fourier discrète
+  texte: '$X_k=\sum_{n=0}^{N-1}x_n\,e^{-2\pi i kn/N}$, $f_k=k/(NT_e)$. Pour $x$ réel : $X_{N-k}=\overline{X_k}$ (symétrie hermitienne), donc le spectre est symétrique en module. Une sinusoïde d''amplitude $A$ de fréquence exactement sur la grille donne $|X_k|=AN/2$ aux indices $\pm k$ : l''{\bf amplitude de raie est proportionnelle à $N$}. Relation de Parseval : $\sum_n|x_n|^2=\frac1N\sum_k|X_k|^2$.'
+algorithmes:
+- titre: Cœur de l'algorithme de FFT
+  texte: La FFT (Cooley–Tukey) calcule la TFD en $O(N\log N)$ au lieu de $O(N^2)$ en scindant la somme en indices pairs et impairs. \texttt{np.fft.fft} l'implémente ; pour comprendre, on pourra coder la TFD en $O(N^2)$ avec une matrice $F_{kn}=e^{-2\pi ikn/N}$ et comparer.
+difficultes_numeriques:
+- titre: Fuite spectrale et fréquence hors grille
+  texte: 'Si $f$ n''est pas un multiple de $\Delta f$ (ici $200/9{,}98=20{,}04$ : presque sur la grille), l''énergie se répartit sur les indices voisins et le pic est sous-estimé. Plus la fenêtre contient un nombre entier de périodes, moins la fuite est forte.'
+validation_resultats:
+- titre: Contrôles
+  texte: (i) Chercher le pic sur les fréquences {\bf positives} (\texttt{argmax} sur tout l'axe peut renvoyer $-f$) ; (ii) l'indice du pic vaut \texttt{round(f/df)} ; (iii) après \texttt{fftshift}, vérifier que l'axe fréquentiel est décalé de la même manière que le spectre ; (iv) comparer à une fréquence connue d'un signal synthétique.
+interpretation_physique:
+- titre: Raie à $\pm f$
+  texte: 'Un cosinus réel contient $e^{+i\omega t}$ et $e^{-i\omega t}$ : deux raies. Pour un sinus, la TF est dominée par sa partie imaginaire ; pour un cosinus centré en $t=0$, par sa partie réelle. Le spectre de module ne distingue pas ces deux signaux ; la {\bf phase} les distingue.'
+liens_autres_disciplines:
+- discipline: Optique de Fourier
+  texte: 'Le champ lointain d''une ouverture est la TF 2D du champ dans l''ouverture : le même outil sert au traitement du signal et à l''optique ondulatoire.'
+exercices_approfondissement:
+- niveau: master
+  titre: Fuite spectrale et fenêtrage
+  enonce: Un cosinus d'amplitude 1 est échantillonné sur $N=1000$ points. On place sa fréquence à $100$, $100{,}25$ ou $100{,}5$ bins. (1) Quelle amplitude mesure-t-on sur le pic avec une fenêtre rectangulaire ? avec une fenêtre de Hann (normalisée par $\sum w/2$) ? (2) Interpréter. (3) Que gagne-t-on, que perd-on avec Hann ?
+  correction: '(1) Valeurs mesurées de l''amplitude du pic : décalage $0$ : $1{,}000$ (rectangulaire et Hann) ; $0{,}25$ bin : $0{,}901$ (rect.) et $0{,}960$ (Hann) ; $0{,}5$ bin : $0{,}638$ (rect.) et $0{,}849$ (Hann). Les valeurs théoriques du pire cas sont $2/\pi=0{,}637$ (rect.) et $0{,}849$ (Hann). (2) Une fréquence hors grille voit son énergie répartie entre bins voisins (``scalloping''''), l''erreur d''amplitude pouvant atteindre $36\,\%$ en rectangulaire. (3) Hann réduit la fuite lointaine (lobes secondaires plus bas) et l''erreur d''amplitude, mais élargit le lobe principal : on perd en {\bf résolution} fréquentielle. On ne peut pas gagner sur les deux fronts : c''est un compromis.'
+- niveau: master
+  titre: '[Niveau ENS / X] Fuite spectrale : démonstration de la perte d''amplitude $|\mathrm{sinc}\,\delta|$ et $|\mathrm{sinc}\,\delta|/(1-\delta^2)$'
+  enonce: Soit $x_n=\cos\!\big(2\pi(k_0+\delta)n/N\big)$, $0\le n<N$, $\delta\in[-\tfrac12,\tfrac12]$, $N\gg1$. On lit l'amplitude au bin $k_0$ après normalisation par $\sum w_n/2$. (1) Calculer la somme $S(\delta)=\sum_ne^{2i\pi\delta n/N}$ et en déduire l'amplitude lue en fenêtre rectangulaire. (2) Même calcul pour la fenêtre de Hann $w_n=\tfrac12(1-\cos2\pi n/N)$ ; établir $|W(\delta)|=\dfrac N2\dfrac{|\mathrm{sinc}\,\delta|}{|1-\delta^2|}$ avec $\mathrm{sinc}\,\delta=\sin\pi\delta/(\pi\delta)$. (3) Pertes maximales ($\delta=\tfrac12$). (4) Zéros du noyau et compromis résolution/fuite.
+  correction: |-
+    {\bf (1)} Somme géométrique : $S(\delta)=\dfrac{1-e^{2i\pi\delta}}{1-e^{2i\pi\delta/N}}=e^{i\pi\delta(N-1)/N}\dfrac{\sin\pi\delta}{\sin(\pi\delta/N)}$ ; pour $N\gg1$, $\sin(\pi\delta/N)\approx\pi\delta/N$ et $S(\delta)\approx e^{i\pi\delta}N\,\mathrm{sinc}\,\delta$. Le signal vaut $\tfrac12(e^{i\theta_n}+e^{-i\theta_n})$ ; au bin $k_0$ la composante positive contribue $\tfrac12S(\delta)$ et la composante négative (fréquence image, à $2k_0$ bins) un terme d'ordre $1/(2\pi k_0)$ relatif, négligé. L'amplitude lue vaut $2|X_{k_0}|/N=|\mathrm{sinc}\,\delta|$.
+
+    {\bf (2)} $\cos(2\pi n/N)=\tfrac12(e^{2i\pi n/N}+e^{-2i\pi n/N})$ donne $W(\delta)=\tfrac12S(\delta)-\tfrac14S(\delta-1)-\tfrac14S(\delta+1)$. Pour $N\gg1$ : $S(\delta\pm1)\approx e^{i\pi(\delta\pm1)}N\dfrac{\sin\pi(\delta\pm1)}{\pi(\delta\pm1)}=e^{i\pi\delta}N\dfrac{\sin\pi\delta}{\pi(\delta\pm1)}$ (deux signes $-$ se compensent). Alors $W(\delta)\approx e^{i\pi\delta}\dfrac{N\sin\pi\delta}{\pi}\Big[\dfrac1{2\delta}-\dfrac14\Big(\dfrac1{\delta-1}+\dfrac1{\delta+1}\Big)\Big]$, et $\dfrac1{\delta-1}+\dfrac1{\delta+1}=\dfrac{2\delta}{\delta^2-1}$ : le crochet vaut $\dfrac1{2\delta}\Big(1-\dfrac{\delta^2}{\delta^2-1}\Big)=\dfrac1{2\delta(1-\delta^2)}$. D'où $|W(\delta)|=\dfrac N2\dfrac{|\mathrm{sinc}\,\delta|}{|1-\delta^2|}$. Comme $\sum w_n=N/2$, l'amplitude lue est $\dfrac{|\mathrm{sinc}\,\delta|}{|1-\delta^2|}$ (égale à 1 en $\delta=0$).
+
+    {\bf (3)} En $\delta=\tfrac12$ : rectangulaire $2/\pi=0{,}6366$ (perte de $36{,}3\,\%$, soit $-3{,}92$ dB) ; Hann $\dfrac{2/\pi}{3/4}=\dfrac8{3\pi}=0{,}8488$ (perte de $15{,}1\,\%$, $-1{,}42$ dB). Mesures avec $N=8192$ : $0{,}6382$ et $0{,}8489$ (l'écart de $1{,}6\times10^{-3}$ sur le rectangulaire est la fréquence image négligée) ; en $\delta=\tfrac14$ : $0{,}9004$ contre $0{,}9003$ et $0{,}9603$ contre $0{,}9603$.
+
+    {\bf (4)} Le noyau rectangulaire s'annule en $|\delta|=1,2,\dots$ : le lobe principal a pour demi-largeur $1$ bin. Pour Hann, le facteur $1/(1-\delta^2)$ compense le zéro de $\sin\pi\delta$ en $\delta=1$ (limite finie $1/2$) : les zéros sont en $|\delta|=2,3,\dots$, le lobe principal est {\bf deux fois plus large}. Premier lobe secondaire (calculé) : $-13{,}3$ dB (rectangulaire), $-31{,}5$ dB (Hann). Compromis : Hann gagne 18 dB de réjection et réduit l'erreur d'amplitude de $36\,\%$ à $15\,\%$ mais sépare moins bien deux raies voisines ; aucune fenêtre ne gagne sur les deux fronts (principe d'incertitude temps--fréquence).
+
+questions:
+  - id: q1
+    enonce: |
+      Écrire \texttt{generate\_sine\_signal(amplitude, frequency,
+      time\_vector)}, puis générer le signal demandé (200 Hz,
+      $T_e = 300\,\mu s$, durée 0,1 s) et l'afficher.
+    coup_de_pouce: |
+      \texttt{time\_vector = np.arange(0, duration, Te)} ; le nombre de
+      points $N$ en découle, il n'est pas fixé a priori.
+    correction: "\\texttt{signal = amplitude * np.sin(2*pi*frequency*time\\_vector)} ; N $\\approx$ 334 points."
+    solution:
+      - titre: "Génération"
+        texte: |
+          Avec \texttt{duration=0.1} s et \texttt{Te=300e-6} s, on obtient
+          $N \approx 334$ points (peut varier de 1 point selon les
+          arrondis flottants). Le signal tracé montre bien une sinusoïde
+          de fréquence 200 Hz sur l'intervalle de 0,1 s.
+  - id: q2
+    enonce: |
+      Calculer la TF du signal, puis afficher ses parties réelle et
+      imaginaire après \texttt{fftshift}. À quoi sert
+      \texttt{np.fft.fftshift()} ?
+    coup_de_pouce: |
+      Comparez l'ordre des fréquences renvoyé par défaut par
+      \texttt{np.fft.fft} à un ordre « naturel » croissant de $-f_{max}$ à
+      $+f_{max}$.
+    correction: "fftshift replace la fréquence nulle au centre du tableau, pour un affichage plus lisible."
+    solution:
+      - titre: "Rôle de fftshift"
+        texte: |
+          Par défaut, \texttt{np.fft.fft} renvoie d'abord les fréquences
+          positives croissantes, puis les négatives croissantes : la
+          fréquence nulle est donc en tout début de tableau.
+          \texttt{np.fft.fftshift} réordonne ce tableau pour placer 0 Hz
+          au centre et les fréquences dans l'ordre croissant de gauche à
+          droite — un simple réarrangement d'affichage, sans effet sur les
+          valeurs elles-mêmes.
+  - id: q3
+    enonce: |
+      Reconstruire l'axe des fréquences correspondant à \texttt{TF}, puis
+      afficher le module de la TF. Le résultat est-il celui attendu ?
+    coup_de_pouce: |
+      \texttt{np.fft.fftfreq(N, d=Te)} doit recevoir le même
+      \texttt{fftshift} que \texttt{TF} pour rester aligné avec elle.
+    correction: "Deux pics symétriques à environ ±200 Hz : résultat attendu pour un signal réel."
+    solution:
+      - titre: "Interprétation"
+        texte: |
+          On retrouve bien deux pics, situés (à la résolution
+          fréquentielle près, ici 9,98 Hz) à environ $+200$ Hz et $-200$ Hz
+          (pics mesurés en $\pm199{,}6$ Hz, indice 20),
+          cohérents avec la fréquence du signal généré. La présence de
+          deux pics symétriques est normale : un signal réel a toujours un
+          spectre symétrique par rapport à 0 Hz. Le pic n'est pas
+          exactement à 200 Hz mais au multiple de la résolution
+          fréquentielle le plus proche, ce qui relie directement la
+          résolution du spectre à la durée du signal analysé
+          ($1/(NT_e)=9{,}98$ Hz ici), et non au nombre de points ni à
+          $T_e$ seuls. La TF d'un sinus est dominée par sa partie
+          imaginaire, mais comme la fenêtre $[0,T]$ n'est pas centrée en
+          $t=0$ et ne contient pas un nombre entier de périodes, la partie
+          réelle n'est pas nulle (mesuré : $\max|\mathrm{Re}|=62$ contre
+          $\max|\mathrm{Im}|=495$).

@@ -1,0 +1,88 @@
+id: bloclaser_oral_ex04
+intitule: 'Projet : présentation, résultats, critique et améliorations (5 points)'
+td: bloclaser_oral
+facultatif: false
+seance: 4
+cours_rattache:
+- onip.faisceaux_gaussiens
+- onip.moindres_carres
+metadonnees:
+  duree_estimee: 10
+  difficulte: 3
+  type_exercice: évaluation orale de projet
+  indispensable: true
+enonce_intro: Évalue la présentation de 5 min, l'exécution du code, le recul sur les résultats (total 5 points) et les deux questions d'« Analyse critique » de l'énoncé.
+accroche_point_cours_essentiel:
+- duree_introduction: 1 min
+  titre: Recul
+  question_d_accroche: Quelle confiance accordez-vous à votre M² ?
+  texte: '{\bf Une bonne réponse cite une valeur, une incertitude et une hypothèse fragile.}'
+prerequis:
+- titre: Énoncé
+  texte: Sections « Analyse critique » et « Pour aller plus loin ».
+objectifs_pedagogiques_etudiants:
+- titre: Critiquer
+  texte: Identifier les limites et proposer une amélioration testable.
+objectifs_pedagogiques_enseignants:
+- titre: Faire chiffrer
+  texte: 'Demander : de combien cela change-t-il le résultat ?'
+point_cours: []
+liens_autres_disciplines:
+- discipline: Ingénierie
+  texte: Un résultat se livre avec son domaine de validité.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Critique générique
+  texte: '« Il y a du bruit » n''est pas une critique : demander où, combien, et comment le corriger.'
+- titre: Trop de chiffres
+  texte: '$M^2=1{,}248203$ n''a pas de sens : écrire $1{,}2\pm0{,}2$.'
+bilan:
+- titre: À retenir
+  texte: Résultat, incertitude, hypothèses, amélioration.
+questions:
+- id: PJ1
+  enonce: '[N1, 1 pt] Présentation en 5 min, avec démonstration du code si les élèves le souhaitent.'
+  coup_de_pouce: Laisser présenter sans interrompre.
+  correction: Démarche claire, résultats reliés au code, temps respecté.
+  solution:
+  - titre: Notation
+    texte: '0,5 : démarche (images, rayons, ajustement) ; 0,5 : résultats montrés dans le temps imparti. Ne pas pénaliser l''absence de diapositives.'
+- id: PJ2
+  enonce: '[N1, 1 pt] Donner $\omega_0$ et $M^2$ dans les deux directions. Sont-ils plausibles ?'
+  coup_de_pouce: Quelle incertitude ? Est-ce compatible avec $M^2\ge1$ ?
+  correction: $w_0\approx73\ \mu$m, $M^2\approx1{,}2$ à $1{,}3$ (col en $z=0$) ; $x$ et $y$ compatibles.
+  solution:
+  - titre: Réponse détaillée
+    texte: '$1{,}25\pm0{,}23$ et $1{,}29\pm0{,}33$ : la différence entre $x$ et $y$ n''est pas significative, et même $M^2=1$ n''est qu''à environ une incertitude.'
+  - titre: Notation
+    texte: '0,5 : valeurs avec unités ; 0,5 : incertitude ou plausibilité.'
+- id: PJ5
+  enonce: '[N1, 0,5 pt] Qui a fait quoi ? Quelle difficulté avez-vous rencontrée ?'
+  coup_de_pouce: Demander à voir la ligne concernée.
+  correction: Récit précis et cohérent entre les deux élèves.
+  solution:
+  - titre: Notation
+    texte: 0,5 si chacun sait décrire une difficulté réelle et sa solution.
+- id: PJ3
+  enonce: '[N3, 1,5 pt] Critique : fond non nul et ellipse inclinée. Quelle influence ? Quelles autres limites ?'
+  coup_de_pouce: Partir des deux questions de l'énoncé.
+  correction: Le fond biaise barycentre et moments ; une coupe selon x ou y mélange les deux axes de l'ellipse ; le col n'est pas en z = 0.
+  solution:
+  - titre: Fond
+    texte: 'Barycentre tiré vers le centre de l''image, donc coupe au mauvais endroit. Cas réel : \texttt{Profil5ini.tif} donne un barycentre à $x=278$ au lieu de $326$, et $w_y=618\ \mu$m au lieu de $129$. L''ajustement gaussien, lui, absorbe le fond dans $A$.'
+  - titre: Ellipse
+    texte: 'Coupe selon $x$ d''une ellipse de demi-axes $a,b$ inclinée de $\theta$ : $1/w_x^2=\cos^2\theta/a^2+\sin^2\theta/b^2$. On n''obtient ni $a$ ni $b$.'
+  - titre: Autres limites
+    texte: Col supposé en $z=0$ ; ajustement non pondéré dominé par les grands rayons ; une seule ligne de pixels utilisée ; saturation à vérifier ; halo faible autour du faisceau.
+  - titre: Notation
+    texte: '0,5 : fond ; 0,5 : ellipse ; 0,5 : une autre limite pertinente.'
+- id: PJ4
+  enonce: '[N3, 1 pt] Comment améliorer la méthode ? Proposer deux pistes et dire comment les valider.'
+  coup_de_pouce: Quelle information de l'image n'est pas utilisée ?
+  correction: Col libre, pondération, soustraction du fond, ajustement 2D ou D4$\sigma$ avec rotation.
+  solution:
+  - titre: Pistes
+    texte: 'Paramètre $z_0$ (M² : $1{,}33$ et $1{,}40$, résidu divisé par 1,5 à 3) ; pondération $\sigma\propto w$ ($\approx1{,}4$) ; gaussienne 2D tournée ajustée sur tous les pixels ; D4$\sigma$ avec fenêtre et fond définis ; plus d''images près du col.'
+  - titre: Validation
+    texte: Tester la nouvelle méthode sur une image synthétique de paramètres connus.
+  - titre: Notation
+    texte: '0,5 : deux pistes pertinentes ; 0,5 : moyen de validation.'

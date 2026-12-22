@@ -1,0 +1,13 @@
+id: blocam_td01
+titre: II - AM - Étape 1 — Lire des fichiers de données (CSV d'oscilloscope, binaire Base64)
+chapitre_cours: Bloc AM — Modulation d'amplitude / ONIP, Semestre 5
+seance: 1
+niveau_public:
+- ecole_ingenieur
+- S5
+exercices_ordre:
+- blocam_td01_ex01_lecture_csv_oscilloscope
+- blocam_td01_ex02_decodage_base64_audio
+bloc: blocam
+titre_bloc: Bloc AM — Modulation d'amplitude
+numero_td_dans_bloc: 1

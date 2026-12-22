@@ -1,0 +1,13 @@
+id: bloclaser_td02
+titre: Image seule — profils, gaussienne, moindres carrés
+chapitre_cours: Bloc Laser — Faisceaux laser et facteur M² / ONIP, Semestre 5
+seance: 2
+niveau_public:
+- ecole_ingenieur
+- S5
+exercices_ordre:
+- bloclaser_td02_ex01_profils_et_fonction_gaussienne
+- bloclaser_td02_ex02_moindres_carres_curve_fit
+bloc: bloclaser
+titre_bloc: Bloc Laser — Caractérisation de faisceaux laser
+numero_td_dans_bloc: 2

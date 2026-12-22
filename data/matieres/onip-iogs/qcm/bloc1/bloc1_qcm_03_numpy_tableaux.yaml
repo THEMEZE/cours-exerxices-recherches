@@ -1,0 +1,466 @@
+id: bloc1_qcm_03_numpy_tableaux
+intitule: 'Numpy : tableaux, axes, vues et types'
+bloc: bloc1
+theme: numpy_tableaux
+questions:
+- id: b1q201
+  niveau: 3
+  niveau_libelle: Application directe
+  type: unique
+  difficulte: 3
+  notion_evaluee: Axes d'un tableau
+  prerequis: []
+  source: Nouvelle question
+  enonce: Pour \texttt{A = np.array([[1, 2, 3], [4, 5, 6]])}, que vaut \texttt{A.sum(axis=0)} ?
+  propositions:
+  - id: a
+    texte: '[5 7 9]'
+    correcte: true
+    explication: '\texttt{axis=0} {\bf supprime} l''axe 0 (les lignes) : on somme chaque colonne.'
+    verification: |-
+      import numpy as np
+      A=np.array([[1,2,3],[4,5,6]])
+      RESULT = bool(np.array_equal(A.sum(axis=0),[5,7,9]))
+  - id: b
+    texte: '[ 6 15]'
+    correcte: false
+    explication: 'Somme des lignes : c''est \texttt{axis=1}.'
+    verification: |-
+      import numpy as np
+      A=np.array([[1,2,3],[4,5,6]])
+      RESULT = bool(np.array_equal(A.sum(axis=0),[6,15]))
+  - id: c
+    texte: '21'
+    correcte: false
+    explication: 'Somme de tous les éléments : \texttt{A.sum()} sans argument.'
+    verification: |-
+      import numpy as np
+      A=np.array([[1,2,3],[4,5,6]])
+      RESULT = (A.sum(axis=0)==21).all()
+  - id: d
+    texte: '[[1 2 3] [4 5 6]]'
+    correcte: false
+    explication: Le tableau lui-même.
+  corrige: \texttt{axis=k} désigne l'axe qui disparaît. Forme $(2,3)\to(3,)$.
+- id: b1q202
+  niveau: 5
+  niveau_libelle: Analyse de code Python
+  type: unique
+  difficulte: 4
+  notion_evaluee: Vues et copies
+  prerequis:
+  - b1q103
+  source: Nouvelle question
+  enonce: Qu'affiche ce code ?
+  code: |-
+    a = np.arange(6)
+    b = a[1:4]
+    b[0] = 99
+    print(a)
+  propositions:
+  - id: a
+    texte: '[0 1 2 3 4 5]'
+    correcte: false
+    explication: Suppose que \texttt{b} est une copie. Un découpage simple renvoie une {\bf vue}.
+    verification: |-
+      import numpy as np
+      a=np.arange(6);b=a[1:4];b[0]=99
+      RESULT = bool(np.array_equal(a,[0,1,2,3,4,5]))
+  - id: b
+    texte: '[ 0 99  2  3  4  5]'
+    correcte: true
+    explication: '\texttt{a[1:4]} partage la mémoire de \texttt{a} : modifier \texttt{b} modifie \texttt{a}.'
+    verification: |-
+      import numpy as np
+      a=np.arange(6);b=a[1:4];b[0]=99
+      RESULT = bool(np.array_equal(a,[0,99,2,3,4,5]))
+  - id: c
+    texte: '[ 0 99 99 99  4  5]'
+    correcte: false
+    explication: Une seule case est modifiée.
+    verification: |-
+      import numpy as np
+      a=np.arange(6);b=a[1:4];b[0]=99
+      RESULT = bool(np.array_equal(a,[0,99,99,99,4,5]))
+  - id: d
+    texte: Une erreur
+    correcte: false
+    explication: Aucune erreur.
+  corrige: Découpage simple $\Rightarrow$ vue ; indexation par liste ou masque $\Rightarrow$ copie ; \texttt{.copy()} force une copie. Même mécanisme d'effet de bord que \texttt{y += noise}.
+- id: b1q203
+  niveau: 4
+  niveau_libelle: Raisonnement mathématique
+  type: unique
+  difficulte: 4
+  notion_evaluee: Diffusion (broadcasting)
+  prerequis:
+  - b1q201
+  source: Nouvelle question
+  enonce: \texttt{x} est de forme $(3,1)$ et \texttt{y} de forme $(1,4)$. Quelle est la forme de \texttt{x + y} ?
+  propositions:
+  - id: a
+    texte: (3, 4)
+    correcte: true
+    explication: 'Chaque axe de taille 1 est dupliqué : $3\times4$ (c''est le principe de \texttt{meshgrid} implicite).'
+    verification: |-
+      import numpy as np
+      RESULT = ((np.zeros((3,1))+np.zeros((1,4))).shape==(3,4))
+  - id: b
+    texte: (4, 3)
+    correcte: false
+    explication: Inverse l'ordre des axes.
+    verification: |-
+      import numpy as np
+      RESULT = ((np.zeros((3,1))+np.zeros((1,4))).shape==(4,3))
+  - id: c
+    texte: (3, 1)
+    correcte: false
+    explication: La forme de \texttt{x} seulement.
+  - id: d
+    texte: Une erreur de dimensions
+    correcte: false
+    explication: 'Les formes sont compatibles : chaque axe est égal ou vaut 1.'
+    verification: |-
+      import numpy as np
+      try:
+          np.zeros((3,1))+np.zeros((1,4))
+          RESULT = False
+      except ValueError:
+          RESULT = True
+  corrige: 'Règle : on aligne les formes par la droite ; deux axes sont compatibles s''ils sont égaux ou si l''un vaut 1.'
+- id: b1q204
+  niveau: 5
+  niveau_libelle: Analyse de code Python
+  type: unique
+  difficulte: 4
+  notion_evaluee: Conversion de type à l'affectation
+  prerequis:
+  - b1q004
+  source: Nouvelle question
+  enonce: Qu'affiche ce code ?
+  code: |-
+    a = np.array([1, 2, 3])
+    a[0] = 2.7
+    print(a)
+  propositions:
+  - id: a
+    texte: '[2.7 2.  3. ]'
+    correcte: false
+    explication: Un tableau d'entiers ne devient pas flottant à l'affectation.
+    verification: |-
+      import numpy as np
+      a=np.array([1,2,3]);a[0]=2.7
+      RESULT = (a[0]==2.7)
+  - id: b
+    texte: '[2 2 3]'
+    correcte: true
+    explication: 'Le \texttt{dtype} du tableau reste \texttt{int} : \texttt{2.7} est {\bf tronqué} à 2.'
+    verification: |-
+      import numpy as np
+      a=np.array([1,2,3]);a[0]=2.7
+      RESULT = bool(np.array_equal(a,[2,2,3]))
+  - id: c
+    texte: '[3 2 3]'
+    correcte: false
+    explication: 'Pas d''arrondi au plus proche : troncature vers zéro.'
+    verification: |-
+      import numpy as np
+      a=np.array([1,2,3]);a[0]=2.7
+      RESULT = (a[0]==3)
+  - id: d
+    texte: Une erreur
+    correcte: false
+    explication: 'Aucune erreur n''est levée : le piège est silencieux.'
+  corrige: 'Même mécanisme que \texttt{A[:, -1] = A[:, -1] / 3} sur un tableau d''entiers dans l''exercice sur les matrices : la valeur $2/3$ devient 0. Remède : \texttt{A = A.astype(float)} avant l''opération.'
+- id: b1q205
+  niveau: 3
+  niveau_libelle: Application directe
+  type: unique
+  difficulte: 3
+  notion_evaluee: Meshgrid
+  prerequis:
+  - b1q203
+  source: Nouvelle question
+  enonce: Avec \texttt{X, Y = np.meshgrid(np.arange(3), np.arange(2))}, que valent la forme de \texttt{X} et \texttt{X[1, 2]} ?
+  propositions:
+  - id: a
+    texte: (2, 3) et 2
+    correcte: true
+    explication: '$n_y=2$ lignes, $n_x=3$ colonnes : \texttt{X[i, j] = j}, donc \texttt{X[1, 2] = 2}.'
+    verification: |-
+      import numpy as np
+      X,Y=np.meshgrid(np.arange(3),np.arange(2))
+      RESULT = (X.shape==(2,3) and X[1,2]==2)
+  - id: b
+    texte: (3, 2) et 1
+    correcte: false
+    explication: Inverse lignes et colonnes (ce serait \texttt{indexing='ij'}).
+    verification: |-
+      import numpy as np
+      X,Y=np.meshgrid(np.arange(3),np.arange(2))
+      RESULT = (X.shape==(3,2))
+  - id: c
+    texte: (2, 3) et 1
+    correcte: false
+    explication: Bonne forme, mais \texttt{X[i, j]} contient l'abscisse $j=2$, pas $i=1$.
+    verification: |-
+      import numpy as np
+      X,Y=np.meshgrid(np.arange(3),np.arange(2))
+      RESULT = (X.shape==(2,3) and X[1,2]==1)
+  - id: d
+    texte: (6,) et 2
+    correcte: false
+    explication: Les tableaux gardent leur structure 2D.
+  corrige: 'Par défaut (\texttt{indexing=''xy''}) : \texttt{X} varie le long des colonnes, \texttt{Y} le long des lignes ; forme $(n_y,n_x)$.'
+- id: b1q206
+  niveau: 7
+  niveau_libelle: Question difficile ou transversale
+  type: unique
+  difficulte: 5
+  notion_evaluee: Entiers non signés dans les images
+  prerequis:
+  - b1q204
+  source: Nouvelle question (Bloc Laser)
+  enonce: Une image est stockée en \texttt{uint16} (valeurs de 0 à 222). On souhaite retrancher un fond de 5. Que donne \texttt{np.array([3], dtype=np.uint16) - np.array([5], dtype=np.uint16)} ?
+  propositions:
+  - id: a
+    texte: '[-2]'
+    correcte: false
+    explication: Un entier non signé ne peut pas représenter de nombre négatif.
+    verification: |-
+      import numpy as np
+      r=np.array([3],dtype=np.uint16)-np.array([5],dtype=np.uint16)
+      RESULT = (int(r[0])==-2)
+  - id: b
+    texte: '[65534]'
+    correcte: true
+    explication: 'Arithmétique modulo $2^{16}$ : $3-5\equiv65534$. Aucune erreur n''est levée.'
+    verification: |-
+      import numpy as np
+      r=np.array([3],dtype=np.uint16)-np.array([5],dtype=np.uint16)
+      RESULT = (int(r[0])==65534)
+  - id: c
+    texte: '[0]'
+    correcte: false
+    explication: 'Pas de saturation : \texttt{numpy} enroule.'
+    verification: |-
+      import numpy as np
+      r=np.array([3],dtype=np.uint16)-np.array([5],dtype=np.uint16)
+      RESULT = (int(r[0])==0)
+  - id: d
+    texte: Une erreur
+    correcte: false
+    explication: Silencieux.
+  corrige: 'Un pixel sombre devient presque blanc : le barycentre et l''ajustement sont fausssés. On convertit d''abord (\texttt{image.astype(float)}).'
+- id: b1q705
+  niveau: 1
+  niveau_libelle: Connaissances fondamentales
+  type: multiple
+  difficulte: 1
+  notion_evaluee: Accès à la constante pi
+  prerequis: []
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Après \texttt{import numpy as np}, quelles expressions valent $\pi$ à la précision machine ($\approx16$ chiffres) ?
+  propositions:
+  - id: a
+    texte: np.pi
+    correcte: true
+    explication: 'Constante flottante de Numpy : $3{,}141592653589793$.'
+    verification: |-
+      import numpy as np
+      RESULT = (np.pi == 3.141592653589793)
+  - id: b
+    texte: '3.14'
+    correcte: false
+    explication: 'Approximation à $5\times10^{-4}$ près : désastreuse quand $2\pi ft$ est grand (erreur de phase de plusieurs rad).'
+    verification: |-
+      import numpy as np
+      RESULT = bool(abs(3.14-np.pi) < 1e-12)
+  - id: c
+    texte: np.PI
+    correcte: false
+    explication: 'Python est sensible à la casse : \texttt{AttributeError}.'
+    verification: |-
+      import numpy as np
+      RESULT = hasattr(np, 'PI')
+  - id: d
+    texte: np.pi()
+    correcte: false
+    explication: '\texttt{np.pi} est un nombre, pas une fonction : \texttt{TypeError} (on ne peut pas appeler un flottant).'
+    verification: |-
+      import numpy as np
+      try:
+          np.pi()
+          RESULT = True
+      except TypeError:
+          RESULT = False
+  corrige: 'L''erreur de $3{,}14$ au lieu de $\pi$ est le défaut n°2 de \texttt{first\_try.py} : une erreur relative de $5\times10^{-4}$ multipliée par une phase de $2\times10^5$ rad donne $\sim100$ rad d''erreur.'
+- id: b1q709
+  niveau: 1
+  niveau_libelle: Connaissances fondamentales
+  type: unique
+  difficulte: 1
+  notion_evaluee: Bornes de linspace
+  prerequis: []
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Quel est le dernier élément de \texttt{np.linspace(0, 1, 5)} ?
+  propositions:
+  - id: a
+    texte: '0.8'
+    correcte: false
+    explication: 'Ce serait \texttt{np.arange(0, 1, 0.2)[-1]} : la borne n''est pas atteinte.'
+    verification: |-
+      import numpy as np
+      RESULT = (np.linspace(0,1,5)[-1]==0.8)
+  - id: b
+    texte: '1.0'
+    correcte: true
+    explication: '\texttt{linspace} inclut les deux bornes (\texttt{endpoint=True}) : $0,\,0{,}25,\,0{,}5,\,0{,}75,\,1$.'
+    verification: |-
+      import numpy as np
+      RESULT = (np.linspace(0,1,5)[-1]==1.0)
+  - id: c
+    texte: '0.9'
+    correcte: false
+    explication: Aucun raisonnement n'y conduit.
+    verification: |-
+      import numpy as np
+      RESULT = (np.linspace(0,1,5)[-1]==0.9)
+  - id: d
+    texte: '0.0'
+    correcte: false
+    explication: C'est le premier élément.
+    verification: |-
+      import numpy as np
+      RESULT = (np.linspace(0,1,5)[-1]==0.0)
+  corrige: $N$ points, bornes incluses, donc $N-1$ intervalles de largeur $(b-a)/(N-1)=0{,}25$ ici.
+- id: b1q718
+  niveau: 2
+  niveau_libelle: Compréhension conceptuelle
+  type: unique
+  difficulte: 2
+  notion_evaluee: 'Liste et tableau Numpy : le même opérateur, deux sens'
+  prerequis:
+  - b1q012
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Avec \texttt{A = [1, 2]} et \texttt{B = np.array([1, 2])}, quelle expression produit {\bf un tableau} où 3 est ajouté à chaque élément ?
+  propositions:
+  - id: a
+    texte: A + 3
+    correcte: false
+    explication: '\texttt{TypeError} : on ne peut pas additionner une liste et un entier.'
+    verification: |-
+      import numpy as np
+      A=[1,2]
+      try:
+          A+3
+          RESULT = True
+      except TypeError:
+          RESULT = False
+  - id: b
+    texte: B + 3
+    correcte: true
+    explication: 'Opération terme à terme avec diffusion : \texttt{[4 5]}.'
+    verification: |-
+      import numpy as np
+      B=np.array([1,2])
+      RESULT = bool(np.array_equal(B+3,[4,5]))
+  - id: c
+    texte: A + [3]
+    correcte: false
+    explication: 'Concatène : \texttt{[1, 2, 3]}.'
+    verification: |-
+      A=[1,2]
+      RESULT = ((A+[3])==[4,5])
+  - id: d
+    texte: A * 3
+    correcte: false
+    explication: 'Répète : \texttt{[1, 2, 1, 2, 1, 2]}.'
+    verification: |-
+      A=[1,2]
+      RESULT = ((A*3)==[4,5])
+  corrige: Sur les listes, \texttt{+} concatène et \texttt{*} répète ; sur les tableaux Numpy ils opèrent terme à terme. C'est la raison pour laquelle \texttt{np.array(liste)} précède tout calcul numérique.
+- id: b1q719
+  niveau: 2
+  niveau_libelle: Compréhension conceptuelle
+  type: unique
+  difficulte: 3
+  notion_evaluee: Précision simple contre double
+  prerequis:
+  - b1q101
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Que vaut \texttt{np.float32(0.1) == np.float64(0.1)} ?
+  propositions:
+  - id: a
+    texte: 'True'
+    correcte: false
+    explication: 'La conversion en simple précision (24 bits de mantisse) arrondit $0{,}1$ à $\approx0{,}10000000149$ : différent de la double précision.'
+    verification: |-
+      import numpy as np
+      RESULT = bool(np.float32(0.1) == np.float64(0.1))
+  - id: b
+    texte: 'False'
+    correcte: true
+    explication: '\texttt{float32} a $\approx7$ chiffres significatifs (erreur relative $\sim6\times10^{-8}$), \texttt{float64} $\approx16$ : les deux valeurs diffèrent.'
+    verification: |-
+      import numpy as np
+      RESULT = (not bool(np.float32(0.1) == np.float64(0.1)))
+  - id: c
+    texte: Une erreur de type
+    correcte: false
+    explication: La comparaison entre types numériques est permise.
+    verification: |-
+      import numpy as np
+      try:
+          np.float32(0.1) == np.float64(0.1)
+          RESULT = False
+      except TypeError:
+          RESULT = True
+  - id: d
+    texte: Cela dépend de la machine
+    correcte: false
+    explication: Le standard IEEE 754 impose le résultat pour deux types explicites.
+  corrige: '{\bf Piège de version} : \texttt{np.float32(0.1) == 0.1} (avec un flottant Python) vaut \texttt{False} avec NumPy 1.x mais \texttt{True} avec NumPy 2 (le littéral Python est « faible » et la comparaison se fait en simple précision). Pour comparer sans ambiguïté, typer explicitement les deux opérandes. Les images de caméra peuvent être en \texttt{uint8}, \texttt{uint16} ou \texttt{float32} : on convertit en \texttt{float64} avant calcul.'
+- id: b1q720
+  niveau: 2
+  niveau_libelle: Compréhension conceptuelle
+  type: unique
+  difficulte: 2
+  notion_evaluee: Pourquoi la vectorisation est rapide
+  prerequis:
+  - b1q718
+  source: Nouvelle question (extension niveaux 1-2)
+  enonce: Pourquoi \texttt{np.sum(x)} est-il en général beaucoup plus rapide qu'une boucle Python \texttt{for} sur les éléments de \texttt{x} ?
+  propositions:
+  - id: a
+    texte: La boucle est exécutée dans du code compilé, sur des nombres de même type stockés de façon contiguë en mémoire
+    correcte: true
+    explication: Python interprété paie à chaque itération le coût de la création et du test des objets ; Numpy opère directement sur le tampon mémoire.
+  - id: b
+    texte: Numpy utilise automatiquement tous les cœurs du processeur
+    correcte: false
+    explication: 'Faux en général : la plupart des opérations élémentaires de Numpy sont mono-cœur.'
+  - id: c
+    texte: Numpy calcule avec une précision plus faible
+    correcte: false
+    explication: 'Faux : \texttt{float64} par défaut. Le résultat est même souvent plus précis (sommation par paires).'
+    verification: |-
+      import numpy as np, math
+      x=np.full(10**5,0.1)
+      ref=math.fsum(x)
+      loop=0.0
+      for v in x:
+          loop+=v
+      RESULT = bool(abs(np.sum(x)-ref) > abs(loop-ref))   # 'precision plus faible' : vrai ssi numpy est PLUS loin de la valeur exacte
+  - id: d
+    texte: Numpy saute les vérifications d'indices et peut donc lire hors du tableau
+    correcte: false
+    explication: 'Faux : l''accès hors bornes lève \texttt{IndexError}.'
+    verification: |-
+      import numpy as np
+      try:
+          np.zeros(3)[5]
+          RESULT = True
+      except IndexError:
+          RESULT = False
+  corrige: 'Règle pratique : tout calcul sur un tableau entier s''écrit comme une expression sur le tableau (pas de boucle élément par élément). Voir l''exercice sur le temps d''exécution.'

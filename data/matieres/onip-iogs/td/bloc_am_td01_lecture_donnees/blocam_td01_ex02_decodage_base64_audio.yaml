@@ -1,0 +1,100 @@
+id: blocam_td01_ex02
+intitule: Décoder un signal sonore encodé en Base64 (data\_02.txt)
+td: blocam_td01
+facultatif: false
+seance: 1
+cours_rattache:
+- onip.fichiers_donnees
+metadonnees:
+  duree_estimee: 50 min
+  difficulte: 3
+  type_exercice: traitement de données instrumentales
+  indispensable: true
+enonce_intro: Les fichiers \texttt{data\_02.txt} et \texttt{data\_02\_fr.txt} contiennent un signal sonore modulé en amplitude, échantillonné à 24 kHz sur 16 bits, {\bf encodé en Base64}. Il faut retrouver le vecteur d'entiers à partir du texte.
+accroche_point_cours_essentiel:
+- duree_introduction: 3 min
+  titre: Du texte… au son
+  question_d_accroche: Un fichier texte de 483 ko peut contenir 7,5 secondes de son. Comment du son tient-il dans un fichier texte ?
+  texte: '{\bf Une donnée binaire peut toujours être transportée sous forme de texte} (courriel, JSON, page web) en la ré-encodant avec un alphabet de 64 caractères : c''est le Base64. Le prix : $+33\,\%$ de taille.'
+prerequis:
+- titre: Types Numpy
+  texte: \texttt{dtype}, entiers signés, conversion \texttt{astype} (Bloc 1, séance 2, exercice sur les matrices).
+objectifs_pedagogiques_etudiants:
+- titre: Décoder
+  texte: Passer d'un texte Base64 à un tableau \texttt{int16} avec \texttt{base64.b64decode} et \texttt{np.frombuffer}.
+- titre: Diagnostiquer un fichier corrompu
+  texte: Reconnaître et traiter un padding manquant et un nombre impair d'octets.
+objectifs_pedagogiques_enseignants:
+- titre: Anomalies des fichiers fournis
+  texte: '\texttt{data\_03.txt} n''a pas son padding \texttt{=} (erreur \texttt{Incorrect padding}) et \texttt{data\_02\_fr.txt} se décode en un nombre {\bf impair} d''octets (177\,879), ce qui est impossible pour de l''\texttt{int16}. Ce sont des anomalies de {\bf données}, pas des erreurs d''étudiants : à connaître avant la séance.'
+point_cours:
+- titre: Principe du Base64
+  texte: 'Trois octets (24 bits) sont réécrits en quatre caractères de 6 bits parmi 64 symboles imprimables : le texte est $4/3$ plus long que les données. Si le nombre d''octets n''est pas multiple de 3, on complète par un ou deux \texttt{=} (padding).'
+- titre: Entiers 16 bits
+  texte: 'Chaque échantillon occupe 2 octets, en ordre {\bf petit-boutiste} (little-endian) dans un fichier WAV : \texttt{dtype=''<i2''}. Plage : $[-32768,32767]$.'
+outils_informatiques:
+- titre: Décodage tolérant
+  texte: |-
+    \begin{verbatim}
+    raw = Path(path).read_bytes().strip()      # supprime le \n final
+    raw += b"=" * ((-len(raw)) % 4)            # rétablit le padding
+    decoded = base64.b64decode(raw)
+    if len(decoded) % 2:                       # impossible pour de l'int16
+        decoded = decoded[:-1]
+    samples = np.frombuffer(decoded, dtype="<i2")
+    \end{verbatim}
+validation_resultats:
+- titre: Contrôles
+  texte: '\texttt{data\_02.txt} : $N=181\,248$ échantillons soit $7{,}552$ s à 24 kHz, valeurs entre $-13\,137$ et $14\,316$, moyenne $-0{,}1$ (pas de composante continue). \texttt{data\_02\_fr.txt} : $88\,939$ échantillons soit $3{,}706$ s. Une moyenne proche de zéro et des valeurs dans la plage 16 bits sont de bons indices d''un décodage correct (un mauvais ordre des octets donnerait un bruit blanc plein échelle).'
+interpretation_physique:
+- titre: Pourquoi 16 bits
+  texte: 16 bits donnent un rapport signal sur bruit de quantification de $6{,}02\times16+1{,}76\approx98$ dB pour une sinusoïde pleine échelle, très supérieur au dynamique de l'oreille en conditions usuelles.
+liens_autres_disciplines:
+- discipline: Informatique
+  texte: 'Base64 est omniprésent : pièces jointes de courriels, jetons d''authentification, images intégrées dans les pages web.'
+- discipline: Sécurité informatique
+  texte: 'Base64 est un {\bf encodage}, pas un chiffrement : il ne protège rien.'
+remarques_pedagogiques_ecueils_classiques:
+- titre: Oublier \texttt{.strip()}
+  texte: Le saut de ligne final n'est pas un caractère Base64 valide pour certaines versions ; il décale aussi le calcul du padding.
+- titre: Confondre octets et échantillons
+  texte: 'Un échantillon int16 = 2 octets : $N_{\rm éch}=N_{\rm octets}/2$.'
+remarques_pedagogiques_conseils_animation:
+- titre: Un fichier qui « ne devrait pas » exister
+  texte: Laisser les étudiants découvrir seuls que 177\,879 est impair, puis leur demander quelle hypothèse expliquerait ce fait (fichier tronqué) et ce qu'ils décident de faire ; l'important est de {\bf signaler} la décision.
+bilan:
+- titre: À retenir
+  texte: Décoder = Base64 puis \texttt{frombuffer} avec le bon \texttt{dtype} ; contrôler le résultat par sa durée, sa plage et sa moyenne ; signaler toute anomalie de format.
+exercices_approfondissement:
+- niveau: licence
+  titre: Taille du Base64 et padding
+  enonce: '(1) Un fichier binaire de $n$ octets donne combien de caractères Base64 ? (2) \texttt{data\_02.txt} fait 483\,329 octets (saut de ligne compris) : combien d''octets binaires contient-il ? (3) Pourquoi \texttt{data\_03.txt} a-t-il perdu son padding et combien de \texttt{=} faut-il rétablir ?'
+  correction: '(1) $4\lceil n/3\rceil$ caractères. (2) $483\,328$ caractères utiles donnent $483\,328\times3/4=362\,496$ octets, soit $181\,248$ échantillons de 16 bits, ce qui est bien la valeur obtenue par le décodage ($181\,248/24\,000=7{,}552$ s). (3) Le fichier fait $126\,806$ caractères utiles, et $126\,806\bmod4=2$ : il manque 2 caractères de padding, c''est-à-dire \texttt{==}. Le décodage donne $95\,104$ octets, soit $47\,552$ échantillons : le fichier a été écrit sans padding (certaines bibliothèques le font).'
+questions:
+- id: Q1
+  enonce: Décoder \texttt{data\_02.txt} en un vecteur d'entiers 16 bits. Quelle est la durée du signal ?
+  coup_de_pouce: L'énoncé donne la fréquence d'échantillonnage (24 kHz) et le format (16 bits). \texttt{np.frombuffer(octets, np.int16)} interprète des octets comme des entiers.
+  correction: $N=181\,248$ échantillons, durée $181\,248/24\,000=7{,}552$ s.
+  solution:
+  - titre: Code et vérification
+    texte: |-
+      \begin{verbatim}
+      x = decode_base64_int16("data_02.txt")      # voir am_utils.py
+      print(x.size / 24000)                       # 7.552 s
+      print(x.min(), x.max(), x.mean())           # -13137 14316 -0.1
+      \end{verbatim}
+      La moyenne quasi nulle est attendue : un signal audio modulé n'a pas de composante continue.
+- id: Q2
+  enonce: Décoder \texttt{data\_02\_fr.txt}. Que constate-t-on sur le nombre d'octets ? Que décider ?
+  coup_de_pouce: Après \texttt{b64decode}, comparer \texttt{len(donnees) \% 2} à zéro. Que peut-on faire d'un octet de trop ?
+  correction: '177\,879 octets (impair) : on ignore le dernier octet, d''où $88\,939$ échantillons ($3{,}706$ s).'
+  solution:
+  - titre: Décision documentée
+    texte: 'Un dernier octet isolé ne peut former un échantillon de 16 bits : le fichier est tronqué ou mal écrit. Supprimer ce seul octet perd moins de $1/177\,879$ des données et n''altère pas le reste (les échantillons précédents sont intacts car on compte depuis le début). {\bf Il faut le signaler dans le compte rendu}, pas le taire.'
+- id: Q3
+  enonce: 'Décoder \texttt{data\_03.txt} : \texttt{b64decode} lève une erreur. Corriger et comparer au CSV \texttt{data\_03.csv}.'
+  coup_de_pouce: 'Message : \texttt{Incorrect padding}. Combien de caractères y a-t-il modulo 4 ?'
+  correction: Rétablir \texttt{==}. Le décodage donne $47\,552$ échantillons ($0{,}297$ s), {\bf identiques} aux $47\,552$ premiers échantillons du CSV.
+  solution:
+  - titre: Constat
+    texte: '\texttt{np.array\_equal(xt, x\_csv[:xt.size])} renvoie \texttt{True} : le fichier texte est le {\bf début} du CSV, dont la durée est 2 s à 160 kHz (320\,000 points). Le sujet décrit \texttt{data\_03.txt} comme « un ensemble de signaux » : si l''on veut les 2 s, il faut utiliser le CSV. À signaler à l''équipe pédagogique.'

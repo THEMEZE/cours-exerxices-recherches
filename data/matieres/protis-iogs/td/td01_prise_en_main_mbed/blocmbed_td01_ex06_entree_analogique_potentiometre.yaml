@@ -1,0 +1,116 @@
+id: "blocmbed_td01_ex06"
+intitule: |
+  Acquérir des données analogiques : potentiomètre et convertisseur analogique-numérique
+td: "blocmbed_td01"
+facultatif: true
+seance: 1
+cours_rattache:
+  - "mbed.entrees_analogiques"
+  - "mbed.adc"
+metadonnees:
+  duree_estimee: "45 min"
+  difficulte: 3
+  type_exercice: "Câblage, test de code fourni et programmation"
+  indispensable: true
+enonce_intro: |
+  On câble un potentiomètre de $10$ k$\Omega$ entre $0$ et $3{,}3$ V, on
+  teste \texttt{analog\_in.cpp} (potentiomètre sur l'entrée \texttt{A0}), on
+  visualise les messages \texttt{printf} dans TeraTerm, puis on règle la
+  luminosité de la LED sur \texttt{D7} avec la valeur convertie.
+accroche_point_cours_essentiel:
+  - duree_introduction: "3 min"
+    titre: "De la tension au nombre"
+    question_d_accroche: |
+      Un potentiomètre délivre une tension continue entre $0$ et $3{,}3$ V. Comment un circuit qui ne comprend que des $0$ et des $1$ peut-il la mesurer ?
+    texte: |
+      {\bf Un convertisseur analogique-numérique (ADC)} compare la tension à $2^n$ niveaux. L'ADC de la Nucléo L476RG a $12$ bits : $4096$ niveaux sur $0$–$3{,}3$ V.
+prerequis:
+  - titre: "PWM"
+    texte: "Exercice précédent."
+objectifs_pedagogiques_etudiants:
+  - titre: "Lire une entrée analogique"
+    texte: "\\texttt{AnalogIn} et \\texttt{read()}."
+  - titre: "Attention aux types"
+    texte: "\\texttt{read()} renvoie un \\texttt{float} entre $0$ et $1$."
+objectifs_pedagogiques_enseignants:
+  - titre: "Alimentation du potentiomètre"
+    texte: |
+      On peut utiliser la sortie $3{,}3$ V et la masse de la Nucléo pour l'alimenter ; vérifier que la broche centrale varie de $0$ à $3{,}3$ V.
+point_cours:
+  - titre: "Câblage"
+    texte: |
+      Broches 1 et 3 du potentiomètre entre $0$ V et $3{,}3$ V ; curseur (broche 2) sur \texttt{A0}.
+  - titre: "Lecture"
+    texte: |
+      \begin{verbatim}
+      AnalogIn pot(A0);
+      float val = pot.read();           // entre 0.0 et 1.0
+      printf("Vin = %.3f V\r\n", val * 3.3f);
+      \end{verbatim}
+      Quantum : $q=3{,}3/4096\approx0{,}81$ mV.
+  - titre: "Programme demandé"
+    texte: |
+      \begin{verbatim}
+      #include "mbed.h"
+      AnalogIn pot(A0);
+      PwmOut   led(D7);
+
+      int main() {
+          led.period_us(1000);
+          while (true) {
+              led.write(pot.read());       // float : valeur entre 0 et 1
+              thread_sleep_for(20);
+          }
+      }
+      \end{verbatim}
+outils_informatiques:
+  - titre: "Console"
+    texte: |
+      TeraTerm affiche les messages \texttt{printf} : choisir le port COM de la Nucléo et la même vitesse que le projet.
+validation_resultats:
+  - titre: "Contrôles"
+    texte: |
+      Tourner le potentiomètre de butée en butée : la valeur lue va de $\approx0$ à $\approx1$ et la LED passe de éteinte à pleine luminosité.
+interpretation_physique:
+  - titre: "Résolution"
+    texte: |
+      La plus petite variation détectable est $0{,}81$ mV, soit $1/4096\approx0{,}024\,\%$ de la pleine échelle.
+liens_autres_disciplines:
+  - discipline: "Métrologie"
+    texte: "Quantification : erreur maximale $\\pm q/2$."
+remarques_pedagogiques_ecueils_classiques:
+  - titre: "Type entier"
+    texte: |
+      Stocker \texttt{read()} dans un \texttt{int} donne toujours $0$ (troncature) sauf à pleine échelle.
+  - titre: "Tension hors plage"
+    texte: |
+      Les entrées n'acceptent pas de tension inférieure à $0$ ou supérieure à $3{,}3$ V.
+remarques_pedagogiques_conseils_animation:
+  - titre: "Montrer l'erreur de type"
+    texte: "Remplacer \\texttt{float} par \\texttt{int} et faire constater."
+bilan:
+  - titre: "À retenir"
+    texte: |
+      \texttt{read()} $\in[0\,;1]$ ; tension $=\text{read}\times3{,}3$ ; attention à \texttt{int} contre \texttt{float}.
+exercices_approfondissement:
+  - niveau: "licence"
+    titre: "Mot converti"
+    enonce: "Quel mot de 12 bits correspond à $1{,}65$ V ?"
+    correction: "$1{,}65/3{,}3\\times4096=2048$ (milieu de l'échelle)."
+questions:
+  - id: "q1"
+    enonce: "Expliquer le fonctionnement de \\texttt{analog\\_in.cpp}."
+    coup_de_pouce: "Lecture, normalisation, affichage."
+    correction: "Lecture périodique de l'ADC et affichage sur la console."
+    solution:
+      - titre: "Explication"
+        texte: |
+          Le programme lit la tension d'\texttt{A0}, la convertit en nombre normalisé et l'affiche à intervalle régulier.
+  - id: "q2"
+    enonce: "Régler la luminosité de la LED avec le potentiomètre."
+    coup_de_pouce: "Comparer les domaines de \\texttt{read()} et de \\texttt{write()}."
+    correction: "led.write(pot.read())."
+    solution:
+      - titre: "Programme"
+        texte: |
+          Les deux fonctions utilisent le même domaine $[0\,;1]$ : on transmet la valeur directement, en conservant le type \texttt{float}.

@@ -1,0 +1,92 @@
+
+% 3. Environnement unique et superposition directe
+\begin{tikzpicture}
+  % On dessine les deux éléments sur le MÊME repère absolu
+  %\clip[](-1.4, -1.3) rectangle (1.5 , 1.3) ;
+
+  \def\omegaun{9}
+  \def\omegadeux{11}
+
+  % Pulsations moyenne et différence
+  \pgfmathsetmacro{\OmegaO}{(\omegaun+\omegadeux)/2}
+  \pgfmathsetmacro{\Omegam}{(\omegadeux-\omegaun)/2}
+
+  % Périodes
+  \pgfmathsetmacro{\Tb}{pi/\Omegam}
+  \pgfmathsetmacro{\TO}{pi/\OmegaO}
+
+  \node[scale=1] at (0,0) {
+    \begin{tikzpicture}
+
+
+        % \draw[smooth, line width=0.05cm, dotted , color=colorThree, domain=-10:10, samples=100] plot ({\x},{2*sin(\Omegam*\x)*sin(\OmegaO*\x)});
+
+        \draw[smooth,line width=0.05cm,color=colorFour,domain=-7:7,samples=500]
+        plot ({\x},{2*sin(deg(\Omegam*\x))*sin(deg(\OmegaO*\x))});
+
+        \draw[smooth,line width=0.05cm,dotted,color=colorThree,domain=-7:7,samples=500]
+        plot ({\x},{2*sin(deg(\Omegam*\x))});
+
+        \draw[smooth,line width=0.05cm,dotted,color=colorThree,domain=-7:7,samples=500]
+        plot ({\x},{2*sin(deg(\Omegam*\x)-180)});
+
+
+        \draw[line width=0.1cm, color=colorOne] 
+         (-7,0)edge[shift={(0,-0)},opacity = 0.8, color=colorOne, line width=0.08cm ,-> ]node[pos=0.9,below=0.15cm,color=colorOne,font=\fontsize{0.30cm}{0.30cm}\bfseries\selectfont, rotate = 0]{${\bm t}$}(7,0)
+
+
+         (0,-2.5)edge[shift={(0,-0)},opacity = 0.8, color=colorOne, line width=0.08cm ,-> ]node[pos=0.9,left=0.05cm,color=colorOne,font=\fontsize{0.30cm}{0.30cm}\bfseries\selectfont, rotate = 0]{${\bm x_1}$}(0,2.5)
+
+         (0,0)edge[shift={(0,-2.2)},opacity = 0.8, color=colorFour, line width=0.08cm ,<-> ]node[pos=0.5,below=0.05cm,color=colorFour,font=\fontsize{0.30cm}{0.30cm}\bfseries\selectfont, rotate = 0]{${\bm T_b}$}(\Tb,0)
+
+         (0,0)edge[shift={(-5*\TO,-2.2)},opacity = 0.8, color=colorFour, line width=0.08cm ,>-< ]node[pos=0.5,below=0.05cm,color=colorFour,font=\fontsize{0.30cm}{0.30cm}\bfseries\selectfont, rotate = 0]{${\bm T_0}$}(\TO,0)
+
+         (\Tb/2,2)edge[shift={(0.1,0.1)},opacity = 0.8, color=colorThree, line width=0.08cm ,<- , in = 180, out = 45 ]node[pos=1.0,right=0.1cm,color=colorThree,font=\fontsize{0.30cm}{0.30cm}\bfseries\selectfont, rotate = 0]{${\bm a\sin(\Omega_m t)}$ : enveloppe }(\Tb/2+1,2+0.5)
+    
+        ;
+
+     \end{tikzpicture}
+  };
+
+  \node[scale=1] at (0,-6) {
+    \begin{tikzpicture}
+
+
+        % \draw[smooth, line width=0.05cm, dotted , color=colorThree, domain=-10:10, samples=100] plot ({\x},{2*sin(\Omegam*\x)*sin(\OmegaO*\x)});
+
+        \draw[smooth,line width=0.05cm,color=colorFour,domain=-7:7,samples=500]
+        plot ({\x},{2*cos(deg(\Omegam*\x))*cos(deg(\OmegaO*\x))});
+
+        \draw[smooth,line width=0.05cm,dotted,color=colorThree,domain=-7:7,samples=500]
+        plot ({\x},{2*cos(deg(\Omegam*\x))});
+
+        \draw[smooth,line width=0.05cm,dotted,color=colorThree,domain=-7:7,samples=500]
+        plot ({\x},{2*cos(deg(\Omegam*\x)-180)});
+
+
+        \draw[line width=0.1cm, color=colorOne] 
+         (-7,0)edge[shift={(0,-0)},opacity = 0.8, color=colorOne, line width=0.08cm ,-> ]node[pos=0.9,below=0.15cm,color=colorOne,font=\fontsize{0.30cm}{0.30cm}\bfseries\selectfont, rotate = 0]{${\bm t}$}(7,0)
+
+
+         (0,-2.5)edge[shift={(0,-0)},opacity = 0.8, color=colorOne, line width=0.08cm ,-> ]node[pos=0.9,left=0.05cm,color=colorOne,font=\fontsize{0.30cm}{0.30cm}\bfseries\selectfont, rotate = 0]{${\bm x_2}$}(0,2.5)
+
+         (0,0)edge[shift={(\Tb/2,-2.2)},opacity = 0.8, color=colorFour, line width=0.08cm ,<-> ]node[pos=0.5,below=0.05cm,color=colorFour,font=\fontsize{0.30cm}{0.30cm}\bfseries\selectfont, rotate = 0]{${\bm T_b}$}(\Tb,0)
+
+         (0,0)edge[shift={(-10.5*\TO,-2.2)},opacity = 0.8, color=colorFour, line width=0.08cm ,>-< ]node[pos=0.5,below=0.05cm,color=colorFour,font=\fontsize{0.30cm}{0.30cm}\bfseries\selectfont, rotate = 0]{${\bm T_0}$}(\TO,0)
+
+         (2*\Tb,2)edge[shift={(-0.1,0.1)},opacity = 0.8, color=colorThree, line width=0.08cm ,<- , in = 0, out = 135 ]node[pos=1.0,left=0.1cm,color=colorThree,font=\fontsize{0.30cm}{0.30cm}\bfseries\selectfont, rotate = 0]{${\bm a\cos(\Omega_m t)}$ : enveloppe }(2*\Tb-1,2+0.5)
+        
+        ;
+
+
+
+
+
+     \end{tikzpicture}
+  };
+        
+
+  % Grille de repérage
+  %\draw[line width=0.5ex , color = red] (-1.4, -1.3) rectangle (1.5 , 1.3) ;
+  %\drawgrid{-6.1}{6.2}{-5.5}{4.5}{1}{1}
+\end{tikzpicture}

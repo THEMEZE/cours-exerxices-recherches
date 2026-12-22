@@ -224,6 +224,14 @@ questions:
         texte: |
           Avec $x_i=\ell\sin\alpha_i$, $u=d+x_2-x_1$, $v=\ell(\cos\alpha_1-\cos\alpha_2)$, $\ell_s=\sqrt{u^2+v^2}$ :
           $$m\ell\ddot\alpha_1=-mg\sin\alpha_1+k\frac{\ell_s-d}{\ell_s}(u\cos\alpha_1+v\sin\alpha_1),\qquad m\ell\ddot\alpha_2=-mg\sin\alpha_2-k\frac{\ell_s-d}{\ell_s}(u\cos\alpha_2+v\sin\alpha_2).$$
+
+        figure:
+          - ref: td4_ex1_q1_PhV212
+            legende: |
+              Schémat
+            scale: 1
+            label: "???"
+      
       - titre: "Équations linéarisées"
         texte: |
           $$\ddot x_1+\Big(\frac g\ell+\frac km\Big)x_1-\frac kmx_2=0,\qquad \ddot x_2+\Big(\frac g\ell+\frac km\Big)x_2-\frac kmx_1=0.$$
@@ -511,6 +519,15 @@ questions:
           {\bf Couplage faible.} Si $\omega_c^2=k/m\ll\omega_0^2$ : $\omega_2=\omega_0\sqrt{1+2\omega_c^2/\omega_0^2}\simeq\omega_0+\omega_c^2/\omega_0$, d'où $\omega_2-\omega_1\simeq\omega_c^2/\omega_0=\dfrac{k}{m\omega_1}$ et
           $$T_b\simeq\frac{2\pi\omega_1}{k/m}=T_0\,\frac{mg}{k\ell}\qquad\Big(T_0=\frac{2\pi}{\omega_1}\Big).$$
           La période des battements est la période propre multipliée par le rapport de la raideur gravitationnelle $mg/\ell$ à la raideur du ressort : plus le ressort est faible, plus l'échange est lent.
+
+        figure:
+          - ref: td4_ex1_q4_PhV212
+            legende: |
+              $x_1=a\sin(\Omega_mt)\sin(\Omega_0t)$ et $x_2=a\cos(\Omega_mt)\cos(\Omega_0t)$
+            scale: 1
+            label: |
+              ???
+
       - titre: "Application numérique illustrative et validité"
         texte: |
           (Données choisies pour illustrer, l'énoncé n'en fournit pas.) Pour $\ell=1{,}00$ m, $m=200$ g, $k=0{,}10\ \mathrm{N\cdot m^{-1}}$ : $\omega_1=3{,}13\ \mathrm{rad\cdot s^{-1}}$ ($T_0=2{,}0$ s), $\omega_c^2=0{,}50\ \mathrm{s^{-2}}$, $\omega_2=3{,}29\ \mathrm{rad\cdot s^{-1}}$, $\omega_2-\omega_1=0{,}156\ \mathrm{rad\cdot s^{-1}}$ et $T_b=40$ s, soit vingt périodes propres avant le retour de l'énergie. L'approximation $T_b\simeq2\pi\omega_1/\omega_c^2=39$ s est correcte à $2{,}4\ \%$.

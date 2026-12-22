@@ -1,0 +1,74 @@
+id: blocam_oral_ex05
+intitule: Questions de niveau ENS / X (bonus, hors barème)
+td: blocam_oral
+facultatif: true
+seance: 4
+cours_rattache:
+- onip.modulation_am
+- onip.fft
+metadonnees:
+  duree_estimee: 15
+  difficulte: 5
+  type_exercice: évaluation orale de projet
+  indispensable: false
+enonce_intro: Pour départager les très bons binômes. Hors programme de l'énoncé.
+accroche_point_cours_essentiel:
+- duree_introduction: 1 min
+  titre: Aller au fond
+  question_d_accroche: Qu'est-ce que l'enveloppe d'un signal, mathématiquement ?
+  texte: '{\bf Le module du signal analytique,} sous conditions.'
+prerequis:
+- titre: Outils
+  texte: Transformée de Fourier, convolution.
+objectifs_pedagogiques_etudiants:
+- titre: Démontrer
+  texte: Justifier les méthodes utilisées.
+objectifs_pedagogiques_enseignants:
+- titre: Doser
+  texte: Une seule question par binôme.
+point_cours: []
+liens_autres_disciplines:
+- discipline: Mathématiques
+  texte: Distributions, transformée de Hilbert.
+remarques_pedagogiques_ecueils_classiques:
+- titre: Bonus et barème
+  texte: Aucun retrait de points.
+bilan:
+- titre: À retenir
+  texte: Fenêtre, filtre et échantillonnage fixent ce que l'on peut mesurer.
+questions:
+- id: X1
+  enonce: '[Bonus] Démontrer que multiplier par $\cos2\pi f_pt$ translate le spectre. Et multiplier par une fenêtre ?'
+  coup_de_pouce: Théorème de convolution.
+  correction: $S(f)=\frac12[M(f-f_p)+M(f+f_p)]$ ; une fenêtre convolue le spectre par sa transformée (fuite spectrale).
+  solution:
+  - titre: Détail
+    texte: 'La durée finie $T$ donne une résolution $1/T$. Sans fuite pour \texttt{data\_01} : $f_p/\Delta f=320$ et $f_m/\Delta f=64$ sont entiers. Sinon, fenêtre de Hann.'
+- id: X2
+  enonce: '[Bonus] Définir le signal analytique. Quand a-t-on $|s_a(t)|=|m(t)|$ ?'
+  coup_de_pouce: Théorème de Bedrosian.
+  correction: $s_a=s+i\mathcal H[s]$ ; vrai si le spectre de $m$ est limité à $|f|<f_p$.
+  solution:
+  - titre: Détail
+    texte: 'Alors $\mathcal H[m\cos\omega_pt]=m\sin\omega_pt$. Avec \texttt{scipy.signal.hilbert} : erreur de $10^{-13}$ si la condition est vraie, de $33\,\%$ dans un cas où elle est violée.'
+- id: X3
+  enonce: '[Bonus] Dans \texttt{data\_02}, $f_e=24$ kHz et $f_p=6$ kHz : où vont les composantes à $2f_p$ après le produit ?'
+  coup_de_pouce: Comparer à la fréquence de Nyquist.
+  correction: '$2f_p=12$ kHz $=f_e/2$ : la bande latérale supérieure se replie, mais reste loin du message.'
+  solution:
+  - titre: Détail
+    texte: $12+1{,}2$ kHz se replie vers $10{,}8$ kHz, éliminé par le passe-bas. Le repliement n'est gênant que s'il atteint la bande utile.
+- id: X4
+  enonce: '[Bonus] Comment retrouver la phase d''une porteuse supprimée ?'
+  coup_de_pouce: Élever $z=I+iQ$ au carré.
+  correction: '$z=m\,e^{-i\delta}$, donc $z^2=m^2e^{-2i\delta}$ : $\delta=-\arg(z^2)/2$, à $\pi$ près.'
+  solution:
+  - titre: Détail
+    texte: $m^2\ge0$ ne change pas de signe ; on lisse $z^2$ puis on déroule la phase. C'est le principe de la boucle de Costas. L'ambiguïté de signe est inaudible.
+- id: X5
+  enonce: '[Bonus] Concevoir le passe-bas : que se passe-t-il avec une coupure « porte » parfaite ?'
+  coup_de_pouce: Réponse impulsionnelle.
+  correction: Un sinus cardinal infini et non causal ; la troncature donne le phénomène de Gibbs.
+  solution:
+  - titre: Détail
+    texte: 'Filtre RIF : $h_n=(2f_c/f_e)\,\mathrm{sinc}(2f_cn/f_e)\times$ fenêtre de Hann ; phase linéaire, retard de $(L-1)/2$ échantillons.'

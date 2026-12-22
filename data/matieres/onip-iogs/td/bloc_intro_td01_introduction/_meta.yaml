@@ -1,0 +1,15 @@
+id: bloc1_td01
+titre: "I - Intro — Prise en main de PyCharm, débogage et bonnes pratiques Python"
+chapitre_cours: "Bloc Intro — Méthodes numériques / ONIP, Semestre 5"
+seance: 1
+niveau_public: [ecole_ingenieur, S5]
+exercices_ordre:
+  - bloc1_td01_ex01_creation_projet_pycharm
+  - bloc1_td01_ex02_recherche_dichotomique
+  - bloc1_td01_ex03_tri_a_bulles
+  - bloc1_td01_ex04_signal_sinusoidal_first_try
+  - bloc1_td01_ex05_regression_lineaire_bruitee
+  - bloc1_td01_ex06_somme_liste_mauvais_appel
+bloc: bloc1
+titre_bloc: "Bloc 1 — Introduction à Python scientifique"
+numero_td_dans_bloc: 1
