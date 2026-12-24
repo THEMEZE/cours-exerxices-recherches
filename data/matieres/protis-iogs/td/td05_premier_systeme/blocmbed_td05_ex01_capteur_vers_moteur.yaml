@@ -225,7 +225,8 @@ questions:
       mesurer à l'oscilloscope la durée de la routine d'acquisition.
     coup_de_pouce: |
       Reprendre le marqueur \texttt{S2} des exercices précédents.
-    correction: "Programme structuré en Ticker, boucle, ISR bouton ; durée de routine ≪ T_e."
+    correction: |
+      Programme structuré en Ticker, boucle, ISR bouton ; durée de routine $\ll T_e$.
     solution:
       - titre: "Critère"
         texte: |

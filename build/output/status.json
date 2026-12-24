@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-21T22:53:41",
+  "generated_at": "2026-12-24T03:41:54",
   "counts": {
-    "ok": 82,
+    "ok": 94,
     "perime": 4,
     "present_sans_empreinte": 68,
-    "manquant": 4,
+    "manquant": 0,
     "cible_cassee": 3
   },
   "orphans": [],
@@ -22,7 +22,7 @@
       "pdf_exists": true,
       "size": 545371,
       "mtime": "2026-11-13T11:48:05",
-      "src_hash": "2d99d619b85c9d40",
+      "src_hash": "c2237e50198ac096",
       "built_hash": null
     },
     {
@@ -38,7 +38,7 @@
       "pdf_exists": true,
       "size": 574719,
       "mtime": "2026-11-13T11:48:10",
-      "src_hash": "3533cb0fa520ee0d",
+      "src_hash": "b84e276ea48630fa",
       "built_hash": null
     },
     {
@@ -54,7 +54,7 @@
       "pdf_exists": true,
       "size": 610752,
       "mtime": "2026-11-13T11:48:15",
-      "src_hash": "0ee58abd55867f20",
+      "src_hash": "0c7193913f54521e",
       "built_hash": null
     },
     {
@@ -70,7 +70,7 @@
       "pdf_exists": true,
       "size": 881541,
       "mtime": "2026-11-13T11:48:22",
-      "src_hash": "53ca2ecec6802d01",
+      "src_hash": "4cf16c9fb939d3ba",
       "built_hash": null
     },
     {
@@ -86,7 +86,7 @@
       "pdf_exists": true,
       "size": 881541,
       "mtime": "2026-11-13T11:48:30",
-      "src_hash": "c532b8149427d2fc",
+      "src_hash": "8751186c83745e35",
       "built_hash": null
     },
     {
@@ -102,7 +102,7 @@
       "pdf_exists": true,
       "size": 1387996,
       "mtime": "2026-11-13T11:48:42",
-      "src_hash": "be36896db4ff150c",
+      "src_hash": "d8af0006734a9e5d",
       "built_hash": null
     },
     {
@@ -118,7 +118,7 @@
       "pdf_exists": true,
       "size": 768164,
       "mtime": "2026-11-13T11:48:49",
-      "src_hash": "209ebb75eb6e38fe",
+      "src_hash": "a791d70aa950ba97",
       "built_hash": null
     },
     {
@@ -134,7 +134,7 @@
       "pdf_exists": true,
       "size": 768164,
       "mtime": "2026-11-13T11:48:57",
-      "src_hash": "d5091fd8801cb08c",
+      "src_hash": "7e48e8667ea6f7d2",
       "built_hash": null
     },
     {
@@ -150,7 +150,7 @@
       "pdf_exists": true,
       "size": 824392,
       "mtime": "2026-11-13T11:49:06",
-      "src_hash": "ac694cbd3d2b4464",
+      "src_hash": "2d20326e633209f3",
       "built_hash": null
     },
     {
@@ -166,7 +166,7 @@
       "pdf_exists": true,
       "size": 539303,
       "mtime": "2026-11-13T11:49:10",
-      "src_hash": "0b51261238d7888a",
+      "src_hash": "a930aa0a8c6755ff",
       "built_hash": null
     },
     {
@@ -182,7 +182,7 @@
       "pdf_exists": true,
       "size": 506651,
       "mtime": "2026-11-13T11:49:13",
-      "src_hash": "3a4203f627c14ce5",
+      "src_hash": "08c6be830825633d",
       "built_hash": null
     },
     {
@@ -198,7 +198,7 @@
       "pdf_exists": true,
       "size": 539355,
       "mtime": "2026-11-13T11:49:17",
-      "src_hash": "97fccc50906d533d",
+      "src_hash": "611ad16914633f6d",
       "built_hash": null
     },
     {
@@ -214,7 +214,7 @@
       "pdf_exists": true,
       "size": 666712,
       "mtime": "2026-11-13T11:49:25",
-      "src_hash": "13e1d0cea4b85610",
+      "src_hash": "8cf101350846ef61",
       "built_hash": null
     },
     {
@@ -230,7 +230,7 @@
       "pdf_exists": true,
       "size": 680452,
       "mtime": "2026-11-13T11:49:33",
-      "src_hash": "2178c18dc0cd9f6f",
+      "src_hash": "1a0eefc9b4511056",
       "built_hash": null
     },
     {
@@ -246,7 +246,7 @@
       "pdf_exists": true,
       "size": 460883,
       "mtime": "2026-11-13T11:49:37",
-      "src_hash": "2ed516fe9aec3e14",
+      "src_hash": "acf4882445b8dc17",
       "built_hash": null
     },
     {
@@ -262,7 +262,7 @@
       "pdf_exists": true,
       "size": 708896,
       "mtime": "2026-11-13T11:49:43",
-      "src_hash": "7a0508e67f0293e1",
+      "src_hash": "f570cb204a5c2720",
       "built_hash": null
     },
     {
@@ -278,7 +278,7 @@
       "pdf_exists": true,
       "size": 1080675,
       "mtime": "2026-11-13T11:49:55",
-      "src_hash": "44560976e3732ac7",
+      "src_hash": "b178e6664591b67f",
       "built_hash": null
     },
     {
@@ -294,7 +294,7 @@
       "pdf_exists": true,
       "size": 1224963,
       "mtime": "2026-11-13T11:50:12",
-      "src_hash": "e07ab8b0795dd6b3",
+      "src_hash": "8b7bfc6b39645a84",
       "built_hash": null
     },
     {
@@ -310,7 +310,7 @@
       "pdf_exists": true,
       "size": 440769,
       "mtime": "2026-11-13T11:50:15",
-      "src_hash": "aaa89565621ae0e2",
+      "src_hash": "af28ceeba4546179",
       "built_hash": null
     },
     {
@@ -326,7 +326,7 @@
       "pdf_exists": true,
       "size": 644350,
       "mtime": "2026-11-13T11:50:19",
-      "src_hash": "9f8a11ed335728bc",
+      "src_hash": "c245b867d19e6cc7",
       "built_hash": null
     },
     {
@@ -342,7 +342,7 @@
       "pdf_exists": true,
       "size": 772601,
       "mtime": "2026-11-13T11:50:27",
-      "src_hash": "90f0220fcda01f58",
+      "src_hash": "b7c3cdea596aee7c",
       "built_hash": null
     },
     {
@@ -358,7 +358,7 @@
       "pdf_exists": true,
       "size": 891389,
       "mtime": "2026-11-13T11:50:36",
-      "src_hash": "009365e869c6a2dd",
+      "src_hash": "a8c668debb732132",
       "built_hash": null
     },
     {
@@ -374,7 +374,7 @@
       "pdf_exists": true,
       "size": 483288,
       "mtime": "2026-11-13T11:50:40",
-      "src_hash": "024f815f14aaabc2",
+      "src_hash": "e6f0f0090f71fa5d",
       "built_hash": null
     },
     {
@@ -390,7 +390,7 @@
       "pdf_exists": true,
       "size": 654506,
       "mtime": "2026-11-13T11:50:44",
-      "src_hash": "4f83c769fa59c7e8",
+      "src_hash": "d8c25cb52a184310",
       "built_hash": null
     },
     {
@@ -406,7 +406,7 @@
       "pdf_exists": true,
       "size": 831855,
       "mtime": "2026-11-13T11:50:52",
-      "src_hash": "5f69b4028d6da328",
+      "src_hash": "7082ac1c39c23bda",
       "built_hash": null
     },
     {
@@ -422,7 +422,7 @@
       "pdf_exists": true,
       "size": 928590,
       "mtime": "2026-11-13T11:51:02",
-      "src_hash": "a7380b0707ff1227",
+      "src_hash": "08323d69b98be36e",
       "built_hash": null
     },
     {
@@ -436,10 +436,10 @@
       "pdf": "td4_PhV111_enonces.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 438013,
-      "mtime": "2026-12-06T14:37:18",
-      "src_hash": "6f84fb5706742c74",
-      "built_hash": "6f84fb5706742c74"
+      "size": 437955,
+      "mtime": "2026-12-24T01:19:34",
+      "src_hash": "00d838ec1acdd22b",
+      "built_hash": "00d838ec1acdd22b"
     },
     {
       "name": "td4_PhV111_aides",
@@ -452,10 +452,10 @@
       "pdf": "td4_PhV111_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 627847,
-      "mtime": "2026-12-06T14:37:22",
-      "src_hash": "7669cc18dcda1098",
-      "built_hash": "7669cc18dcda1098"
+      "size": 627800,
+      "mtime": "2026-12-24T01:19:38",
+      "src_hash": "3161c397bf1e1301",
+      "built_hash": "3161c397bf1e1301"
     },
     {
       "name": "td4_PhV111_corrige",
@@ -468,10 +468,10 @@
       "pdf": "td4_PhV111_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 764768,
-      "mtime": "2026-12-06T14:37:30",
-      "src_hash": "82e082bb98239a81",
-      "built_hash": "82e082bb98239a81"
+      "size": 764766,
+      "mtime": "2026-12-24T01:19:46",
+      "src_hash": "6ac50af6109e6fe6",
+      "built_hash": "6ac50af6109e6fe6"
     },
     {
       "name": "td4_PhV111_fiche",
@@ -484,10 +484,10 @@
       "pdf": "td4_PhV111_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 845264,
-      "mtime": "2026-12-06T14:37:40",
-      "src_hash": "0c560c2bd08becb9",
-      "built_hash": "0c560c2bd08becb9"
+      "size": 845266,
+      "mtime": "2026-12-24T01:19:56",
+      "src_hash": "26cdfe7fecdb5a7f",
+      "built_hash": "26cdfe7fecdb5a7f"
     },
     {
       "name": "td5_PhV111_enonces",
@@ -500,10 +500,10 @@
       "pdf": "td5_PhV111_enonces.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 436919,
-      "mtime": "2026-12-06T14:37:43",
-      "src_hash": "6fa7c6963092c992",
-      "built_hash": "6fa7c6963092c992"
+      "size": 436895,
+      "mtime": "2026-12-24T01:19:59",
+      "src_hash": "0126357f553bb809",
+      "built_hash": "0126357f553bb809"
     },
     {
       "name": "td5_PhV111_aides",
@@ -516,10 +516,10 @@
       "pdf": "td5_PhV111_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 648714,
-      "mtime": "2026-12-06T14:37:47",
-      "src_hash": "b587e1a5d8dd2de3",
-      "built_hash": "b587e1a5d8dd2de3"
+      "size": 648685,
+      "mtime": "2026-12-24T01:20:03",
+      "src_hash": "f775b8c97a7b4552",
+      "built_hash": "f775b8c97a7b4552"
     },
     {
       "name": "td5_PhV111_corrige",
@@ -532,10 +532,10 @@
       "pdf": "td5_PhV111_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 753330,
-      "mtime": "2026-12-06T14:37:54",
-      "src_hash": "298afcfc56ea9e49",
-      "built_hash": "298afcfc56ea9e49"
+      "size": 753313,
+      "mtime": "2026-12-24T01:20:10",
+      "src_hash": "b52a38ccce8d5601",
+      "built_hash": "b52a38ccce8d5601"
     },
     {
       "name": "td5_PhV111_fiche",
@@ -548,10 +548,10 @@
       "pdf": "td5_PhV111_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 828182,
-      "mtime": "2026-12-06T14:38:05",
-      "src_hash": "5bd073ca85e205dc",
-      "built_hash": "5bd073ca85e205dc"
+      "size": 828174,
+      "mtime": "2026-12-24T01:20:19",
+      "src_hash": "9bd7ee02d9cedecc",
+      "built_hash": "9bd7ee02d9cedecc"
     },
     {
       "name": "td6_PhV111_enonces",
@@ -564,10 +564,10 @@
       "pdf": "td6_PhV111_enonces.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 408355,
-      "mtime": "2026-12-06T14:46:03",
-      "src_hash": "cc465b602b46672e",
-      "built_hash": "cc465b602b46672e"
+      "size": 408834,
+      "mtime": "2026-12-24T01:20:22",
+      "src_hash": "30a0ef67562fedfc",
+      "built_hash": "30a0ef67562fedfc"
     },
     {
       "name": "td6_PhV111_aides",
@@ -580,10 +580,10 @@
       "pdf": "td6_PhV111_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 584673,
-      "mtime": "2026-12-06T14:46:07",
-      "src_hash": "ec91ee3c3609dd69",
-      "built_hash": "ec91ee3c3609dd69"
+      "size": 585123,
+      "mtime": "2026-12-24T01:20:26",
+      "src_hash": "4fe3559aa70d9236",
+      "built_hash": "4fe3559aa70d9236"
     },
     {
       "name": "td6_PhV111_corrige",
@@ -596,10 +596,10 @@
       "pdf": "td6_PhV111_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 692271,
-      "mtime": "2026-12-06T14:45:47",
-      "src_hash": "e5a2a324d3a3f610",
-      "built_hash": "e5a2a324d3a3f610"
+      "size": 692511,
+      "mtime": "2026-12-24T01:20:33",
+      "src_hash": "7257d1264ac3e8f2",
+      "built_hash": "7257d1264ac3e8f2"
     },
     {
       "name": "td6_PhV111_fiche",
@@ -612,10 +612,10 @@
       "pdf": "td6_PhV111_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 778149,
-      "mtime": "2026-12-06T14:45:56",
-      "src_hash": "2e1c1f929280599b",
-      "built_hash": "2e1c1f929280599b"
+      "size": 778382,
+      "mtime": "2026-12-24T01:20:42",
+      "src_hash": "0c2811e249233773",
+      "built_hash": "0c2811e249233773"
     },
     {
       "name": "td7_PhV111_enonces",
@@ -628,10 +628,10 @@
       "pdf": "td7_PhV111_enonces.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 407497,
-      "mtime": "2026-12-06T14:38:32",
-      "src_hash": "c9a3f2f6fcca4349",
-      "built_hash": "c9a3f2f6fcca4349"
+      "size": 407704,
+      "mtime": "2026-12-24T01:20:45",
+      "src_hash": "a5c2f8813cc1498d",
+      "built_hash": "a5c2f8813cc1498d"
     },
     {
       "name": "td7_PhV111_aides",
@@ -644,10 +644,10 @@
       "pdf": "td7_PhV111_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 587260,
-      "mtime": "2026-12-06T14:38:36",
-      "src_hash": "595c518606cacb3d",
-      "built_hash": "595c518606cacb3d"
+      "size": 587479,
+      "mtime": "2026-12-24T01:20:49",
+      "src_hash": "e67727b315f55fef",
+      "built_hash": "e67727b315f55fef"
     },
     {
       "name": "td7_PhV111_corrige",
@@ -660,10 +660,10 @@
       "pdf": "td7_PhV111_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 680735,
-      "mtime": "2026-12-06T14:38:42",
-      "src_hash": "c9160ffc4f520431",
-      "built_hash": "c9160ffc4f520431"
+      "size": 680948,
+      "mtime": "2026-12-24T01:20:55",
+      "src_hash": "3cf56a79116901b3",
+      "built_hash": "3cf56a79116901b3"
     },
     {
       "name": "td7_PhV111_fiche",
@@ -676,10 +676,10 @@
       "pdf": "td7_PhV111_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 746780,
-      "mtime": "2026-12-06T14:38:51",
-      "src_hash": "75ca10b457cf80a2",
-      "built_hash": "75ca10b457cf80a2"
+      "size": 746997,
+      "mtime": "2026-12-24T01:21:04",
+      "src_hash": "6af5249fef7ee1b9",
+      "built_hash": "6af5249fef7ee1b9"
     },
     {
       "name": "projet1_PhV111_enonces",
@@ -694,7 +694,7 @@
       "pdf_exists": true,
       "size": 416946,
       "mtime": "2026-11-13T12:19:53",
-      "src_hash": "f4fab89ee8eca930",
+      "src_hash": "9a00883103c9964e",
       "built_hash": null
     },
     {
@@ -710,7 +710,7 @@
       "pdf_exists": true,
       "size": 621877,
       "mtime": "2026-11-13T12:19:57",
-      "src_hash": "abb31dcd2eb9e469",
+      "src_hash": "740cd09d4bd3272e",
       "built_hash": null
     },
     {
@@ -726,7 +726,7 @@
       "pdf_exists": true,
       "size": 732564,
       "mtime": "2026-11-13T12:20:04",
-      "src_hash": "2f1b158201718949",
+      "src_hash": "51df1b7e41ee6f4a",
       "built_hash": null
     },
     {
@@ -742,7 +742,7 @@
       "pdf_exists": true,
       "size": 800069,
       "mtime": "2026-11-13T12:20:12",
-      "src_hash": "05ab084d1459ef7c",
+      "src_hash": "cf81f34cf50e9e59",
       "built_hash": null
     },
     {
@@ -758,7 +758,7 @@
       "pdf_exists": true,
       "size": 685155,
       "mtime": "2026-11-13T11:51:35",
-      "src_hash": "4048b933211d8dc4",
+      "src_hash": "287f4d8b8666a885",
       "built_hash": null
     },
     {
@@ -774,7 +774,7 @@
       "pdf_exists": true,
       "size": 837134,
       "mtime": "2026-11-13T11:51:40",
-      "src_hash": "ac314cb356f07826",
+      "src_hash": "a546553287364058",
       "built_hash": null
     },
     {
@@ -790,7 +790,7 @@
       "pdf_exists": true,
       "size": 996661,
       "mtime": "2026-11-13T11:51:49",
-      "src_hash": "93b0a1b9dc57ca9e",
+      "src_hash": "c2b29c83f49cd04a",
       "built_hash": null
     },
     {
@@ -806,7 +806,7 @@
       "pdf_exists": true,
       "size": 1396208,
       "mtime": "2026-11-13T11:52:07",
-      "src_hash": "c0163bc51b0d8f84",
+      "src_hash": "0ab480339e2ca817",
       "built_hash": null
     },
     {
@@ -822,7 +822,7 @@
       "pdf_exists": true,
       "size": 1464154,
       "mtime": "2026-11-13T11:52:27",
-      "src_hash": "b30449e18f32f0f2",
+      "src_hash": "9de343222740cef0",
       "built_hash": null
     },
     {
@@ -838,7 +838,7 @@
       "pdf_exists": true,
       "size": 723654,
       "mtime": "2026-11-13T11:52:32",
-      "src_hash": "160630f2194ec938",
+      "src_hash": "cdc8912376a9f26a",
       "built_hash": null
     },
     {
@@ -854,7 +854,7 @@
       "pdf_exists": true,
       "size": 498979,
       "mtime": "2026-11-13T11:52:34",
-      "src_hash": "2ed0c67989243642",
+      "src_hash": "5d527e3fe7169d29",
       "built_hash": null
     },
     {
@@ -870,7 +870,7 @@
       "pdf_exists": true,
       "size": 576324,
       "mtime": "2026-11-13T11:52:38",
-      "src_hash": "a58175a9dde4a6f5",
+      "src_hash": "20f3e22371d8f701",
       "built_hash": null
     },
     {
@@ -886,7 +886,7 @@
       "pdf_exists": true,
       "size": 638540,
       "mtime": "2026-11-13T11:52:43",
-      "src_hash": "0364dd051357ec3f",
+      "src_hash": "471aaa57f0c3a0e7",
       "built_hash": null
     },
     {
@@ -902,7 +902,7 @@
       "pdf_exists": true,
       "size": 653165,
       "mtime": "2026-11-13T11:52:47",
-      "src_hash": "2dd668da0b506511",
+      "src_hash": "6a7c6220f0927a77",
       "built_hash": null
     },
     {
@@ -918,7 +918,7 @@
       "pdf_exists": true,
       "size": 583395,
       "mtime": "2026-11-13T11:52:50",
-      "src_hash": "431852305f001caf",
+      "src_hash": "f3a13f7b71123a8c",
       "built_hash": null
     },
     {
@@ -934,7 +934,7 @@
       "pdf_exists": true,
       "size": 679411,
       "mtime": "2026-11-13T11:52:55",
-      "src_hash": "cba606b15820a2fe",
+      "src_hash": "a9e3b4eab4857dad",
       "built_hash": null
     },
     {
@@ -950,7 +950,7 @@
       "pdf_exists": true,
       "size": 854358,
       "mtime": "2026-11-13T11:53:04",
-      "src_hash": "8727cf3a9cd94e13",
+      "src_hash": "dddff9793e1f47bd",
       "built_hash": null
     },
     {
@@ -966,7 +966,7 @@
       "pdf_exists": true,
       "size": 1005730,
       "mtime": "2026-11-13T11:53:15",
-      "src_hash": "9f3d538aafcb03e2",
+      "src_hash": "7a25c1c35ba82237",
       "built_hash": null
     },
     {
@@ -982,7 +982,7 @@
       "pdf_exists": true,
       "size": 537240,
       "mtime": "2026-11-13T11:53:18",
-      "src_hash": "5375ebbd28acee0c",
+      "src_hash": "4b6c976fbe351c98",
       "built_hash": null
     },
     {
@@ -998,7 +998,7 @@
       "pdf_exists": true,
       "size": 661662,
       "mtime": "2026-11-13T11:53:21",
-      "src_hash": "e3e1d9fc0aa0dbdd",
+      "src_hash": "0cc58321224b8ef7",
       "built_hash": null
     },
     {
@@ -1014,7 +1014,7 @@
       "pdf_exists": true,
       "size": 747818,
       "mtime": "2026-11-13T11:53:26",
-      "src_hash": "dbacbe0498482682",
+      "src_hash": "73f543cc7147aafc",
       "built_hash": null
     },
     {
@@ -1030,7 +1030,7 @@
       "pdf_exists": true,
       "size": 877321,
       "mtime": "2026-11-13T11:53:33",
-      "src_hash": "59c957ad8a22fe2e",
+      "src_hash": "d13a89bdbd0f11a2",
       "built_hash": null
     },
     {
@@ -1046,7 +1046,7 @@
       "pdf_exists": true,
       "size": 958463,
       "mtime": "2026-11-13T11:53:43",
-      "src_hash": "82552001dc91ae1f",
+      "src_hash": "f50b1797809e4d05",
       "built_hash": null
     },
     {
@@ -1062,7 +1062,7 @@
       "pdf_exists": true,
       "size": 750069,
       "mtime": "2026-11-13T11:53:49",
-      "src_hash": "9e2b03c537233127",
+      "src_hash": "3e492526a571f98f",
       "built_hash": null
     },
     {
@@ -1076,10 +1076,10 @@
       "pdf": "td4_PhV212_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 653158,
-      "mtime": "2026-12-13T06:37:16",
-      "src_hash": "6b3dc6590ef14822",
-      "built_hash": "6b3dc6590ef14822"
+      "size": 653148,
+      "mtime": "2026-12-24T01:21:07",
+      "src_hash": "4e5c1ef316402bb5",
+      "built_hash": "4e5c1ef316402bb5"
     },
     {
       "name": "td4_PhV212_aides",
@@ -1092,10 +1092,10 @@
       "pdf": "td4_PhV212_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 842880,
-      "mtime": "2026-12-13T06:37:23",
-      "src_hash": "88efa92beedad9ef",
-      "built_hash": "88efa92beedad9ef"
+      "size": 842861,
+      "mtime": "2026-12-24T01:21:14",
+      "src_hash": "ca2642a38b72e582",
+      "built_hash": "ca2642a38b72e582"
     },
     {
       "name": "td4_PhV212_corrige",
@@ -1108,10 +1108,10 @@
       "pdf": "td4_PhV212_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 1250449,
-      "mtime": "2026-12-13T06:37:41",
-      "src_hash": "8cbe0628c78be716",
-      "built_hash": "8cbe0628c78be716"
+      "size": 1250426,
+      "mtime": "2026-12-24T01:21:31",
+      "src_hash": "5d16bc06afbfc31e",
+      "built_hash": "5d16bc06afbfc31e"
     },
     {
       "name": "td4_PhV212_fiche",
@@ -1124,10 +1124,10 @@
       "pdf": "td4_PhV212_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 1355159,
-      "mtime": "2026-12-13T06:38:02",
-      "src_hash": "c4671215ba0796ed",
-      "built_hash": "c4671215ba0796ed"
+      "size": 1355101,
+      "mtime": "2026-12-24T01:21:53",
+      "src_hash": "ddbf1d7e17a9ff36",
+      "built_hash": "ddbf1d7e17a9ff36"
     },
     {
       "name": "bloc_intro_td01_ONIP1_enonce",
@@ -1140,10 +1140,10 @@
       "pdf": "bloc_intro_td01_ONIP1_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 593784,
-      "mtime": "2026-12-06T18:49:34",
-      "src_hash": "cdb33b19ad3724dc",
-      "built_hash": "cdb33b19ad3724dc"
+      "size": 595529,
+      "mtime": "2026-12-24T01:21:56",
+      "src_hash": "e30700b50c67039a",
+      "built_hash": "e30700b50c67039a"
     },
     {
       "name": "bloc_intro_td01_ONIP1_aides",
@@ -1156,10 +1156,10 @@
       "pdf": "bloc_intro_td01_ONIP1_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 691420,
-      "mtime": "2026-12-06T18:49:39",
-      "src_hash": "43b38204bcc44871",
-      "built_hash": "43b38204bcc44871"
+      "size": 692544,
+      "mtime": "2026-12-24T01:22:00",
+      "src_hash": "503cc3d60d68b722",
+      "built_hash": "503cc3d60d68b722"
     },
     {
       "name": "bloc_intro_td01_ONIP1_corrige",
@@ -1172,10 +1172,10 @@
       "pdf": "bloc_intro_td01_ONIP1_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 708428,
-      "mtime": "2026-12-06T18:49:43",
-      "src_hash": "6e7e5dfeb98512a9",
-      "built_hash": "6e7e5dfeb98512a9"
+      "size": 709571,
+      "mtime": "2026-12-24T01:22:05",
+      "src_hash": "a4e566494941806c",
+      "built_hash": "a4e566494941806c"
     },
     {
       "name": "bloc_intro_td01_ONIP1_fiche",
@@ -1188,10 +1188,10 @@
       "pdf": "bloc_intro_td01_ONIP1_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 735543,
-      "mtime": "2026-12-06T18:49:49",
-      "src_hash": "7fa93123724ccc49",
-      "built_hash": "7fa93123724ccc49"
+      "size": 736736,
+      "mtime": "2026-12-24T01:22:11",
+      "src_hash": "976308f56a6c0407",
+      "built_hash": "976308f56a6c0407"
     },
     {
       "name": "bloc_intro_td02_ONIP1_enonce",
@@ -1204,10 +1204,10 @@
       "pdf": "bloc_intro_td02_ONIP1_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 573587,
-      "mtime": "2026-12-06T18:49:52",
-      "src_hash": "6cca13b00d0e9cba",
-      "built_hash": "6cca13b00d0e9cba"
+      "size": 575541,
+      "mtime": "2026-12-24T01:22:14",
+      "src_hash": "1594e9e10e981fc6",
+      "built_hash": "1594e9e10e981fc6"
     },
     {
       "name": "bloc_intro_td02_ONIP1_aides",
@@ -1220,10 +1220,10 @@
       "pdf": "bloc_intro_td02_ONIP1_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 668316,
-      "mtime": "2026-12-06T18:49:57",
-      "src_hash": "95812e0456e72aba",
-      "built_hash": "95812e0456e72aba"
+      "size": 669299,
+      "mtime": "2026-12-24T01:22:18",
+      "src_hash": "628d969e0ccf246b",
+      "built_hash": "628d969e0ccf246b"
     },
     {
       "name": "bloc_intro_td02_ONIP1_corrige",
@@ -1236,10 +1236,10 @@
       "pdf": "bloc_intro_td02_ONIP1_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 694625,
-      "mtime": "2026-12-06T18:50:02",
-      "src_hash": "3927414836abb215",
-      "built_hash": "3927414836abb215"
+      "size": 695653,
+      "mtime": "2026-12-24T01:22:24",
+      "src_hash": "d04643721bce74e3",
+      "built_hash": "d04643721bce74e3"
     },
     {
       "name": "bloc_intro_td02_ONIP1_fiche",
@@ -1252,10 +1252,10 @@
       "pdf": "bloc_intro_td02_ONIP1_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 728301,
-      "mtime": "2026-12-06T18:50:10",
-      "src_hash": "bc0e2d2d982b6688",
-      "built_hash": "bc0e2d2d982b6688"
+      "size": 729288,
+      "mtime": "2026-12-24T01:22:31",
+      "src_hash": "558751e3a28160e0",
+      "built_hash": "558751e3a28160e0"
     },
     {
       "name": "bloc_intro_td03_ONIP1_enonce",
@@ -1268,10 +1268,10 @@
       "pdf": "bloc_intro_td03_ONIP1_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 477068,
-      "mtime": "2026-12-06T18:50:12",
-      "src_hash": "a450aba42a7bf68a",
-      "built_hash": "a450aba42a7bf68a"
+      "size": 478981,
+      "mtime": "2026-12-24T01:22:34",
+      "src_hash": "eda6bc9169be0ae4",
+      "built_hash": "eda6bc9169be0ae4"
     },
     {
       "name": "bloc_intro_td03_ONIP1_aides",
@@ -1284,10 +1284,10 @@
       "pdf": "bloc_intro_td03_ONIP1_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 565288,
-      "mtime": "2026-12-06T18:50:16",
-      "src_hash": "97c94718161f2b3f",
-      "built_hash": "97c94718161f2b3f"
+      "size": 566717,
+      "mtime": "2026-12-24T01:22:38",
+      "src_hash": "55197de24680f6d8",
+      "built_hash": "55197de24680f6d8"
     },
     {
       "name": "bloc_intro_td03_ONIP1_corrige",
@@ -1300,10 +1300,10 @@
       "pdf": "bloc_intro_td03_ONIP1_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 583526,
-      "mtime": "2026-12-06T18:50:20",
-      "src_hash": "93ef43a34fdc380e",
-      "built_hash": "93ef43a34fdc380e"
+      "size": 584982,
+      "mtime": "2026-12-24T01:22:42",
+      "src_hash": "fbe9ca3279ddee51",
+      "built_hash": "fbe9ca3279ddee51"
     },
     {
       "name": "bloc_intro_td03_ONIP1_fiche",
@@ -1316,10 +1316,10 @@
       "pdf": "bloc_intro_td03_ONIP1_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 605891,
-      "mtime": "2026-12-06T18:50:25",
-      "src_hash": "05f9482c03e1428e",
-      "built_hash": "05f9482c03e1428e"
+      "size": 607375,
+      "mtime": "2026-12-24T01:22:47",
+      "src_hash": "c6636fdfbdb6fa0f",
+      "built_hash": "c6636fdfbdb6fa0f"
     },
     {
       "name": "bloc_am_td01_ONIP1_enonce",
@@ -1332,10 +1332,10 @@
       "pdf": "bloc_am_td01_ONIP1_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 412424,
-      "mtime": "2026-12-06T18:50:27",
-      "src_hash": "1b44cbeaf962b4f9",
-      "built_hash": "1b44cbeaf962b4f9"
+      "size": 414129,
+      "mtime": "2026-12-24T01:22:50",
+      "src_hash": "4053bb8ed12c5fe0",
+      "built_hash": "4053bb8ed12c5fe0"
     },
     {
       "name": "bloc_am_td01_ONIP1_aides",
@@ -1348,10 +1348,10 @@
       "pdf": "bloc_am_td01_ONIP1_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 477533,
-      "mtime": "2026-12-06T18:50:29",
-      "src_hash": "94a81e0491e7e7d2",
-      "built_hash": "94a81e0491e7e7d2"
+      "size": 479239,
+      "mtime": "2026-12-24T01:22:53",
+      "src_hash": "c44d5ccd5a64ee44",
+      "built_hash": "c44d5ccd5a64ee44"
     },
     {
       "name": "bloc_am_td01_ONIP1_corrige",
@@ -1364,10 +1364,10 @@
       "pdf": "bloc_am_td01_ONIP1_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 500075,
-      "mtime": "2026-12-06T18:50:32",
-      "src_hash": "17e8058ef7776512",
-      "built_hash": "17e8058ef7776512"
+      "size": 501797,
+      "mtime": "2026-12-24T01:22:56",
+      "src_hash": "1f345ad9624a053a",
+      "built_hash": "1f345ad9624a053a"
     },
     {
       "name": "bloc_am_td01_ONIP1_fiche",
@@ -1380,10 +1380,10 @@
       "pdf": "bloc_am_td01_ONIP1_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 518981,
-      "mtime": "2026-12-06T18:50:36",
-      "src_hash": "906ff064def1efda",
-      "built_hash": "906ff064def1efda"
+      "size": 520106,
+      "mtime": "2026-12-24T01:22:59",
+      "src_hash": "efdca52513142ff6",
+      "built_hash": "efdca52513142ff6"
     },
     {
       "name": "bloc_am_td02_ONIP1_enonce",
@@ -1396,10 +1396,10 @@
       "pdf": "bloc_am_td02_ONIP1_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 396844,
-      "mtime": "2026-12-06T18:26:16",
-      "src_hash": "ea0f066a004fe445",
-      "built_hash": "ea0f066a004fe445"
+      "size": 399313,
+      "mtime": "2026-12-24T01:23:02",
+      "src_hash": "8d8a06c1947d7f9c",
+      "built_hash": "8d8a06c1947d7f9c"
     },
     {
       "name": "bloc_am_td02_ONIP1_aides",
@@ -1412,10 +1412,10 @@
       "pdf": "bloc_am_td02_ONIP1_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 437860,
-      "mtime": "2026-12-06T18:26:18",
-      "src_hash": "ad554edcfb5b8137",
-      "built_hash": "ad554edcfb5b8137"
+      "size": 440230,
+      "mtime": "2026-12-24T01:23:05",
+      "src_hash": "5f8dd50a65c4e988",
+      "built_hash": "5f8dd50a65c4e988"
     },
     {
       "name": "bloc_am_td02_ONIP1_corrige",
@@ -1428,10 +1428,10 @@
       "pdf": "bloc_am_td02_ONIP1_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 449089,
-      "mtime": "2026-12-06T18:26:21",
-      "src_hash": "ae60236bfea338e0",
-      "built_hash": "ae60236bfea338e0"
+      "size": 451521,
+      "mtime": "2026-12-24T01:23:07",
+      "src_hash": "5f3c5069b8bc4470",
+      "built_hash": "5f3c5069b8bc4470"
     },
     {
       "name": "bloc_am_td02_ONIP1_fiche",
@@ -1444,10 +1444,10 @@
       "pdf": "bloc_am_td02_ONIP1_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 475507,
-      "mtime": "2026-12-06T18:26:24",
-      "src_hash": "fa91c0634bf28dcb",
-      "built_hash": "fa91c0634bf28dcb"
+      "size": 477961,
+      "mtime": "2026-12-24T01:23:10",
+      "src_hash": "7ed2e85e9d6b84d1",
+      "built_hash": "7ed2e85e9d6b84d1"
     },
     {
       "name": "bloc_am_td03_ONIP1_enonce",
@@ -1460,10 +1460,10 @@
       "pdf": "bloc_am_td03_ONIP1_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 419764,
-      "mtime": "2026-12-06T18:50:38",
-      "src_hash": "a4f31b22560a00ba",
-      "built_hash": "a4f31b22560a00ba"
+      "size": 421462,
+      "mtime": "2026-12-24T01:23:13",
+      "src_hash": "7ce65f3743e7d6d6",
+      "built_hash": "7ce65f3743e7d6d6"
     },
     {
       "name": "bloc_am_td03_ONIP1_aides",
@@ -1476,10 +1476,10 @@
       "pdf": "bloc_am_td03_ONIP1_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 458758,
-      "mtime": "2026-12-06T18:50:40",
-      "src_hash": "19b1f72955242b2b",
-      "built_hash": "19b1f72955242b2b"
+      "size": 460476,
+      "mtime": "2026-12-24T01:23:15",
+      "src_hash": "282ba94cacb8b3fd",
+      "built_hash": "282ba94cacb8b3fd"
     },
     {
       "name": "bloc_am_td03_ONIP1_corrige",
@@ -1492,10 +1492,10 @@
       "pdf": "bloc_am_td03_ONIP1_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 473539,
-      "mtime": "2026-12-06T18:50:43",
-      "src_hash": "ab45129ee6d48853",
-      "built_hash": "ab45129ee6d48853"
+      "size": 475261,
+      "mtime": "2026-12-24T01:23:18",
+      "src_hash": "f0f29c9fe2ab1582",
+      "built_hash": "f0f29c9fe2ab1582"
     },
     {
       "name": "bloc_am_td03_ONIP1_fiche",
@@ -1508,10 +1508,10 @@
       "pdf": "bloc_am_td03_ONIP1_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 484848,
-      "mtime": "2026-12-06T18:50:46",
-      "src_hash": "1fd8d114e5c6dc61",
-      "built_hash": "1fd8d114e5c6dc61"
+      "size": 486549,
+      "mtime": "2026-12-24T01:23:21",
+      "src_hash": "deb031210f938aee",
+      "built_hash": "deb031210f938aee"
     },
     {
       "name": "bloc_am_td04_ONIP1_enonce",
@@ -1524,10 +1524,10 @@
       "pdf": "bloc_am_td04_ONIP1_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 417282,
-      "mtime": "2026-12-06T18:50:48",
-      "src_hash": "fcbff3924a558112",
-      "built_hash": "fcbff3924a558112"
+      "size": 419002,
+      "mtime": "2026-12-24T01:23:23",
+      "src_hash": "3bcdee3555c91214",
+      "built_hash": "3bcdee3555c91214"
     },
     {
       "name": "bloc_am_td04_ONIP1_aides",
@@ -1540,10 +1540,10 @@
       "pdf": "bloc_am_td04_ONIP1_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 469420,
-      "mtime": "2026-12-06T18:50:51",
-      "src_hash": "777f3bbdd1dfa0d3",
-      "built_hash": "777f3bbdd1dfa0d3"
+      "size": 471126,
+      "mtime": "2026-12-24T01:23:26",
+      "src_hash": "44f396d029674a5f",
+      "built_hash": "44f396d029674a5f"
     },
     {
       "name": "bloc_am_td04_ONIP1_corrige",
@@ -1556,10 +1556,10 @@
       "pdf": "bloc_am_td04_ONIP1_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 496852,
-      "mtime": "2026-12-06T18:50:54",
-      "src_hash": "c0ab13295a77129b",
-      "built_hash": "c0ab13295a77129b"
+      "size": 498567,
+      "mtime": "2026-12-24T01:23:30",
+      "src_hash": "d99632dfcbb29922",
+      "built_hash": "d99632dfcbb29922"
     },
     {
       "name": "bloc_am_td04_ONIP1_fiche",
@@ -1572,10 +1572,10 @@
       "pdf": "bloc_am_td04_ONIP1_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 521319,
-      "mtime": "2026-12-06T18:50:57",
-      "src_hash": "9b0f54b773ef2ed2",
-      "built_hash": "9b0f54b773ef2ed2"
+      "size": 523042,
+      "mtime": "2026-12-24T01:23:33",
+      "src_hash": "6abfd0e97938af34",
+      "built_hash": "6abfd0e97938af34"
     },
     {
       "name": "bloc_am_oral_ONIP1_enonce",
@@ -1588,10 +1588,10 @@
       "pdf": "bloc_am_oral_ONIP1_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 444628,
-      "mtime": "2026-12-14T22:55:23",
-      "src_hash": "8411224a0666a7ad",
-      "built_hash": "8411224a0666a7ad"
+      "size": 446848,
+      "mtime": "2026-12-24T01:23:36",
+      "src_hash": "e92be122165c0694",
+      "built_hash": "e92be122165c0694"
     },
     {
       "name": "bloc_am_oral_ONIP1_aides",
@@ -1604,10 +1604,10 @@
       "pdf": "bloc_am_oral_ONIP1_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 507656,
-      "mtime": "2026-12-14T22:55:27",
-      "src_hash": "3a1fc8bffebbac47",
-      "built_hash": "3a1fc8bffebbac47"
+      "size": 509911,
+      "mtime": "2026-12-24T01:23:40",
+      "src_hash": "ca6fb4dad4ef7617",
+      "built_hash": "ca6fb4dad4ef7617"
     },
     {
       "name": "bloc_am_oral_ONIP1_corrige",
@@ -1620,10 +1620,10 @@
       "pdf": "bloc_am_oral_ONIP1_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 630355,
-      "mtime": "2026-12-14T22:55:35",
-      "src_hash": "bd6beee97cc1148d",
-      "built_hash": "bd6beee97cc1148d"
+      "size": 632731,
+      "mtime": "2026-12-24T01:23:49",
+      "src_hash": "b36e757db487871d",
+      "built_hash": "b36e757db487871d"
     },
     {
       "name": "bloc_am_oral_ONIP1_fiche",
@@ -1636,10 +1636,10 @@
       "pdf": "bloc_am_oral_ONIP1_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 647264,
-      "mtime": "2026-12-14T22:55:45",
-      "src_hash": "e0247363c09c4f72",
-      "built_hash": "e0247363c09c4f72"
+      "size": 649651,
+      "mtime": "2026-12-24T01:23:58",
+      "src_hash": "6fd5bdde84c3be0f",
+      "built_hash": "6fd5bdde84c3be0f"
     },
     {
       "name": "bloc_laser_td01_ONIP1_enonce",
@@ -1652,10 +1652,10 @@
       "pdf": "bloc_laser_td01_ONIP1_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 412810,
-      "mtime": "2026-12-06T18:51:00",
-      "src_hash": "8e4422ed99953181",
-      "built_hash": "8e4422ed99953181"
+      "size": 414505,
+      "mtime": "2026-12-24T01:24:00",
+      "src_hash": "365b53fbc0b0fc6d",
+      "built_hash": "365b53fbc0b0fc6d"
     },
     {
       "name": "bloc_laser_td01_ONIP1_aides",
@@ -1668,10 +1668,10 @@
       "pdf": "bloc_laser_td01_ONIP1_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 460767,
-      "mtime": "2026-12-06T18:51:04",
-      "src_hash": "cce48ef6d21ecda0",
-      "built_hash": "cce48ef6d21ecda0"
+      "size": 462487,
+      "mtime": "2026-12-24T01:24:03",
+      "src_hash": "7407cb3b2934d3aa",
+      "built_hash": "7407cb3b2934d3aa"
     },
     {
       "name": "bloc_laser_td01_ONIP1_corrige",
@@ -1684,10 +1684,10 @@
       "pdf": "bloc_laser_td01_ONIP1_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 479616,
-      "mtime": "2026-12-06T18:51:08",
-      "src_hash": "0a7e49ee8ca83341",
-      "built_hash": "0a7e49ee8ca83341"
+      "size": 481350,
+      "mtime": "2026-12-24T01:24:06",
+      "src_hash": "28bc3ab4be923578",
+      "built_hash": "28bc3ab4be923578"
     },
     {
       "name": "bloc_laser_td01_ONIP1_fiche",
@@ -1700,10 +1700,10 @@
       "pdf": "bloc_laser_td01_ONIP1_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 500654,
-      "mtime": "2026-12-06T18:51:12",
-      "src_hash": "5638fdf394ca7b5d",
-      "built_hash": "5638fdf394ca7b5d"
+      "size": 501769,
+      "mtime": "2026-12-24T01:24:09",
+      "src_hash": "49c2841125ae8f80",
+      "built_hash": "49c2841125ae8f80"
     },
     {
       "name": "bloc_laser_td02_ONIP1_enonce",
@@ -1716,10 +1716,10 @@
       "pdf": "bloc_laser_td02_ONIP1_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 514063,
-      "mtime": "2026-12-06T18:51:14",
-      "src_hash": "240e65bbc560d8cd",
-      "built_hash": "240e65bbc560d8cd"
+      "size": 515740,
+      "mtime": "2026-12-24T01:24:11",
+      "src_hash": "1a63cff10e200bdf",
+      "built_hash": "1a63cff10e200bdf"
     },
     {
       "name": "bloc_laser_td02_ONIP1_aides",
@@ -1732,10 +1732,10 @@
       "pdf": "bloc_laser_td02_ONIP1_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 576805,
-      "mtime": "2026-12-06T18:51:17",
-      "src_hash": "4f570722328debb0",
-      "built_hash": "4f570722328debb0"
+      "size": 578490,
+      "mtime": "2026-12-24T01:24:14",
+      "src_hash": "b04057f1fcd5a103",
+      "built_hash": "b04057f1fcd5a103"
     },
     {
       "name": "bloc_laser_td02_ONIP1_corrige",
@@ -1748,10 +1748,10 @@
       "pdf": "bloc_laser_td02_ONIP1_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 589706,
-      "mtime": "2026-12-06T18:51:20",
-      "src_hash": "9e23c537aeb8f24c",
-      "built_hash": "9e23c537aeb8f24c"
+      "size": 591412,
+      "mtime": "2026-12-24T01:24:17",
+      "src_hash": "be00951d8d269851",
+      "built_hash": "be00951d8d269851"
     },
     {
       "name": "bloc_laser_td02_ONIP1_fiche",
@@ -1764,10 +1764,10 @@
       "pdf": "bloc_laser_td02_ONIP1_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 611225,
-      "mtime": "2026-12-06T18:51:23",
-      "src_hash": "426ca6cb5b4ce8d4",
-      "built_hash": "426ca6cb5b4ce8d4"
+      "size": 612697,
+      "mtime": "2026-12-24T01:24:21",
+      "src_hash": "0b9065f1ad236019",
+      "built_hash": "0b9065f1ad236019"
     },
     {
       "name": "bloc_laser_td03_ONIP1_enonce",
@@ -1780,10 +1780,10 @@
       "pdf": "bloc_laser_td03_ONIP1_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 478468,
-      "mtime": "2026-12-06T18:51:26",
-      "src_hash": "d65bdf76bb15aafc",
-      "built_hash": "d65bdf76bb15aafc"
+      "size": 480189,
+      "mtime": "2026-12-24T01:24:23",
+      "src_hash": "d7a594e10c562013",
+      "built_hash": "d7a594e10c562013"
     },
     {
       "name": "bloc_laser_td03_ONIP1_aides",
@@ -1796,10 +1796,10 @@
       "pdf": "bloc_laser_td03_ONIP1_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 538376,
-      "mtime": "2026-12-06T18:51:28",
-      "src_hash": "b9bcde6c926784f0",
-      "built_hash": "b9bcde6c926784f0"
+      "size": 540208,
+      "mtime": "2026-12-24T01:24:26",
+      "src_hash": "88d93f464eda04f0",
+      "built_hash": "88d93f464eda04f0"
     },
     {
       "name": "bloc_laser_td03_ONIP1_corrige",
@@ -1812,10 +1812,10 @@
       "pdf": "bloc_laser_td03_ONIP1_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 552883,
-      "mtime": "2026-12-06T18:51:31",
-      "src_hash": "287fe9a84441d129",
-      "built_hash": "287fe9a84441d129"
+      "size": 554586,
+      "mtime": "2026-12-24T01:24:29",
+      "src_hash": "068473dce9568d30",
+      "built_hash": "068473dce9568d30"
     },
     {
       "name": "bloc_laser_td03_ONIP1_fiche",
@@ -1828,10 +1828,10 @@
       "pdf": "bloc_laser_td03_ONIP1_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 569174,
-      "mtime": "2026-12-06T18:51:34",
-      "src_hash": "5ceab9d95829e544",
-      "built_hash": "5ceab9d95829e544"
+      "size": 570894,
+      "mtime": "2026-12-24T01:24:32",
+      "src_hash": "d91c190e0cbc2763",
+      "built_hash": "d91c190e0cbc2763"
     },
     {
       "name": "bloc_laser_td04_ONIP1_enonce",
@@ -1844,10 +1844,10 @@
       "pdf": "bloc_laser_td04_ONIP1_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 464030,
-      "mtime": "2026-12-06T18:51:37",
-      "src_hash": "4bdb9446d9c432d2",
-      "built_hash": "4bdb9446d9c432d2"
+      "size": 465731,
+      "mtime": "2026-12-24T01:24:34",
+      "src_hash": "cf9e5193c0bf0ddb",
+      "built_hash": "cf9e5193c0bf0ddb"
     },
     {
       "name": "bloc_laser_td04_ONIP1_aides",
@@ -1860,10 +1860,10 @@
       "pdf": "bloc_laser_td04_ONIP1_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 542029,
-      "mtime": "2026-12-06T18:51:40",
-      "src_hash": "11513f4e5df0f191",
-      "built_hash": "11513f4e5df0f191"
+      "size": 543861,
+      "mtime": "2026-12-24T01:24:37",
+      "src_hash": "6c5a6b8dca14312c",
+      "built_hash": "6c5a6b8dca14312c"
     },
     {
       "name": "bloc_laser_td04_ONIP1_corrige",
@@ -1876,10 +1876,10 @@
       "pdf": "bloc_laser_td04_ONIP1_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 557917,
-      "mtime": "2026-12-06T18:51:43",
-      "src_hash": "07b4c151da0f341b",
-      "built_hash": "07b4c151da0f341b"
+      "size": 559844,
+      "mtime": "2026-12-24T01:24:41",
+      "src_hash": "cf7d1747eebf3c8f",
+      "built_hash": "cf7d1747eebf3c8f"
     },
     {
       "name": "bloc_laser_td04_ONIP1_fiche",
@@ -1892,10 +1892,10 @@
       "pdf": "bloc_laser_td04_ONIP1_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 594909,
-      "mtime": "2026-12-06T18:51:47",
-      "src_hash": "119a44cf5e1f4115",
-      "built_hash": "119a44cf5e1f4115"
+      "size": 596691,
+      "mtime": "2026-12-24T01:24:45",
+      "src_hash": "674467e955d2c17e",
+      "built_hash": "674467e955d2c17e"
     },
     {
       "name": "bloc_laser_oral_ONIP1_enonce",
@@ -1908,10 +1908,10 @@
       "pdf": "bloc_laser_oral_ONIP1_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 451567,
-      "mtime": "2026-12-14T22:55:47",
-      "src_hash": "828ee1d8417e347b",
-      "built_hash": "828ee1d8417e347b"
+      "size": 453785,
+      "mtime": "2026-12-24T01:24:47",
+      "src_hash": "5b3af071827ba324",
+      "built_hash": "5b3af071827ba324"
     },
     {
       "name": "bloc_laser_oral_ONIP1_aides",
@@ -1924,10 +1924,10 @@
       "pdf": "bloc_laser_oral_ONIP1_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 519247,
-      "mtime": "2026-12-14T22:55:52",
-      "src_hash": "0d451b029e7bf07b",
-      "built_hash": "0d451b029e7bf07b"
+      "size": 521487,
+      "mtime": "2026-12-24T01:24:52",
+      "src_hash": "8165a2dda78dcc96",
+      "built_hash": "8165a2dda78dcc96"
     },
     {
       "name": "bloc_laser_oral_ONIP1_corrige",
@@ -1940,10 +1940,10 @@
       "pdf": "bloc_laser_oral_ONIP1_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 637203,
-      "mtime": "2026-12-14T22:56:00",
-      "src_hash": "acb9f23ec874d190",
-      "built_hash": "acb9f23ec874d190"
+      "size": 639588,
+      "mtime": "2026-12-24T01:25:00",
+      "src_hash": "d3a99aa7027c6691",
+      "built_hash": "d3a99aa7027c6691"
     },
     {
       "name": "bloc_laser_oral_ONIP1_fiche",
@@ -1956,10 +1956,10 @@
       "pdf": "bloc_laser_oral_ONIP1_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 654343,
-      "mtime": "2026-12-14T22:56:11",
-      "src_hash": "0b3a86942ca4feff",
-      "built_hash": "0b3a86942ca4feff"
+      "size": 656746,
+      "mtime": "2026-12-24T01:25:10",
+      "src_hash": "f609320c92e27bcf",
+      "built_hash": "f609320c92e27bcf"
     },
     {
       "name": "td01_Protis_enonce",
@@ -1970,12 +1970,12 @@
       "kind": "enonce",
       "publier": null,
       "pdf": "td01_Protis_enonce.pdf",
-      "state": "perime",
+      "state": "ok",
       "pdf_exists": true,
-      "size": 534428,
-      "mtime": "2026-12-21T21:36:58",
-      "src_hash": "6a9c0764f4811912",
-      "built_hash": "de6cab0c8456fca9"
+      "size": 536414,
+      "mtime": "2026-12-24T01:25:13",
+      "src_hash": "a95bd8b466e01a4c",
+      "built_hash": "a95bd8b466e01a4c"
     },
     {
       "name": "td01_Protis_aides",
@@ -1986,12 +1986,12 @@
       "kind": "aides",
       "publier": null,
       "pdf": "td01_Protis_aides.pdf",
-      "state": "perime",
+      "state": "ok",
       "pdf_exists": true,
-      "size": 647791,
-      "mtime": "2026-12-21T21:37:04",
-      "src_hash": "1d8d8a8d43b5bf27",
-      "built_hash": "c8d0031e4062638f"
+      "size": 649877,
+      "mtime": "2026-12-24T01:25:18",
+      "src_hash": "19a01d620355c7b8",
+      "built_hash": "19a01d620355c7b8"
     },
     {
       "name": "td01_Protis_corrige",
@@ -2006,7 +2006,7 @@
       "pdf_exists": true,
       "size": 602521,
       "mtime": "2026-12-10T00:26:59",
-      "src_hash": "a78bec77d509f179",
+      "src_hash": "1aaa76cb31a6233d",
       "built_hash": null
     },
     {
@@ -2018,12 +2018,12 @@
       "kind": "fiche",
       "publier": null,
       "pdf": "td01_Protis_fiche.pdf",
-      "state": "perime",
+      "state": "ok",
       "pdf_exists": true,
-      "size": 696454,
-      "mtime": "2026-12-21T21:37:12",
-      "src_hash": "1f530f6933fe70a9",
-      "built_hash": "8879cd7828f8acbc"
+      "size": 720453,
+      "mtime": "2026-12-24T01:19:09",
+      "src_hash": "fe91ae6234d1d30e",
+      "built_hash": "fe91ae6234d1d30e"
     },
     {
       "name": "td02_Protis_enonce",
@@ -2036,10 +2036,10 @@
       "pdf": "td02_Protis_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 442995,
-      "mtime": "2026-12-10T12:32:30",
-      "src_hash": "f47ae590f2ce8c74",
-      "built_hash": "f47ae590f2ce8c74"
+      "size": 445018,
+      "mtime": "2026-12-24T01:25:23",
+      "src_hash": "efe365d73ab25898",
+      "built_hash": "efe365d73ab25898"
     },
     {
       "name": "td02_Protis_aides",
@@ -2054,7 +2054,7 @@
       "pdf_exists": true,
       "size": 545861,
       "mtime": "2026-12-10T00:27:11",
-      "src_hash": "1d69c9703b8f9bf8",
+      "src_hash": "e749cbbc401ae6d7",
       "built_hash": null
     },
     {
@@ -2070,7 +2070,7 @@
       "pdf_exists": true,
       "size": 577163,
       "mtime": "2026-12-10T00:27:14",
-      "src_hash": "21a99c4295864e16",
+      "src_hash": "d28e1bebf530a55f",
       "built_hash": null
     },
     {
@@ -2086,7 +2086,7 @@
       "pdf_exists": true,
       "size": 595848,
       "mtime": "2026-12-10T00:35:31",
-      "src_hash": "022aae3a7a76431e",
+      "src_hash": "eabd24909bfbd84e",
       "built_hash": null
     },
     {
@@ -2100,10 +2100,10 @@
       "pdf": "td02_Protis_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 442995,
-      "mtime": "2026-12-10T12:32:30",
-      "src_hash": "f47ae590f2ce8c74",
-      "built_hash": "f47ae590f2ce8c74"
+      "size": 445018,
+      "mtime": "2026-12-24T01:25:23",
+      "src_hash": "efe365d73ab25898",
+      "built_hash": "efe365d73ab25898"
     },
     {
       "name": "td03_Protis_enonce",
@@ -2116,10 +2116,10 @@
       "pdf": "td03_Protis_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 402486,
-      "mtime": "2026-12-10T12:32:32",
-      "src_hash": "2e07df6667da6468",
-      "built_hash": "2e07df6667da6468"
+      "size": 404904,
+      "mtime": "2026-12-24T01:25:25",
+      "src_hash": "4da957ff7fbe6c49",
+      "built_hash": "4da957ff7fbe6c49"
     },
     {
       "name": "td03_Protis_aides",
@@ -2132,10 +2132,10 @@
       "pdf": "td03_Protis_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 524955,
-      "mtime": "2026-12-10T12:32:35",
-      "src_hash": "89514d7c482252ed",
-      "built_hash": "89514d7c482252ed"
+      "size": 527405,
+      "mtime": "2026-12-24T01:25:28",
+      "src_hash": "2c2ce839285b84c7",
+      "built_hash": "2c2ce839285b84c7"
     },
     {
       "name": "td03_Protis_corrige",
@@ -2150,7 +2150,7 @@
       "pdf_exists": true,
       "size": 529950,
       "mtime": "2026-12-10T00:27:28",
-      "src_hash": "388f0507053962fb",
+      "src_hash": "4832026eeefe5001",
       "built_hash": null
     },
     {
@@ -2166,7 +2166,7 @@
       "pdf_exists": true,
       "size": 551078,
       "mtime": "2026-12-10T00:35:35",
-      "src_hash": "dff913220d0de081",
+      "src_hash": "60525e604ad24791",
       "built_hash": null
     },
     {
@@ -2180,10 +2180,10 @@
       "pdf": "td04_Protis_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 361687,
-      "mtime": "2026-12-10T12:32:37",
-      "src_hash": "844795323f9d7834",
-      "built_hash": "844795323f9d7834"
+      "size": 364122,
+      "mtime": "2026-12-24T01:25:30",
+      "src_hash": "cfe16fa37c2cabb3",
+      "built_hash": "cfe16fa37c2cabb3"
     },
     {
       "name": "td04_Protis_aides",
@@ -2196,10 +2196,10 @@
       "pdf": "td04_Protis_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 482156,
-      "mtime": "2026-12-10T12:32:40",
-      "src_hash": "2a8b61c24a5980de",
-      "built_hash": "2a8b61c24a5980de"
+      "size": 484594,
+      "mtime": "2026-12-24T01:25:33",
+      "src_hash": "4c8716d08165c920",
+      "built_hash": "4c8716d08165c920"
     },
     {
       "name": "td04_Protis_corrige",
@@ -2212,10 +2212,10 @@
       "pdf": "td04_Protis_corrige.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 494319,
-      "mtime": "2026-12-10T12:32:43",
-      "src_hash": "b7a4fe1d646c4e6e",
-      "built_hash": "b7a4fe1d646c4e6e"
+      "size": 496789,
+      "mtime": "2026-12-24T01:25:36",
+      "src_hash": "ffdfbece4a672cdd",
+      "built_hash": "ffdfbece4a672cdd"
     },
     {
       "name": "td04_Protis_fiche",
@@ -2228,10 +2228,10 @@
       "pdf": "td04_Protis_fiche.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 510781,
-      "mtime": "2026-12-10T12:32:47",
-      "src_hash": "76717cb1887e2c1d",
-      "built_hash": "76717cb1887e2c1d"
+      "size": 513246,
+      "mtime": "2026-12-24T01:25:40",
+      "src_hash": "87d631a0a8a79a8f",
+      "built_hash": "87d631a0a8a79a8f"
     },
     {
       "name": "td05_Protis_enonce",
@@ -2244,10 +2244,10 @@
       "pdf": "td05_Protis_enonce.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 335881,
-      "mtime": "2026-12-10T12:32:49",
-      "src_hash": "582c8c9f85c1e494",
-      "built_hash": "582c8c9f85c1e494"
+      "size": 338294,
+      "mtime": "2026-12-24T01:25:42",
+      "src_hash": "8efad978355e2609",
+      "built_hash": "8efad978355e2609"
     },
     {
       "name": "td05_Protis_aides",
@@ -2260,10 +2260,10 @@
       "pdf": "td05_Protis_aides.pdf",
       "state": "ok",
       "pdf_exists": true,
-      "size": 447144,
-      "mtime": "2026-12-10T12:32:52",
-      "src_hash": "1831efa885c25211",
-      "built_hash": "1831efa885c25211"
+      "size": 449582,
+      "mtime": "2026-12-24T01:25:44",
+      "src_hash": "80ae06bec4ba1834",
+      "built_hash": "80ae06bec4ba1834"
     },
     {
       "name": "td05_Protis_corrige",
@@ -2278,7 +2278,7 @@
       "pdf_exists": true,
       "size": 448960,
       "mtime": "2026-12-10T00:28:06",
-      "src_hash": "11502ba80e06ec8d",
+      "src_hash": "4d2bfa27b52bef16",
       "built_hash": null
     },
     {
@@ -2290,12 +2290,12 @@
       "kind": "fiche",
       "publier": null,
       "pdf": "td05_Protis_fiche.pdf",
-      "state": "perime",
+      "state": "ok",
       "pdf_exists": true,
-      "size": 473943,
-      "mtime": "2026-12-21T21:37:15",
-      "src_hash": "86d7fd444dacab8c",
-      "built_hash": "949e4efcfaf6b62b"
+      "size": 476285,
+      "mtime": "2026-12-24T01:19:12",
+      "src_hash": "ac835f704fd4b3a2",
+      "built_hash": "ac835f704fd4b3a2"
     },
     {
       "name": "td1_ONIP1_fiche",
@@ -2358,7 +2358,7 @@
       "pdf_exists": true,
       "size": 564975,
       "mtime": "2026-11-13T11:54:09",
-      "src_hash": "c67a019afb0c2a31",
+      "src_hash": "6d0bfdcb5827b1eb",
       "built_hash": null
     },
     {
@@ -2374,7 +2374,7 @@
       "pdf_exists": true,
       "size": 534886,
       "mtime": "2026-11-13T11:54:12",
-      "src_hash": "7df0338ab8bd0e34",
+      "src_hash": "87cd0e5730128b7d",
       "built_hash": null
     },
     {
@@ -2390,7 +2390,7 @@
       "pdf_exists": true,
       "size": 623177,
       "mtime": "2026-11-13T11:54:17",
-      "src_hash": "9c165ad6d3945fc0",
+      "src_hash": "8226cbdd538a8b5c",
       "built_hash": null
     },
     {
@@ -2406,7 +2406,7 @@
       "pdf_exists": true,
       "size": 581499,
       "mtime": "2026-11-13T11:54:20",
-      "src_hash": "a12d21860bc3c06a",
+      "src_hash": "b21246dfbf8d93f9",
       "built_hash": null
     },
     {
@@ -2422,7 +2422,7 @@
       "pdf_exists": true,
       "size": 773187,
       "mtime": "2026-11-13T11:54:28",
-      "src_hash": "131646d7d2122576",
+      "src_hash": "24e5f9995e217677",
       "built_hash": null
     },
     {
@@ -2438,7 +2438,7 @@
       "pdf_exists": true,
       "size": 660830,
       "mtime": "2026-11-13T11:54:31",
-      "src_hash": "43fd6a2e1222d187",
+      "src_hash": "fc8e5bed049e57a9",
       "built_hash": null
     },
     {
@@ -2454,7 +2454,7 @@
       "pdf_exists": true,
       "size": 807288,
       "mtime": "2026-11-13T11:54:37",
-      "src_hash": "1ce2396263999ecc",
+      "src_hash": "3d832957d4a6b4f1",
       "built_hash": null
     },
     {
@@ -2470,72 +2470,136 @@
       "pdf_exists": true,
       "size": 294496,
       "mtime": "2026-11-13T11:54:40",
-      "src_hash": "cf20b27f62cd85af",
+      "src_hash": "e047b12ab39aef2a",
       "built_hash": null
+    },
+    {
+      "name": "annales_2025_Physique_Agreg",
+      "titre": "Physique du sang\n",
+      "matiere": "agregation-physique",
+      "type_doc": "annales",
+      "doc": "2025_1_Physique",
+      "kind": "autre",
+      "publier": null,
+      "pdf": "annales_2025_Physique_Agreg.pdf",
+      "state": "ok",
+      "pdf_exists": true,
+      "size": 604498,
+      "mtime": "2026-12-24T01:41:48",
+      "src_hash": "817848a2fa3c0939",
+      "built_hash": "817848a2fa3c0939"
+    },
+    {
+      "name": "annales_2025_Chimie_Agreg",
+      "titre": "Les chimistes font leur cinéma \n",
+      "matiere": "agregation-physique",
+      "type_doc": "annales",
+      "doc": "2025_2_Chimie",
+      "kind": "autre",
+      "publier": null,
+      "pdf": "annales_2025_Chimie_Agreg.pdf",
+      "state": "ok",
+      "pdf_exists": true,
+      "size": 604760,
+      "mtime": "2026-12-24T01:41:53",
+      "src_hash": "fd827c5ab540d29d",
+      "built_hash": "fd827c5ab540d29d"
+    },
+    {
+      "name": "annales_2025_Probleme_Agreg",
+      "titre": "Manipulation de macromolécules uniques\n",
+      "matiere": "agregation-physique",
+      "type_doc": "annales",
+      "doc": "2025_3_Probleme",
+      "kind": "autre",
+      "publier": null,
+      "pdf": "annales_2025_Probleme_Agreg.pdf",
+      "state": "ok",
+      "pdf_exists": true,
+      "size": 606363,
+      "mtime": "2026-12-24T01:41:58",
+      "src_hash": "ece2f8f7ae75e12e",
+      "built_hash": "ece2f8f7ae75e12e"
+    },
+    {
+      "name": "annales_2025_Docteur_Agreg",
+      "titre": "Détecteur de photon de type KID et Autour du Zinc\n",
+      "matiere": "agregation-physique",
+      "type_doc": "annales",
+      "doc": "2025_4_Docteur",
+      "kind": "autre",
+      "publier": null,
+      "pdf": "annales_2025_Docteur_Agreg.pdf",
+      "state": "ok",
+      "pdf_exists": true,
+      "size": 607000,
+      "mtime": "2026-12-24T01:42:03",
+      "src_hash": "b7c065cfee7ca781",
+      "built_hash": "b7c065cfee7ca781"
     },
     {
       "name": "annales_2026_Physique_Agreg",
       "titre": "Étude d’écoulements tourbillonnaires en géophysique",
       "matiere": "agregation-physique",
       "type_doc": "annales",
-      "doc": "2026_Physique",
+      "doc": "2026_1_Physique",
       "kind": "autre",
       "publier": null,
       "pdf": "annales_2026_Physique_Agreg.pdf",
-      "state": "manquant",
-      "pdf_exists": false,
-      "size": null,
-      "mtime": null,
-      "src_hash": "e760f9ad92e701a3",
-      "built_hash": null
+      "state": "ok",
+      "pdf_exists": true,
+      "size": 608414,
+      "mtime": "2026-12-24T01:42:08",
+      "src_hash": "2ae8c771014f8fb8",
+      "built_hash": "2ae8c771014f8fb8"
     },
     {
       "name": "annales_2026_Chimie_Agreg",
-      "titre": "LES HOMOPHONES \\VƐʁ\\\n",
+      "titre": "LES HOMOPHONES $\\mathcal{V}\\varepsilon r$\n",
       "matiere": "agregation-physique",
       "type_doc": "annales",
-      "doc": "2026_Chimie",
+      "doc": "2026_2_Chimie",
       "kind": "autre",
       "publier": null,
       "pdf": "annales_2026_Chimie_Agreg.pdf",
-      "state": "manquant",
-      "pdf_exists": false,
-      "size": null,
-      "mtime": null,
-      "src_hash": "27d931490982018c",
-      "built_hash": null
+      "state": "ok",
+      "pdf_exists": true,
+      "size": 597860,
+      "mtime": "2026-12-24T01:42:13",
+      "src_hash": "5cc8f42f06ae2857",
+      "built_hash": "5cc8f42f06ae2857"
     },
     {
       "name": "annales_2026_Probleme_Agreg",
       "titre": "Marée thermique atmosphérique\n",
       "matiere": "agregation-physique",
       "type_doc": "annales",
-      "doc": "2026_Probleme",
+      "doc": "2026_3_Probleme",
       "kind": "autre",
       "publier": null,
       "pdf": "annales_2026_Probleme_Agreg.pdf",
-      "state": "manquant",
-      "pdf_exists": false,
-      "size": null,
-      "mtime": null,
-      "src_hash": "0cd4b5c3c31376ba",
-      "built_hash": null
+      "state": "ok",
+      "pdf_exists": true,
+      "size": 605146,
+      "mtime": "2026-12-24T01:42:18",
+      "src_hash": "65d00a73b1e03215",
+      "built_hash": "65d00a73b1e03215"
     },
     {
       "name": "annales_2026_Physique_Chimie_Agreg_Docteur",
-      "titre": "Mesures avec des micro-oscillateurs mécaniques et L’azoture de sodium : de l’airbag à la chimie ≪ click ≫",
+      "titre": "Mesures avec des micro-oscillateurs mécaniques et L’azoture de sodium : de l’airbag à la chimie  \"click\"\n",
       "matiere": "agregation-physique",
       "type_doc": "annales",
-      "doc": "2026_Physique_Chimie_Docteur",
+      "doc": "2026_4_Docteur",
       "kind": "autre",
       "publier": null,
       "pdf": "annales_2026_Physique_Chimie_Agreg_Docteur.pdf",
-      "state": "manquant",
-      "pdf_exists": false,
-      "size": null,
-      "mtime": null,
-      "src_hash": "1801075a3a32205b",
-      "built_hash": null
+      "state": "ok",
+      "pdf_exists": true,
+      "size": 613390,
+      "mtime": "2026-12-24T01:42:23",
+      "src_hash": "bac5bca208f516ba",
+      "built_hash": "bac5bca208f516ba"
     },
     {
       "name": "agregation_physique_lecon_oscillateurs",
@@ -2550,7 +2614,7 @@
       "pdf_exists": true,
       "size": 160653,
       "mtime": "2026-11-13T11:54:42",
-      "src_hash": "7f1f7c29933621a2",
+      "src_hash": "fd2e273f658df10e",
       "built_hash": null
     },
     {
@@ -2566,7 +2630,7 @@
       "pdf_exists": true,
       "size": 217685,
       "mtime": "2026-11-13T11:54:44",
-      "src_hash": "1d0e774cdd80f9d1",
+      "src_hash": "29fff8f77eb8b25e",
       "built_hash": null
     },
     {
@@ -2582,8 +2646,72 @@
       "pdf_exists": true,
       "size": 318963,
       "mtime": "2026-11-13T11:54:46",
-      "src_hash": "f581002388cfbc76",
+      "src_hash": "08a5c5780361f371",
       "built_hash": null
+    },
+    {
+      "name": "Beyond-PhD",
+      "titre": "Beyond-PhD\n",
+      "matiere": "unified-science-fondamentale",
+      "type_doc": "labo",
+      "doc": "Beyond-PhD",
+      "kind": "autre",
+      "publier": null,
+      "pdf": "Beyond-PhD.pdf",
+      "state": "perime",
+      "pdf_exists": true,
+      "size": 596594,
+      "mtime": "2026-12-24T03:27:53",
+      "src_hash": "42bf097d49d117e6",
+      "built_hash": "877feb95df96e7a1"
+    },
+    {
+      "name": "Computing-and-AI",
+      "titre": "Computing-and-AI\n",
+      "matiere": "unified-science-fondamentale",
+      "type_doc": "labo",
+      "doc": "Computing-and-AI",
+      "kind": "autre",
+      "publier": null,
+      "pdf": "Computing-and-AI.pdf",
+      "state": "perime",
+      "pdf_exists": true,
+      "size": 602789,
+      "mtime": "2026-12-24T03:27:58",
+      "src_hash": "f352ecec832c6923",
+      "built_hash": "f4400b47ea6f9117"
+    },
+    {
+      "name": "Math-Physique",
+      "titre": "Math-Physique\n",
+      "matiere": "unified-science-fondamentale",
+      "type_doc": "labo",
+      "doc": "Math-Physique",
+      "kind": "autre",
+      "publier": null,
+      "pdf": "Math-Physique.pdf",
+      "state": "perime",
+      "pdf_exists": true,
+      "size": 602183,
+      "mtime": "2026-12-24T03:28:03",
+      "src_hash": "06ab955e34e0ea8d",
+      "built_hash": "5670c938264cef5c"
+    },
+    {
+      "name": "Vulgarisations",
+      "titre": "Vulgarisations\n",
+      "matiere": "unified-science-fondamentale",
+      "type_doc": "labo",
+      "doc": "Vulgarisations",
+      "kind": "autre",
+      "publier": null,
+      "pdf": "Vulgarisations.pdf",
+      "state": "perime",
+      "pdf_exists": true,
+      "size": 602807,
+      "mtime": "2026-12-24T03:28:08",
+      "src_hash": "1187932c0347ba1f",
+      "built_hash": "cfffead8e797f307"
     }
   ]
 }

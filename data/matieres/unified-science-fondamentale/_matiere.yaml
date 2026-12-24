@@ -1,0 +1,18 @@
+id: recherche
+nom: "Recherche"
+niveau: [doctorat]
+description: >
+  Recherche.
+quartz_namespace: physique/unified-science-fondamentale
+sujets: [doctorat]
+
+theme:
+  titre_app: "Réveil de Maths-Physique"
+  sous_titre_app: "Doctorat"
+  logo: sigma
+  couleurs:
+    route: "#4A2545"
+    happy: "#6FBF73"
+    neutral: "#F2B84B"
+    sad: "#D14E5C"
+    fond: "#F5EEF6"

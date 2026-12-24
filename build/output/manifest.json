@@ -265,9 +265,9 @@
     "doc": "td4_loi_de_newton",
     "pdf": "td4_PhV111_enonces.pdf",
     "kind": "enonce",
-    "src_hash": "6f84fb5706742c74",
-    "built_at": "2026-12-06T14:37:18",
-    "size": 438013
+    "src_hash": "00d838ec1acdd22b",
+    "built_at": "2026-12-24T01:19:34",
+    "size": 437955
   },
   "td4_PhV111_aides": {
     "matiere": "mecanique-de-point-ipsa",
@@ -275,9 +275,9 @@
     "doc": "td4_loi_de_newton",
     "pdf": "td4_PhV111_aides.pdf",
     "kind": "aides",
-    "src_hash": "7669cc18dcda1098",
-    "built_at": "2026-12-06T14:37:22",
-    "size": 627847
+    "src_hash": "3161c397bf1e1301",
+    "built_at": "2026-12-24T01:19:38",
+    "size": 627800
   },
   "td4_PhV111_corrige": {
     "matiere": "mecanique-de-point-ipsa",
@@ -285,9 +285,9 @@
     "doc": "td4_loi_de_newton",
     "pdf": "td4_PhV111_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "82e082bb98239a81",
-    "built_at": "2026-12-06T14:37:30",
-    "size": 764768
+    "src_hash": "6ac50af6109e6fe6",
+    "built_at": "2026-12-24T01:19:46",
+    "size": 764766
   },
   "td4_PhV111_fiche": {
     "matiere": "mecanique-de-point-ipsa",
@@ -295,9 +295,9 @@
     "doc": "td4_loi_de_newton",
     "pdf": "td4_PhV111_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "0c560c2bd08becb9",
-    "built_at": "2026-12-06T14:37:40",
-    "size": 845264
+    "src_hash": "26cdfe7fecdb5a7f",
+    "built_at": "2026-12-24T01:19:56",
+    "size": 845266
   },
   "td5_PhV111_enonces": {
     "matiere": "mecanique-de-point-ipsa",
@@ -305,9 +305,9 @@
     "doc": "td5_nrj",
     "pdf": "td5_PhV111_enonces.pdf",
     "kind": "enonce",
-    "src_hash": "6fa7c6963092c992",
-    "built_at": "2026-12-06T14:37:43",
-    "size": 436919
+    "src_hash": "0126357f553bb809",
+    "built_at": "2026-12-24T01:19:59",
+    "size": 436895
   },
   "td5_PhV111_aides": {
     "matiere": "mecanique-de-point-ipsa",
@@ -315,9 +315,9 @@
     "doc": "td5_nrj",
     "pdf": "td5_PhV111_aides.pdf",
     "kind": "aides",
-    "src_hash": "b587e1a5d8dd2de3",
-    "built_at": "2026-12-06T14:37:47",
-    "size": 648714
+    "src_hash": "f775b8c97a7b4552",
+    "built_at": "2026-12-24T01:20:03",
+    "size": 648685
   },
   "td5_PhV111_corrige": {
     "matiere": "mecanique-de-point-ipsa",
@@ -325,9 +325,9 @@
     "doc": "td5_nrj",
     "pdf": "td5_PhV111_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "298afcfc56ea9e49",
-    "built_at": "2026-12-06T14:37:54",
-    "size": 753330
+    "src_hash": "b52a38ccce8d5601",
+    "built_at": "2026-12-24T01:20:10",
+    "size": 753313
   },
   "td5_PhV111_fiche": {
     "matiere": "mecanique-de-point-ipsa",
@@ -335,9 +335,9 @@
     "doc": "td5_nrj",
     "pdf": "td5_PhV111_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "5bd073ca85e205dc",
-    "built_at": "2026-12-06T14:38:05",
-    "size": 828182
+    "src_hash": "9bd7ee02d9cedecc",
+    "built_at": "2026-12-24T01:20:19",
+    "size": 828174
   },
   "td6_PhV111_enonces": {
     "matiere": "mecanique-de-point-ipsa",
@@ -345,9 +345,9 @@
     "doc": "td6_choc",
     "pdf": "td6_PhV111_enonces.pdf",
     "kind": "enonce",
-    "src_hash": "cc465b602b46672e",
-    "built_at": "2026-12-06T14:46:03",
-    "size": 408355
+    "src_hash": "30a0ef67562fedfc",
+    "built_at": "2026-12-24T01:20:22",
+    "size": 408834
   },
   "td6_PhV111_aides": {
     "matiere": "mecanique-de-point-ipsa",
@@ -355,9 +355,9 @@
     "doc": "td6_choc",
     "pdf": "td6_PhV111_aides.pdf",
     "kind": "aides",
-    "src_hash": "ec91ee3c3609dd69",
-    "built_at": "2026-12-06T14:46:07",
-    "size": 584673
+    "src_hash": "4fe3559aa70d9236",
+    "built_at": "2026-12-24T01:20:26",
+    "size": 585123
   },
   "td6_PhV111_corrige": {
     "matiere": "mecanique-de-point-ipsa",
@@ -365,9 +365,9 @@
     "doc": "td6_choc",
     "pdf": "td6_PhV111_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "e5a2a324d3a3f610",
-    "built_at": "2026-12-06T14:45:47",
-    "size": 692271
+    "src_hash": "7257d1264ac3e8f2",
+    "built_at": "2026-12-24T01:20:33",
+    "size": 692511
   },
   "td6_PhV111_fiche": {
     "matiere": "mecanique-de-point-ipsa",
@@ -375,9 +375,9 @@
     "doc": "td6_choc",
     "pdf": "td6_PhV111_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "2e1c1f929280599b",
-    "built_at": "2026-12-06T14:45:56",
-    "size": 778149
+    "src_hash": "0c2811e249233773",
+    "built_at": "2026-12-24T01:20:42",
+    "size": 778382
   },
   "td7_PhV111_enonces": {
     "matiere": "mecanique-de-point-ipsa",
@@ -385,9 +385,9 @@
     "doc": "td7_ref",
     "pdf": "td7_PhV111_enonces.pdf",
     "kind": "enonce",
-    "src_hash": "c9a3f2f6fcca4349",
-    "built_at": "2026-12-06T14:38:32",
-    "size": 407497
+    "src_hash": "a5c2f8813cc1498d",
+    "built_at": "2026-12-24T01:20:45",
+    "size": 407704
   },
   "td7_PhV111_aides": {
     "matiere": "mecanique-de-point-ipsa",
@@ -395,9 +395,9 @@
     "doc": "td7_ref",
     "pdf": "td7_PhV111_aides.pdf",
     "kind": "aides",
-    "src_hash": "595c518606cacb3d",
-    "built_at": "2026-12-06T14:38:36",
-    "size": 587260
+    "src_hash": "e67727b315f55fef",
+    "built_at": "2026-12-24T01:20:49",
+    "size": 587479
   },
   "td7_PhV111_corrige": {
     "matiere": "mecanique-de-point-ipsa",
@@ -405,9 +405,9 @@
     "doc": "td7_ref",
     "pdf": "td7_PhV111_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "c9160ffc4f520431",
-    "built_at": "2026-12-06T14:38:42",
-    "size": 680735
+    "src_hash": "3cf56a79116901b3",
+    "built_at": "2026-12-24T01:20:55",
+    "size": 680948
   },
   "td7_PhV111_fiche": {
     "matiere": "mecanique-de-point-ipsa",
@@ -415,9 +415,9 @@
     "doc": "td7_ref",
     "pdf": "td7_PhV111_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "75ca10b457cf80a2",
-    "built_at": "2026-12-06T14:38:51",
-    "size": 746780
+    "src_hash": "6af5249fef7ee1b9",
+    "built_at": "2026-12-24T01:21:04",
+    "size": 746997
   },
   "projet1_PhV111_enonces": {
     "matiere": "mecanique-de-point-ipsa",
@@ -665,9 +665,9 @@
     "doc": "td4_oscillateurs_couples",
     "pdf": "td4_PhV212_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "6b3dc6590ef14822",
-    "built_at": "2026-12-13T06:37:16",
-    "size": 653158
+    "src_hash": "4e5c1ef316402bb5",
+    "built_at": "2026-12-24T01:21:07",
+    "size": 653148
   },
   "td4_PhV212_aides": {
     "matiere": "physique-ondes-ipsa",
@@ -675,9 +675,9 @@
     "doc": "td4_oscillateurs_couples",
     "pdf": "td4_PhV212_aides.pdf",
     "kind": "aides",
-    "src_hash": "88efa92beedad9ef",
-    "built_at": "2026-12-13T06:37:23",
-    "size": 842880
+    "src_hash": "ca2642a38b72e582",
+    "built_at": "2026-12-24T01:21:14",
+    "size": 842861
   },
   "td4_PhV212_corrige": {
     "matiere": "physique-ondes-ipsa",
@@ -685,9 +685,9 @@
     "doc": "td4_oscillateurs_couples",
     "pdf": "td4_PhV212_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "8cbe0628c78be716",
-    "built_at": "2026-12-13T06:37:41",
-    "size": 1250449
+    "src_hash": "5d16bc06afbfc31e",
+    "built_at": "2026-12-24T01:21:31",
+    "size": 1250426
   },
   "td4_PhV212_fiche": {
     "matiere": "physique-ondes-ipsa",
@@ -695,9 +695,9 @@
     "doc": "td4_oscillateurs_couples",
     "pdf": "td4_PhV212_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "c4671215ba0796ed",
-    "built_at": "2026-12-13T06:38:02",
-    "size": 1355159
+    "src_hash": "ddbf1d7e17a9ff36",
+    "built_at": "2026-12-24T01:21:53",
+    "size": 1355101
   },
   "bloc_intro_td01_ONIP1_enonce": {
     "matiere": "onip-iogs",
@@ -705,9 +705,9 @@
     "doc": "bloc_intro_td01_introduction",
     "pdf": "bloc_intro_td01_ONIP1_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "cdb33b19ad3724dc",
-    "built_at": "2026-12-06T18:49:34",
-    "size": 593784
+    "src_hash": "e30700b50c67039a",
+    "built_at": "2026-12-24T01:21:56",
+    "size": 595529
   },
   "bloc_intro_td01_ONIP1_aides": {
     "matiere": "onip-iogs",
@@ -715,9 +715,9 @@
     "doc": "bloc_intro_td01_introduction",
     "pdf": "bloc_intro_td01_ONIP1_aides.pdf",
     "kind": "aides",
-    "src_hash": "43b38204bcc44871",
-    "built_at": "2026-12-06T18:49:39",
-    "size": 691420
+    "src_hash": "503cc3d60d68b722",
+    "built_at": "2026-12-24T01:22:00",
+    "size": 692544
   },
   "bloc_intro_td01_ONIP1_corrige": {
     "matiere": "onip-iogs",
@@ -725,9 +725,9 @@
     "doc": "bloc_intro_td01_introduction",
     "pdf": "bloc_intro_td01_ONIP1_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "6e7e5dfeb98512a9",
-    "built_at": "2026-12-06T18:49:43",
-    "size": 708428
+    "src_hash": "a4e566494941806c",
+    "built_at": "2026-12-24T01:22:05",
+    "size": 709571
   },
   "bloc_intro_td01_ONIP1_fiche": {
     "matiere": "onip-iogs",
@@ -735,9 +735,9 @@
     "doc": "bloc_intro_td01_introduction",
     "pdf": "bloc_intro_td01_ONIP1_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "7fa93123724ccc49",
-    "built_at": "2026-12-06T18:49:49",
-    "size": 735543
+    "src_hash": "976308f56a6c0407",
+    "built_at": "2026-12-24T01:22:11",
+    "size": 736736
   },
   "bloc_intro_td02_ONIP1_enonce": {
     "matiere": "onip-iogs",
@@ -745,9 +745,9 @@
     "doc": "bloc_intro_td02_seance2",
     "pdf": "bloc_intro_td02_ONIP1_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "6cca13b00d0e9cba",
-    "built_at": "2026-12-06T18:49:52",
-    "size": 573587
+    "src_hash": "1594e9e10e981fc6",
+    "built_at": "2026-12-24T01:22:14",
+    "size": 575541
   },
   "bloc_intro_td02_ONIP1_aides": {
     "matiere": "onip-iogs",
@@ -755,9 +755,9 @@
     "doc": "bloc_intro_td02_seance2",
     "pdf": "bloc_intro_td02_ONIP1_aides.pdf",
     "kind": "aides",
-    "src_hash": "95812e0456e72aba",
-    "built_at": "2026-12-06T18:49:57",
-    "size": 668316
+    "src_hash": "628d969e0ccf246b",
+    "built_at": "2026-12-24T01:22:18",
+    "size": 669299
   },
   "bloc_intro_td02_ONIP1_corrige": {
     "matiere": "onip-iogs",
@@ -765,9 +765,9 @@
     "doc": "bloc_intro_td02_seance2",
     "pdf": "bloc_intro_td02_ONIP1_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "3927414836abb215",
-    "built_at": "2026-12-06T18:50:02",
-    "size": 694625
+    "src_hash": "d04643721bce74e3",
+    "built_at": "2026-12-24T01:22:24",
+    "size": 695653
   },
   "bloc_intro_td02_ONIP1_fiche": {
     "matiere": "onip-iogs",
@@ -775,9 +775,9 @@
     "doc": "bloc_intro_td02_seance2",
     "pdf": "bloc_intro_td02_ONIP1_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "bc0e2d2d982b6688",
-    "built_at": "2026-12-06T18:50:10",
-    "size": 728301
+    "src_hash": "558751e3a28160e0",
+    "built_at": "2026-12-24T01:22:31",
+    "size": 729288
   },
   "bloc_intro_td03_ONIP1_enonce": {
     "matiere": "onip-iogs",
@@ -785,9 +785,9 @@
     "doc": "bloc_intro_td03_seance3",
     "pdf": "bloc_intro_td03_ONIP1_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "a450aba42a7bf68a",
-    "built_at": "2026-12-06T18:50:12",
-    "size": 477068
+    "src_hash": "eda6bc9169be0ae4",
+    "built_at": "2026-12-24T01:22:34",
+    "size": 478981
   },
   "bloc_intro_td03_ONIP1_aides": {
     "matiere": "onip-iogs",
@@ -795,9 +795,9 @@
     "doc": "bloc_intro_td03_seance3",
     "pdf": "bloc_intro_td03_ONIP1_aides.pdf",
     "kind": "aides",
-    "src_hash": "97c94718161f2b3f",
-    "built_at": "2026-12-06T18:50:16",
-    "size": 565288
+    "src_hash": "55197de24680f6d8",
+    "built_at": "2026-12-24T01:22:38",
+    "size": 566717
   },
   "bloc_intro_td03_ONIP1_corrige": {
     "matiere": "onip-iogs",
@@ -805,9 +805,9 @@
     "doc": "bloc_intro_td03_seance3",
     "pdf": "bloc_intro_td03_ONIP1_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "93ef43a34fdc380e",
-    "built_at": "2026-12-06T18:50:20",
-    "size": 583526
+    "src_hash": "fbe9ca3279ddee51",
+    "built_at": "2026-12-24T01:22:42",
+    "size": 584982
   },
   "bloc_intro_td03_ONIP1_fiche": {
     "matiere": "onip-iogs",
@@ -815,9 +815,9 @@
     "doc": "bloc_intro_td03_seance3",
     "pdf": "bloc_intro_td03_ONIP1_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "05f9482c03e1428e",
-    "built_at": "2026-12-06T18:50:25",
-    "size": 605891
+    "src_hash": "c6636fdfbdb6fa0f",
+    "built_at": "2026-12-24T01:22:47",
+    "size": 607375
   },
   "bloc_am_td01_ONIP1_enonce": {
     "matiere": "onip-iogs",
@@ -825,9 +825,9 @@
     "doc": "bloc_am_td01_lecture_donnees",
     "pdf": "bloc_am_td01_ONIP1_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "1b44cbeaf962b4f9",
-    "built_at": "2026-12-06T18:50:27",
-    "size": 412424
+    "src_hash": "4053bb8ed12c5fe0",
+    "built_at": "2026-12-24T01:22:50",
+    "size": 414129
   },
   "bloc_am_td01_ONIP1_aides": {
     "matiere": "onip-iogs",
@@ -835,9 +835,9 @@
     "doc": "bloc_am_td01_lecture_donnees",
     "pdf": "bloc_am_td01_ONIP1_aides.pdf",
     "kind": "aides",
-    "src_hash": "94a81e0491e7e7d2",
-    "built_at": "2026-12-06T18:50:29",
-    "size": 477533
+    "src_hash": "c44d5ccd5a64ee44",
+    "built_at": "2026-12-24T01:22:53",
+    "size": 479239
   },
   "bloc_am_td01_ONIP1_corrige": {
     "matiere": "onip-iogs",
@@ -845,9 +845,9 @@
     "doc": "bloc_am_td01_lecture_donnees",
     "pdf": "bloc_am_td01_ONIP1_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "17e8058ef7776512",
-    "built_at": "2026-12-06T18:50:32",
-    "size": 500075
+    "src_hash": "1f345ad9624a053a",
+    "built_at": "2026-12-24T01:22:56",
+    "size": 501797
   },
   "bloc_am_td01_ONIP1_fiche": {
     "matiere": "onip-iogs",
@@ -855,9 +855,9 @@
     "doc": "bloc_am_td01_lecture_donnees",
     "pdf": "bloc_am_td01_ONIP1_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "906ff064def1efda",
-    "built_at": "2026-12-06T18:50:36",
-    "size": 518981
+    "src_hash": "efdca52513142ff6",
+    "built_at": "2026-12-24T01:22:59",
+    "size": 520106
   },
   "bloc_am_td02_ONIP1_enonce": {
     "matiere": "onip-iogs",
@@ -865,9 +865,9 @@
     "doc": "bloc_am_td02_spectre_et_modulation",
     "pdf": "bloc_am_td02_ONIP1_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "ea0f066a004fe445",
-    "built_at": "2026-12-06T18:26:16",
-    "size": 396844
+    "src_hash": "8d8a06c1947d7f9c",
+    "built_at": "2026-12-24T01:23:02",
+    "size": 399313
   },
   "bloc_am_td02_ONIP1_aides": {
     "matiere": "onip-iogs",
@@ -875,9 +875,9 @@
     "doc": "bloc_am_td02_spectre_et_modulation",
     "pdf": "bloc_am_td02_ONIP1_aides.pdf",
     "kind": "aides",
-    "src_hash": "ad554edcfb5b8137",
-    "built_at": "2026-12-06T18:26:18",
-    "size": 437860
+    "src_hash": "5f8dd50a65c4e988",
+    "built_at": "2026-12-24T01:23:05",
+    "size": 440230
   },
   "bloc_am_td02_ONIP1_corrige": {
     "matiere": "onip-iogs",
@@ -885,9 +885,9 @@
     "doc": "bloc_am_td02_spectre_et_modulation",
     "pdf": "bloc_am_td02_ONIP1_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "ae60236bfea338e0",
-    "built_at": "2026-12-06T18:26:21",
-    "size": 449089
+    "src_hash": "5f3c5069b8bc4470",
+    "built_at": "2026-12-24T01:23:07",
+    "size": 451521
   },
   "bloc_am_td02_ONIP1_fiche": {
     "matiere": "onip-iogs",
@@ -895,9 +895,9 @@
     "doc": "bloc_am_td02_spectre_et_modulation",
     "pdf": "bloc_am_td02_ONIP1_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "fa91c0634bf28dcb",
-    "built_at": "2026-12-06T18:26:24",
-    "size": 475507
+    "src_hash": "7ed2e85e9d6b84d1",
+    "built_at": "2026-12-24T01:23:10",
+    "size": 477961
   },
   "bloc_am_td03_ONIP1_enonce": {
     "matiere": "onip-iogs",
@@ -905,9 +905,9 @@
     "doc": "bloc_am_td03_demodulation",
     "pdf": "bloc_am_td03_ONIP1_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "a4f31b22560a00ba",
-    "built_at": "2026-12-06T18:50:38",
-    "size": 419764
+    "src_hash": "7ce65f3743e7d6d6",
+    "built_at": "2026-12-24T01:23:13",
+    "size": 421462
   },
   "bloc_am_td03_ONIP1_aides": {
     "matiere": "onip-iogs",
@@ -915,9 +915,9 @@
     "doc": "bloc_am_td03_demodulation",
     "pdf": "bloc_am_td03_ONIP1_aides.pdf",
     "kind": "aides",
-    "src_hash": "19b1f72955242b2b",
-    "built_at": "2026-12-06T18:50:40",
-    "size": 458758
+    "src_hash": "282ba94cacb8b3fd",
+    "built_at": "2026-12-24T01:23:15",
+    "size": 460476
   },
   "bloc_am_td03_ONIP1_corrige": {
     "matiere": "onip-iogs",
@@ -925,9 +925,9 @@
     "doc": "bloc_am_td03_demodulation",
     "pdf": "bloc_am_td03_ONIP1_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "ab45129ee6d48853",
-    "built_at": "2026-12-06T18:50:43",
-    "size": 473539
+    "src_hash": "f0f29c9fe2ab1582",
+    "built_at": "2026-12-24T01:23:18",
+    "size": 475261
   },
   "bloc_am_td03_ONIP1_fiche": {
     "matiere": "onip-iogs",
@@ -935,9 +935,9 @@
     "doc": "bloc_am_td03_demodulation",
     "pdf": "bloc_am_td03_ONIP1_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "1fd8d114e5c6dc61",
-    "built_at": "2026-12-06T18:50:46",
-    "size": 484848
+    "src_hash": "deb031210f938aee",
+    "built_at": "2026-12-24T01:23:21",
+    "size": 486549
   },
   "bloc_am_td04_ONIP1_enonce": {
     "matiere": "onip-iogs",
@@ -945,9 +945,9 @@
     "doc": "bloc_am_td04_generation_et_multiplexage",
     "pdf": "bloc_am_td04_ONIP1_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "fcbff3924a558112",
-    "built_at": "2026-12-06T18:50:48",
-    "size": 417282
+    "src_hash": "3bcdee3555c91214",
+    "built_at": "2026-12-24T01:23:23",
+    "size": 419002
   },
   "bloc_am_td04_ONIP1_aides": {
     "matiere": "onip-iogs",
@@ -955,9 +955,9 @@
     "doc": "bloc_am_td04_generation_et_multiplexage",
     "pdf": "bloc_am_td04_ONIP1_aides.pdf",
     "kind": "aides",
-    "src_hash": "777f3bbdd1dfa0d3",
-    "built_at": "2026-12-06T18:50:51",
-    "size": 469420
+    "src_hash": "44f396d029674a5f",
+    "built_at": "2026-12-24T01:23:26",
+    "size": 471126
   },
   "bloc_am_td04_ONIP1_corrige": {
     "matiere": "onip-iogs",
@@ -965,9 +965,9 @@
     "doc": "bloc_am_td04_generation_et_multiplexage",
     "pdf": "bloc_am_td04_ONIP1_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "c0ab13295a77129b",
-    "built_at": "2026-12-06T18:50:54",
-    "size": 496852
+    "src_hash": "d99632dfcbb29922",
+    "built_at": "2026-12-24T01:23:30",
+    "size": 498567
   },
   "bloc_am_td04_ONIP1_fiche": {
     "matiere": "onip-iogs",
@@ -975,9 +975,9 @@
     "doc": "bloc_am_td04_generation_et_multiplexage",
     "pdf": "bloc_am_td04_ONIP1_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "9b0f54b773ef2ed2",
-    "built_at": "2026-12-06T18:50:57",
-    "size": 521319
+    "src_hash": "6abfd0e97938af34",
+    "built_at": "2026-12-24T01:23:33",
+    "size": 523042
   },
   "bloc_am_oral_ONIP1_enonce": {
     "matiere": "onip-iogs",
@@ -985,9 +985,9 @@
     "doc": "bloc_am_oral_evaluation",
     "pdf": "bloc_am_oral_ONIP1_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "8411224a0666a7ad",
-    "built_at": "2026-12-14T22:55:23",
-    "size": 444628
+    "src_hash": "e92be122165c0694",
+    "built_at": "2026-12-24T01:23:36",
+    "size": 446848
   },
   "bloc_am_oral_ONIP1_aides": {
     "matiere": "onip-iogs",
@@ -995,9 +995,9 @@
     "doc": "bloc_am_oral_evaluation",
     "pdf": "bloc_am_oral_ONIP1_aides.pdf",
     "kind": "aides",
-    "src_hash": "3a1fc8bffebbac47",
-    "built_at": "2026-12-14T22:55:27",
-    "size": 507656
+    "src_hash": "ca6fb4dad4ef7617",
+    "built_at": "2026-12-24T01:23:40",
+    "size": 509911
   },
   "bloc_am_oral_ONIP1_corrige": {
     "matiere": "onip-iogs",
@@ -1005,9 +1005,9 @@
     "doc": "bloc_am_oral_evaluation",
     "pdf": "bloc_am_oral_ONIP1_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "bd6beee97cc1148d",
-    "built_at": "2026-12-14T22:55:35",
-    "size": 630355
+    "src_hash": "b36e757db487871d",
+    "built_at": "2026-12-24T01:23:49",
+    "size": 632731
   },
   "bloc_am_oral_ONIP1_fiche": {
     "matiere": "onip-iogs",
@@ -1015,9 +1015,9 @@
     "doc": "bloc_am_oral_evaluation",
     "pdf": "bloc_am_oral_ONIP1_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "e0247363c09c4f72",
-    "built_at": "2026-12-14T22:55:45",
-    "size": 647264
+    "src_hash": "6fd5bdde84c3be0f",
+    "built_at": "2026-12-24T01:23:58",
+    "size": 649651
   },
   "bloc_laser_td01_ONIP1_enonce": {
     "matiere": "onip-iogs",
@@ -1025,9 +1025,9 @@
     "doc": "bloc_laser_td01_image_seule",
     "pdf": "bloc_laser_td01_ONIP1_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "8e4422ed99953181",
-    "built_at": "2026-12-06T18:51:00",
-    "size": 412810
+    "src_hash": "365b53fbc0b0fc6d",
+    "built_at": "2026-12-24T01:24:00",
+    "size": 414505
   },
   "bloc_laser_td01_ONIP1_aides": {
     "matiere": "onip-iogs",
@@ -1035,9 +1035,9 @@
     "doc": "bloc_laser_td01_image_seule",
     "pdf": "bloc_laser_td01_ONIP1_aides.pdf",
     "kind": "aides",
-    "src_hash": "cce48ef6d21ecda0",
-    "built_at": "2026-12-06T18:51:04",
-    "size": 460767
+    "src_hash": "7407cb3b2934d3aa",
+    "built_at": "2026-12-24T01:24:03",
+    "size": 462487
   },
   "bloc_laser_td01_ONIP1_corrige": {
     "matiere": "onip-iogs",
@@ -1045,9 +1045,9 @@
     "doc": "bloc_laser_td01_image_seule",
     "pdf": "bloc_laser_td01_ONIP1_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "0a7e49ee8ca83341",
-    "built_at": "2026-12-06T18:51:08",
-    "size": 479616
+    "src_hash": "28bc3ab4be923578",
+    "built_at": "2026-12-24T01:24:06",
+    "size": 481350
   },
   "bloc_laser_td01_ONIP1_fiche": {
     "matiere": "onip-iogs",
@@ -1055,9 +1055,9 @@
     "doc": "bloc_laser_td01_image_seule",
     "pdf": "bloc_laser_td01_ONIP1_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "5638fdf394ca7b5d",
-    "built_at": "2026-12-06T18:51:12",
-    "size": 500654
+    "src_hash": "49c2841125ae8f80",
+    "built_at": "2026-12-24T01:24:09",
+    "size": 501769
   },
   "bloc_laser_td02_ONIP1_enonce": {
     "matiere": "onip-iogs",
@@ -1065,9 +1065,9 @@
     "doc": "bloc_laser_td02_ajustement_gaussien",
     "pdf": "bloc_laser_td02_ONIP1_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "240e65bbc560d8cd",
-    "built_at": "2026-12-06T18:51:14",
-    "size": 514063
+    "src_hash": "1a63cff10e200bdf",
+    "built_at": "2026-12-24T01:24:11",
+    "size": 515740
   },
   "bloc_laser_td02_ONIP1_aides": {
     "matiere": "onip-iogs",
@@ -1075,9 +1075,9 @@
     "doc": "bloc_laser_td02_ajustement_gaussien",
     "pdf": "bloc_laser_td02_ONIP1_aides.pdf",
     "kind": "aides",
-    "src_hash": "4f570722328debb0",
-    "built_at": "2026-12-06T18:51:17",
-    "size": 576805
+    "src_hash": "b04057f1fcd5a103",
+    "built_at": "2026-12-24T01:24:14",
+    "size": 578490
   },
   "bloc_laser_td02_ONIP1_corrige": {
     "matiere": "onip-iogs",
@@ -1085,9 +1085,9 @@
     "doc": "bloc_laser_td02_ajustement_gaussien",
     "pdf": "bloc_laser_td02_ONIP1_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "9e23c537aeb8f24c",
-    "built_at": "2026-12-06T18:51:20",
-    "size": 589706
+    "src_hash": "be00951d8d269851",
+    "built_at": "2026-12-24T01:24:17",
+    "size": 591412
   },
   "bloc_laser_td02_ONIP1_fiche": {
     "matiere": "onip-iogs",
@@ -1095,9 +1095,9 @@
     "doc": "bloc_laser_td02_ajustement_gaussien",
     "pdf": "bloc_laser_td02_ONIP1_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "426ca6cb5b4ce8d4",
-    "built_at": "2026-12-06T18:51:23",
-    "size": 611225
+    "src_hash": "0b9065f1ad236019",
+    "built_at": "2026-12-24T01:24:21",
+    "size": 612697
   },
   "bloc_laser_td03_ONIP1_enonce": {
     "matiere": "onip-iogs",
@@ -1105,9 +1105,9 @@
     "doc": "bloc_laser_td03_serie_et_facteur_M2",
     "pdf": "bloc_laser_td03_ONIP1_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "d65bdf76bb15aafc",
-    "built_at": "2026-12-06T18:51:26",
-    "size": 478468
+    "src_hash": "d7a594e10c562013",
+    "built_at": "2026-12-24T01:24:23",
+    "size": 480189
   },
   "bloc_laser_td03_ONIP1_aides": {
     "matiere": "onip-iogs",
@@ -1115,9 +1115,9 @@
     "doc": "bloc_laser_td03_serie_et_facteur_M2",
     "pdf": "bloc_laser_td03_ONIP1_aides.pdf",
     "kind": "aides",
-    "src_hash": "b9bcde6c926784f0",
-    "built_at": "2026-12-06T18:51:28",
-    "size": 538376
+    "src_hash": "88d93f464eda04f0",
+    "built_at": "2026-12-24T01:24:26",
+    "size": 540208
   },
   "bloc_laser_td03_ONIP1_corrige": {
     "matiere": "onip-iogs",
@@ -1125,9 +1125,9 @@
     "doc": "bloc_laser_td03_serie_et_facteur_M2",
     "pdf": "bloc_laser_td03_ONIP1_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "287fe9a84441d129",
-    "built_at": "2026-12-06T18:51:31",
-    "size": 552883
+    "src_hash": "068473dce9568d30",
+    "built_at": "2026-12-24T01:24:29",
+    "size": 554586
   },
   "bloc_laser_td03_ONIP1_fiche": {
     "matiere": "onip-iogs",
@@ -1135,9 +1135,9 @@
     "doc": "bloc_laser_td03_serie_et_facteur_M2",
     "pdf": "bloc_laser_td03_ONIP1_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "5ceab9d95829e544",
-    "built_at": "2026-12-06T18:51:34",
-    "size": 569174
+    "src_hash": "d91c190e0cbc2763",
+    "built_at": "2026-12-24T01:24:32",
+    "size": 570894
   },
   "bloc_laser_td04_ONIP1_enonce": {
     "matiere": "onip-iogs",
@@ -1145,9 +1145,9 @@
     "doc": "bloc_laser_td04_analyse_critique_et_approfondissements",
     "pdf": "bloc_laser_td04_ONIP1_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "4bdb9446d9c432d2",
-    "built_at": "2026-12-06T18:51:37",
-    "size": 464030
+    "src_hash": "cf9e5193c0bf0ddb",
+    "built_at": "2026-12-24T01:24:34",
+    "size": 465731
   },
   "bloc_laser_td04_ONIP1_aides": {
     "matiere": "onip-iogs",
@@ -1155,9 +1155,9 @@
     "doc": "bloc_laser_td04_analyse_critique_et_approfondissements",
     "pdf": "bloc_laser_td04_ONIP1_aides.pdf",
     "kind": "aides",
-    "src_hash": "11513f4e5df0f191",
-    "built_at": "2026-12-06T18:51:40",
-    "size": 542029
+    "src_hash": "6c5a6b8dca14312c",
+    "built_at": "2026-12-24T01:24:37",
+    "size": 543861
   },
   "bloc_laser_td04_ONIP1_corrige": {
     "matiere": "onip-iogs",
@@ -1165,9 +1165,9 @@
     "doc": "bloc_laser_td04_analyse_critique_et_approfondissements",
     "pdf": "bloc_laser_td04_ONIP1_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "07b4c151da0f341b",
-    "built_at": "2026-12-06T18:51:43",
-    "size": 557917
+    "src_hash": "cf7d1747eebf3c8f",
+    "built_at": "2026-12-24T01:24:41",
+    "size": 559844
   },
   "bloc_laser_td04_ONIP1_fiche": {
     "matiere": "onip-iogs",
@@ -1175,9 +1175,9 @@
     "doc": "bloc_laser_td04_analyse_critique_et_approfondissements",
     "pdf": "bloc_laser_td04_ONIP1_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "119a44cf5e1f4115",
-    "built_at": "2026-12-06T18:51:47",
-    "size": 594909
+    "src_hash": "674467e955d2c17e",
+    "built_at": "2026-12-24T01:24:45",
+    "size": 596691
   },
   "bloc_laser_oral_ONIP1_enonce": {
     "matiere": "onip-iogs",
@@ -1185,9 +1185,9 @@
     "doc": "bloc_laser_oral_evaluation",
     "pdf": "bloc_laser_oral_ONIP1_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "828ee1d8417e347b",
-    "built_at": "2026-12-14T22:55:47",
-    "size": 451567
+    "src_hash": "5b3af071827ba324",
+    "built_at": "2026-12-24T01:24:47",
+    "size": 453785
   },
   "bloc_laser_oral_ONIP1_aides": {
     "matiere": "onip-iogs",
@@ -1195,9 +1195,9 @@
     "doc": "bloc_laser_oral_evaluation",
     "pdf": "bloc_laser_oral_ONIP1_aides.pdf",
     "kind": "aides",
-    "src_hash": "0d451b029e7bf07b",
-    "built_at": "2026-12-14T22:55:52",
-    "size": 519247
+    "src_hash": "8165a2dda78dcc96",
+    "built_at": "2026-12-24T01:24:52",
+    "size": 521487
   },
   "bloc_laser_oral_ONIP1_corrige": {
     "matiere": "onip-iogs",
@@ -1205,9 +1205,9 @@
     "doc": "bloc_laser_oral_evaluation",
     "pdf": "bloc_laser_oral_ONIP1_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "acb9f23ec874d190",
-    "built_at": "2026-12-14T22:56:00",
-    "size": 637203
+    "src_hash": "d3a99aa7027c6691",
+    "built_at": "2026-12-24T01:25:00",
+    "size": 639588
   },
   "bloc_laser_oral_ONIP1_fiche": {
     "matiere": "onip-iogs",
@@ -1215,9 +1215,9 @@
     "doc": "bloc_laser_oral_evaluation",
     "pdf": "bloc_laser_oral_ONIP1_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "0b3a86942ca4feff",
-    "built_at": "2026-12-14T22:56:11",
-    "size": 654343
+    "src_hash": "f609320c92e27bcf",
+    "built_at": "2026-12-24T01:25:10",
+    "size": 656746
   },
   "td01_Protis_enonce": {
     "matiere": "protis-iogs",
@@ -1225,9 +1225,9 @@
     "doc": "td01_prise_en_main_mbed",
     "pdf": "td01_Protis_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "de6cab0c8456fca9",
-    "built_at": "2026-12-10T09:48:50",
-    "size": 534428
+    "src_hash": "a95bd8b466e01a4c",
+    "built_at": "2026-12-24T01:25:13",
+    "size": 536414
   },
   "td01_Protis_aides": {
     "matiere": "protis-iogs",
@@ -1235,9 +1235,9 @@
     "doc": "td01_prise_en_main_mbed",
     "pdf": "td01_Protis_aides.pdf",
     "kind": "aides",
-    "src_hash": "c8d0031e4062638f",
-    "built_at": "2026-12-10T09:48:54",
-    "size": 647791
+    "src_hash": "19a01d620355c7b8",
+    "built_at": "2026-12-24T01:25:18",
+    "size": 649877
   },
   "td01_Protis_corrige": {
     "matiere": "protis-iogs",
@@ -1255,9 +1255,9 @@
     "doc": "td01_prise_en_main_mbed",
     "pdf": "td01_Protis_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "8879cd7828f8acbc",
-    "built_at": "2026-12-10T00:35:28",
-    "size": 696454
+    "src_hash": "fe91ae6234d1d30e",
+    "built_at": "2026-12-24T01:19:09",
+    "size": 720453
   },
   "td02_Protis_enonce": {
     "matiere": "protis-iogs",
@@ -1265,9 +1265,9 @@
     "doc": "td02_interruptions_et_mesure_de_temps",
     "pdf": "td02_Protis_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "f47ae590f2ce8c74",
-    "built_at": "2026-12-10T12:32:30",
-    "size": 442995
+    "src_hash": "efe365d73ab25898",
+    "built_at": "2026-12-24T01:25:23",
+    "size": 445018
   },
   "td02_Protis_aides": {
     "matiere": "protis-iogs",
@@ -1305,9 +1305,9 @@
     "doc": "td03_traitement_du_signal",
     "pdf": "td03_Protis_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "2e07df6667da6468",
-    "built_at": "2026-12-10T12:32:32",
-    "size": 402486
+    "src_hash": "4da957ff7fbe6c49",
+    "built_at": "2026-12-24T01:25:25",
+    "size": 404904
   },
   "td03_Protis_aides": {
     "matiere": "protis-iogs",
@@ -1315,9 +1315,9 @@
     "doc": "td03_traitement_du_signal",
     "pdf": "td03_Protis_aides.pdf",
     "kind": "aides",
-    "src_hash": "89514d7c482252ed",
-    "built_at": "2026-12-10T12:32:35",
-    "size": 524955
+    "src_hash": "2c2ce839285b84c7",
+    "built_at": "2026-12-24T01:25:28",
+    "size": 527405
   },
   "td03_Protis_corrige": {
     "matiere": "protis-iogs",
@@ -1345,9 +1345,9 @@
     "doc": "td04_pilotage_puissance",
     "pdf": "td04_Protis_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "844795323f9d7834",
-    "built_at": "2026-12-10T12:32:37",
-    "size": 361687
+    "src_hash": "cfe16fa37c2cabb3",
+    "built_at": "2026-12-24T01:25:30",
+    "size": 364122
   },
   "td04_Protis_aides": {
     "matiere": "protis-iogs",
@@ -1355,9 +1355,9 @@
     "doc": "td04_pilotage_puissance",
     "pdf": "td04_Protis_aides.pdf",
     "kind": "aides",
-    "src_hash": "2a8b61c24a5980de",
-    "built_at": "2026-12-10T12:32:40",
-    "size": 482156
+    "src_hash": "4c8716d08165c920",
+    "built_at": "2026-12-24T01:25:33",
+    "size": 484594
   },
   "td04_Protis_corrige": {
     "matiere": "protis-iogs",
@@ -1365,9 +1365,9 @@
     "doc": "td04_pilotage_puissance",
     "pdf": "td04_Protis_corrige.pdf",
     "kind": "corrige",
-    "src_hash": "b7a4fe1d646c4e6e",
-    "built_at": "2026-12-10T12:32:43",
-    "size": 494319
+    "src_hash": "ffdfbece4a672cdd",
+    "built_at": "2026-12-24T01:25:36",
+    "size": 496789
   },
   "td04_Protis_fiche": {
     "matiere": "protis-iogs",
@@ -1375,9 +1375,9 @@
     "doc": "td04_pilotage_puissance",
     "pdf": "td04_Protis_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "76717cb1887e2c1d",
-    "built_at": "2026-12-10T12:32:47",
-    "size": 510781
+    "src_hash": "87d631a0a8a79a8f",
+    "built_at": "2026-12-24T01:25:40",
+    "size": 513246
   },
   "td05_Protis_enonce": {
     "matiere": "protis-iogs",
@@ -1385,9 +1385,9 @@
     "doc": "td05_premier_systeme",
     "pdf": "td05_Protis_enonce.pdf",
     "kind": "enonce",
-    "src_hash": "582c8c9f85c1e494",
-    "built_at": "2026-12-10T12:32:49",
-    "size": 335881
+    "src_hash": "8efad978355e2609",
+    "built_at": "2026-12-24T01:25:42",
+    "size": 338294
   },
   "td05_Protis_aides": {
     "matiere": "protis-iogs",
@@ -1395,9 +1395,9 @@
     "doc": "td05_premier_systeme",
     "pdf": "td05_Protis_aides.pdf",
     "kind": "aides",
-    "src_hash": "1831efa885c25211",
-    "built_at": "2026-12-10T12:32:52",
-    "size": 447144
+    "src_hash": "80ae06bec4ba1834",
+    "built_at": "2026-12-24T01:25:44",
+    "size": 449582
   },
   "td05_Protis_corrige": {
     "matiere": "protis-iogs",
@@ -1415,9 +1415,9 @@
     "doc": "td05_premier_systeme",
     "pdf": "td05_Protis_fiche.pdf",
     "kind": "fiche",
-    "src_hash": "949e4efcfaf6b62b",
-    "built_at": "2026-12-10T00:35:42",
-    "size": 473943
+    "src_hash": "ac835f704fd4b3a2",
+    "built_at": "2026-12-24T01:19:12",
+    "size": 476285
   },
   "td1_ONIP1_fiche": {
     "matiere": "onip-iogs",
@@ -1529,6 +1529,86 @@
     "built_at": null,
     "size": 294496
   },
+  "annales_2025_Physique_Agreg": {
+    "matiere": "agregation-physique",
+    "type_doc": "annales",
+    "doc": "2025_1_Physique",
+    "pdf": "annales_2025_Physique_Agreg.pdf",
+    "kind": "autre",
+    "src_hash": "817848a2fa3c0939",
+    "built_at": "2026-12-24T01:41:48",
+    "size": 604498
+  },
+  "annales_2025_Chimie_Agreg": {
+    "matiere": "agregation-physique",
+    "type_doc": "annales",
+    "doc": "2025_2_Chimie",
+    "pdf": "annales_2025_Chimie_Agreg.pdf",
+    "kind": "autre",
+    "src_hash": "fd827c5ab540d29d",
+    "built_at": "2026-12-24T01:41:53",
+    "size": 604760
+  },
+  "annales_2025_Probleme_Agreg": {
+    "matiere": "agregation-physique",
+    "type_doc": "annales",
+    "doc": "2025_3_Probleme",
+    "pdf": "annales_2025_Probleme_Agreg.pdf",
+    "kind": "autre",
+    "src_hash": "ece2f8f7ae75e12e",
+    "built_at": "2026-12-24T01:41:58",
+    "size": 606363
+  },
+  "annales_2025_Docteur_Agreg": {
+    "matiere": "agregation-physique",
+    "type_doc": "annales",
+    "doc": "2025_4_Docteur",
+    "pdf": "annales_2025_Docteur_Agreg.pdf",
+    "kind": "autre",
+    "src_hash": "b7c065cfee7ca781",
+    "built_at": "2026-12-24T01:42:03",
+    "size": 607000
+  },
+  "annales_2026_Physique_Agreg": {
+    "matiere": "agregation-physique",
+    "type_doc": "annales",
+    "doc": "2026_1_Physique",
+    "pdf": "annales_2026_Physique_Agreg.pdf",
+    "kind": "autre",
+    "src_hash": "2ae8c771014f8fb8",
+    "built_at": "2026-12-24T01:42:08",
+    "size": 608414
+  },
+  "annales_2026_Chimie_Agreg": {
+    "matiere": "agregation-physique",
+    "type_doc": "annales",
+    "doc": "2026_2_Chimie",
+    "pdf": "annales_2026_Chimie_Agreg.pdf",
+    "kind": "autre",
+    "src_hash": "5cc8f42f06ae2857",
+    "built_at": "2026-12-24T01:42:13",
+    "size": 597860
+  },
+  "annales_2026_Probleme_Agreg": {
+    "matiere": "agregation-physique",
+    "type_doc": "annales",
+    "doc": "2026_3_Probleme",
+    "pdf": "annales_2026_Probleme_Agreg.pdf",
+    "kind": "autre",
+    "src_hash": "65d00a73b1e03215",
+    "built_at": "2026-12-24T01:42:18",
+    "size": 605146
+  },
+  "annales_2026_Physique_Chimie_Agreg_Docteur": {
+    "matiere": "agregation-physique",
+    "type_doc": "annales",
+    "doc": "2026_4_Docteur",
+    "pdf": "annales_2026_Physique_Chimie_Agreg_Docteur.pdf",
+    "kind": "autre",
+    "src_hash": "bac5bca208f516ba",
+    "built_at": "2026-12-24T01:42:23",
+    "size": 613390
+  },
   "agregation_physique_lecon_oscillateurs": {
     "matiere": "agregation-physique",
     "type_doc": "cours",
@@ -1558,5 +1638,45 @@
     "src_hash": null,
     "built_at": null,
     "size": 318963
+  },
+  "Beyond-PhD": {
+    "matiere": "unified-science-fondamentale",
+    "type_doc": "labo",
+    "doc": "Beyond-PhD",
+    "pdf": "Beyond-PhD.pdf",
+    "kind": "autre",
+    "src_hash": "877feb95df96e7a1",
+    "built_at": "2026-12-24T03:27:53",
+    "size": 596594
+  },
+  "Computing-and-AI": {
+    "matiere": "unified-science-fondamentale",
+    "type_doc": "labo",
+    "doc": "Computing-and-AI",
+    "pdf": "Computing-and-AI.pdf",
+    "kind": "autre",
+    "src_hash": "f4400b47ea6f9117",
+    "built_at": "2026-12-24T03:27:58",
+    "size": 602789
+  },
+  "Math-Physique": {
+    "matiere": "unified-science-fondamentale",
+    "type_doc": "labo",
+    "doc": "Math-Physique",
+    "pdf": "Math-Physique.pdf",
+    "kind": "autre",
+    "src_hash": "5670c938264cef5c",
+    "built_at": "2026-12-24T03:28:03",
+    "size": 602183
+  },
+  "Vulgarisations": {
+    "matiere": "unified-science-fondamentale",
+    "type_doc": "labo",
+    "doc": "Vulgarisations",
+    "pdf": "Vulgarisations.pdf",
+    "kind": "autre",
+    "src_hash": "cfffead8e797f307",
+    "built_at": "2026-12-24T03:28:08",
+    "size": 602807
   }
 }

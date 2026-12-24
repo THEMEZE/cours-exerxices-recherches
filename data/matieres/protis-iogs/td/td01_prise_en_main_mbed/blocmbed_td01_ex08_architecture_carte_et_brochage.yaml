@@ -174,7 +174,8 @@ questions:
     enonce: |
       Retrouver dans le brochage la broche de la LED LD2 et celle du bouton B1.
     coup_de_pouce: "Table des broches utiles."
-    correction: "PA_5 et PC_13."
+    correction: |
+      \texttt{PA\_5} et \texttt{PC\_13}.
     solution:
       - titre: "Réponse"
         texte: "LD2 est sur \\texttt{PA\\_5} (D13) ; B1 sur \\texttt{PC\\_13}."

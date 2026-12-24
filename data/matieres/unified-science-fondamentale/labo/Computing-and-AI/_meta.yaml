@@ -1,0 +1,55 @@
+id: "Computing-and-AI"
+titre: "Computing-and-AI"
+chapitre_cours: "Computing"
+seance: 1
+niveau_public: [agregation,doctorat]
+exercices_ordre:
+  - ex1
+ 
+
+enonce_intro: |
+  
+prerequis:
+  - titre: 
+    texte: |
+      
+objectifs_pedagogiques_etudiants:
+  - titre: 
+    texte: |
+      
+objectifs_pedagogiques_enseignants:
+  - titre: 
+    texte: |
+      
+point_cours:
+  - titre: 
+    texte: |
+      
+remarques_pedagogiques_ecueils_classiques:
+  - titre: 
+    texte: |
+      
+remarques_pedagogiques_conseils_animation:
+  - titre: 
+    texte: |
+      
+bilan:
+  - titre: 
+    texte: |
+      
+aller_plus_loin:
+  - niveau: 
+    titre: 
+
+accroche_point_cours_essentiel:
+  - titre: 
+    texte : |
+
+outils_mathematiques:
+  - titre: 
+    texte: |
+      
+liens_autres_disciplines:
+  - discipline: 
+    texte: |
+      

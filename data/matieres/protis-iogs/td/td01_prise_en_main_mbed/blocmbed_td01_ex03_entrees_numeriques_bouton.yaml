@@ -39,7 +39,7 @@ point_cours:
   - titre: "Déclaration et lecture"
     texte: |
       \begin{verbatim}
-      DigitalIn sw1(PA_8);        // D7
+      DigitalIn sw1(\texttt{PA\_8});        // D7
       int bpVal = sw1;            // 1 ou 0 selon l'etat de l'entree
       \end{verbatim}
   - titre: "Scrutation (polling)"

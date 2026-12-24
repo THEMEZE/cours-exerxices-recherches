@@ -40,8 +40,9 @@ profils:
     bureau: "Bât. 510"
   DEFAULT:
     nom: "Guillaume THÉMÈZE"
-    email: "contact@themeze.fr"
-    statut: "Ingénieur & Enseignant"
+    email: "guillaume.themeze@institutoptique.fr"
+    statut: |
+      Ingénieur \& Enseignant
     bureau: ""
 
 
@@ -100,7 +101,7 @@ types_documents:
   projet: {label: "Mini-Projet", forme: exercices}
   cours:  {label: "Cours",       forme: sections}
   annales: {label: "Annales et sujets des années précédentes", forme: exercices}
-  # labo:   {label: "Labo",       forme: exercices}      # <- exemple : décommenter pour un nouveau type
+  labo:   {label: "Labo",       forme: exercices}      # <- exemple : décommenter pour un nouveau type
   # devoir: {label: "Devoirs",    forme: exercices}
   
 
@@ -364,44 +365,167 @@ fichiers:
   
   agregation-physique:
     annales:
-      2026_Physique:
+
+      2025_1_Physique:
         document:
           - label: "Sujet"
-            fichier: "annales/2026_Physique/Composition_de_physique—Sujet—2026.pdf"
+            fichier: "annales/2025_1_Physique/Composition_de_physique—Sujet—2025.pdf"
             profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
           - label: "Corrigé Physique"
-            fichier: "annales/2026_Physique/Composition_de_physique-Corrigé-2026.pdf"
+            fichier: "annales/2025_1_Physique/Composition_de_physique—Corrigé—2025.pdf"
             profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
 
-      2026_Chimie:
+      2025_2_Chimie: 
         document:
           - label: "Sujet"
-            fichier: "annales/2026_Chimie/Composition_de_chimie—Sujet—2026.pdf"
+            fichier: "annales/2025_2_Chimie/Composition_de_chimie—Sujet—2025.pdf"
             profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
           - label: "Corrigé Chimie"
-            fichier: "annales/2026_Chimie/Composition_de_chimie-Corrigé-2026.pdf"
+            fichier: "annales/2025_2_Chimie/Composition_de_chimie—Corrigé—2025.pdf"
             profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
 
-      2026_Probleme:
+      2025_3_Probleme: 
         document:
           - label: "Sujet"
-            fichier: "annales/2026_Probleme/Problème_de_physique—Sujet—2026.pdf"
+            fichier: "annales/2025_3_Probleme/Problème_de_physique—Sujet—2025.pdf"
             profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
           - label: "Corrigé Chimie"
-            fichier: "annales/2026_Probleme/probleme-de-physique-Corrigé-2026.pdf"
+            fichier: "annales/2025_3_Probleme/Problème_de_physique—Corrigé—2025.pdf"
             profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
 
-      2026_Physique_Chimie_Docteur:
+      2025_4_Docteur:
         document:
           - label: "Sujet"
-            fichier: "annales/2026_Physique_Chimie_Docteur/Composition_de_physique-chimie—Sujet—2026.pdf"
+            fichier: "annales/2025_4_Docteur/Composition_de_physique-chimie—Sujet—2025.pdf"
             profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
           - label: "Corrigé Physique"
-            fichier: "annales/2026_Physique_Chimie_Docteur/Partie_a_dominante_physique-Corrige-2026.pdf"
+            fichier: "annales/2025_4_Docteur/Partie_à_dominante_chimie-Corrigé-2025.pdf"
             profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
           - label: "Corrigé Chimie"
-            fichier: "annales/2026_Physique_Chimie_Docteur/Partie_a_dominante_chimie-Corrige-2026.pdf"
+            fichier: "annales/2025_4_Docteur/Partie_à_dominante_physique-Corrigé-2025.pdf"
             profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+
+      2026_1_Physique:
+        document:
+          - label: "Sujet"
+            fichier: "annales/2026_1_Physique/Composition_de_physique—Sujet—2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Corrigé Physique"
+            fichier: "annales/2026_1_Physique/Composition_de_physique-Corrigé-2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+
+      2026_2_Chimie:
+        document:
+          - label: "Sujet"
+            fichier: "annales/2026_2_Chimie/Composition_de_chimie—Sujet—2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Corrigé Chimie"
+            fichier: "annales/2026_2_Chimie/Composition_de_chimie-Corrigé-2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+
+      2026_3_Probleme:
+        document:
+          - label: "Sujet"
+            fichier: "annales/2026_3_Probleme/Problème_de_physique—Sujet—2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Corrigé Chimie"
+            fichier: "annales/2026_3_Probleme/probleme-de-physique-Corrigé-2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+
+      2026_4_Docteur:
+        document:
+          - label: "Sujet"
+            fichier: "annales/2026_4_Docteur/Composition_de_physique-chimie—Sujet—2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Corrigé Physique"
+            fichier: "annales/2026_4_Docteur/Partie_a_dominante_physique-Corrige-2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Corrigé Chimie"
+            fichier: "annales/2026_4_Docteur/Partie_a_dominante_chimie-Corrige-2026.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+
+  unified-science-fondamentale: 
+    labo:
+      Beyond-PhD:
+        document:
+          - label: "PhD State"
+            fichier: "labo/Beyond-PhD/PhD_State.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "PhD Beyond"
+            fichier: "labo/Beyond-PhD/PhD_Beyond.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Fourier to Bethe"
+            fichier: "labo/Beyond-PhD/Fourier_to_Bethe.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Fluctuation GGE"
+            fichier: "labo/Beyond-PhD/Fluctuation_GGE.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Cumulantes GHD"
+            fichier: "labo/Beyond-PhD/Cumulantes_GHD.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Phonons champs quantiques"
+            fichier: "labo/Beyond-PhD/Phonons_champs_quantiques.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Riemann quantique GHD"
+            fichier: "labo/Beyond-PhD/Riemann_quantique_GHD.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+            
+      Computing-and-AI:
+        document:
+          - label: "Calcul scientifique Python Julia C++"
+            fichier: "labo/Computing-and-AI/Calcul_scientifique_Python_Julia_Cpp.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Cours IA"
+            fichier: "labo/Computing-and-AI/Cours_IA_parties_A_B.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Git Bash Web SQL"
+            fichier: "labo/Computing-and-AI/Git_Bash_Web_SQL.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+
+      Math-Physique:
+        document:
+          - label: "Mathematique pour Physique Theorique"
+            fichier: "labo/Math-Physique/Mathematique_pour_Physique_Theorique.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Millenaire Probleme"
+            fichier: "labo/Math-Physique/Millenaire_Probleme.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+
+      Vulgarisations: 
+        document:
+          - label: "Élève V1"
+            fichier: "labo/Vulgarisations/livret_eleve_1.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Prof V1"
+            fichier: "labo/Vulgarisations/livret_professeur_1.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Élève V2"
+            fichier: "labo/Vulgarisations/voyage_livret_eleve_2.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Prof V2"
+            fichier: "labo/Vulgarisations/voyage_guide_enseignant_2.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Élève V3"
+            fichier: "labo/Vulgarisations/Livret_Arthur_eleve_3.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Prof V3"
+            fichier: "labo/Vulgarisations/Livret_Arthur_enseignant_3.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Élève V4"
+            fichier: "labo/Vulgarisations/physique_moderne_v2_livret_eleve_4.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Prof V4"
+            fichier: "labo/Vulgarisations/physique_moderne_v2_livret_professeur_4.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Élève V5"
+            fichier: "labo/Vulgarisations/physique_moderne_v3_livret_eleve_5.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+          - label: "Prof V5"
+            fichier: "labo/Vulgarisations/physique_moderne_v3_livret_professeur_5.pdf"
+            profils: [corrige_resultats_seuls, corrige_complet, all_eleve, all_fast, all_prof, all]
+
+
+
 
 
 # =====================================================================
@@ -525,10 +649,22 @@ publication:
       cours:
         lecon_oscillateurs: all_eleve   # Leçon — Oscillateurs mécaniques, portrait de phase
       annales:
-        2026_Physique: all_prof
-        2026_Chimie: all_prof
-        2026_Probleme: all_prof
-        2026_Physique_Chimie_Docteur: all_prof
+        2025_1_Physique: all_prof
+        2025_2_Chimie: all_prof
+        2025_3_Probleme: all_prof
+        2025_4_Docteur: all_prof
+        2026_1_Physique: all_prof
+        2026_2_Chimie: all_prof
+        2026_3_Probleme: all_prof
+        2026_4_Docteur: all_prof
+
+    unified-science-fondamentale:
+      defaut: all_eleve
+      labo:
+        Beyond-PhD: all_prof
+        Computing-and-AI: all_prof
+        Math-Physique: all_prof
+        Vulgarisations: all_prof
 
     mecanique-de-point-ipsa:   # Mécanique du point — IPSA
       defaut: all_prof
@@ -4559,12 +4695,120 @@ targets:
 
   # ---------------- Exemples pour les autres matières ----------------
 
+  - name: annales_2025_Physique_Agreg
+    titre: |
+      Physique du sang
+    matiere: agregation-physique
+    type_doc: annales
+    doc: 2025_1_Physique
+    etablissement: Moi
+    promo: Guillaume
+    annee: "2024-2025"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: annales_2025_Chimie_Agreg
+    titre: |
+      Les chimistes font leur cinéma 
+    matiere: agregation-physique
+    type_doc: annales
+    doc: 2025_2_Chimie
+    etablissement: Moi
+    promo: Guillaume
+    annee: "2024-2025"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: annales_2025_Probleme_Agreg
+    titre: |
+      Manipulation de macromolécules uniques
+    matiere: agregation-physique
+    type_doc: annales
+    doc: 2025_3_Probleme
+    etablissement: Moi
+    promo: Guillaume
+    annee: "2024-2025"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: annales_2025_Docteur_Agreg
+    titre: |
+      Détecteur de photon de type KID et Autour du Zinc
+    matiere: agregation-physique
+    type_doc: annales
+    doc: 2025_4_Docteur
+    etablissement: Moi
+    promo: Guillaume
+    annee: "2024-2025"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
   - name: annales_2026_Physique_Agreg
     titre: 
       "Étude d’écoulements tourbillonnaires en géophysique"
     matiere: agregation-physique
     type_doc: annales
-    doc: 2026_Physique
+    doc: 2026_1_Physique
     etablissement: Moi
     promo: Guillaume
     annee: "2025-2026"
@@ -4588,10 +4832,10 @@ targets:
 
   - name: annales_2026_Chimie_Agreg
     titre: |
-      LES HOMOPHONES \VƐʁ\
+      LES HOMOPHONES $\mathcal{V}\varepsilon r$
     matiere: agregation-physique
     type_doc: annales
-    doc: 2026_Chimie
+    doc: 2026_2_Chimie
     etablissement: Moi
     promo: Guillaume
     annee: "2025-2026"
@@ -4618,7 +4862,7 @@ targets:
       Marée thermique atmosphérique
     matiere: agregation-physique
     type_doc: annales
-    doc: 2026_Probleme
+    doc: 2026_3_Probleme
     etablissement: Moi
     promo: Guillaume
     annee: "2025-2026"
@@ -4641,11 +4885,11 @@ targets:
     aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
 
   - name: annales_2026_Physique_Chimie_Agreg_Docteur
-    titre: 
-      "Mesures avec des micro-oscillateurs mécaniques et L’azoture de sodium : de l’airbag à la chimie ≪ click ≫"
+    titre: |
+      Mesures avec des micro-oscillateurs mécaniques et L’azoture de sodium : de l’airbag à la chimie  "click"
     matiere: agregation-physique
     type_doc: annales
-    doc: 2026_Physique_Chimie_Docteur
+    doc: 2026_4_Docteur
     etablissement: Moi
     promo: Guillaume
     annee: "2025-2026"
@@ -4692,6 +4936,8 @@ targets:
     show_solution: true
     aller_plus_loin_niveaux: []
 
+# ---------------- Recherche ----------------
+
   - name: recherche_intro_bethe
     titre: "Recherche -- Introduction à l'ansatz de Bethe"
     matiere: recherche-integrabilite-quantique
@@ -4701,6 +4947,114 @@ targets:
     show_figure: true
     show_animation_note: false
     aller_plus_loin_niveaux: [doctorat]
+
+  - name: Beyond-PhD
+    titre: |
+      Beyond-PhD
+    matiere: unified-science-fondamentale
+    type_doc: labo
+    doc: Beyond-PhD
+    etablissement: Moi
+    promo: Guillaume
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: Computing-and-AI
+    titre: |
+      Computing-and-AI
+    matiere: unified-science-fondamentale
+    type_doc: labo
+    doc: Computing-and-AI
+    etablissement: Moi
+    promo: Guillaume
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: Math-Physique
+    titre: |
+      Math-Physique
+    matiere: unified-science-fondamentale
+    type_doc: labo
+    doc: Math-Physique
+    etablissement: Moi
+    promo: Guillaume
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
+
+  - name: Vulgarisations
+    titre: |
+      Vulgarisations
+    matiere: unified-science-fondamentale
+    type_doc: labo
+    doc: Vulgarisations
+    etablissement: Moi
+    promo: Guillaume
+    annee: "2026-2027"
+    auteur: "Guillaume THÉMÈZE"
+    show_plan_seance: true
+    show_metadonnees: true
+    show_figure: true
+    show_animation_note: true
+    show_prerequis: true
+    show_attention: true
+    show_objectifs_pedagogiques_etudiants: true
+    show_objectifs_pedagogiques_enseignants: true
+    show_point_cours: true
+    show_coup_de_pouce: true
+    show_correction: true
+    show_solution: true
+    show_remarques_pedagogiques_ecueils_classiques: true
+    show_remarques_pedagogiques_conseils_animation: true
+    show_bilan: true
+    aller_plus_loin_niveaux: [lycee, prepa, licence, master, doctorat]
 
 
   # ---------------- QCM imprimables (type_doc: qcm) ----------------

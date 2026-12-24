@@ -207,7 +207,7 @@
       "doc": "td4_loi_de_newton",
       "kind": "enonce",
       "state": "ok",
-      "size": 438013,
+      "size": 437955,
       "pdf": "td4_PhV111_enonces.pdf"
     },
     {
@@ -217,7 +217,7 @@
       "doc": "td4_loi_de_newton",
       "kind": "aides",
       "state": "ok",
-      "size": 627847,
+      "size": 627800,
       "pdf": "td4_PhV111_aides.pdf"
     },
     {
@@ -227,7 +227,7 @@
       "doc": "td4_loi_de_newton",
       "kind": "corrige",
       "state": "ok",
-      "size": 764768,
+      "size": 764766,
       "pdf": "td4_PhV111_corrige.pdf"
     },
     {
@@ -237,7 +237,7 @@
       "doc": "td4_loi_de_newton",
       "kind": "fiche",
       "state": "ok",
-      "size": 845264,
+      "size": 845266,
       "pdf": "td4_PhV111_fiche.pdf"
     },
     {
@@ -247,7 +247,7 @@
       "doc": "td5_nrj",
       "kind": "enonce",
       "state": "ok",
-      "size": 436919,
+      "size": 436895,
       "pdf": "td5_PhV111_enonces.pdf"
     },
     {
@@ -257,7 +257,7 @@
       "doc": "td5_nrj",
       "kind": "aides",
       "state": "ok",
-      "size": 648714,
+      "size": 648685,
       "pdf": "td5_PhV111_aides.pdf"
     },
     {
@@ -267,7 +267,7 @@
       "doc": "td5_nrj",
       "kind": "corrige",
       "state": "ok",
-      "size": 753330,
+      "size": 753313,
       "pdf": "td5_PhV111_corrige.pdf"
     },
     {
@@ -277,7 +277,7 @@
       "doc": "td5_nrj",
       "kind": "fiche",
       "state": "ok",
-      "size": 828182,
+      "size": 828174,
       "pdf": "td5_PhV111_fiche.pdf"
     },
     {
@@ -287,7 +287,7 @@
       "doc": "td6_choc",
       "kind": "enonce",
       "state": "ok",
-      "size": 408355,
+      "size": 408834,
       "pdf": "td6_PhV111_enonces.pdf"
     },
     {
@@ -297,7 +297,7 @@
       "doc": "td6_choc",
       "kind": "aides",
       "state": "ok",
-      "size": 584673,
+      "size": 585123,
       "pdf": "td6_PhV111_aides.pdf"
     },
     {
@@ -307,7 +307,7 @@
       "doc": "td6_choc",
       "kind": "corrige",
       "state": "ok",
-      "size": 692271,
+      "size": 692511,
       "pdf": "td6_PhV111_corrige.pdf"
     },
     {
@@ -317,7 +317,7 @@
       "doc": "td6_choc",
       "kind": "fiche",
       "state": "ok",
-      "size": 778149,
+      "size": 778382,
       "pdf": "td6_PhV111_fiche.pdf"
     },
     {
@@ -327,7 +327,7 @@
       "doc": "td7_ref",
       "kind": "enonce",
       "state": "ok",
-      "size": 407497,
+      "size": 407704,
       "pdf": "td7_PhV111_enonces.pdf"
     },
     {
@@ -337,7 +337,7 @@
       "doc": "td7_ref",
       "kind": "aides",
       "state": "ok",
-      "size": 587260,
+      "size": 587479,
       "pdf": "td7_PhV111_aides.pdf"
     },
     {
@@ -347,7 +347,7 @@
       "doc": "td7_ref",
       "kind": "corrige",
       "state": "ok",
-      "size": 680735,
+      "size": 680948,
       "pdf": "td7_PhV111_corrige.pdf"
     },
     {
@@ -357,7 +357,7 @@
       "doc": "td7_ref",
       "kind": "fiche",
       "state": "ok",
-      "size": 746780,
+      "size": 746997,
       "pdf": "td7_PhV111_fiche.pdf"
     },
     {
@@ -527,7 +527,7 @@
       "doc": "td4_oscillateurs_couples",
       "kind": "enonce",
       "state": "ok",
-      "size": 653158,
+      "size": 653148,
       "pdf": "td4_PhV212_enonce.pdf"
     },
     {
@@ -537,7 +537,7 @@
       "doc": "td4_oscillateurs_couples",
       "kind": "aides",
       "state": "ok",
-      "size": 842880,
+      "size": 842861,
       "pdf": "td4_PhV212_aides.pdf"
     },
     {
@@ -547,7 +547,7 @@
       "doc": "td4_oscillateurs_couples",
       "kind": "corrige",
       "state": "ok",
-      "size": 1250449,
+      "size": 1250426,
       "pdf": "td4_PhV212_corrige.pdf"
     },
     {
@@ -557,7 +557,7 @@
       "doc": "bloc_intro_td01_introduction",
       "kind": "enonce",
       "state": "ok",
-      "size": 593784,
+      "size": 595529,
       "pdf": "bloc_intro_td01_ONIP1_enonce.pdf"
     },
     {
@@ -567,7 +567,7 @@
       "doc": "bloc_intro_td01_introduction",
       "kind": "aides",
       "state": "ok",
-      "size": 691420,
+      "size": 692544,
       "pdf": "bloc_intro_td01_ONIP1_aides.pdf"
     },
     {
@@ -577,7 +577,7 @@
       "doc": "bloc_intro_td01_introduction",
       "kind": "corrige",
       "state": "ok",
-      "size": 708428,
+      "size": 709571,
       "pdf": "bloc_intro_td01_ONIP1_corrige.pdf"
     },
     {
@@ -587,7 +587,7 @@
       "doc": "bloc_intro_td01_introduction",
       "kind": "fiche",
       "state": "ok",
-      "size": 735543,
+      "size": 736736,
       "pdf": "bloc_intro_td01_ONIP1_fiche.pdf"
     },
     {
@@ -597,7 +597,7 @@
       "doc": "bloc_intro_td02_seance2",
       "kind": "enonce",
       "state": "ok",
-      "size": 573587,
+      "size": 575541,
       "pdf": "bloc_intro_td02_ONIP1_enonce.pdf"
     },
     {
@@ -607,7 +607,7 @@
       "doc": "bloc_intro_td02_seance2",
       "kind": "aides",
       "state": "ok",
-      "size": 668316,
+      "size": 669299,
       "pdf": "bloc_intro_td02_ONIP1_aides.pdf"
     },
     {
@@ -617,7 +617,7 @@
       "doc": "bloc_intro_td02_seance2",
       "kind": "corrige",
       "state": "ok",
-      "size": 694625,
+      "size": 695653,
       "pdf": "bloc_intro_td02_ONIP1_corrige.pdf"
     },
     {
@@ -627,7 +627,7 @@
       "doc": "bloc_intro_td02_seance2",
       "kind": "fiche",
       "state": "ok",
-      "size": 728301,
+      "size": 729288,
       "pdf": "bloc_intro_td02_ONIP1_fiche.pdf"
     },
     {
@@ -637,7 +637,7 @@
       "doc": "bloc_intro_td03_seance3",
       "kind": "enonce",
       "state": "ok",
-      "size": 477068,
+      "size": 478981,
       "pdf": "bloc_intro_td03_ONIP1_enonce.pdf"
     },
     {
@@ -647,7 +647,7 @@
       "doc": "bloc_intro_td03_seance3",
       "kind": "aides",
       "state": "ok",
-      "size": 565288,
+      "size": 566717,
       "pdf": "bloc_intro_td03_ONIP1_aides.pdf"
     },
     {
@@ -657,7 +657,7 @@
       "doc": "bloc_intro_td03_seance3",
       "kind": "corrige",
       "state": "ok",
-      "size": 583526,
+      "size": 584982,
       "pdf": "bloc_intro_td03_ONIP1_corrige.pdf"
     },
     {
@@ -667,7 +667,7 @@
       "doc": "bloc_intro_td03_seance3",
       "kind": "fiche",
       "state": "ok",
-      "size": 605891,
+      "size": 607375,
       "pdf": "bloc_intro_td03_ONIP1_fiche.pdf"
     },
     {
@@ -677,7 +677,7 @@
       "doc": "bloc_am_td01_lecture_donnees",
       "kind": "enonce",
       "state": "ok",
-      "size": 412424,
+      "size": 414129,
       "pdf": "bloc_am_td01_ONIP1_enonce.pdf"
     },
     {
@@ -687,7 +687,7 @@
       "doc": "bloc_am_td01_lecture_donnees",
       "kind": "aides",
       "state": "ok",
-      "size": 477533,
+      "size": 479239,
       "pdf": "bloc_am_td01_ONIP1_aides.pdf"
     },
     {
@@ -697,7 +697,7 @@
       "doc": "bloc_am_td01_lecture_donnees",
       "kind": "corrige",
       "state": "ok",
-      "size": 500075,
+      "size": 501797,
       "pdf": "bloc_am_td01_ONIP1_corrige.pdf"
     },
     {
@@ -707,7 +707,7 @@
       "doc": "bloc_am_td01_lecture_donnees",
       "kind": "fiche",
       "state": "ok",
-      "size": 518981,
+      "size": 520106,
       "pdf": "bloc_am_td01_ONIP1_fiche.pdf"
     },
     {
@@ -717,7 +717,7 @@
       "doc": "bloc_am_td02_spectre_et_modulation",
       "kind": "enonce",
       "state": "ok",
-      "size": 396844,
+      "size": 399313,
       "pdf": "bloc_am_td02_ONIP1_enonce.pdf"
     },
     {
@@ -727,7 +727,7 @@
       "doc": "bloc_am_td02_spectre_et_modulation",
       "kind": "aides",
       "state": "ok",
-      "size": 437860,
+      "size": 440230,
       "pdf": "bloc_am_td02_ONIP1_aides.pdf"
     },
     {
@@ -737,7 +737,7 @@
       "doc": "bloc_am_td02_spectre_et_modulation",
       "kind": "corrige",
       "state": "ok",
-      "size": 449089,
+      "size": 451521,
       "pdf": "bloc_am_td02_ONIP1_corrige.pdf"
     },
     {
@@ -747,7 +747,7 @@
       "doc": "bloc_am_td02_spectre_et_modulation",
       "kind": "fiche",
       "state": "ok",
-      "size": 475507,
+      "size": 477961,
       "pdf": "bloc_am_td02_ONIP1_fiche.pdf"
     },
     {
@@ -757,7 +757,7 @@
       "doc": "bloc_am_td03_demodulation",
       "kind": "enonce",
       "state": "ok",
-      "size": 419764,
+      "size": 421462,
       "pdf": "bloc_am_td03_ONIP1_enonce.pdf"
     },
     {
@@ -767,7 +767,7 @@
       "doc": "bloc_am_td03_demodulation",
       "kind": "aides",
       "state": "ok",
-      "size": 458758,
+      "size": 460476,
       "pdf": "bloc_am_td03_ONIP1_aides.pdf"
     },
     {
@@ -777,7 +777,7 @@
       "doc": "bloc_am_td03_demodulation",
       "kind": "corrige",
       "state": "ok",
-      "size": 473539,
+      "size": 475261,
       "pdf": "bloc_am_td03_ONIP1_corrige.pdf"
     },
     {
@@ -787,7 +787,7 @@
       "doc": "bloc_am_td03_demodulation",
       "kind": "fiche",
       "state": "ok",
-      "size": 484848,
+      "size": 486549,
       "pdf": "bloc_am_td03_ONIP1_fiche.pdf"
     },
     {
@@ -797,7 +797,7 @@
       "doc": "bloc_am_td04_generation_et_multiplexage",
       "kind": "enonce",
       "state": "ok",
-      "size": 417282,
+      "size": 419002,
       "pdf": "bloc_am_td04_ONIP1_enonce.pdf"
     },
     {
@@ -807,7 +807,7 @@
       "doc": "bloc_am_td04_generation_et_multiplexage",
       "kind": "aides",
       "state": "ok",
-      "size": 469420,
+      "size": 471126,
       "pdf": "bloc_am_td04_ONIP1_aides.pdf"
     },
     {
@@ -817,7 +817,7 @@
       "doc": "bloc_am_td04_generation_et_multiplexage",
       "kind": "corrige",
       "state": "ok",
-      "size": 496852,
+      "size": 498567,
       "pdf": "bloc_am_td04_ONIP1_corrige.pdf"
     },
     {
@@ -827,7 +827,7 @@
       "doc": "bloc_am_td04_generation_et_multiplexage",
       "kind": "fiche",
       "state": "ok",
-      "size": 521319,
+      "size": 523042,
       "pdf": "bloc_am_td04_ONIP1_fiche.pdf"
     },
     {
@@ -837,7 +837,7 @@
       "doc": "bloc_am_oral_evaluation",
       "kind": "enonce",
       "state": "ok",
-      "size": 444628,
+      "size": 446848,
       "pdf": "bloc_am_oral_ONIP1_enonce.pdf"
     },
     {
@@ -847,7 +847,7 @@
       "doc": "bloc_am_oral_evaluation",
       "kind": "aides",
       "state": "ok",
-      "size": 507656,
+      "size": 509911,
       "pdf": "bloc_am_oral_ONIP1_aides.pdf"
     },
     {
@@ -857,7 +857,7 @@
       "doc": "bloc_am_oral_evaluation",
       "kind": "corrige",
       "state": "ok",
-      "size": 630355,
+      "size": 632731,
       "pdf": "bloc_am_oral_ONIP1_corrige.pdf"
     },
     {
@@ -867,7 +867,7 @@
       "doc": "bloc_am_oral_evaluation",
       "kind": "fiche",
       "state": "ok",
-      "size": 647264,
+      "size": 649651,
       "pdf": "bloc_am_oral_ONIP1_fiche.pdf"
     },
     {
@@ -877,7 +877,7 @@
       "doc": "bloc_laser_td01_image_seule",
       "kind": "enonce",
       "state": "ok",
-      "size": 412810,
+      "size": 414505,
       "pdf": "bloc_laser_td01_ONIP1_enonce.pdf"
     },
     {
@@ -887,7 +887,7 @@
       "doc": "bloc_laser_td01_image_seule",
       "kind": "aides",
       "state": "ok",
-      "size": 460767,
+      "size": 462487,
       "pdf": "bloc_laser_td01_ONIP1_aides.pdf"
     },
     {
@@ -897,7 +897,7 @@
       "doc": "bloc_laser_td01_image_seule",
       "kind": "corrige",
       "state": "ok",
-      "size": 479616,
+      "size": 481350,
       "pdf": "bloc_laser_td01_ONIP1_corrige.pdf"
     },
     {
@@ -907,7 +907,7 @@
       "doc": "bloc_laser_td01_image_seule",
       "kind": "fiche",
       "state": "ok",
-      "size": 500654,
+      "size": 501769,
       "pdf": "bloc_laser_td01_ONIP1_fiche.pdf"
     },
     {
@@ -917,7 +917,7 @@
       "doc": "bloc_laser_td02_ajustement_gaussien",
       "kind": "enonce",
       "state": "ok",
-      "size": 514063,
+      "size": 515740,
       "pdf": "bloc_laser_td02_ONIP1_enonce.pdf"
     },
     {
@@ -927,7 +927,7 @@
       "doc": "bloc_laser_td02_ajustement_gaussien",
       "kind": "aides",
       "state": "ok",
-      "size": 576805,
+      "size": 578490,
       "pdf": "bloc_laser_td02_ONIP1_aides.pdf"
     },
     {
@@ -937,7 +937,7 @@
       "doc": "bloc_laser_td02_ajustement_gaussien",
       "kind": "corrige",
       "state": "ok",
-      "size": 589706,
+      "size": 591412,
       "pdf": "bloc_laser_td02_ONIP1_corrige.pdf"
     },
     {
@@ -947,7 +947,7 @@
       "doc": "bloc_laser_td02_ajustement_gaussien",
       "kind": "fiche",
       "state": "ok",
-      "size": 611225,
+      "size": 612697,
       "pdf": "bloc_laser_td02_ONIP1_fiche.pdf"
     },
     {
@@ -957,7 +957,7 @@
       "doc": "bloc_laser_td03_serie_et_facteur_M2",
       "kind": "enonce",
       "state": "ok",
-      "size": 478468,
+      "size": 480189,
       "pdf": "bloc_laser_td03_ONIP1_enonce.pdf"
     },
     {
@@ -967,7 +967,7 @@
       "doc": "bloc_laser_td03_serie_et_facteur_M2",
       "kind": "aides",
       "state": "ok",
-      "size": 538376,
+      "size": 540208,
       "pdf": "bloc_laser_td03_ONIP1_aides.pdf"
     },
     {
@@ -977,7 +977,7 @@
       "doc": "bloc_laser_td03_serie_et_facteur_M2",
       "kind": "corrige",
       "state": "ok",
-      "size": 552883,
+      "size": 554586,
       "pdf": "bloc_laser_td03_ONIP1_corrige.pdf"
     },
     {
@@ -987,7 +987,7 @@
       "doc": "bloc_laser_td03_serie_et_facteur_M2",
       "kind": "fiche",
       "state": "ok",
-      "size": 569174,
+      "size": 570894,
       "pdf": "bloc_laser_td03_ONIP1_fiche.pdf"
     },
     {
@@ -997,7 +997,7 @@
       "doc": "bloc_laser_td04_analyse_critique_et_approfondissements",
       "kind": "enonce",
       "state": "ok",
-      "size": 464030,
+      "size": 465731,
       "pdf": "bloc_laser_td04_ONIP1_enonce.pdf"
     },
     {
@@ -1007,7 +1007,7 @@
       "doc": "bloc_laser_td04_analyse_critique_et_approfondissements",
       "kind": "aides",
       "state": "ok",
-      "size": 542029,
+      "size": 543861,
       "pdf": "bloc_laser_td04_ONIP1_aides.pdf"
     },
     {
@@ -1017,7 +1017,7 @@
       "doc": "bloc_laser_td04_analyse_critique_et_approfondissements",
       "kind": "corrige",
       "state": "ok",
-      "size": 557917,
+      "size": 559844,
       "pdf": "bloc_laser_td04_ONIP1_corrige.pdf"
     },
     {
@@ -1027,7 +1027,7 @@
       "doc": "bloc_laser_td04_analyse_critique_et_approfondissements",
       "kind": "fiche",
       "state": "ok",
-      "size": 594909,
+      "size": 596691,
       "pdf": "bloc_laser_td04_ONIP1_fiche.pdf"
     },
     {
@@ -1037,7 +1037,7 @@
       "doc": "bloc_laser_oral_evaluation",
       "kind": "enonce",
       "state": "ok",
-      "size": 451567,
+      "size": 453785,
       "pdf": "bloc_laser_oral_ONIP1_enonce.pdf"
     },
     {
@@ -1047,7 +1047,7 @@
       "doc": "bloc_laser_oral_evaluation",
       "kind": "aides",
       "state": "ok",
-      "size": 519247,
+      "size": 521487,
       "pdf": "bloc_laser_oral_ONIP1_aides.pdf"
     },
     {
@@ -1057,7 +1057,7 @@
       "doc": "bloc_laser_oral_evaluation",
       "kind": "corrige",
       "state": "ok",
-      "size": 637203,
+      "size": 639588,
       "pdf": "bloc_laser_oral_ONIP1_corrige.pdf"
     },
     {
@@ -1067,7 +1067,7 @@
       "doc": "bloc_laser_oral_evaluation",
       "kind": "fiche",
       "state": "ok",
-      "size": 654343,
+      "size": 656746,
       "pdf": "bloc_laser_oral_ONIP1_fiche.pdf"
     },
     {
@@ -1076,8 +1076,8 @@
       "matiere": "protis-iogs",
       "doc": "td01_prise_en_main_mbed",
       "kind": "enonce",
-      "state": "perime",
-      "size": 534428,
+      "state": "ok",
+      "size": 536414,
       "pdf": "td01_Protis_enonce.pdf"
     },
     {
@@ -1086,8 +1086,8 @@
       "matiere": "protis-iogs",
       "doc": "td01_prise_en_main_mbed",
       "kind": "aides",
-      "state": "perime",
-      "size": 647791,
+      "state": "ok",
+      "size": 649877,
       "pdf": "td01_Protis_aides.pdf"
     },
     {
@@ -1106,8 +1106,8 @@
       "matiere": "protis-iogs",
       "doc": "td01_prise_en_main_mbed",
       "kind": "fiche",
-      "state": "perime",
-      "size": 696454,
+      "state": "ok",
+      "size": 720453,
       "pdf": "td01_Protis_fiche.pdf"
     },
     {
@@ -1117,7 +1117,7 @@
       "doc": "td02_interruptions_et_mesure_de_temps",
       "kind": "enonce",
       "state": "ok",
-      "size": 442995,
+      "size": 445018,
       "pdf": "td02_Protis_enonce.pdf"
     },
     {
@@ -1157,7 +1157,7 @@
       "doc": "td03_traitement_du_signal",
       "kind": "enonce",
       "state": "ok",
-      "size": 402486,
+      "size": 404904,
       "pdf": "td03_Protis_enonce.pdf"
     },
     {
@@ -1167,7 +1167,7 @@
       "doc": "td03_traitement_du_signal",
       "kind": "aides",
       "state": "ok",
-      "size": 524955,
+      "size": 527405,
       "pdf": "td03_Protis_aides.pdf"
     },
     {
@@ -1197,7 +1197,7 @@
       "doc": "td04_pilotage_puissance",
       "kind": "enonce",
       "state": "ok",
-      "size": 361687,
+      "size": 364122,
       "pdf": "td04_Protis_enonce.pdf"
     },
     {
@@ -1207,7 +1207,7 @@
       "doc": "td04_pilotage_puissance",
       "kind": "aides",
       "state": "ok",
-      "size": 482156,
+      "size": 484594,
       "pdf": "td04_Protis_aides.pdf"
     },
     {
@@ -1217,7 +1217,7 @@
       "doc": "td04_pilotage_puissance",
       "kind": "corrige",
       "state": "ok",
-      "size": 494319,
+      "size": 496789,
       "pdf": "td04_Protis_corrige.pdf"
     },
     {
@@ -1227,7 +1227,7 @@
       "doc": "td04_pilotage_puissance",
       "kind": "fiche",
       "state": "ok",
-      "size": 510781,
+      "size": 513246,
       "pdf": "td04_Protis_fiche.pdf"
     },
     {
@@ -1237,7 +1237,7 @@
       "doc": "td05_premier_systeme",
       "kind": "enonce",
       "state": "ok",
-      "size": 335881,
+      "size": 338294,
       "pdf": "td05_Protis_enonce.pdf"
     },
     {
@@ -1247,7 +1247,7 @@
       "doc": "td05_premier_systeme",
       "kind": "aides",
       "state": "ok",
-      "size": 447144,
+      "size": 449582,
       "pdf": "td05_Protis_aides.pdf"
     },
     {
@@ -1266,8 +1266,8 @@
       "matiere": "protis-iogs",
       "doc": "td05_premier_systeme",
       "kind": "fiche",
-      "state": "perime",
-      "size": 473943,
+      "state": "ok",
+      "size": 476285,
       "pdf": "td05_Protis_fiche.pdf"
     },
     {
@@ -1341,6 +1341,86 @@
       "pdf": "cours_chap1.pdf"
     },
     {
+      "name": "annales_2025_Physique_Agreg",
+      "titre": "Physique du sang\n",
+      "matiere": "agregation-physique",
+      "doc": "2025_1_Physique",
+      "kind": "autre",
+      "state": "ok",
+      "size": 604498,
+      "pdf": "annales_2025_Physique_Agreg.pdf"
+    },
+    {
+      "name": "annales_2025_Chimie_Agreg",
+      "titre": "Les chimistes font leur cinéma \n",
+      "matiere": "agregation-physique",
+      "doc": "2025_2_Chimie",
+      "kind": "autre",
+      "state": "ok",
+      "size": 604760,
+      "pdf": "annales_2025_Chimie_Agreg.pdf"
+    },
+    {
+      "name": "annales_2025_Probleme_Agreg",
+      "titre": "Manipulation de macromolécules uniques\n",
+      "matiere": "agregation-physique",
+      "doc": "2025_3_Probleme",
+      "kind": "autre",
+      "state": "ok",
+      "size": 606363,
+      "pdf": "annales_2025_Probleme_Agreg.pdf"
+    },
+    {
+      "name": "annales_2025_Docteur_Agreg",
+      "titre": "Détecteur de photon de type KID et Autour du Zinc\n",
+      "matiere": "agregation-physique",
+      "doc": "2025_4_Docteur",
+      "kind": "autre",
+      "state": "ok",
+      "size": 607000,
+      "pdf": "annales_2025_Docteur_Agreg.pdf"
+    },
+    {
+      "name": "annales_2026_Physique_Agreg",
+      "titre": "Étude d’écoulements tourbillonnaires en géophysique",
+      "matiere": "agregation-physique",
+      "doc": "2026_1_Physique",
+      "kind": "autre",
+      "state": "ok",
+      "size": 608414,
+      "pdf": "annales_2026_Physique_Agreg.pdf"
+    },
+    {
+      "name": "annales_2026_Chimie_Agreg",
+      "titre": "LES HOMOPHONES $\\mathcal{V}\\varepsilon r$\n",
+      "matiere": "agregation-physique",
+      "doc": "2026_2_Chimie",
+      "kind": "autre",
+      "state": "ok",
+      "size": 597860,
+      "pdf": "annales_2026_Chimie_Agreg.pdf"
+    },
+    {
+      "name": "annales_2026_Probleme_Agreg",
+      "titre": "Marée thermique atmosphérique\n",
+      "matiere": "agregation-physique",
+      "doc": "2026_3_Probleme",
+      "kind": "autre",
+      "state": "ok",
+      "size": 605146,
+      "pdf": "annales_2026_Probleme_Agreg.pdf"
+    },
+    {
+      "name": "annales_2026_Physique_Chimie_Agreg_Docteur",
+      "titre": "Mesures avec des micro-oscillateurs mécaniques et L’azoture de sodium : de l’airbag à la chimie  \"click\"\n",
+      "matiere": "agregation-physique",
+      "doc": "2026_4_Docteur",
+      "kind": "autre",
+      "state": "ok",
+      "size": 613390,
+      "pdf": "annales_2026_Physique_Chimie_Agreg_Docteur.pdf"
+    },
+    {
       "name": "agregation_physique_lecon_oscillateurs",
       "titre": "Agrégation physique -- Leçon : Oscillateurs mécaniques",
       "matiere": "agregation-physique",
@@ -1369,53 +1449,94 @@
       "state": "present_sans_empreinte",
       "size": 318963,
       "pdf": "recherche_intro_bethe.pdf"
+    },
+    {
+      "name": "Beyond-PhD",
+      "titre": "Beyond-PhD\n",
+      "matiere": "unified-science-fondamentale",
+      "doc": "Beyond-PhD",
+      "kind": "autre",
+      "state": "perime",
+      "size": 596594,
+      "pdf": "Beyond-PhD.pdf"
+    },
+    {
+      "name": "Computing-and-AI",
+      "titre": "Computing-and-AI\n",
+      "matiere": "unified-science-fondamentale",
+      "doc": "Computing-and-AI",
+      "kind": "autre",
+      "state": "perime",
+      "size": 602789,
+      "pdf": "Computing-and-AI.pdf"
+    },
+    {
+      "name": "Math-Physique",
+      "titre": "Math-Physique\n",
+      "matiere": "unified-science-fondamentale",
+      "doc": "Math-Physique",
+      "kind": "autre",
+      "state": "perime",
+      "size": 602183,
+      "pdf": "Math-Physique.pdf"
+    },
+    {
+      "name": "Vulgarisations",
+      "titre": "Vulgarisations\n",
+      "matiere": "unified-science-fondamentale",
+      "doc": "Vulgarisations",
+      "kind": "autre",
+      "state": "perime",
+      "size": 602807,
+      "pdf": "Vulgarisations.pdf"
     }
   ],
-  "a_venir": [
-    {
-      "name": "annales_2026_Physique_Agreg",
-      "titre": "Étude d’écoulements tourbillonnaires en géophysique",
-      "matiere": "agregation-physique",
-      "doc": "2026_Physique",
-      "kind": "autre"
-    },
-    {
-      "name": "annales_2026_Chimie_Agreg",
-      "titre": "LES HOMOPHONES \\VƐʁ\\\n",
-      "matiere": "agregation-physique",
-      "doc": "2026_Chimie",
-      "kind": "autre"
-    },
-    {
-      "name": "annales_2026_Probleme_Agreg",
-      "titre": "Marée thermique atmosphérique\n",
-      "matiere": "agregation-physique",
-      "doc": "2026_Probleme",
-      "kind": "autre"
-    },
-    {
-      "name": "annales_2026_Physique_Chimie_Agreg_Docteur",
-      "titre": "Mesures avec des micro-oscillateurs mécaniques et L’azoture de sodium : de l’airbag à la chimie ≪ click ≫",
-      "matiere": "agregation-physique",
-      "doc": "2026_Physique_Chimie_Docteur",
-      "kind": "autre"
-    }
-  ],
+  "a_venir": [],
   "fichiers": [
     "5N-ONIP-bloc1_sujet_1_fr.pdf",
     "5N-ONIP-bloc1_sujet_1_fr_correction.pdf",
+    "Calcul_scientifique_Python_Julia_Cpp.pdf",
     "Composition_de_chimie-Corrigé-2026.pdf",
+    "Composition_de_chimie—Corrigé—2025.pdf",
+    "Composition_de_chimie—Sujet—2025.pdf",
     "Composition_de_chimie—Sujet—2026.pdf",
     "Composition_de_physique-Corrigé-2026.pdf",
+    "Composition_de_physique-chimie—Sujet—2025.pdf",
     "Composition_de_physique-chimie—Sujet—2026.pdf",
+    "Composition_de_physique—Corrigé—2025.pdf",
+    "Composition_de_physique—Sujet—2025.pdf",
     "Composition_de_physique—Sujet—2026.pdf",
+    "Cours_IA_parties_A_B.pdf",
+    "Fluctuation_GGE.pdf",
+    "Fourier_to_Bethe.pdf",
+    "Git_Bash_Web_SQL.pdf",
+    "Livret_Arthur_eleve_3.pdf",
+    "Livret_Arthur_enseignant_3.pdf",
+    "Mathematique_pour_Physique_Theorique.pdf",
+    "Millenaire_Probleme.pdf",
     "ONIP_Bloc_Intro.pdf",
     "Partie_a_dominante_chimie-Corrige-2026.pdf",
     "Partie_a_dominante_physique-Corrige-2026.pdf",
+    "Partie_à_dominante_chimie-Corrigé-2025.pdf",
+    "Partie_à_dominante_physique-Corrigé-2025.pdf",
+    "PhD_Beyond.pdf",
+    "PhD_State.pdf",
+    "Phonons_champs_quantiques.pdf",
     "Phv111_MP_Falcon9_Launch.xlsx",
+    "Problème_de_physique—Corrigé—2025.pdf",
+    "Problème_de_physique—Sujet—2025.pdf",
     "Problème_de_physique—Sujet—2026.pdf",
+    "Riemann_quantique_GHD.pdf",
     "S6_IntNum_TP_Intro_MBED_uvision.pdf",
     "S8_ProTIS_TP_Intro_MBED_uvision.pdf",
-    "probleme-de-physique-Corrigé-2026.pdf"
+    "livret_eleve_1.pdf",
+    "livret_professeur_1.pdf",
+    "physique_moderne_v2_livret_eleve_4.pdf",
+    "physique_moderne_v2_livret_professeur_4.pdf",
+    "physique_moderne_v3_livret_eleve_5.pdf",
+    "physique_moderne_v3_livret_professeur_5.pdf",
+    "probleme-de-physique-Corrigé-2026.pdf",
+    "voyage_guide_enseignant_2.pdf",
+    "voyage_livret_eleve_2.pdf"
   ]
 }

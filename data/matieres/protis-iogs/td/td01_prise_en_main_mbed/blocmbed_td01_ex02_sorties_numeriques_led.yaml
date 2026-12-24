@@ -107,7 +107,8 @@ questions:
   - id: "q1"
     enonce: "Calculer la résistance de protection pour la LED fournie."
     coup_de_pouce: "Relever $V_F$ et $I_{F\\max}$ dans la documentation."
-    correction: "R > (3,3 − V_F) / I_Fmax ; valeur normalisée supérieure."
+    correction: |
+      $R > \frac{3{,}3 - V_F}{I_{F\max}}$; valeur normalisée supérieure.
     solution:
       - titre: "Calcul"
         texte: |

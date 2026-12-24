@@ -44,7 +44,7 @@ point_cours:
       $RC=t_h/T\in[0\,;1]$. Valeur moyenne $\bar V=RC\times3{,}3$ V.
       Exemple : $T=10$ ms (100 Hz), $RC=0{,}4$ : $t_h=4$ ms.
       \begin{verbatim}
-      PwmOut ma_mli(PA_7);
+      PwmOut ma_mli(\texttt{PA\_7});
       ma_mli.period(0.01);        // F = 100 Hz
       ma_mli.write(0.4);          // RC = 40 %
       \end{verbatim}
