@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-24T03:41:54",
+  "generated_at": "2026-12-24T04:27:06",
   "counts": {
-    "ok": 94,
-    "perime": 4,
+    "ok": 86,
+    "perime": 12,
     "present_sans_empreinte": 68,
     "manquant": 0,
     "cible_cassee": 3
@@ -2482,11 +2482,11 @@
       "kind": "autre",
       "publier": null,
       "pdf": "annales_2025_Physique_Agreg.pdf",
-      "state": "ok",
+      "state": "perime",
       "pdf_exists": true,
       "size": 604498,
       "mtime": "2026-12-24T01:41:48",
-      "src_hash": "817848a2fa3c0939",
+      "src_hash": "b008fbbdba3f9feb",
       "built_hash": "817848a2fa3c0939"
     },
     {
@@ -2498,11 +2498,11 @@
       "kind": "autre",
       "publier": null,
       "pdf": "annales_2025_Chimie_Agreg.pdf",
-      "state": "ok",
+      "state": "perime",
       "pdf_exists": true,
       "size": 604760,
       "mtime": "2026-12-24T01:41:53",
-      "src_hash": "fd827c5ab540d29d",
+      "src_hash": "63581cd8800f18f0",
       "built_hash": "fd827c5ab540d29d"
     },
     {
@@ -2514,11 +2514,11 @@
       "kind": "autre",
       "publier": null,
       "pdf": "annales_2025_Probleme_Agreg.pdf",
-      "state": "ok",
+      "state": "perime",
       "pdf_exists": true,
       "size": 606363,
       "mtime": "2026-12-24T01:41:58",
-      "src_hash": "ece2f8f7ae75e12e",
+      "src_hash": "eeace5f57d26a26e",
       "built_hash": "ece2f8f7ae75e12e"
     },
     {
@@ -2530,11 +2530,11 @@
       "kind": "autre",
       "publier": null,
       "pdf": "annales_2025_Docteur_Agreg.pdf",
-      "state": "ok",
+      "state": "perime",
       "pdf_exists": true,
       "size": 607000,
       "mtime": "2026-12-24T01:42:03",
-      "src_hash": "b7c065cfee7ca781",
+      "src_hash": "415e5f9715e79e2e",
       "built_hash": "b7c065cfee7ca781"
     },
     {
@@ -2546,11 +2546,11 @@
       "kind": "autre",
       "publier": null,
       "pdf": "annales_2026_Physique_Agreg.pdf",
-      "state": "ok",
+      "state": "perime",
       "pdf_exists": true,
       "size": 608414,
       "mtime": "2026-12-24T01:42:08",
-      "src_hash": "2ae8c771014f8fb8",
+      "src_hash": "dbfbb2785cdbec77",
       "built_hash": "2ae8c771014f8fb8"
     },
     {
@@ -2562,11 +2562,11 @@
       "kind": "autre",
       "publier": null,
       "pdf": "annales_2026_Chimie_Agreg.pdf",
-      "state": "ok",
+      "state": "perime",
       "pdf_exists": true,
       "size": 597860,
       "mtime": "2026-12-24T01:42:13",
-      "src_hash": "5cc8f42f06ae2857",
+      "src_hash": "8340e0f1db7b6a81",
       "built_hash": "5cc8f42f06ae2857"
     },
     {
@@ -2578,11 +2578,11 @@
       "kind": "autre",
       "publier": null,
       "pdf": "annales_2026_Probleme_Agreg.pdf",
-      "state": "ok",
+      "state": "perime",
       "pdf_exists": true,
       "size": 605146,
       "mtime": "2026-12-24T01:42:18",
-      "src_hash": "65d00a73b1e03215",
+      "src_hash": "12095d88cb451aed",
       "built_hash": "65d00a73b1e03215"
     },
     {
@@ -2594,11 +2594,11 @@
       "kind": "autre",
       "publier": null,
       "pdf": "annales_2026_Physique_Chimie_Agreg_Docteur.pdf",
-      "state": "ok",
+      "state": "perime",
       "pdf_exists": true,
       "size": 613390,
       "mtime": "2026-12-24T01:42:23",
-      "src_hash": "bac5bca208f516ba",
+      "src_hash": "6e54ac0c1ebeb844",
       "built_hash": "bac5bca208f516ba"
     },
     {
@@ -2614,7 +2614,7 @@
       "pdf_exists": true,
       "size": 160653,
       "mtime": "2026-11-13T11:54:42",
-      "src_hash": "fd2e273f658df10e",
+      "src_hash": "0907983037d768e4",
       "built_hash": null
     },
     {
@@ -2662,7 +2662,7 @@
       "pdf_exists": true,
       "size": 596594,
       "mtime": "2026-12-24T03:27:53",
-      "src_hash": "42bf097d49d117e6",
+      "src_hash": "0b96fc2da757321e",
       "built_hash": "877feb95df96e7a1"
     },
     {
@@ -2678,7 +2678,7 @@
       "pdf_exists": true,
       "size": 602789,
       "mtime": "2026-12-24T03:27:58",
-      "src_hash": "f352ecec832c6923",
+      "src_hash": "8ec78634d24aedc5",
       "built_hash": "f4400b47ea6f9117"
     },
     {
@@ -2694,7 +2694,7 @@
       "pdf_exists": true,
       "size": 602183,
       "mtime": "2026-12-24T03:28:03",
-      "src_hash": "06ab955e34e0ea8d",
+      "src_hash": "993bf84ee75b88d2",
       "built_hash": "5670c938264cef5c"
     },
     {
@@ -2710,7 +2710,7 @@
       "pdf_exists": true,
       "size": 602807,
       "mtime": "2026-12-24T03:28:08",
-      "src_hash": "1187932c0347ba1f",
+      "src_hash": "ee070d7136b4a9c5",
       "built_hash": "cfffead8e797f307"
     }
   ]

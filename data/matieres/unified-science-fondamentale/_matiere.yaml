@@ -1,9 +1,9 @@
 id: recherche
-nom: "Recherche"
+nom: "Unified Science Fondamentale"
 niveau: [doctorat]
 description: >
   Recherche.
-quartz_namespace: physique/unified-science-fondamentale
+quartz_namespace: Unified Science Fondamentale
 sujets: [doctorat]
 
 theme:

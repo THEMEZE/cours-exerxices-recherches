@@ -1346,7 +1346,7 @@
       "matiere": "agregation-physique",
       "doc": "2025_1_Physique",
       "kind": "autre",
-      "state": "ok",
+      "state": "perime",
       "size": 604498,
       "pdf": "annales_2025_Physique_Agreg.pdf"
     },
@@ -1356,7 +1356,7 @@
       "matiere": "agregation-physique",
       "doc": "2025_2_Chimie",
       "kind": "autre",
-      "state": "ok",
+      "state": "perime",
       "size": 604760,
       "pdf": "annales_2025_Chimie_Agreg.pdf"
     },
@@ -1366,7 +1366,7 @@
       "matiere": "agregation-physique",
       "doc": "2025_3_Probleme",
       "kind": "autre",
-      "state": "ok",
+      "state": "perime",
       "size": 606363,
       "pdf": "annales_2025_Probleme_Agreg.pdf"
     },
@@ -1376,7 +1376,7 @@
       "matiere": "agregation-physique",
       "doc": "2025_4_Docteur",
       "kind": "autre",
-      "state": "ok",
+      "state": "perime",
       "size": 607000,
       "pdf": "annales_2025_Docteur_Agreg.pdf"
     },
@@ -1386,7 +1386,7 @@
       "matiere": "agregation-physique",
       "doc": "2026_1_Physique",
       "kind": "autre",
-      "state": "ok",
+      "state": "perime",
       "size": 608414,
       "pdf": "annales_2026_Physique_Agreg.pdf"
     },
@@ -1396,7 +1396,7 @@
       "matiere": "agregation-physique",
       "doc": "2026_2_Chimie",
       "kind": "autre",
-      "state": "ok",
+      "state": "perime",
       "size": 597860,
       "pdf": "annales_2026_Chimie_Agreg.pdf"
     },
@@ -1406,7 +1406,7 @@
       "matiere": "agregation-physique",
       "doc": "2026_3_Probleme",
       "kind": "autre",
-      "state": "ok",
+      "state": "perime",
       "size": 605146,
       "pdf": "annales_2026_Probleme_Agreg.pdf"
     },
@@ -1416,7 +1416,7 @@
       "matiere": "agregation-physique",
       "doc": "2026_4_Docteur",
       "kind": "autre",
-      "state": "ok",
+      "state": "perime",
       "size": 613390,
       "pdf": "annales_2026_Physique_Chimie_Agreg_Docteur.pdf"
     },
